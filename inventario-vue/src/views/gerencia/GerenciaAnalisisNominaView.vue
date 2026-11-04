@@ -24,6 +24,8 @@
         </div>
         <div class="an-header-right">
           <!-- Toggle agrupación -->
+          <RangoFechasInforme v-model:desde="rDesde" v-model:hasta="rHasta" :activo="!!rango"
+            @aplicar="aplicarRango" @limpiar="limpiarRango" />
           <div class="agrup-toggle">
             <button v-for="a in AGRUPACIONES" :key="a.value"
               :class="['agrup-btn', { active: agrupacion === a.value }]"
@@ -31,6 +33,9 @@
               {{ a.label }}
             </button>
           </div>
+          <v-btn color="#0f172a" variant="flat" prepend-icon="mdi-file-pdf-box" :disabled="!data?.serie?.length || loading" rounded="lg" @click="exportarPDF">
+            Informe PDF
+          </v-btn>
           <v-btn color="#0ea5e9" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
             Actualizar
           </v-btn>
@@ -206,6 +211,8 @@ import MainLayout from '../../components/layouts/MainLayout.vue'
 import { API_BASE } from '../../utils/constants.js'
 import { useAuthStore } from '../../stores/auth'
 import ApexCharts from 'apexcharts'
+import RangoFechasInforme from '../../components/common/RangoFechasInforme.vue'
+import { abrirPdfGerencia, C } from '../../utils/pdfGerencia'
 
 const authStore = useAuthStore()
 const empresa = computed(() =>
@@ -294,11 +301,26 @@ function cambiarAgrupacion(a) {
   cargar()
 }
 
+// ── Rango personalizado (sin él, la ventana fija de la agrupación) ─────────
+const rDesde = ref('')
+const rHasta = ref('')
+const rango  = ref(null)   // { desde, hasta } aplicado
+function aplicarRango() {
+  rango.value = { desde: rDesde.value, hasta: rHasta.value }
+  cargar()
+}
+function limpiarRango() {
+  if (!rango.value) return
+  rango.value = null
+  cargar()
+}
+
 async function cargar() {
   if (!empresa.value) return
   loading.value = true
   try {
     const params = new URLSearchParams({ empresa: empresa.value, agrupacion: agrupacion.value })
+    if (rango.value) { params.set('desde', rango.value.desde); params.set('hasta', rango.value.hasta) }
     const res = await fetch(`${API_BASE}/gerencia/analisis-nomina?${params}`)
     const j   = await res.json()
     if (!j.success) throw new Error(j.error)
@@ -310,6 +332,50 @@ async function cargar() {
     console.error('analisis-nomina:', e)
     loading.value = false
   }
+}
+
+// ── Informe PDF ─────────────────────────────────────────────────────────────
+function exportarPDF() {
+  const d = data.value
+  if (!d?.serie?.length) return
+  const k = d.kpis
+  const serie = d.serie
+  const totCC = (d.distribucionCcosto || []).reduce((s, r) => s + (parseFloat(r.costo_total) || 0), 0)
+  const suma = campo => serie.reduce((s, r) => s + (parseFloat(r[campo]) || 0), 0)
+  const totOT = suma('horas_overtime'), totReg = suma('horas_regulares')
+  abrirPdfGerencia({
+    titulo: 'Análisis de Nómina',
+    horizontal: true,
+    meta: [['Periodo', `${serie[0].label} – ${serie[serie.length - 1].label}`], ['Agrupado por', nombrePeriodoSing.value]],
+    secciones: [
+      { tipo: 'kpis', items: [
+        { label: 'Costo empresa total', value: fmt(k.totalCosto), sub: `${k.periodos} ${nombrePeriodo.value} · bruto + aportes` },
+        { label: `Promedio por ${nombrePeriodoSing.value.toLowerCase()}`, value: fmt(k.promedio), color: C.amber },
+        { label: `Vs ${nombrePeriodoSing.value.toLowerCase()} anterior`, value: k.variacion === null ? '—' : (k.variacion >= 0 ? '+' : '') + k.variacion.toFixed(1) + '%', sub: 'subida de gasto = rojo', color: k.variacion > 0 ? C.red : C.green },
+        { label: 'Mayor gasto', value: k.mayor ? fmt(k.mayor.valor) : '—', sub: k.mayor?.label || '', color: C.red },
+      ] },
+      { tipo: 'resumen', puntos: [
+        `En ${k.periodos} ${nombrePeriodo.value} la nómina le costó a la empresa ${fmt(k.totalCosto)} (bruto ${fmt(suma('total_bruto'))} + aportes patronales ${fmt(suma('total_aportes_er'))}).`,
+        `Se pagaron ${fmtH(totReg)} horas regulares y ${fmtH(totOT)} de overtime (${totReg + totOT > 0 ? (totOT / (totReg + totOT) * 100).toFixed(1) : '0.0'}% del total de horas).`,
+        k.mayor && `El ${nombrePeriodoSing.value.toLowerCase()} más costoso fue ${k.mayor.label} con ${fmt(k.mayor.valor)}.`,
+      ].filter(Boolean) },
+      { tipo: 'barras', titulo: 'Distribución por local', nota: 'Costo total del período', anchoTexto: 46,
+        filas: (d.distribucionCcosto || []).map(r => ({ etiqueta: String(r.ccosto_nombre || r.ccosto), valor: parseFloat(r.costo_total) || 0, texto: `${fmt(r.costo_total)} (${totCC ? (parseFloat(r.costo_total) / totCC * 100).toFixed(1) : 0}%)` })) },
+      { tipo: 'tabla', titulo: `Detalle por ${nombrePeriodoSing.value.toLowerCase()}`,
+        head: [nombrePeriodoSing.value, 'Empleados', 'Horas reg.', 'Overtime', 'Bruto', 'Deducciones', 'Aportes ER', 'Neto', 'Costo empresa', 'Var.'],
+        alinear: ['l', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'r'],
+        body: serieDesc.value.map((r, i) => {
+          const ant = serieDesc.value[i + 1]
+          return [r.label, r.empleados, fmtH(r.horas_regulares), fmtH(r.horas_overtime), fmt(r.total_bruto), fmt(r.total_deducciones), fmt(r.total_aportes_er), fmt(r.total_neto), fmt(r.costo_empresa),
+            ant ? (parseFloat(r.costo_empresa) >= parseFloat(ant.costo_empresa) ? '+' : '') + diffPct(r.costo_empresa, parseFloat(ant.costo_empresa)) + '%' : '—']
+        }),
+        foot: ['Total', '', fmtH(totReg), fmtH(totOT), fmt(suma('total_bruto')), fmt(suma('total_deducciones')), fmt(suma('total_aportes_er')), fmt(suma('total_neto')), fmt(suma('costo_empresa')), ''],
+        colorear: (_, col, v) => (col === 9 && v !== '—' ? (String(v).startsWith('+') ? C.red : C.greenDk) : null),
+        pie: 'Var. = cambio del costo empresa frente al período anterior; subir el gasto se marca en rojo.' },
+      d.topEmpleados?.length && { tipo: 'barras', titulo: 'Top empleados por costo empresa', color: C.green, anchoTexto: 34,
+        filas: d.topEmpleados.map((r, i) => ({ etiqueta: `${i + 1}. ${r.nombre}`, valor: parseFloat(r.costo_empresa) || 0, texto: fmt(r.costo_empresa) })) },
+    ],
+  })
 }
 
 // ── Gráficas ─────────────────────────────────────────────────────────────────

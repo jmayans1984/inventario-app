@@ -48,6 +48,8 @@
             <input type="number" v-model.number="umbral" min="5" max="90" class="umbral-input" />
             <span class="umbral-pct">%</span>
           </div>
+          <RangoFechasInforme v-model:desde="rDesde" v-model:hasta="rHasta" :activo="!!rango"
+            @aplicar="aplicarRango" @limpiar="limpiarRango" />
           <div class="agrup-toggle">
             <button v-for="a in AGRUPACIONES" :key="a.value"
               :class="['agrup-btn', { active: agrupacion === a.value }]"
@@ -55,6 +57,9 @@
               {{ a.label }}
             </button>
           </div>
+          <v-btn color="#0f172a" variant="flat" prepend-icon="mdi-file-pdf-box" :disabled="!data?.serie?.length || loading" rounded="lg" @click="exportarPDF">
+            Informe PDF
+          </v-btn>
           <v-btn color="#10b981" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
             Actualizar
           </v-btn>
@@ -274,6 +279,8 @@ import MainLayout from '../../components/layouts/MainLayout.vue'
 import { API_BASE } from '../../utils/constants.js'
 import { useAuthStore } from '../../stores/auth'
 import ApexCharts from 'apexcharts'
+import RangoFechasInforme from '../../components/common/RangoFechasInforme.vue'
+import { abrirPdfGerencia, C } from '../../utils/pdfGerencia'
 
 const authStore = useAuthStore()
 const empresa = computed(() =>
@@ -379,6 +386,20 @@ function cambiarAgrupacion(a) {
   cargar()
 }
 
+// ── Rango personalizado (sin él, la ventana fija de la agrupación) ─────────
+const rDesde = ref('')
+const rHasta = ref('')
+const rango  = ref(null)   // { desde, hasta } aplicado
+function aplicarRango() {
+  rango.value = { desde: rDesde.value, hasta: rHasta.value }
+  cargar()
+}
+function limpiarRango() {
+  if (!rango.value) return
+  rango.value = null
+  cargar()
+}
+
 async function cargar() {
   if (!empresa.value) return
   menuCcosto.value = false
@@ -387,6 +408,7 @@ async function cargar() {
     const params = new URLSearchParams({ empresa: empresa.value, agrupacion: agrupacion.value })
     if (selCcostos.value.length > 0 && selCcostos.value.length < ccostosDisponibles.value.length)
       params.set('ccostos', selCcostos.value.join(','))
+    if (rango.value) { params.set('desde', rango.value.desde); params.set('hasta', rango.value.hasta) }
 
     const res = await fetch(`${API_BASE}/gerencia/consumo-mp?${params}`)
     const j   = await res.json()
@@ -406,6 +428,54 @@ async function cargar() {
 }
 
 // ── Gráficas ─────────────────────────────────────────────────────────────────
+// ── Informe PDF (locales, agrupación y umbral de la pantalla) ─────────────────
+function exportarPDF() {
+  const d = data.value
+  if (!d?.serie?.length) return
+  const k = d.kpis
+  const u = umbral.value
+  const colorPct = v => (v === null || v === undefined ? C.muted : v > u ? C.red : C.greenDk)
+  const sobre = d.centros.filter(c => c.food_pct !== null && c.food_pct > u)
+  const grupos = (d.porGrupo || []).filter(g => parseFloat(g.consumo) > 0)
+  const totGrupos = grupos.reduce((s, g) => s + parseFloat(g.consumo), 0)
+  abrirPdfGerencia({
+    titulo: 'Consumo de Materia Prima',
+    meta: [['Periodo', `${d.serie[0].label} – ${d.serie[d.serie.length - 1].label}`], ['Locales', labelCcostos.value], ['Umbral food %', u + '%']],
+    secciones: [
+      { tipo: 'kpis', items: [
+        { label: 'Ventas netas', value: fmt(k.totVentas), sub: `${k.periodos} ${nombrePeriodo.value}`, color: C.green },
+        { label: 'Consumo MP', value: fmt(k.totConsumo), color: C.accent },
+        { label: 'Cobertura de recetas', value: fmtPct(k.cobertura), sub: `${k.itemsSinCosto} ítems sin receta costeada`, color: C.violet },
+        { label: 'Food % global', value: fmtPct(k.pctGlobal), sub: `umbral ${u}%`, color: k.pctGlobal > u ? C.red : C.green },
+        { label: 'Mejor local', value: k.mejorCC ? fmtPct(k.mejorCC.pct) : '—', sub: k.mejorCC?.nombre || '', color: C.green },
+        { label: 'Peor local', value: k.peorCC ? fmtPct(k.peorCC.pct) : '—', sub: k.peorCC?.nombre || '', color: C.red },
+      ] },
+      { tipo: 'resumen', puntos: [
+        `Se consumieron ${fmt(k.totConsumo)} de materia prima sobre ventas netas de ${fmt(k.totVentas)}: food cost de ${fmtPct(k.pctGlobal)} frente a un umbral de ${u}%.`,
+        `Cobertura: el ${fmtPct(k.cobertura)} de lo vendido tiene receta costeada; ${k.itemsSinCosto} ítem(s) quedan sin costo y no suman al consumo.`,
+        sobre.length ? `${sobre.length} local(es) por encima del umbral: ${sobre.map(c => `${c.nombre} (${fmtPct(c.food_pct)})`).join(', ')}.` : 'Ningún local supera el umbral.',
+      ] },
+      { tipo: 'tabla', titulo: 'Detalle por local', head: ['Local / CC', 'Ventas netas', 'Consumo MP', 'Food %', 'Estado'], alinear: ['l', 'r', 'r', 'r', 'c'],
+        body: d.centros.map(c => [c.nombre, fmt(c.ventas), fmt(c.consumo), fmtPct(c.food_pct), c.food_pct === null ? 'SIN VENTAS' : c.food_pct > u ? 'SOBRE UMBRAL' : 'OK']),
+        colorear: (fila, col) => (col === 3 || col === 4 ? colorPct(d.centros[fila].food_pct) : null) },
+      grupos.length && { tipo: 'barras', titulo: 'Costo MP por grupo de recetas', anchoTexto: 44,
+        filas: grupos.map(g => ({ etiqueta: String(g.grupo), valor: parseFloat(g.consumo), texto: `${fmt(g.consumo)} (${(parseFloat(g.consumo) / totGrupos * 100).toFixed(1)}%)` })) },
+      d.topRecetas?.length && { tipo: 'tabla', titulo: 'Top recetas por costo de materia prima', head: ['#', 'Receta', 'Costo MP', 'Vendido', 'Food %'], alinear: ['c', 'l', 'r', 'r', 'r'],
+        body: d.topRecetas.map((r, i) => {
+          const fp = parseFloat(r.vendido) > 0 ? parseFloat(r.costo_mp) / parseFloat(r.vendido) * 100 : null
+          return [i + 1, r.nombre || r.codigo, fmt(r.costo_mp), fmt(r.vendido), fmtPct(fp)]
+        }) },
+      { tipo: 'tabla', titulo: `Detalle por ${nombrePeriodoSing.value.toLowerCase()}`, head: ['Período', 'Ventas netas', 'Consumo MP', 'Food %', 'Vs anterior'], alinear: ['l', 'r', 'r', 'r', 'r'],
+        body: serieDesc.value.map((r, i) => {
+          const ant = serieDesc.value[i + 1]
+          const dif = ant && r.food_pct !== null && ant.food_pct !== null ? r.food_pct - ant.food_pct : null
+          return [r.label, fmt(r.ventas), fmt(r.consumo), fmtPct(r.food_pct), dif === null ? '—' : (dif >= 0 ? '+' : '') + dif.toFixed(1) + ' pts']
+        }),
+        colorear: (fila, col, v) => (col === 3 ? colorPct(serieDesc.value[fila].food_pct) : col === 4 && v !== '—' ? (String(v).startsWith('+') ? C.red : C.greenDk) : null) },
+    ],
+  })
+}
+
 function isDark() {
   return document.documentElement.classList.contains('v-theme--dark') ||
          document.body.classList.contains('v-theme--dark')

@@ -54,9 +54,11 @@
             </label>
           </div>
         </div>
+        <RangoFechasInforme v-model:desde="rDesde" v-model:hasta="rHasta" :activo="!!rango"
+          @aplicar="aplicarRango" @limpiar="limpiarRango" />
         <div class="av-filter-info">
           <v-icon size="14" color="#94a3b8">mdi-information-outline</v-icon>
-          <span>Últimos 12 meses · Día semana: últimos 45 días</span>
+          <span>{{ rango ? `Período: ${etqPeriodo}` : 'Últimos 12 meses · Día semana: últimos 45 días' }}</span>
         </div>
       </div>
 
@@ -76,7 +78,7 @@
               <v-icon size="20" color="#06b6d4">mdi-cash-multiple</v-icon>
             </div>
             <div class="av-kpi-body">
-              <div class="av-kpi-lbl">Total 12 Meses</div>
+              <div class="av-kpi-lbl">{{ rango ? 'Total del Período' : 'Total 12 Meses' }}</div>
               <div class="av-kpi-val" style="color:#06b6d4">{{ fmt(data.kpis.total12m) }}</div>
               <div class="av-kpi-sub">{{ data.ventasPorMes.length }} meses con ventas</div>
             </div>
@@ -122,7 +124,7 @@
         <div class="av-card av-card-full">
           <div class="av-card-header">
             <v-icon size="18" color="#06b6d4">mdi-chart-bar</v-icon>
-            <span class="av-card-title">Histórico — Últimos 12 Meses</span>
+            <span class="av-card-title">Histórico — {{ etqPeriodo }}</span>
             <select v-model="selMetrica" class="metrica-sel" @change="onMetricaChange">
               <option v-for="mt in METRICAS" :key="mt.value" :value="mt.value">{{ mt.label }}</option>
             </select>
@@ -137,7 +139,7 @@
             <div class="av-card-header">
               <v-icon size="18" color="#f59e0b">mdi-calendar-week</v-icon>
               <span class="av-card-title">Promedio por Día de Semana</span>
-              <span class="av-card-badge" style="background:rgba(245,158,11,.12);color:#f59e0b">Últimos 45 días</span>
+              <span class="av-card-badge" style="background:rgba(245,158,11,.12);color:#f59e0b">{{ etqDias }}</span>
             </div>
             <div ref="chartDiaRef" class="chart-area chart-area--sm"></div>
           </div>
@@ -145,7 +147,7 @@
             <div class="av-card-header">
               <v-icon size="18" color="#8b5cf6">mdi-store-outline</v-icon>
               <span class="av-card-title">Distribución por Local</span>
-              <span class="av-card-badge" style="background:rgba(139,92,246,.12);color:#8b5cf6">12 meses</span>
+              <span class="av-card-badge" style="background:rgba(139,92,246,.12);color:#8b5cf6">{{ rango ? 'Período' : '12 meses' }}</span>
             </div>
             <div ref="chartDonutRef" class="chart-area chart-area--sm"></div>
           </div>
@@ -153,7 +155,7 @@
             <div class="av-card-header">
               <v-icon size="18" color="#22c55e">mdi-tag-multiple-outline</v-icon>
               <span class="av-card-title">Distribución por Categoría</span>
-              <span class="av-card-badge" style="background:rgba(34,197,94,.12);color:#22c55e">12 meses</span>
+              <span class="av-card-badge" style="background:rgba(34,197,94,.12);color:#22c55e">{{ rango ? 'Período' : '12 meses' }}</span>
             </div>
             <div ref="chartCatRef" class="chart-area chart-area--sm"></div>
           </div>
@@ -163,7 +165,7 @@
         <div class="av-card av-card-full">
           <div class="av-card-header">
             <v-icon size="18" color="#22c55e">mdi-podium</v-icon>
-            <span class="av-card-title">Top 10 Productos por Ventas — Últimos 12 Meses</span>
+            <span class="av-card-title">Top 10 Productos por Ventas — {{ etqPeriodo }}</span>
           </div>
           <div ref="chartTopRef" class="chart-area chart-area--top"></div>
         </div>
@@ -252,6 +254,8 @@ import { API_BASE } from '../../utils/constants.js'
 import { useAuthStore } from '../../stores/auth'
 import ApexCharts from 'apexcharts'
 import { generarPdfAnalisisVentas } from '../../utils/pdfAnalisisVentas'
+import RangoFechasInforme from '../../components/common/RangoFechasInforme.vue'
+import { fechaTxt } from '../../utils/pdfGerencia'
 
 const authStore = useAuthStore()
 const empresa = computed(() =>
@@ -364,6 +368,22 @@ function onDocClick(e) {
     menuCcosto.value = false
 }
 
+// ── Rango personalizado (sin él: 12 meses y día de semana de 45 días) ─────
+const rDesde = ref('')
+const rHasta = ref('')
+const rango  = ref(null)   // { desde, hasta } aplicado
+const etqPeriodo = computed(() => rango.value ? `${fechaTxt(rango.value.desde)} – ${fechaTxt(rango.value.hasta)}` : 'Últimos 12 Meses')
+const etqDias    = computed(() => rango.value ? etqPeriodo.value : 'Últimos 45 días')
+function aplicarRango() {
+  rango.value = { desde: rDesde.value, hasta: rHasta.value }
+  cargar()
+}
+function limpiarRango() {
+  if (!rango.value) return
+  rango.value = null
+  cargar()
+}
+
 // ── Informe PDF gerencial ───────────────────────────────────────────────────
 const generandoPdf = ref(false)
 function exportarPDF() {
@@ -374,6 +394,9 @@ function exportarPDF() {
       empresaNombre: authStore.empresaNombre || empresa.value,
       usuario: authStore.userName || authStore.userNombre,
       locales: labelCcostos.value,
+      porLocal: labelCcostos.value === 'Todos los locales',
+      etqPeriodo: rango.value ? etqPeriodo.value : 'Últimos 12 meses',
+      etqDias: etqDias.value,
     })
     window.open(URL.createObjectURL(doc.output('blob')), '_blank')
   } catch (e) {
@@ -392,6 +415,7 @@ async function cargar() {
     const params = new URLSearchParams({ empresa: empresa.value })
     if (selCcostos.value.length > 0 && selCcostos.value.length < ccostosDisponibles.value.length)
       params.set('ccostos', selCcostos.value.join(','))
+    if (rango.value) { params.set('desde', rango.value.desde); params.set('hasta', rango.value.hasta) }
 
     const res = await fetch(`${API_BASE}/gerencia/analisis-ventas?${params}`)
     const j   = await res.json()

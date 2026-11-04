@@ -39,6 +39,9 @@
               <CampoFecha v-model="hasta" class="ac-date-input" />
             </div>
           </div>
+          <v-btn color="#0f172a" variant="flat" prepend-icon="mdi-file-pdf-box" :disabled="!data || loading" rounded="lg" @click="exportarPDF">
+            Informe PDF
+          </v-btn>
           <v-btn color="#6366f1" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
             Actualizar
           </v-btn>
@@ -338,6 +341,7 @@ import MainLayout from '../../components/layouts/MainLayout.vue'
 import { API_BASE } from '../../utils/constants.js'
 import { useAuthStore } from '../../stores/auth'
 import ApexCharts from 'apexcharts'
+import { abrirPdfGerencia, fechaTxt, C } from '../../utils/pdfGerencia'
 
 const authStore = useAuthStore()
 const empresa = computed(() =>
@@ -443,6 +447,58 @@ async function cargar() {
 }
 
 // ── Helpers gráfica ───────────────────────────────────────────────────────────
+// ── Informe PDF (grupo, fechas, búsqueda y orden de la pantalla; incluye el
+//    detalle del producto si hay uno abierto) ────────────────────────────────
+function exportarPDF() {
+  const d = data.value
+  if (!d) return
+  const k = d.kpis
+  const lista = productosFiltrados.value
+  const signo = v => (v === null || v === undefined ? '—' : (v > 0 ? '+' : '') + fmtPct(v))
+  const colorVar = v => (v > 0 ? C.red : v < 0 ? C.greenDk : null)
+  const grp = gruposDisponibles.value.find(g => String(g.codigo) === String(grupoSel.value))?.nombre
+  const dk = detalle.value?.kpis
+  abrirPdfGerencia({
+    titulo: 'Análisis de Costos de Compra',
+    horizontal: true,
+    meta: [['Periodo', `${fechaTxt(desde.value)} – ${fechaTxt(hasta.value)}`], ['Grupo', grp || 'Todos'], busqueda.value && ['Búsqueda', busqueda.value]].filter(Boolean),
+    secciones: [
+      { tipo: 'kpis', items: [
+        { label: 'Total comprado', value: fmt(k.totalComprado), sub: `${k.totalEntradas} entradas de almacén`, color: C.violet },
+        { label: 'Productos analizados', value: k.productosAnalizados, color: C.accent },
+        { label: 'Con aumento', value: k.productosConAumento, color: C.red },
+        { label: 'Con disminución', value: k.productosConDisminucion, color: C.green },
+        { label: 'Mayor incremento', value: k.mayorIncremento ? '+' + fmtPct(k.mayorIncremento.variacion_pct) : '—', sub: k.mayorIncremento?.producto_nombre || '', color: C.red },
+        { label: 'Mayor ahorro', value: k.mayorAhorro ? fmtPct(k.mayorAhorro.variacion_pct) : '—', sub: k.mayorAhorro?.producto_nombre || '', color: C.green },
+      ] },
+      { tipo: 'tabla', titulo: 'Ranking de productos por variación de precio', nota: `${lista.length} producto(s)`,
+        head: ['Producto', 'Código · und', 'Grupo', '# compras', 'Precio inicial', 'Precio actual', 'Precio prom.', 'Variación', 'Proveedor actual'],
+        alinear: ['l', 'l', 'l', 'r', 'r', 'r', 'r', 'r', 'l'], anchos: { 0: 52 },
+        body: lista.map(p => [p.producto_nombre, `${p.producto_codigo} · ${p.und || '—'}`, p.grupo_nombre || '', p.num_compras, fmtNum(p.precio_primero), fmtNum(p.precio_ultimo),
+          fmtNum(p.precio_promedio), p.sinVariacion ? 'Sin histórico' : signo(p.variacion_pct), p.proveedor_ultimo || '—']),
+        colorear: (fila, col) => (col === 7 && !lista[fila].sinVariacion ? colorVar(lista[fila].variacion_pct) : null),
+        pie: 'Variación = precio actual frente al primer precio del período. Rojo = subió, verde = bajó.' },
+      dk && { tipo: 'kpis', items: [
+        { label: `${productoSel.value.producto_nombre}`.slice(0, 32), value: fmtNum(dk.precioActual), sub: 'precio actual', color: C.violet },
+        { label: 'Variación total', value: signo(dk.variacionTotalPct), sub: `últimas dos: ${signo(dk.variacionUltimasDosPct)}`, color: dk.variacionTotalPct > 0 ? C.red : C.green },
+        { label: 'Precio prom. / mín / máx', value: fmtNum(dk.precioPromedio), sub: `${fmtNum(dk.precioMin)} / ${fmtNum(dk.precioMax)}`, color: C.amber },
+        { label: 'Proveedores', value: dk.proveedorMasBarato?.nombre || '—', sub: `más caro: ${dk.proveedorMasCaro?.nombre || '—'} · ${dk.numCompras} compras`, color: C.green },
+      ] },
+      dk && detalle.value.porProveedor?.length && { tipo: 'tabla', titulo: `Comparación por proveedor — ${productoSel.value.producto_nombre}`,
+        head: ['Proveedor', '# compras', 'Precio prom.', 'Precio mín.', 'Precio máx.'], alinear: ['l', 'r', 'r', 'r', 'r'],
+        body: detalle.value.porProveedor.map(v => [v.proveedor_nombre || '—', v.num_compras, fmtNum(v.precio_promedio), fmtNum(v.precio_min), fmtNum(v.precio_max)]),
+        colorear: (_, col) => (col === 3 ? C.greenDk : col === 4 ? C.red : null) },
+      dk && detalle.value.historico?.length && (() => {
+        const hist = [...detalle.value.historico].reverse()
+        return { tipo: 'tabla', titulo: `Histórico de compras — ${productoSel.value.producto_nombre}`,
+          head: ['Fecha', 'Proveedor', 'Cantidad', 'Precio unit.', 'Vs anterior'], alinear: ['l', 'l', 'r', 'r', 'r'],
+          body: hist.map(h => [fmtFecha(h.fecha), h.proveedor_nombre || '—', fmtNum(h.cantidad), fmtNum(h.precio_unitario), signo(h.variacion_vs_anterior_pct)]),
+          colorear: (fila, col) => (col === 4 ? colorVar(hist[fila].variacion_vs_anterior_pct) : null) }
+      })(),
+    ],
+  })
+}
+
 function isDark() {
   return document.documentElement.classList.contains('v-theme--dark') ||
          document.body.classList.contains('v-theme--dark')

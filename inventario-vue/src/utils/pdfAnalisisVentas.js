@@ -73,7 +73,7 @@ function headerPrincipal(doc, o) {
 
   doc.setFontSize(20)
   doc.setTextColor(...C.white)
-  doc.text('Análisis de Ventas', M, 21)
+  doc.text(o.titulo || 'Análisis de Ventas', M, 21)
 
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(9)
@@ -83,7 +83,7 @@ function headerPrincipal(doc, o) {
   const rx = W - M
   doc.setFontSize(7.5)
   doc.setTextColor(...C.light)
-  const filas = [
+  const filas = o.meta || [
     ['Periodo', o.periodo],
     ['Locales', o.locales],
     ['Generado', o.generado],
@@ -111,7 +111,7 @@ function headerContinuacion(doc, o) {
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(9)
   doc.setTextColor(...C.white)
-  doc.text('Análisis de Ventas', M, 8.5)
+  doc.text(o.titulo || 'Análisis de Ventas', M, 8.5)
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(7.5)
   doc.setTextColor(203, 213, 225)
@@ -131,7 +131,7 @@ function pies(doc, o) {
     doc.setFont('helvetica', 'normal')
     doc.setFontSize(7)
     doc.setTextColor(...C.muted)
-    doc.text(`${o.empresaNombre || ''}  ·  Informe gerencial de ventas  ·  Uso interno`, M, H - 6.5)
+    doc.text(`${o.empresaNombre || ''}  ·  ${o.pie || 'Informe gerencial de ventas'}  ·  Uso interno`, M, H - 6.5)
     doc.text(`Página ${i} de ${total}`, W - M, H - 6.5, { align: 'right' })
   }
 }
@@ -363,8 +363,15 @@ function tablaDetalleMensual(doc, y, meses, mesActualYM, o) {
   return yn + 2
 }
 
+// Piezas compartidas con los demás informes gerenciales (p. ej. pdfComposicionVentas.js)
+export { C, PALETTE, M, FOOTER_H, num, fmt, fmtK, headerPrincipal, headerContinuacion, pies, tituloSeccion, kpiCards, resumenEjecutivo, barrasHorizontales }
+
 // ── Generador ───────────────────────────────────────────────────────────────
-export function generarPdfAnalisisVentas(data, { empresaNombre = '', usuario = '', locales = 'Todos los locales' } = {}) {
+// porLocal: false cuando el informe está filtrado por centro de costo; la distribución por local
+// es siempre de toda la empresa y no aplica a un local concreto
+// etqPeriodo / etqDias: textos del período cuando el usuario elige un rango propio
+export function generarPdfAnalisisVentas(data, { empresaNombre = '', usuario = '', locales = 'Todos los locales', porLocal = true,
+  etqPeriodo = 'Últimos 12 meses', etqDias = 'Últimos 45 días' } = {}) {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'letter' })
   const H = doc.internal.pageSize.getHeight()
   const W = doc.internal.pageSize.getWidth()
@@ -384,7 +391,7 @@ export function generarPdfAnalisisVentas(data, { empresaNombre = '', usuario = '
     empresaNombre,
     usuario,
     locales,
-    periodo: meses.length ? `${meses[0].mes_label} – ${meses[meses.length - 1].mes_label}` : 'Últimos 12 meses',
+    periodo: meses.length ? `${meses[0].mes_label} – ${meses[meses.length - 1].mes_label}` : etqPeriodo,
     generado: new Date().toLocaleString('es-CO', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
   }
 
@@ -394,8 +401,8 @@ export function generarPdfAnalisisVentas(data, { empresaNombre = '', usuario = '
 
   // KPIs
   y = kpiCards(doc, y, [
-    { label: 'Ventas brutas 12 meses', value: fmt(kpis.total12m), sub: `${meses.length} meses con ventas`, color: C.accent },
-    { label: 'Ventas netas 12 meses', value: fmt(totalNetas), sub: `Devoluciones: ${fmt(meses.reduce((s, m) => s + num(m.devoluciones), 0))}`, color: C.green },
+    { label: 'Ventas brutas del período', value: fmt(kpis.total12m), sub: `${meses.length} meses con ventas`, color: C.accent },
+    { label: 'Ventas netas del período', value: fmt(totalNetas), sub: `Devoluciones: ${fmt(meses.reduce((s, m) => s + num(m.devoluciones), 0))}`, color: C.green },
     { label: 'Promedio mensual', value: fmt(kpis.promedioMensual), sub: 'ventas brutas por mes', color: C.amber },
     { label: 'Mejor mes', value: kpis.mejorMes ? fmt(kpis.mejorMes.valor) : '—', sub: kpis.mejorMes?.label || '', color: C.violet },
   ]) + 9
@@ -430,17 +437,17 @@ export function generarPdfAnalisisVentas(data, { empresaNombre = '', usuario = '
     const NOM = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
     const mx = dias.reduce((a, b) => (b.v > a.v ? b : a))
     const mn = dias.reduce((a, b) => (b.v < a.v ? b : a))
-    puntos.push(`En los últimos 45 días el mejor día es el ${NOM[mx.dow]} (${fmt(mx.v)} en promedio) y el más flojo el ${NOM[mn.dow]} (${fmt(mn.v)}), una diferencia de ${(varPct(mx.v, mn.v) || 0).toFixed(0)}%.`)
+    puntos.push(`${etqDias === 'Últimos 45 días' ? 'En los últimos 45 días' : 'En el período'} el mejor día es el ${NOM[mx.dow]} (${fmt(mx.v)} en promedio) y el más flojo el ${NOM[mn.dow]} (${fmt(mn.v)}), una diferencia de ${(varPct(mx.v, mn.v) || 0).toFixed(0)}%.`)
   }
   const top = data.topProductos || []
   if (top.length && kpis.total12m) {
     const top3 = top.slice(0, 3).reduce((s, p) => s + num(p.total_ventas), 0)
     puntos.push(`El producto líder es ${top[0].nombre || top[0].codigo} con ${fmt(top[0].total_ventas)} (${pctTxt(num(top[0].total_ventas), num(kpis.total12m))} de las ventas brutas); los 3 primeros suman ${pctTxt(top3, num(kpis.total12m))}.`)
   }
-  const dist = data.distribucionCcosto || []
+  const dist = porLocal ? (data.distribucionCcosto || []) : []
   const totDist = dist.reduce((s, r) => s + num(r.total_ventas), 0)
   if (dist.length > 1 && totDist) {
-    puntos.push(`Por local, ${dist[0].ccosto_nombre || dist[0].ccosto} concentra el ${pctTxt(num(dist[0].total_ventas), totDist)} de las ventas de los últimos 12 meses.`)
+    puntos.push(`Por local, ${dist[0].ccosto_nombre || dist[0].ccosto} concentra el ${pctTxt(num(dist[0].total_ventas), totDist)} de las ventas del período.`)
   }
   if (puntos.length) {
     y = tituloSeccion(doc, y, 'Resumen ejecutivo')
@@ -449,7 +456,7 @@ export function generarPdfAnalisisVentas(data, { empresaNombre = '', usuario = '
 
   // Histórico mensual
   asegurar(72)
-  y = tituloSeccion(doc, y, 'Histórico de ventas netas', 'Últimos 12 meses')
+  y = tituloSeccion(doc, y, 'Histórico de ventas netas', etqPeriodo)
   y = graficoMensual(doc, y + 2, meses, promNetasCerrados, mesActualYM) + 8
 
   // Día de semana
@@ -460,7 +467,7 @@ export function generarPdfAnalisisVentas(data, { empresaNombre = '', usuario = '
     const filas = ORDEN.map(d => ({ etiqueta: NOM[d], valor: mapa[d] || 0, texto: fmt(mapa[d] || 0) }))
     const maxV = Math.max(...filas.map(f => f.valor))
     asegurar(14 + filas.length * 6.4)
-    y = tituloSeccion(doc, y, 'Promedio de ventas por día de semana', 'Últimos 45 días · ventas brutas')
+    y = tituloSeccion(doc, y, 'Promedio de ventas por día de semana', `${etqDias} · ventas brutas`)
     y = barrasHorizontales(doc, y + 3, filas.map(f => ({ ...f, destacar: f.valor === maxV })), {
       anchoEtiqueta: 30, colorDe: f => (f.valor === maxV ? C.amber : C.accent),
     }) + 9
@@ -474,7 +481,7 @@ export function generarPdfAnalisisVentas(data, { empresaNombre = '', usuario = '
   // Top 10 productos
   if (top.length) {
     asegurar(14 + top.length * 6.4)
-    y = tituloSeccion(doc, y, 'Top 10 productos por ventas', 'Últimos 12 meses')
+    y = tituloSeccion(doc, y, 'Top 10 productos por ventas', etqPeriodo)
     doc.setFont('helvetica', 'bold')
     doc.setFontSize(6.5)
     doc.setTextColor(...C.muted)
@@ -496,7 +503,7 @@ export function generarPdfAnalisisVentas(data, { empresaNombre = '', usuario = '
   bloques.forEach(b => {
     if (!b.filas.length) return
     asegurar(14 + Math.min(b.filas.length, 3) * 6.4)
-    y = tituloSeccion(doc, y, b.titulo, 'Últimos 12 meses · ventas brutas')
+    y = tituloSeccion(doc, y, b.titulo, `${etqPeriodo} · ventas brutas`)
     const maxB = Math.max(...b.filas.map(f => f.valor), 1)
     let yy = y + 3
     b.filas.forEach((f, i) => {

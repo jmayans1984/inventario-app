@@ -28,6 +28,9 @@
             <span class="im-date-sep">→</span>
             <CampoFecha v-model="hasta" class="im-date" />
           </div>
+          <v-btn color="#0f172a" variant="flat" prepend-icon="mdi-file-pdf-box" :disabled="!data?.platos?.length || loading" rounded="lg" @click="exportarPDF">
+            Informe PDF
+          </v-btn>
           <v-btn color="#d97706" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
             Actualizar
           </v-btn>
@@ -248,6 +251,7 @@ import MainLayout from '../../components/layouts/MainLayout.vue'
 import ApexCharts from 'apexcharts'
 import api from '../../services/api'
 import { useAuthStore } from '../../stores/auth'
+import { abrirPdfGerencia, fechaTxt, C } from '../../utils/pdfGerencia'
 
 const authStore = useAuthStore()
 const empresa = computed(() => authStore.empresa || authStore.user?.empresa || localStorage.getItem('empresaActual') || '')
@@ -389,7 +393,45 @@ async function cargar() {
   }
 }
 
-watch(filtroClase, () => {})
+// ── Informe PDF (filtros de fecha, local, grupo y clasificación de la pantalla) ──
+function exportarPDF() {
+  const d = data.value
+  if (!d?.platos?.length) return
+  const COLOR = { ESTRELLA: C.greenDk, CABALLO: [2, 132, 199], ENIGMA: C.violet, PERRO: C.red }
+  const local = d.ccostos?.find(c => String(c.codigo) === String(ccosto.value))?.nombre
+  const grp = d.grupos?.find(g => String(g.codigo) === String(grupo.value))?.nombre
+  const lista = platosFiltrados.value
+  abrirPdfGerencia({
+    titulo: 'Ingeniería de Menú',
+    horizontal: true,
+    meta: [['Periodo', `${fechaTxt(desde.value)} – ${fechaTxt(hasta.value)}`], ['Local', local || 'Todos'], ['Grupo', grp || 'Todos']],
+    secciones: [
+      { tipo: 'kpis', items: CUADRANTES.map(c => ({
+        label: `${c.label} (${d.resumen[c.key].num})`, value: money(d.resumen[c.key].margen),
+        sub: `${num(d.resumen[c.key].unidades)} unidades · margen`, color: COLOR[c.key],
+      })) },
+      { tipo: 'resumen', titulo: 'Cómo leerlo', puntos: [
+        ...CUADRANTES.map(c => `${c.label}: ${c.desc}`),
+        `Umbrales: popularidad ${pct(d.umbrales.popularidad_pct)} del mix y margen ${money(d.umbrales.margen_unitario)} por unidad.`,
+        t.value.costo_invalido > 0 && `${t.value.costo_invalido} receta(s) cuestan más de lo que se venden y quedaron fuera de la clasificación (ver lista al final).`,
+      ].filter(Boolean) },
+      { tipo: 'tabla', titulo: 'Platos' + (filtroClase.value !== 'TODOS' ? ` — ${claseLabel(filtroClase.value)}` : ''), nota: `${lista.length} plato(s)`,
+        head: ['Plato', 'Grupo', 'Clasificación', 'Unidades', 'Mix %', 'P. prom.', 'Costo u.', 'Margen u.', 'Food %', 'Margen total', 'Qué hacer'],
+        alinear: ['l', 'l', 'l', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'l'], anchos: { 0: 44, 10: 52 },
+        body: lista.map(p => [p.nombre, p.grupo_nombre || '', claseLabel(p.clase), num(p.unidades), pct(p.mix_pct), money(p.precio_promedio), money(p.costo_unitario),
+          money(p.margen_unitario), pct(p.food_cost_pct), money(p.margen_total), p.accion || '']),
+        colorear: (fila, col) => (col === 2 ? COLOR[lista[fila].clase] : col === 8 ? (lista[fila].food_cost_pct <= 30 ? C.greenDk : lista[fila].food_cost_pct <= 35 ? C.amber : C.red) : null),
+        pie: 'Food % = costo de receta / precio promedio de venta. Verde hasta 30%, ámbar hasta 35%, rojo por encima.' },
+      d.platos_costo_invalido?.length && { tipo: 'tabla', titulo: 'Recetas por corregir', nota: 'El costo supera el precio de venta',
+        head: ['Plato', 'Grupo', 'Unidades', 'P. prom.', 'Costo u.', 'Food %', 'Factor'], alinear: ['l', 'l', 'r', 'r', 'r', 'r', 'r'],
+        body: d.platos_costo_invalido.map(p => [p.nombre, p.grupo_nombre || '', num(p.unidades), money(p.precio_promedio), money(p.costo_unitario), pct(p.food_cost_pct), '×' + (p.food_cost_pct / 100).toFixed(1)]),
+        colorear: (_, col) => (col === 4 || col === 5 ? C.red : null) },
+      d.platos_sin_costo?.length && { tipo: 'tabla', titulo: 'Platos vendidos sin costo de receta',
+        head: ['Plato', 'Unidades', 'Ingresos', 'P. prom.'], alinear: ['l', 'r', 'r', 'r'],
+        body: d.platos_sin_costo.map(p => [p.nombre, num(p.unidades), money(p.ingresos), money(p.precio_promedio)]) },
+    ],
+  })
+}
 onBeforeUnmount(() => { scatter?.destroy() })
 onMounted(cargar)
 </script>

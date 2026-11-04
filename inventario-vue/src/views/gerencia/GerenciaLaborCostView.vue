@@ -28,6 +28,8 @@
             <input type="number" v-model.number="umbral" min="5" max="90" class="umbral-input" />
             <span class="umbral-pct">%</span>
           </div>
+          <RangoFechasInforme v-model:desde="rDesde" v-model:hasta="rHasta" :activo="!!rango"
+            @aplicar="aplicarRango" @limpiar="limpiarRango" />
           <div class="agrup-toggle">
             <button v-for="a in AGRUPACIONES" :key="a.value"
               :class="['agrup-btn', { active: agrupacion === a.value }]"
@@ -35,6 +37,9 @@
               {{ a.label }}
             </button>
           </div>
+          <v-btn color="#0f172a" variant="flat" prepend-icon="mdi-file-pdf-box" :disabled="!data?.serie?.length || loading" rounded="lg" @click="exportarPDF">
+            Informe PDF
+          </v-btn>
           <v-btn color="#f97316" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
             Actualizar
           </v-btn>
@@ -224,6 +229,8 @@ import MainLayout from '../../components/layouts/MainLayout.vue'
 import { API_BASE } from '../../utils/constants.js'
 import { useAuthStore } from '../../stores/auth'
 import ApexCharts from 'apexcharts'
+import RangoFechasInforme from '../../components/common/RangoFechasInforme.vue'
+import { abrirPdfGerencia, C } from '../../utils/pdfGerencia'
 
 const authStore = useAuthStore()
 const empresa = computed(() =>
@@ -284,11 +291,26 @@ function cambiarAgrupacion(a) {
   cargar()
 }
 
+// ── Rango personalizado (sin él, la ventana fija de la agrupación) ─────────
+const rDesde = ref('')
+const rHasta = ref('')
+const rango  = ref(null)   // { desde, hasta } aplicado
+function aplicarRango() {
+  rango.value = { desde: rDesde.value, hasta: rHasta.value }
+  cargar()
+}
+function limpiarRango() {
+  if (!rango.value) return
+  rango.value = null
+  cargar()
+}
+
 async function cargar() {
   if (!empresa.value) return
   loading.value = true
   try {
     const params = new URLSearchParams({ empresa: empresa.value, agrupacion: agrupacion.value })
+    if (rango.value) { params.set('desde', rango.value.desde); params.set('hasta', rango.value.hasta) }
     const res = await fetch(`${API_BASE}/gerencia/labor-cost?${params}`)
     const j   = await res.json()
     if (!j.success) throw new Error(j.error)
@@ -303,6 +325,43 @@ async function cargar() {
 }
 
 // ── Gráficas ─────────────────────────────────────────────────────────────────
+// ── Informe PDF ─────────────────────────────────────────────────────────────
+function exportarPDF() {
+  const d = data.value
+  if (!d?.serie?.length) return
+  const k = d.kpis
+  const u = umbral.value
+  const colorPct = v => (v === null || v === undefined ? C.muted : v > u ? C.red : C.greenDk)
+  const sobre = d.centros.filter(c => c.labor_pct !== null && c.labor_pct > u)
+  abrirPdfGerencia({
+    titulo: 'Labor Cost',
+    meta: [['Periodo', `${d.serie[0].label} – ${d.serie[d.serie.length - 1].label}`], ['Agrupado por', nombrePeriodoSing.value], ['Umbral', u + '%']],
+    secciones: [
+      { tipo: 'kpis', items: [
+        { label: 'Ventas netas', value: fmt(k.totVentas), sub: `${k.periodos} ${nombrePeriodo.value}`, color: C.green },
+        { label: 'Costo nómina', value: fmt(k.totNomina), color: C.accent },
+        { label: 'Labor % global', value: fmtPct(k.pctGlobal), sub: `umbral ${u}%`, color: k.pctGlobal > u ? C.red : C.green },
+        { label: 'Mejor local', value: k.mejorCC ? fmtPct(k.mejorCC.pct) : '—', sub: k.mejorCC?.nombre || '', color: C.green },
+        { label: 'Peor local', value: k.peorCC ? fmtPct(k.peorCC.pct) : '—', sub: k.peorCC?.nombre || '', color: C.red },
+      ] },
+      { tipo: 'resumen', puntos: [
+        `La nómina costó ${fmt(k.totNomina)} sobre ventas netas de ${fmt(k.totVentas)}: un labor cost de ${fmtPct(k.pctGlobal)} frente a un umbral de ${u}%.`,
+        sobre.length ? `${sobre.length} local(es) por encima del umbral: ${sobre.map(c => `${c.nombre} (${fmtPct(c.labor_pct)})`).join(', ')}.` : 'Ningún local supera el umbral.',
+      ] },
+      { tipo: 'tabla', titulo: 'Labor % por local', head: ['Local / CC', 'Ventas netas', 'Costo nómina', 'Labor %', 'Estado'], alinear: ['l', 'r', 'r', 'r', 'c'],
+        body: d.centros.map(c => [c.nombre, fmt(c.ventas), fmt(c.nomina), fmtPct(c.labor_pct), c.labor_pct === null ? 'SIN VENTAS' : c.labor_pct > u ? 'SOBRE UMBRAL' : 'OK']),
+        colorear: (fila, col) => (col === 3 || col === 4 ? colorPct(d.centros[fila].labor_pct) : null) },
+      { tipo: 'tabla', titulo: `Detalle por ${nombrePeriodoSing.value.toLowerCase()}`, head: ['Período', 'Ventas netas', 'Costo nómina', 'Labor %', 'Vs anterior'], alinear: ['l', 'r', 'r', 'r', 'r'],
+        body: serieDesc.value.map((r, i) => {
+          const ant = serieDesc.value[i + 1]
+          const dif = ant && r.labor_pct !== null && ant.labor_pct !== null ? r.labor_pct - ant.labor_pct : null
+          return [r.label, fmt(r.ventas), fmt(r.costo_nomina), fmtPct(r.labor_pct), dif === null ? '—' : (dif >= 0 ? '+' : '') + dif.toFixed(1) + ' pts']
+        }),
+        colorear: (fila, col, v) => (col === 3 ? colorPct(serieDesc.value[fila].labor_pct) : col === 4 && v !== '—' ? (String(v).startsWith('+') ? C.red : C.greenDk) : null) },
+    ],
+  })
+}
+
 function isDark() {
   return document.documentElement.classList.contains('v-theme--dark') ||
          document.body.classList.contains('v-theme--dark')

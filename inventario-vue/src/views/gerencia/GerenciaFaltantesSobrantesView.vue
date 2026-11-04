@@ -44,6 +44,9 @@
               <CampoFecha v-model="hasta" class="ac-date-input" />
             </div>
           </div>
+          <v-btn color="#0f172a" variant="flat" prepend-icon="mdi-file-pdf-box" :disabled="!data || loading" rounded="lg" @click="exportarPDF">
+            Informe PDF
+          </v-btn>
           <v-btn color="#0891b2" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
             Actualizar
           </v-btn>
@@ -361,6 +364,7 @@ import MainLayout from '../../components/layouts/MainLayout.vue'
 import { API_BASE } from '../../utils/constants.js'
 import { useAuthStore } from '../../stores/auth'
 import ApexCharts from 'apexcharts'
+import { abrirPdfGerencia, fechaTxt, C } from '../../utils/pdfGerencia'
 
 const authStore = useAuthStore()
 const empresa = computed(() =>
@@ -554,6 +558,67 @@ async function cargar() {
 }
 
 // ── Helpers gráfica ───────────────────────────────────────────────
+// ── Informe PDF (local, grupo, fechas, búsqueda y orden de la pantalla; incluye
+//    el detalle del producto si hay uno abierto) ─────────────────────────────
+function exportarPDF() {
+  const d = data.value
+  if (!d) return
+  const k = d.kpis
+  const colorNeto = v => (v > 0 ? C.greenDk : v < 0 ? C.red : C.text)
+  const celdaNeto = v => ({ content: fmt(v), styles: { textColor: colorNeto(v), fontStyle: 'bold' } })
+  const local = ccostos.value.find(c => String(c.codigo) === String(ccostoSel.value))?.nombre
+  const grp = gruposDisponibles.value.find(g => String(g.codigo) === String(grupoSel.value))?.nombre
+  const SUB = { fillColor: [241, 245, 249], fontStyle: 'bold', textColor: C.navy2 }
+  const ranking = []
+  for (const g of productosFiltrados.value) {
+    ranking.push([{ content: (g.grupo_nombre || 'SIN GRUPO').toUpperCase(), colSpan: 9, styles: { ...SUB, fontSize: 6.6 } }])
+    for (const p of g.productos) {
+      ranking.push([p.producto_codigo, p.producto_nombre, p.und || '—', fmt(p.precio_costo), p.sobrante_cant > 0 ? fmtNum(p.sobrante_cant) : '—',
+        p.faltante_cant > 0 ? fmtNum(p.faltante_cant) : '—', fmtNum(p.sobrante_cant - p.faltante_cant), celdaNeto(p.neto_valor), p.num_tomas])
+    }
+    if (g.subtotal) {
+      ranking.push([{ content: `Subtotal ${g.grupo_nombre || 'SIN GRUPO'}`, colSpan: 4, styles: SUB },
+        ...[fmtNum(g.subtotal.sobrante_cant), fmtNum(g.subtotal.faltante_cant), fmtNum(g.subtotal.diferencia_cant)].map(c => ({ content: c, styles: SUB })),
+        { content: fmt(g.subtotal.neto_valor), styles: { ...SUB, textColor: colorNeto(g.subtotal.neto_valor) } }, { content: g.subtotal.num_tomas ?? '', styles: SUB }])
+    }
+  }
+  const tot = productosTotales.value
+  const det = detalle.value
+  const hist = det?.historico ? [...det.historico].reverse() : []
+  abrirPdfGerencia({
+    titulo: 'Sobrantes y Faltantes',
+    horizontal: true,
+    meta: [['Periodo', `${fechaTxt(desde.value)} – ${fechaTxt(hasta.value)}`], ['Local', local || 'Todos'], ['Grupo', grp || 'Todos']],
+    secciones: [
+      { tipo: 'kpis', items: [
+        { label: 'Total faltante', value: fmt(k.totalFaltante), color: C.red },
+        { label: 'Total sobrante', value: fmt(k.totalSobrante), color: C.green },
+        { label: 'Neto', value: fmt(k.neto), sub: k.neto >= 0 ? 'sobrante neto' : 'faltante neto', color: k.neto >= 0 ? C.green : C.red },
+        { label: 'Faltante / ventas', value: k.pctFaltanteVentas !== null ? fmtPct(k.pctFaltanteVentas) : '—', sub: `sobre ventas de ${fmt(k.totalVentas)}`, color: C.amber },
+        { label: 'Mayor faltante', value: k.mayorFaltante ? fmt(k.mayorFaltante.faltante_valor) : '—', sub: k.mayorFaltante?.producto_nombre || '', color: C.red },
+        { label: 'Productos afectados', value: k.productosAfectados, color: C.violet },
+      ] },
+      d.serieMensual?.length && { tipo: 'tabla', titulo: 'Evolución mensual', head: ['Mes', 'Sobrante $', 'Faltante $', 'Neto $', 'Sobrante cant.', 'Faltante cant.', 'Neto cant.'],
+        alinear: ['l', 'r', 'r', 'r', 'r', 'r', 'r'],
+        body: d.serieMensual.map(m => [labelMes(m.periodo_key), fmt(m.sobrante_valor), fmt(m.faltante_valor), celdaNeto(m.neto_valor), fmtNum(m.sobrante_cant), fmtNum(m.faltante_cant), fmtNum(m.neto_cant)]) },
+      ranking.length && { tipo: 'tabla', titulo: 'Ranking de productos', nota: busqueda.value ? `Búsqueda: "${busqueda.value}"` : '',
+        head: ['Código', 'Producto', 'Unidad', 'Costo', 'Sobrante (cant)', 'Faltante (cant)', 'Diferencia', 'Neto $', '# tomas'],
+        alinear: ['l', 'l', 'l', 'r', 'r', 'r', 'r', 'r', 'r'], anchos: { 1: 70 },
+        body: ranking,
+        foot: ['', 'TOTAL', '', '', fmtNum(tot.sobrante_cant), fmtNum(tot.faltante_cant), fmtNum(tot.diferencia_cant), fmt(tot.neto_valor), ''] },
+      det && { tipo: 'kpis', items: [
+        { label: String(productoSel.value.producto_nombre).slice(0, 32), value: fmt(det.kpis.netoValor), sub: 'neto del producto', color: det.kpis.netoValor >= 0 ? C.green : C.red },
+        { label: 'Sobrante', value: fmt(det.kpis.totalSobranteValor), sub: `${fmtNum(det.kpis.totalSobranteCant)} und`, color: C.green },
+        { label: 'Faltante', value: fmt(det.kpis.totalFaltanteValor), sub: `${fmtNum(det.kpis.totalFaltanteCant)} und`, color: C.red },
+        { label: 'Tomas', value: det.kpis.numTomas, color: C.violet },
+      ] },
+      hist.length && { tipo: 'tabla', titulo: `Tomas físicas — ${productoSel.value.producto_nombre}`,
+        head: ['Fecha', 'Centro de costo', 'Sobrante', 'Faltante', 'Neto (cant)', 'Neto $'], alinear: ['l', 'l', 'r', 'r', 'r', 'r'],
+        body: hist.map(h => [fmtFecha(h.fecha), h.ccosto_nombre || '—', h.sobrante_cant > 0 ? fmtNum(h.sobrante_cant) : '—', h.faltante_cant > 0 ? fmtNum(h.faltante_cant) : '—', fmtNum(h.neto_cant), celdaNeto(h.neto_valor)]) },
+    ],
+  })
+}
+
 function isDark() {
   return document.documentElement.classList.contains('v-theme--dark') ||
          document.body.classList.contains('v-theme--dark')

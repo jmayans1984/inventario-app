@@ -23,6 +23,10 @@
                    :loading="loading" @click="cargar">
               Actualizar
             </v-btn>
+            <v-btn color="#0f172a" variant="flat" size="small" prepend-icon="mdi-file-pdf-box"
+                   :loading="generandoPdf" :disabled="!sedes.length || loading" @click="exportarPDF">
+              Informe PDF
+            </v-btn>
           </div>
         </template>
       </PageHeader>
@@ -248,6 +252,7 @@ import PageHeader from '../../components/common/PageHeader.vue'
 import api from '../../services/api'
 import { useAuthStore } from '../../stores/auth'
 import ApexCharts from 'apexcharts'
+import { generarPdfComposicionVentas } from '../../utils/pdfComposicionVentas'
 
 const authStore = useAuthStore()
 const empresa = computed(() =>
@@ -654,6 +659,27 @@ async function pintarTodo() {
 function destruirTodo() {
   for (const ch of [chConceptos, chRadar, chMix, chHeat, chEvolucion]) ch?.destroy()
   chConceptos = chRadar = chMix = chHeat = chEvolucion = null
+}
+
+// ── Informe PDF gerencial ─────────────────────────────────────────
+// Sale con el rango de fechas cargado y con la base y la métrica elegidas en pantalla
+const generandoPdf = ref(false)
+function exportarPDF() {
+  if (!sedes.value.length) return
+  generandoPdf.value = true
+  try {
+    const doc = generarPdfComposicionVentas(data.value, {
+      empresaNombre: authStore.empresaNombre || empresa.value,
+      usuario: authStore.userName || authStore.userNombre,
+      base: base.value,
+      metrica: metrica.value,
+    })
+    window.open(URL.createObjectURL(doc.output('blob')), '_blank')
+  } catch (e) {
+    console.error('composicion-ventas pdf:', e)
+  } finally {
+    generandoPdf.value = false
+  }
 }
 
 // ── Carga ─────────────────────────────────────────────────────────

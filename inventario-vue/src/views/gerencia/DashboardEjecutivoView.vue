@@ -22,9 +22,14 @@
             <p class="page-sub">Resumen financiero y operativo del negocio</p>
           </div>
         </div>
-        <v-btn color="#06b6d4" variant="flat" prepend-icon="mdi-refresh" :loading="loading" @click="cargar">
-          Actualizar
-        </v-btn>
+        <div class="d-flex ga-2">
+          <v-btn color="#0f172a" variant="flat" prepend-icon="mdi-file-pdf-box" :disabled="!data || loading" @click="exportarPDF">
+            Informe PDF
+          </v-btn>
+          <v-btn color="#06b6d4" variant="flat" prepend-icon="mdi-refresh" :loading="loading" @click="cargar">
+            Actualizar
+          </v-btn>
+        </div>
       </div>
 
       <!-- FILTRO PERÍODO -->
@@ -262,6 +267,7 @@ import { fechaInputLocal } from '../../utils/formatters'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import api from '../../services/api'
 import { useAuthStore } from '../../stores/auth'
+import { abrirPdfGerencia, fechaTxt, C } from '../../utils/pdfGerencia'
 
 const authStore = useAuthStore()
 const empresa   = computed(() => authStore.empresaCodigo || authStore.empresa || localStorage.getItem('empresaActual'))
@@ -337,6 +343,44 @@ const tendenciaCompleta = computed(() => {
 })
 
 const maxTendFact = computed(() => Math.max(...tendenciaCompleta.value.map(m => m.valor_facturas), 1))
+
+// ── Informe PDF ───────────────────────────────────────────────────
+// pct() de la pantalla tiene un mínimo de 2 para que se vean las barras; aquí va el real
+const pctReal = (p, t) => (+t > 0 ? (+p / +t * 100).toFixed(1) + '%' : '—')
+function exportarPDF() {
+  const d = data.value
+  if (!d) return
+  const f = d.facturacion
+  const tend = tendenciaCompleta.value
+  abrirPdfGerencia({
+    titulo: 'Dashboard Ejecutivo',
+    meta: [['Periodo', `${fechaTxt(fechaInicio.value)} – ${fechaTxt(fechaFin.value)}`]],
+    secciones: [
+      { tipo: 'kpis', items: [
+        { label: 'Total facturado', value: fmtMonto(f.total_facturado), sub: `${f.count_total} facturas` },
+        { label: 'Total cobrado', value: fmtMonto(f.total_cobrado), sub: `${tasaCobro.value}% de cobro` },
+        { label: 'Por cobrar', value: fmtMonto(f.total_por_cobrar), sub: `${f.count_pendiente} pendientes` },
+        { label: 'Clientes activos', value: f.clientes_activos, sub: 'con facturas en el período' },
+        { label: 'Gastos del período', value: fmtMonto(d.gastos.total_gastos), sub: `${d.gastos.count_gastos} registros`, color: C.red },
+        { label: 'Ingresos bancarios', value: fmtMonto(d.movimientos.total_ingresos), sub: 'entradas en MOVIBAN', color: C.green },
+        { label: 'Egresos bancarios', value: fmtMonto(d.movimientos.total_egresos), sub: 'salidas en MOVIBAN', color: C.amber },
+        { label: 'Saldo neto', value: fmtMonto(saldoNeto.value), sub: 'ingresos − egresos', color: saldoNeto.value >= 0 ? C.accent : C.red },
+      ] },
+      { tipo: 'tabla', titulo: 'Facturas por estado', head: ['Estado', 'Facturas', '% del total'], alinear: ['l', 'r', 'r'],
+        body: [['Pendientes', f.count_pendiente], ['Por verificar', f.count_por_verificar], ['Pagadas', f.count_pagada]]
+          .map(([e, n]) => [e, n, pctReal(n, f.count_total)]),
+        foot: ['Total', f.count_total, '100%'] },
+      ordenesTotales.value > 0 && { tipo: 'tabla', titulo: 'Órdenes de compra por estado', head: ['Estado', 'Órdenes', '% del total'], alinear: ['l', 'r', 'r'],
+        body: ordenesMap.value.map(o => [o.estado, o.count, pctReal(o.count, ordenesTotales.value)]),
+        foot: ['Valor total', ordenesTotales.value, fmtMonto(ordenesValorTotal.value)] },
+      { tipo: 'tabla', titulo: 'Facturación — últimos 6 meses', head: ['Mes', 'Facturado', 'Cobrado', '% cobrado'], alinear: ['l', 'r', 'r', 'r'],
+        body: tend.map(m => [fmtMes(m.mes), fmtMonto(m.valor_facturas), fmtMonto(m.valor_cobrado), m.valor_facturas > 0 ? pctReal(m.valor_cobrado, m.valor_facturas) : '—']) },
+      d.top_clientes.length && { tipo: 'barras', titulo: 'Top clientes por facturación', nota: 'Período seleccionado',
+        filas: d.top_clientes.map((c, i) => ({ etiqueta: `${i + 1}. ${c.cliente_nombre}`, valor: +c.total_facturado, texto: `${fmtMonto(c.total_facturado)} · ${c.facturas_count} fact.` })),
+        anchoTexto: 48 },
+    ],
+  })
+}
 
 // ── Helpers ───────────────────────────────────────────────────────
 function generarUltimosMeses(n) {

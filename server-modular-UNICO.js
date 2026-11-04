@@ -15605,9 +15605,17 @@ app.get('/api/gerencia/kpis', async (req, res) => {
 });
 
 // GET /api/gerencia/analisis-ventas — histórico 12m, día semana 45d, top productos, distribución ccosto
+// Rango personalizado opcional (desde/hasta en YYYY-MM-DD) para los informes de Gerencia
+// que por defecto miran una ventana fija. Si no llega completo, se usa la ventana de siempre.
+function rangoGerencia(desde, hasta) {
+    const ok = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+    return ok(desde) && ok(hasta) ? { desde, hasta } : null;
+}
+
 app.get('/api/gerencia/analisis-ventas', async (req, res) => {
     const { empresa, ccostos } = req.query;
     if (!empresa) return res.status(400).json({ success: false, error: 'empresa requerida' });
+    const rango = rangoGerencia(req.query.desde, req.query.hasta);
 
     const emp = parseInt(empresa);
     const ccostoList = ccostos ? ccostos.split(',').map(c => c.trim()).filter(Boolean) : [];
@@ -15618,6 +15626,19 @@ app.get('/api/gerencia/analisis-ventas', async (req, res) => {
         ? `AND d.ccosto IN (${ccostoList.map((_, i) => `$${i + 2}`).join(',')})`
         : '';
     const params = ccostoList.length ? [emp, ...ccostoList] : [emp];
+
+    // Con rango personalizado todo el informe (incluido el día de semana) mira ese rango;
+    // sin él, 12 meses y 45 días como siempre. Las fechas van al final de los parámetros.
+    const nR = params.length + 1;
+    const pR = rango ? [...params, rango.desde, rango.hasta] : params;
+    const rangoV = rango ? `AND fecha::date BETWEEN $${nR}::date AND $${nR + 1}::date`
+                         : `AND fecha::date >= DATE_TRUNC('month', NOW() - INTERVAL '11 months')`;
+    const rangoD = rango ? `AND d.fecha::date BETWEEN $${nR}::date AND $${nR + 1}::date`
+                         : `AND d.fecha::date >= DATE_TRUNC('month', NOW() - INTERVAL '11 months')`;
+    const rangoDia = rango ? rangoV : `AND fecha::date >= NOW()::date - 44`;
+    const rangoDist = rango ? `AND fecha::date BETWEEN $2::date AND $3::date`
+                            : `AND fecha::date >= DATE_TRUNC('month', NOW() - INTERVAL '11 months')`;
+    const pDist = rango ? [emp, rango.desde, rango.hasta] : [emp];
 
     try {
         const [mesesRes, diaRes, topProdRes, distCcostoRes, ccostosDisponiblesRes, catRes] = await Promise.all([
@@ -15640,10 +15661,10 @@ app.get('/api/gerencia/analisis-ventas', async (req, res) => {
                     COUNT(DISTINCT fecha)             AS dias_con_venta
                 FROM ventas v
                 WHERE v.empresa = $1
-                  AND fecha::date >= DATE_TRUNC('month', NOW() - INTERVAL '11 months')
+                  ${rangoV}
                   ${ccostoFilter}
                 GROUP BY DATE_TRUNC('month', fecha::date)
-                ORDER BY DATE_TRUNC('month', fecha::date)`, params),
+                ORDER BY DATE_TRUNC('month', fecha::date)`, pR),
 
             // 2. Promedio por día de semana — últimos 45 días
             pool.query(`
@@ -15655,10 +15676,10 @@ app.get('/api/gerencia/analisis-ventas', async (req, res) => {
                     COUNT(DISTINCT fecha)            AS dias_count
                 FROM ventas v
                 WHERE v.empresa = $1
-                  AND fecha::date >= NOW()::date - 44
+                  ${rangoDia}
                   ${ccostoFilter}
                 GROUP BY EXTRACT(DOW FROM fecha::date), TO_CHAR(fecha::date, 'Day')
-                ORDER BY EXTRACT(DOW FROM fecha::date)`, params),
+                ORDER BY EXTRACT(DOW FROM fecha::date)`, pR),
 
             // 3. Top 10 productos por ventas (últimos 12 meses, desde detalle_ventas)
             pool.query(`
@@ -15670,11 +15691,11 @@ app.get('/api/gerencia/analisis-ventas', async (req, res) => {
                     COALESCE(AVG(d.vr_unit), 0)  AS precio_prom
                 FROM detalle_ventas d
                 WHERE d.empresa = $1
-                  AND d.fecha::date >= DATE_TRUNC('month', NOW() - INTERVAL '11 months')
+                  ${rangoD}
                   ${ccostoFilterDet}
                 GROUP BY d.codigo, d.nombre
                 ORDER BY total_ventas DESC
-                LIMIT 10`, params),
+                LIMIT 10`, pR),
 
             // 4. Distribución por centro de costo (últimos 12 meses)
             pool.query(`
@@ -15686,9 +15707,9 @@ app.get('/api/gerencia/analisis-ventas', async (req, res) => {
                 FROM ventas v
                 LEFT JOIN ccostos cc ON cc.codigo = v.ccosto AND cc.empresa = $1
                 WHERE v.empresa = $1
-                  AND fecha::date >= DATE_TRUNC('month', NOW() - INTERVAL '11 months')
+                  ${rangoDist}
                 GROUP BY v.ccosto, COALESCE(cc.nombre, v.ccosto)
-                ORDER BY total_ventas DESC`, [emp]),
+                ORDER BY total_ventas DESC`, pDist),
 
             // 5. Lista de ccostos disponibles (solo los registrados en ccostos)
             pool.query(`
@@ -15708,10 +15729,10 @@ app.get('/api/gerencia/analisis-ventas', async (req, res) => {
                 LEFT JOIN recetas r ON r.codigo = d.codigo
                 LEFT JOIN grupo_recetas gr ON gr.codigo = r.grupo_receta
                 WHERE d.empresa = $1
-                  AND d.fecha::date >= DATE_TRUNC('month', NOW() - INTERVAL '11 months')
+                  ${rangoD}
                   ${ccostoFilterDet}
                 GROUP BY COALESCE(gr.nombre, 'Sin categoría')
-                ORDER BY total_ventas DESC`, params),
+                ORDER BY total_ventas DESC`, pR),
         ]);
 
         // Calcular promedio mensual para la línea
@@ -15763,6 +15784,7 @@ app.get('/api/gerencia/analisis-ventas', async (req, res) => {
                 totalItems,
             },
             ventasPorMes:      meses,
+            rango,
             promedioMensual,
             ventasPorDiaSemana: diaRes.rows,
             topProductos:        topProdRes.rows,
@@ -15780,6 +15802,7 @@ app.get('/api/gerencia/analisis-ventas', async (req, res) => {
 app.get('/api/gerencia/analisis-nomina', async (req, res) => {
     const { empresa, agrupacion = 'semana' } = req.query;
     if (!empresa) return res.status(400).json({ success: false, error: 'empresa requerida' });
+    const rango = rangoGerencia(req.query.desde, req.query.hasta);
 
     // Rango según agrupación
     let rangoFiltro, groupExpr, labelExpr, orderExpr;
@@ -15799,6 +15822,9 @@ app.get('/api/gerencia/analisis-nomina', async (req, res) => {
         labelExpr   = `TO_CHAR(l.semana_inicio,'DD Mon') || ' - ' || TO_CHAR(l.semana_fin,'DD Mon YY')`;
         orderExpr   = `l.semana_inicio`;
     }
+    // Rango personalizado: manda sobre la ventana de la agrupación
+    if (rango) rangoFiltro = `AND l.semana_inicio BETWEEN $2::date AND $3::date`;
+    const pNom = rango ? [empresa, rango.desde, rango.hasta] : [empresa];
 
     try {
         const [serieRes, ccRes, topEmpRes] = await Promise.all([
@@ -15824,7 +15850,7 @@ app.get('/api/gerencia/analisis-nomina', async (req, res) => {
                   AND l.estado IN ('APROBADA','PAGADA')
                   ${rangoFiltro}
                 GROUP BY ${groupExpr}
-                ORDER BY ${orderExpr}`, [empresa]),
+                ORDER BY ${orderExpr}`, pNom),
 
             // 2. Distribución por centro de costo (mismo rango)
             pool.query(`
@@ -15842,7 +15868,7 @@ app.get('/api/gerencia/analisis-nomina', async (req, res) => {
                   AND l.estado IN ('APROBADA','PAGADA')
                   ${rangoFiltro}
                 GROUP BY lc.ccosto, cc.nombre
-                ORDER BY costo_total DESC`, [empresa]),
+                ORDER BY costo_total DESC`, pNom),
 
             // 3. Top 10 empleados por costo empresa (mismo rango)
             pool.query(`
@@ -15862,7 +15888,7 @@ app.get('/api/gerencia/analisis-nomina', async (req, res) => {
                   ${rangoFiltro}
                 GROUP BY ll.empleado_id, e.nombre, e.apellido, e.tipo_empleado, ll.tipo_empleado
                 ORDER BY costo_empresa DESC
-                LIMIT 10`, [empresa]),
+                LIMIT 10`, pNom),
         ]);
 
         const serie = serieRes.rows;
@@ -15886,6 +15912,7 @@ app.get('/api/gerencia/analisis-nomina', async (req, res) => {
         res.json({
             success: true,
             agrupacion,
+            rango,
             kpis: {
                 totalCosto, totalBruto, promedio, variacion,
                 periodos: serie.length,
@@ -15908,10 +15935,14 @@ app.get('/api/gerencia/labor-cost', async (req, res) => {
     if (!empresa) return res.status(400).json({ success: false, error: 'empresa requerida' });
 
     const esMes = agrupacion === 'mes';
-    // Filtro de rango sobre liquidaciones aprobadas
-    const rangoFiltro = esMes
-        ? `AND l.semana_inicio >= DATE_TRUNC('month', NOW() - INTERVAL '11 months')`
-        : `AND l.semana_inicio >= NOW()::date - INTERVAL '26 weeks'`;
+    const rango = rangoGerencia(req.query.desde, req.query.hasta);
+    // Filtro de rango sobre liquidaciones aprobadas (el personalizado manda sobre la ventana fija)
+    const rangoFiltro = rango
+        ? `AND l.semana_inicio BETWEEN $2::date AND $3::date`
+        : esMes
+            ? `AND l.semana_inicio >= DATE_TRUNC('month', NOW() - INTERVAL '11 months')`
+            : `AND l.semana_inicio >= NOW()::date - INTERVAL '26 weeks'`;
+    const pLab = rango ? [empresa, rango.desde, rango.hasta] : [empresa];
     // Clave y etiqueta del período
     const keyExpr = esMes
         ? `TO_CHAR(DATE_TRUNC('month', l.semana_inicio),'YYYY-MM')`
@@ -15933,7 +15964,7 @@ app.get('/api/gerencia/labor-cost', async (req, res) => {
                 JOIN nom_liquidacion_linea ll ON ll.liquidacion_id = l.id
                 WHERE l.empresa = $1 AND l.estado IN ('APROBADA','PAGADA') ${rangoFiltro}
                 GROUP BY ${groupExpr}
-                ORDER BY MIN(l.semana_inicio)`, [empresa]),
+                ORDER BY MIN(l.semana_inicio)`, pLab),
 
             // 2. Ventas netas por período (mismas semanas de las liquidaciones)
             pool.query(`
@@ -15946,7 +15977,7 @@ app.get('/api/gerencia/labor-cost', async (req, res) => {
                       AND v.fecha::date BETWEEN l.semana_inicio AND l.semana_fin
                 ) sub ON TRUE
                 WHERE l.empresa = $1 AND l.estado IN ('APROBADA','PAGADA') ${rangoFiltro}
-                GROUP BY ${esMes ? `DATE_TRUNC('month', l.semana_inicio)` : `l.id`}`, [empresa]),
+                GROUP BY ${esMes ? `DATE_TRUNC('month', l.semana_inicio)` : `l.id`}`, pLab),
 
             // 3. Nómina por período x centro de costo
             pool.query(`
@@ -15958,7 +15989,7 @@ app.get('/api/gerencia/labor-cost', async (req, res) => {
                 JOIN nom_liquidacion_ccosto lc ON lc.linea_id = ll.id
                 LEFT JOIN ccostos cc ON cc.codigo = lc.ccosto AND cc.empresa::text = l.empresa::text
                 WHERE l.empresa = $1 AND l.estado IN ('APROBADA','PAGADA') ${rangoFiltro}
-                GROUP BY ${esMes ? `DATE_TRUNC('month', l.semana_inicio)` : `l.id, l.semana_inicio, l.semana_fin`}, lc.ccosto, cc.nombre`, [empresa]),
+                GROUP BY ${esMes ? `DATE_TRUNC('month', l.semana_inicio)` : `l.id, l.semana_inicio, l.semana_fin`}, lc.ccosto, cc.nombre`, pLab),
 
             // 4. Ventas por período x centro de costo
             pool.query(`
@@ -15967,7 +15998,7 @@ app.get('/api/gerencia/labor-cost', async (req, res) => {
                 JOIN ventas v ON v.empresa::text = l.empresa::text
                             AND v.fecha::date BETWEEN l.semana_inicio AND l.semana_fin
                 WHERE l.empresa = $1 AND l.estado IN ('APROBADA','PAGADA') ${rangoFiltro}
-                GROUP BY ${esMes ? `DATE_TRUNC('month', l.semana_inicio)` : `l.id, l.semana_inicio, l.semana_fin`}, v.ccosto`, [empresa]),
+                GROUP BY ${esMes ? `DATE_TRUNC('month', l.semana_inicio)` : `l.id, l.semana_inicio, l.semana_fin`}, v.ccosto`, pLab),
         ]);
 
         // Merge serie global
@@ -16022,7 +16053,7 @@ app.get('/api/gerencia/labor-cost', async (req, res) => {
         const peorCC  = conPct.length ? conPct[0] : null;
 
         res.json({
-            success: true, agrupacion,
+            success: true, agrupacion, rango,
             kpis: {
                 totVentas, totNomina, pctGlobal,
                 periodos: serie.length,
@@ -16044,6 +16075,7 @@ app.get('/api/gerencia/labor-cost', async (req, res) => {
 app.get('/api/gerencia/consumo-mp', async (req, res) => {
     const { empresa, agrupacion = 'semana', ccostos } = req.query;
     if (!empresa) return res.status(400).json({ success: false, error: 'empresa requerida' });
+    const rango = rangoGerencia(req.query.desde, req.query.hasta);
 
     const emp = parseInt(empresa);
     const ccostoList = ccostos ? ccostos.split(',').map(c => c.trim()).filter(Boolean) : [];
@@ -16080,6 +16112,15 @@ app.get('/api/gerencia/consumo-mp', async (req, res) => {
         labelV = `TO_CHAR(DATE_TRUNC('week', v.fecha::date),'DD Mon') || ' - ' || TO_CHAR(DATE_TRUNC('week', v.fecha::date) + INTERVAL '6 days','DD Mon YY')`;
     }
 
+    // Rango personalizado: manda sobre la ventana de la agrupación. Las fechas van
+    // después de los centros de costo en los parámetros.
+    const nR = params.length + 1;
+    if (rango) {
+        rangoD = `AND d.fecha::date BETWEEN $${nR}::date AND $${nR + 1}::date`;
+        rangoV = `AND v.fecha::date BETWEEN $${nR}::date AND $${nR + 1}::date`;
+    }
+    const pR = rango ? [...params, rango.desde, rango.hasta] : params;
+
     try {
         const [consumoRes, ventasRes, consumoCcRes, ventasCcRes, grupoRes, topRecRes, coberturaRes, ccDispRes] = await Promise.all([
 
@@ -16090,7 +16131,7 @@ app.get('/api/gerencia/consumo-mp', async (req, res) => {
                 FROM detalle_ventas d
                 LEFT JOIN recetas r ON r.codigo::text = d.codigo::text
                 WHERE d.empresa = $1 ${ccFilterD} ${rangoD}
-                GROUP BY 1, 2 ORDER BY 1`, params),
+                GROUP BY 1, 2 ORDER BY 1`, pR),
 
             // 2. Ventas netas por período
             pool.query(`
@@ -16098,7 +16139,7 @@ app.get('/api/gerencia/consumo-mp', async (req, res) => {
                        COALESCE(SUM(v.ventas_netas),0) AS ventas
                 FROM ventas v
                 WHERE v.empresa = $1 ${ccFilterV} ${rangoV}
-                GROUP BY 1, 2 ORDER BY 1`, params),
+                GROUP BY 1, 2 ORDER BY 1`, pR),
 
             // 3. Consumo por período x centro de costo
             pool.query(`
@@ -16109,14 +16150,14 @@ app.get('/api/gerencia/consumo-mp', async (req, res) => {
                 LEFT JOIN recetas r ON r.codigo::text = d.codigo::text
                 LEFT JOIN ccostos cc ON cc.codigo = d.ccosto AND cc.empresa = $1
                 WHERE d.empresa = $1 ${ccFilterD} ${rangoD}
-                GROUP BY 1, d.ccosto, cc.nombre`, params),
+                GROUP BY 1, d.ccosto, cc.nombre`, pR),
 
             // 4. Ventas por período x centro de costo
             pool.query(`
                 SELECT ${keyV} AS key, v.ccosto, COALESCE(SUM(v.ventas_netas),0) AS ventas
                 FROM ventas v
                 WHERE v.empresa = $1 ${ccFilterV} ${rangoV}
-                GROUP BY 1, v.ccosto`, params),
+                GROUP BY 1, v.ccosto`, pR),
 
             // 5. Consumo por grupo de recetas (rango completo)
             pool.query(`
@@ -16126,7 +16167,7 @@ app.get('/api/gerencia/consumo-mp', async (req, res) => {
                 LEFT JOIN recetas r ON r.codigo::text = d.codigo::text
                 LEFT JOIN grupo_recetas gr ON gr.codigo = r.grupo_receta
                 WHERE d.empresa = $1 ${ccFilterD} ${rangoD}
-                GROUP BY 1 ORDER BY 2 DESC`, params),
+                GROUP BY 1 ORDER BY 2 DESC`, pR),
 
             // 6. Top 15 recetas por costo de MP consumido (rango completo)
             //    incluye margen: vendido - costo
@@ -16141,7 +16182,7 @@ app.get('/api/gerencia/consumo-mp', async (req, res) => {
                 WHERE d.empresa = $1 ${ccFilterD} ${rangoD}
                 GROUP BY d.codigo
                 ORDER BY costo_mp DESC
-                LIMIT 15`, params),
+                LIMIT 15`, pR),
 
             // 7. Cobertura de costeo: cuánto de lo vendido tiene receta con costo > 0
             pool.query(`
@@ -16151,7 +16192,7 @@ app.get('/api/gerencia/consumo-mp', async (req, res) => {
                     COUNT(DISTINCT CASE WHEN r.codigo IS NULL OR COALESCE(r.valor,0) = 0 THEN d.codigo END) AS items_sin_costo
                 FROM detalle_ventas d
                 LEFT JOIN recetas r ON r.codigo::text = d.codigo::text
-                WHERE d.empresa = $1 ${ccFilterD} ${rangoD}`, params),
+                WHERE d.empresa = $1 ${ccFilterD} ${rangoD}`, pR),
 
             // 8. Centros de costo disponibles (con ventas registradas)
             pool.query(`
@@ -16218,7 +16259,7 @@ app.get('/api/gerencia/consumo-mp', async (req, res) => {
         const cobertura = vendidoTotal > 0 ? (vendidoCosteado / vendidoTotal) * 100 : null;
 
         res.json({
-            success: true, agrupacion,
+            success: true, rango, agrupacion,
             kpis: {
                 totConsumo, totVentas, pctGlobal,
                 periodos: serie.length,

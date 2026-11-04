@@ -285,8 +285,9 @@ function exportarPDF() {
 
 .as-row { border-bottom:1px solid rgba(var(--v-theme-on-surface),.05); }
 .as-row:hover { background:rgba(var(--v-theme-on-surface),.03); }
-.as-row-cero  { background:color-mix(in srgb, var(--error) 4%, transparent); }
-.as-row-cero:hover { background:color-mix(in srgb, var(--error) 8%, transparent); }
+.as-row-cero  { background:color-mix(in srgb, var(--error) 9%, transparent); }
+.as-row-cero td:first-child { box-shadow:inset 4px 0 0 var(--error); }
+.as-row-cero:hover { background:color-mix(in srgb, var(--error) 14%, transparent); }
 
 .as-table td { padding:9px 12px; vertical-align:middle; }
 
@@ -312,6 +313,7 @@ function exportarPDF() {
 .nivel-bar-bg   { height:6px; background:rgba(var(--v-theme-on-surface),.1); border-radius:3px; overflow:hidden; display:inline-block; width:70px; vertical-align:middle; }
 .nivel-bar-fill { height:100%; border-radius:3px; transition:width var(--dur-slow) var(--ease-out); }
 .nivel-bajo { background:var(--gold); }
-.nivel-cero { background:var(--error); width:0% !important; }
+/* stock 0: barra roja visible (el nivel real es 0%, pero una barra vacía no se ve) */
+.nivel-cero { background:var(--error); width:8px !important; }
 .nivel-pct  { font-size:10px; color:rgba(var(--v-theme-on-surface),.4); margin-left:6px; font-variant-numeric: tabular-nums; }
 </style>

@@ -28,6 +28,9 @@
             <span class="pv-date-sep">→</span>
             <CampoFecha v-model="hasta" class="pv-date" />
           </div>
+          <v-btn color="#0f172a" variant="flat" prepend-icon="mdi-file-pdf-box" :disabled="!data?.proveedores?.length || loading" rounded="lg" @click="exportarPDF">
+            Informe PDF
+          </v-btn>
           <v-btn color="#b45309" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
             Actualizar
           </v-btn>
@@ -245,6 +248,7 @@ import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import api from '../../services/api'
 import { useAuthStore } from '../../stores/auth'
+import { abrirPdfGerencia, fechaTxt, C } from '../../utils/pdfGerencia'
 
 const authStore = useAuthStore()
 const empresa = computed(() => authStore.empresa || authStore.user?.empresa || localStorage.getItem('empresaActual') || '')
@@ -303,6 +307,47 @@ async function cargar() {
   } finally {
     loading.value = false
   }
+}
+
+// ── Informe PDF (con el rango de fechas cargado) ──────────────────
+function exportarPDF() {
+  const d = data.value
+  if (!d?.proveedores?.length) return
+  const provs = d.proveedores
+  const top8 = provs.slice(0, 8)
+  const COLOR_NIVEL = { ALTA: C.red, MEDIA: C.amber }
+  abrirPdfGerencia({
+    titulo: 'Análisis de Proveedores',
+    horizontal: true,
+    meta: [['Periodo', `${fechaTxt(desde.value)} – ${fechaTxt(hasta.value)}`],
+           d.periodo_anterior && ['Comparado con', `${fechaTxt(d.periodo_anterior.desde)} – ${fechaTxt(d.periodo_anterior.hasta)}`]].filter(Boolean),
+    secciones: [
+      { tipo: 'kpis', items: [
+        { label: 'Gasto total', value: money(k.value.total_gasto), sub: `${k.value.total_compras} compras` },
+        { label: 'Proveedores', value: k.value.num_proveedores, color: C.violet },
+        { label: 'Peso del principal', value: pct(k.value.pct_top1), sub: provs[0].proveedor_nombre, color: k.value.pct_top1 >= 40 ? C.red : k.value.pct_top1 >= 25 ? C.amber : C.green },
+        { label: 'Peso del top 5', value: pct(k.value.pct_top5), color: C.amber },
+        { label: 'Concentración', value: k.value.concentracion, sub: `índice ${Math.round(k.value.hhi)}`, color: COLOR_NIVEL[k.value.concentracion] || C.green },
+      ] },
+      { tipo: 'resumen', puntos: [
+        `${provs[0].proveedor_nombre} representa ${pct(k.value.pct_top1)} de todo lo que se compra; los 5 primeros suman ${pct(k.value.pct_top5)}.`,
+        k.value.inactivos_60d > 0 && `${k.value.inactivos_60d} proveedor(es) sin compras hace más de 60 días.`,
+      ].filter(Boolean) },
+      { tipo: 'tabla', titulo: 'Ranking de proveedores', nota: 'Variación vs período anterior',
+        head: ['#', 'Proveedor', 'Total', '% del total', '% acum.', 'Compras', 'Ticket prom.', 'Artículos', 'Variación', 'Última compra'],
+        alinear: ['c', 'l', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'c'],
+        body: provs.map((p, i) => [i + 1, p.proveedor_nombre + (p.num_sedes > 1 ? ` (${p.num_sedes} sedes)` : ''), money(p.total), pct(p.pct_del_total), pct(p.pct_acumulado),
+          p.num_compras, money(p.ticket_promedio), p.articulos_distintos || '—',
+          p.variacion_pct === null || p.variacion_pct === undefined ? '—' : (p.variacion_pct >= 0 ? '+' : '') + pct(p.variacion_pct),
+          fecha(p.ultima) + (p.dias_sin_comprar > 60 ? ` (${p.dias_sin_comprar}d)` : '')]),
+        foot: ['', 'Total', money(k.value.total_gasto), '100%', '', k.value.total_compras, '', '', '', ''],
+        colorear: (fila, col, v) => (col === 8 && v !== '—' ? (String(v).startsWith('+') ? C.red : C.greenDk) : col === 9 && provs[fila].dias_sin_comprar > 60 ? C.red : null),
+        pie: 'Variación = cambio del gasto con el proveedor frente al período anterior de igual duración. En rojo, proveedores sin compras hace más de 60 días.' },
+      d.meses?.length > 1 && { tipo: 'tabla', titulo: 'Compras por mes — top 8 proveedores',
+        head: ['Proveedor', ...d.meses.map(mesLabel)], alinear: ['l', ...d.meses.map(() => 'r')], anchos: { 0: 50 },
+        body: top8.map(p => [p.proveedor_nombre, ...p.serie.map(v => (v > 0 ? money(v) : '—'))]) },
+    ],
+  })
 }
 
 onMounted(cargar)
