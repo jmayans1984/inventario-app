@@ -19709,7 +19709,7 @@ app.put('/api/nomina/empleados/:id', async (req, res) => {
              d.w4_multiple_jobs||false,d.w4_claim_dependents||0,
              d.w4_other_income||0,d.w4_deductions||0,
              d.w4_extra_withholding||0,d.w4_exempt||false,
-             d.wc_rate||null,d.wc_code,d.notas,d.fecha_retiro||null,d.motivo_retiro,
+             d.wc_rate||null,d.wc_code,d.notas,(d.estado === 'ACTIVO' ? null : (d.fecha_retiro||null)),(d.estado === 'ACTIVO' ? null : d.motivo_retiro),
              d.tipo_pago||'HORAS',d.valor_dia||null,d.excluir_wc||false,
              req.params.id]
         );
@@ -20133,7 +20133,7 @@ app.get('/api/nomina/semanas/:id/detalle', async (req, res) => {
         const detalle = await pool.query(
             `SELECT sd.*, e.nombre, e.apellido, e.tipo_empleado, e.es_por_horas,
                     e.valor_hora, e.ccosto AS ccosto_default, e.empresa_contratista,
-                    e.estado AS empleado_estado, TO_CHAR(e.fecha_retiro, 'YYYY-MM-DD') AS fecha_retiro,
+                    e.estado AS empleado_estado, CASE WHEN e.estado <> 'ACTIVO' THEN TO_CHAR(e.fecha_retiro, 'YYYY-MM-DD') END AS fecha_retiro,
                     COALESCE(cc.nombre, sd.ccosto) AS ccosto_nombre
              FROM nom_semana_detalle sd
              JOIN nom_empleados e ON e.id = sd.empleado_id
@@ -20229,7 +20229,6 @@ app.post('/api/nomina/semanas/:id/copiar-anterior', async (req, res) => {
                    -- Un empleado retirado o inactivo no se copia: si no, sus turnos quedaban
                    -- escondidos en la semana nueva y salían en el reporte y en la liquidación.
                    AND e.estado = 'ACTIVO'
-                   AND (e.fecha_retiro IS NULL OR e.fecha_retiro >= (d.fecha::date + interval '7 days')::date)
                    AND NOT EXISTS (
                      SELECT 1 FROM nom_semana_detalle ex
                      WHERE ex.semana_id    = $1
@@ -20253,7 +20252,7 @@ app.post('/api/nomina/semanas/:id/copiar-anterior', async (req, res) => {
             `SELECT COUNT(*)::int AS n, STRING_AGG(DISTINCT e.apellido || ', ' || e.nombre, '; ') AS nombres
              FROM nom_semana_detalle d JOIN nom_empleados e ON e.id = d.empleado_id
              WHERE d.semana_id = $1
-               AND (e.estado <> 'ACTIVO' OR (e.fecha_retiro IS NOT NULL AND e.fecha_retiro < (d.fecha::date + interval '7 days')::date))`,
+               AND e.estado <> 'ACTIVO'`,
             [semanaAnteriorId]
         );
         const sinCopiarRetirados = noActivos.rows[0]?.n || 0;

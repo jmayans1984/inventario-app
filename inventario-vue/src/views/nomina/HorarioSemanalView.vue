@@ -732,9 +732,11 @@ const turnosRetirados = computed(() => {
   const idsActivos = new Set(empleadosActivos.value.map(e => e.id))
   return detalle.value.filter(d => {
     const fecha = String(d.fecha || '').split('T')[0]
+    // El estado manda: un empleado ACTIVO nunca cuenta como retirado (aunque tenga una fecha de retiro vieja).
     const retirado = d.empleado_estado ? d.empleado_estado !== 'ACTIVO' : (idsActivos.size > 0 && !idsActivos.has(d.empleado_id))
-    const despuesDelRetiro = d.fecha_retiro && fecha > d.fecha_retiro
-    return retirado || despuesDelRetiro
+    if (!retirado) return false
+    // De un retirado solo sobran los turnos DESPUÉS de su retiro (los anteriores los trabajó de verdad).
+    return !d.fecha_retiro || fecha > d.fecha_retiro
   })
 })
 const retiradosAgrupados = computed(() => {
