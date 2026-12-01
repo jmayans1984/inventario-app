@@ -38,6 +38,21 @@
         </template>
       </PageHeader>
 
+      <!-- AVISO: turnos de empleados retirados/inactivos (antes quedaban escondidos y se pagaban en la liquidación) -->
+      <div v-if="semanaActual && turnosRetirados.length" class="hs-aviso-retirados">
+        <v-icon size="18" color="error" class="mr-2">mdi-account-alert</v-icon>
+        <div class="hs-aviso-txt">
+          <b>Hay turnos de empleados retirados o inactivos en esta semana.</b>
+          Salen en el reporte impreso y se pagarían en la liquidación de nómina:
+          <span v-for="g in retiradosAgrupados" :key="g.id" class="hs-aviso-emp">
+            {{ g.apellido }}, {{ g.nombre }} — {{ g.turnos }} turno(s), {{ fmtHoras(g.horas) }}h{{ g.fecha_retiro ? ` (retiro ${fmtFecha(g.fecha_retiro)})` : '' }}
+          </span>
+        </div>
+        <v-btn size="small" color="error" variant="flat" :loading="quitandoRetirados" @click="quitarTurnosRetirados">
+          <v-icon size="14" class="mr-1">mdi-trash-can</v-icon> Quitar esos turnos
+        </v-btn>
+      </div>
+
       <!-- UN GRID POR CADA CENTRO DE COSTOS -->
       <template v-if="semanaActual && semanaActual.semana_inicio">
         <div v-for="cc in ccostos" :key="cc.codigo" class="ccosto-bloque">
@@ -88,6 +103,7 @@
                   <span class="sg-emp-badge" :class="emp.tipo_empleado==='W2'?'badge-w2':'badge-1099'">
                     {{ emp.tipo_empleado }}
                   </span>
+                  <span v-if="emp.inactivo" class="sg-emp-badge badge-retirado" :title="emp.fecha_retiro ? 'Retiro: ' + fmtFecha(emp.fecha_retiro) : 'Empleado inactivo'">RETIRADO</span>
                 </div>
                 <div v-for="d in DIAS" :key="d.offset" class="sg-turno-cell"
                      @click="abrirEditar(emp, d.offset, cc.codigo)">
@@ -693,9 +709,56 @@ function empleadosParaCcosto(ccostoId) {
     detalle.value.filter(d => d.ccosto === ccostoId).map(d => d.empleado_id)
   )
   const agregadosIds = new Set((empleadosAgregados.value[ccostoId] || []).map(e => e.id))
-  return empleadosActivos.value
+  const activos = empleadosActivos.value
     .filter(e => e.ccosto === ccostoId || conTurnos.has(e.id) || agregadosIds.has(e.id))
+  // Empleados que ya no están activos pero tienen turnos en este centro esta semana: se muestran
+  // marcados como RETIRADO, para que se vean igual que en el reporte y se puedan quitar.
+  const idsActivos = new Set(empleadosActivos.value.map(e => e.id))
+  const retirados = {}
+  detalle.value
+    .filter(d => d.ccosto === ccostoId && !idsActivos.has(d.empleado_id) && (d.empleado_estado ? d.empleado_estado !== 'ACTIVO' : idsActivos.size > 0))
+    .forEach(d => {
+      if (!retirados[d.empleado_id]) retirados[d.empleado_id] = {
+        id: d.empleado_id, nombre: d.nombre, apellido: d.apellido, tipo_empleado: d.tipo_empleado,
+        empresa_contratista: d.empresa_contratista, ccosto: d.ccosto_default, inactivo: true, fecha_retiro: d.fecha_retiro || null,
+      }
+    })
+  return [...activos, ...Object.values(retirados)]
     .sort((a,b) => a.apellido.localeCompare(b.apellido))
+}
+
+// Turnos de empleados que no están activos, o que caen después de su fecha de retiro
+const turnosRetirados = computed(() => {
+  const idsActivos = new Set(empleadosActivos.value.map(e => e.id))
+  return detalle.value.filter(d => {
+    const fecha = String(d.fecha || '').split('T')[0]
+    const retirado = d.empleado_estado ? d.empleado_estado !== 'ACTIVO' : (idsActivos.size > 0 && !idsActivos.has(d.empleado_id))
+    const despuesDelRetiro = d.fecha_retiro && fecha > d.fecha_retiro
+    return retirado || despuesDelRetiro
+  })
+})
+const retiradosAgrupados = computed(() => {
+  const m = {}
+  turnosRetirados.value.forEach(d => {
+    const g = m[d.empleado_id] || (m[d.empleado_id] = { id: d.empleado_id, nombre: d.nombre, apellido: d.apellido, fecha_retiro: d.fecha_retiro, turnos: 0, horas: 0 })
+    g.turnos++
+    if (!d.es_dia_libre) g.horas += parseFloat(d.real_horas ?? d.prog_horas ?? 0) || 0
+  })
+  return Object.values(m).sort((a, b) => a.apellido.localeCompare(b.apellido))
+})
+const quitandoRetirados = ref(false)
+async function quitarTurnosRetirados() {
+  const lista = retiradosAgrupados.value.map(g => `• ${g.apellido}, ${g.nombre}: ${g.turnos} turno(s), ${fmtHoras(g.horas)}h`).join('\n')
+  if (!confirm(`¿Quitar estos turnos de la semana?\n\n${lista}\n\nNo se puede deshacer.`)) return
+  quitandoRetirados.value = true
+  try {
+    for (const d of turnosRetirados.value) {
+      if (d.id) await api.delete(`/nomina/semanas/detalle/${d.id}`)
+    }
+    await cargarDetalle()
+  } catch (e) {
+    alert('❌ Error: ' + (e?.response?.data?.error || e.message))
+  } finally { quitandoRetirados.value = false }
 }
 
 // Empleados disponibles para agregar a un ccosto (los que no están ya en ese ccosto)
@@ -1257,6 +1320,11 @@ onMounted(cargarSemanas)
 .sg-emp-badge  { font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 3px; margin-top: 2px; align-self: flex-start; }
 .badge-w2   { background: var(--indigo-wash); color: var(--indigo); }
 .badge-1099 { background: var(--gold-wash); color: var(--gold); }
+.badge-retirado { background: rgba(212, 80, 106, .14); color: #c0392b; margin-left: 4px; }
+.hs-aviso-retirados { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid rgba(212, 80, 106, .45); background: rgba(212, 80, 106, .08); font-size: 13px; }
+.hs-aviso-txt { flex: 1; min-width: 260px; line-height: 1.5; }
+.hs-aviso-emp { display: inline-block; margin: 2px 8px 0 0; padding: 1px 8px; border-radius: 999px; background: rgba(212, 80, 106, .14); font-weight: 600; }
 .sg-turno-cell {
   border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.06);
   border-right: 1px solid rgba(var(--v-theme-on-surface),0.06);

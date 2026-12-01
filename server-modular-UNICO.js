@@ -20133,6 +20133,7 @@ app.get('/api/nomina/semanas/:id/detalle', async (req, res) => {
         const detalle = await pool.query(
             `SELECT sd.*, e.nombre, e.apellido, e.tipo_empleado, e.es_por_horas,
                     e.valor_hora, e.ccosto AS ccosto_default, e.empresa_contratista,
+                    e.estado AS empleado_estado, TO_CHAR(e.fecha_retiro, 'YYYY-MM-DD') AS fecha_retiro,
                     COALESCE(cc.nombre, sd.ccosto) AS ccosto_nombre
              FROM nom_semana_detalle sd
              JOIN nom_empleados e ON e.id = sd.empleado_id
@@ -20223,7 +20224,12 @@ app.post('/api/nomina/semanas/:id/copiar-anterior', async (req, res) => {
                    COALESCE(d.real_horas,  d.prog_horas)  AS horas_orig,
                    d.es_dia_libre, d.ausencia_tipo, d.notas
                  FROM nom_semana_detalle d
+                 JOIN nom_empleados e ON e.id = d.empleado_id
                  WHERE d.semana_id = $2
+                   -- Un empleado retirado o inactivo no se copia: si no, sus turnos quedaban
+                   -- escondidos en la semana nueva y salían en el reporte y en la liquidación.
+                   AND e.estado = 'ACTIVO'
+                   AND (e.fecha_retiro IS NULL OR e.fecha_retiro >= (d.fecha::date + interval '7 days')::date)
                    AND NOT EXISTS (
                      SELECT 1 FROM nom_semana_detalle ex
                      WHERE ex.semana_id    = $1
@@ -20243,15 +20249,25 @@ app.post('/api/nomina/semanas/:id/copiar-anterior', async (req, res) => {
             'SELECT COUNT(*) FROM nom_semana_detalle WHERE semana_id=$1',
             [semanaAnteriorId]
         );
-        const omitidos = parseInt(totalPrevios.rows[0].count) - copiados;
+        const noActivos = await pool.query(
+            `SELECT COUNT(*)::int AS n, STRING_AGG(DISTINCT e.apellido || ', ' || e.nombre, '; ') AS nombres
+             FROM nom_semana_detalle d JOIN nom_empleados e ON e.id = d.empleado_id
+             WHERE d.semana_id = $1
+               AND (e.estado <> 'ACTIVO' OR (e.fecha_retiro IS NOT NULL AND e.fecha_retiro < (d.fecha::date + interval '7 days')::date))`,
+            [semanaAnteriorId]
+        );
+        const sinCopiarRetirados = noActivos.rows[0]?.n || 0;
+        const omitidos = parseInt(totalPrevios.rows[0].count) - copiados - sinCopiarRetirados;
 
         res.json({
             success: true,
             copiados,
             omitidos,
-            message: copiados === 0
+            message: (copiados === 0
                 ? 'La semana anterior no tenía turnos, o todos ya existían en esta semana.'
-                : `✅ ${copiados} turno(s) copiados de la semana anterior.${omitidos > 0 ? ` (${omitidos} ya existían y se conservaron)` : ''}`
+                : `✅ ${copiados} turno(s) copiados de la semana anterior.${omitidos > 0 ? ` (${omitidos} ya existían y se conservaron)` : ''}`)
+                + (sinCopiarRetirados ? `\n\nNo se copiaron ${sinCopiarRetirados} turno(s) de empleados retirados o inactivos: ${noActivos.rows[0].nombres}.` : ''),
+            sin_copiar_retirados: sinCopiarRetirados
         });
     } catch(e) { res.status(500).json({ success: false, error: e.message }); }
 });
