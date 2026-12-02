@@ -604,8 +604,8 @@ function exportarPDF() {
 .tipo-venta    { background:rgba(239,68,68,.12);   color:var(--error); }
 .tipo-salida   { background:rgba(245,158,11,.12);  color:var(--gold); }
 .tipo-ajuste   { background:rgba(59,130,246,.12);  color:var(--info); }
-.tipo-devol    { background:rgba(168,85,247,.12);  color:#a855f7; }
-.tipo-traslado { background:rgba(20,184,166,.12);  color:#14b8a6; }
+.tipo-devol    { background:rgba(255,184,0,.12);  color:#C88A00; }
+.tipo-traslado { background:rgba(20,184,166,.12);  color:#C88A00; }
 .tipo-otro     { background:rgba(var(--v-theme-on-surface),.06); color:rgba(var(--v-theme-on-surface),.5); }
 
 /* Empty */

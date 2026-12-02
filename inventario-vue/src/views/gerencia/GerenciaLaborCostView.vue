@@ -124,7 +124,7 @@
         <div class="lc-row2">
           <div class="lc-card">
             <div class="lc-card-header">
-              <v-icon size="18" color="#8b5cf6">mdi-chart-line</v-icon>
+              <v-icon size="18" color="#C88A00">mdi-chart-line</v-icon>
               <span class="lc-card-title">Labor % por Local en el Tiempo</span>
             </div>
             <div ref="chartCcLineRef" class="chart-area chart-area--sm"></div>
@@ -142,7 +142,7 @@
         <!-- FILA 3: Tabla por local -->
         <div class="lc-card lc-card-full">
           <div class="lc-card-header">
-            <v-icon size="18" color="#8b5cf6">mdi-store-outline</v-icon>
+            <v-icon size="18" color="#C88A00">mdi-store-outline</v-icon>
             <span class="lc-card-title">Detalle por Local — Período Analizado</span>
           </div>
           <div class="lc-table-wrap">
@@ -415,7 +415,7 @@ function renderCcLines() {
       name: String(c.nombre),
       data: c.seriePct.map(v => v === null ? null : parseFloat(v.toFixed(1))),
     })),
-    colors: ['#f97316','#0ea5e9','#8b5cf6','#22c55e','#ef4444','#06b6d4','#a855f7','#ec4899'],
+    colors: ['#f97316','#0ea5e9','#C88A00','#22c55e','#ef4444','#3F3F46','#C88A00','#ec4899'],
     stroke: { width: 2.5, curve: 'smooth' },
     markers: { size: 3, strokeColors: '#fff', strokeWidth: 1.5 },
     dataLabels: { enabled: false },

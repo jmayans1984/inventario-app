@@ -304,7 +304,7 @@
       </template>
 
       <!-- ══ DIÁLOGO: REGISTRAR ABONO ══ -->
-      <v-dialog v-model="dlgPago" max-width="520" persistent>
+      <v-dialog transition="rm-dialog" v-model="dlgPago" max-width="520" persistent>
         <v-card class="cp-dlg">
           <div class="cp-dlg-head">
             <v-icon size="19" color="#0369a1">mdi-cash-plus</v-icon>
@@ -393,7 +393,7 @@
       </v-dialog>
 
       <!-- ══ DIÁLOGO: PAGO MÚLTIPLE ══ -->
-      <v-dialog v-model="dlgPagoMultiple" max-width="640" persistent scrollable>
+      <v-dialog transition="rm-dialog" v-model="dlgPagoMultiple" max-width="640" persistent scrollable>
         <v-card class="cp-dlg">
           <div class="cp-dlg-head">
             <v-icon size="19" color="#0369a1">mdi-cash-multiple</v-icon>
@@ -497,7 +497,7 @@
       </v-dialog>
 
       <!-- ══ DIÁLOGO: CONFIRMAR REVERSO ══ -->
-      <v-dialog v-model="dlgReverso" max-width="440">
+      <v-dialog transition="rm-dialog" v-model="dlgReverso" max-width="440">
         <v-card class="cp-dlg">
           <div class="cp-dlg-head">
             <v-icon size="19" color="#ef4444">mdi-undo-variant</v-icon>

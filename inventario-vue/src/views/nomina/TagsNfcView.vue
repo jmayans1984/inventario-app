@@ -53,7 +53,7 @@
     </div>
 
     <!-- DIALOG NUEVO TAG -->
-    <v-dialog v-model="dialogo" max-width="440">
+    <v-dialog transition="rm-dialog" v-model="dialogo" max-width="440">
       <v-card class="tn-dialog">
         <div class="tn-dialog-title">NUEVO TAG NFC</div>
         <div class="tn-dialog-body">

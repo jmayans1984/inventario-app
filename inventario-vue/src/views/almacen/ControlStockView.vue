@@ -378,7 +378,7 @@ onMounted(cargar)
 .grupo-header {
   display: flex; align-items: center; gap: 8px;
   padding: 10px 14px;
-  background: rgba(139,92,246,.06);
+  background: rgba(255,184,0,.06);
   border: 1px solid rgba(var(--v-theme-on-surface),.08);
   border-bottom: none;
   border-radius: 12px 12px 0 0;

@@ -212,7 +212,7 @@
       </template>
 
       <!-- ══ DIÁLOGO: VINCULAR MANUALMENTE ══ -->
-      <v-dialog v-model="dlgNuevo" max-width="560">
+      <v-dialog transition="rm-dialog" v-model="dlgNuevo" max-width="560">
         <v-card class="ap-dlg">
           <div class="ap-dlg-head">
             <v-icon size="19" color="#047857">mdi-link-variant-plus</v-icon>
@@ -285,7 +285,7 @@
       </v-dialog>
 
       <!-- ══ DIÁLOGO: FACTOR DE CONVERSIÓN ══ -->
-      <v-dialog v-model="dlgFactor" max-width="520">
+      <v-dialog transition="rm-dialog" v-model="dlgFactor" max-width="520">
         <v-card class="ap-dlg">
           <div class="ap-dlg-head">
             <v-icon size="19" color="#047857">mdi-scale-balance</v-icon>
@@ -406,7 +406,7 @@
       </v-dialog>
 
       <!-- ══ DIÁLOGO: ELIMINAR ══ -->
-      <v-dialog v-model="dlgEliminar" max-width="440">
+      <v-dialog transition="rm-dialog" v-model="dlgEliminar" max-width="440">
         <v-card class="ap-dlg">
           <div class="ap-dlg-head">
             <v-icon size="19" color="#ef4444">mdi-link-variant-off</v-icon>

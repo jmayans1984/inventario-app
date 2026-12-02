@@ -199,9 +199,9 @@
         </div>
 
         <!-- DIALOGS DE DETALLE -->
-        <v-dialog v-model="showDetalleInicial" max-width="700" scrollable>
+        <v-dialog transition="rm-dialog" v-model="showDetalleInicial" max-width="700" scrollable>
           <v-card rounded="lg">
-            <v-card-title class="d-flex align-center ga-2 pa-4" style="background:rgba(139,92,246,0.08)">
+            <v-card-title class="d-flex align-center ga-2 pa-4" style="background:rgba(255,184,0,0.08)">
               <v-icon color="primary">mdi-archive-outline</v-icon>
               Detalle — Inventario Inicial
             </v-card-title>
@@ -279,9 +279,9 @@
           </v-card>
         </v-dialog>
 
-        <v-dialog v-model="showDetalleFinal" max-width="700" scrollable>
+        <v-dialog transition="rm-dialog" v-model="showDetalleFinal" max-width="700" scrollable>
           <v-card rounded="lg">
-            <v-card-title class="d-flex align-center ga-2 pa-4" style="background:rgba(139,92,246,0.08)">
+            <v-card-title class="d-flex align-center ga-2 pa-4" style="background:rgba(255,184,0,0.08)">
               <v-icon color="primary">mdi-archive-check-outline</v-icon>
               Detalle — Inventario Final
             </v-card-title>
@@ -360,7 +360,7 @@
           </v-card>
         </v-dialog>
 
-        <v-dialog v-model="showDetalleCompras" max-width="850" scrollable>
+        <v-dialog transition="rm-dialog" v-model="showDetalleCompras" max-width="850" scrollable>
           <v-card rounded="lg">
             <v-card-title class="d-flex align-center ga-2 pa-4" style="background:rgba(14,165,233,0.08)">
               <v-icon color="primary">mdi-truck-fast-outline</v-icon>
@@ -915,7 +915,7 @@ onMounted(cargar)
 .vm-card-title { font-size: 13.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: rgb(var(--v-theme-on-surface)); flex: 1; }
 .vm-card-badge {
   font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px;
-  background: rgba(139,92,246,0.1); color: var(--indigo); white-space: nowrap;
+  background: rgba(255,184,0,0.1); color: var(--indigo); white-space: nowrap;
 }
 .vm-card-note {
   font-size: 12.5px; color: rgba(var(--v-theme-on-surface), 0.55);
@@ -1032,19 +1032,19 @@ onMounted(cargar)
 
 /* COLOREO DE TABLA PRODUCTOS */
 .th-section-inicial {
-  background: rgba(139,92,246,0.12) !important; color: var(--indigo) !important; font-weight: 800;
+  background: rgba(255,184,0,0.12) !important; color: var(--indigo) !important; font-weight: 800;
 }
 .th-section-final {
   background: color-mix(in srgb, var(--success) 10%, transparent) !important; color: var(--success) !important; font-weight: 800;
 }
 .th-stock-inicial, .th-valor-inicial {
-  background: rgba(139,92,246,0.08) !important; border-bottom: 2px solid rgba(139,92,246,0.25) !important;
+  background: rgba(255,184,0,0.08) !important; border-bottom: 2px solid rgba(255,184,0,0.25) !important;
 }
 .th-stock-final, .th-valor-final {
   background: rgba(34,197,94,0.08) !important; border-bottom: 2px solid rgba(34,197,94,0.25) !important;
 }
 .td-stock-inicial, .td-valor-inicial {
-  background: rgba(139,92,246,0.04); color: var(--indigo); font-weight: 600;
+  background: rgba(255,184,0,0.04); color: var(--indigo); font-weight: 600;
 }
 .td-stock-final, .td-valor-final {
   background: color-mix(in srgb, var(--success) 5%, transparent); color: var(--success); font-weight: 600;

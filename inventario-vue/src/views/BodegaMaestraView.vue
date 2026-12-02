@@ -27,7 +27,7 @@
         <v-card class="bodega-card">
           <v-card-text class="pt-8">
             <div v-if="loading" class="bodega-loading">
-              <v-progress-circular indeterminate color="#0891b2" size="36" />
+              <v-progress-circular indeterminate color="#C88A00" size="36" />
               <p>Cargando información...</p>
             </div>
 
@@ -48,7 +48,7 @@
 
               <div class="bodega-section">
                 <div class="section-title">
-                  <v-icon size="20" color="#0891b2">mdi-warehouse-box</v-icon>
+                  <v-icon size="20" color="#C88A00">mdi-warehouse-box</v-icon>
                   <span>Designar Bodega Maestra</span>
                 </div>
 
@@ -113,7 +113,7 @@
 
               <div class="bodega-section">
                 <div class="section-title">
-                  <v-icon size="20" color="#0891b2">mdi-percent-outline</v-icon>
+                  <v-icon size="20" color="#C88A00">mdi-percent-outline</v-icon>
                   <span>% Imprevisto para Despachos</span>
                 </div>
 
@@ -139,7 +139,7 @@
                       hide-details
                     />
                     <v-btn
-                      color="#0891b2"
+                      color="#C88A00"
                       variant="flat"
                       size="small"
                       @click="guardarPctImprevisto"
@@ -153,7 +153,7 @@
               </div>
 
               <div class="warning-box" v-if="bodegaMaestraActivo">
-                <v-icon size="18" color="#0891b2">mdi-information-outline</v-icon>
+                <v-icon size="18" color="#C88A00">mdi-information-outline</v-icon>
                 <div>
                   <strong>Bodega Maestra Asignada</strong>
                   <p>El Centro de Costo <strong>{{ bodegaMaestraSelected }}</strong> es tu bodega principal. Los controles de stock mínimo y alertas de inventario se aplicarán a este centro de costo.</p>
@@ -319,13 +319,13 @@ onMounted(cargar)
 .bodega-container { padding: 24px; max-width: 900px; margin: 0 auto; }
 
 .bodega-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
-.bc-root { font-size: 12px; font-weight: 700; color: #06b6d4; text-transform: uppercase; letter-spacing: .5px; }
+.bc-root { font-size: 12px; font-weight: 700; color: #C88A00; text-transform: uppercase; letter-spacing: .5px; }
 .bc-sep { color: rgba(var(--v-theme-on-surface),.3); }
 .bc-current { font-size: 12px; color: rgba(var(--v-theme-on-surface),.8); font-weight: 500; }
 
 .bodega-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
 .bodega-header-left { display: flex; align-items: center; gap: 16px; }
-.bodega-icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg,#0891b2,#06b6d4); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(8,145,178,.35); }
+.bodega-icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg,#C88A00,#C88A00); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(8,145,178,.35); }
 .bodega-title { font-size: 20px; font-weight: 800; letter-spacing: .5px; margin: 0; }
 .bodega-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 
@@ -335,7 +335,7 @@ onMounted(cargar)
 
 .info-section { margin-bottom: 32px; }
 .info-title { font-size: 14px; font-weight: 700; color: rgba(var(--v-theme-on-surface),.7); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 12px; }
-.info-box { background: rgba(var(--v-theme-on-surface),.03); padding: 16px; border-radius: 8px; border-left: 3px solid #0891b2; }
+.info-box { background: rgba(var(--v-theme-on-surface),.03); padding: 16px; border-radius: 8px; border-left: 3px solid #C88A00; }
 .info-row { display: flex; justify-content: space-between; padding: 8px 0; }
 .info-row .label { font-weight: 600; color: rgba(var(--v-theme-on-surface),.6); }
 .info-row .value { color: rgb(var(--v-theme-on-surface)); font-weight: 500; }
@@ -362,19 +362,19 @@ onMounted(cargar)
 
 .selector-wrapper { display: flex; gap: 8px; align-items: flex-start; }
 :deep(.selector-wrapper .v-select) { flex: 1; }
-.selected-item { font-weight: 500; color: #0891b2; }
+.selected-item { font-weight: 500; color: #C88A00; }
 
 .warning-box {
   display: flex;
   gap: 12px;
   padding: 12px 16px;
   background: rgba(8,145,178,.08);
-  border-left: 3px solid #0891b2;
+  border-left: 3px solid #C88A00;
   border-radius: 6px;
   margin-top: 16px;
 }
 
-.warning-box strong { color: #0891b2; display: block; margin-bottom: 4px; }
+.warning-box strong { color: #C88A00; display: block; margin-bottom: 4px; }
 .warning-box p { font-size: 12px; color: rgba(var(--v-theme-on-surface),.6); margin: 0; }
 
 .error-box {

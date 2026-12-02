@@ -26,7 +26,7 @@
           <v-btn color="#0f172a" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" rounded="lg" @click="exportarPDF">
             Informe PDF
           </v-btn>
-          <v-btn color="#06b6d4" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
+          <v-btn color="#C88A00" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
             Actualizar
           </v-btn>
         </div>
@@ -36,7 +36,7 @@
       <div class="av-filter-bar">
         <div class="ccosto-filter" ref="filterRef">
           <button class="ccosto-trigger" @click="menuCcosto = !menuCcosto">
-            <v-icon size="16" color="#06b6d4">mdi-store-outline</v-icon>
+            <v-icon size="16" color="#C88A00">mdi-store-outline</v-icon>
             <span>{{ labelCcostos }}</span>
             <v-icon size="14">{{ menuCcosto ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
           </button>
@@ -62,7 +62,7 @@
 
       <!-- LOADING -->
       <div v-if="loading" class="av-loading">
-        <v-progress-circular indeterminate color="#06b6d4" size="48" />
+        <v-progress-circular indeterminate color="#C88A00" size="48" />
         <p>Calculando análisis...</p>
       </div>
 
@@ -71,13 +71,13 @@
         <!-- KPI CARDS -->
         <div class="av-kpis">
           <div class="av-kpi">
-            <div class="av-kpi-accent" style="background:#06b6d4"></div>
+            <div class="av-kpi-accent" style="background:#C88A00"></div>
             <div class="av-kpi-icon" style="background:rgba(6,182,212,0.12)">
-              <v-icon size="20" color="#06b6d4">mdi-cash-multiple</v-icon>
+              <v-icon size="20" color="#C88A00">mdi-cash-multiple</v-icon>
             </div>
             <div class="av-kpi-body">
               <div class="av-kpi-lbl">Total 12 Meses</div>
-              <div class="av-kpi-val" style="color:#06b6d4">{{ fmt(data.kpis.total12m) }}</div>
+              <div class="av-kpi-val" style="color:#C88A00">{{ fmt(data.kpis.total12m) }}</div>
               <div class="av-kpi-sub">{{ data.ventasPorMes.length }} meses con ventas</div>
             </div>
           </div>
@@ -106,13 +106,13 @@
             </div>
           </div>
           <div class="av-kpi">
-            <div class="av-kpi-accent" style="background:#8b5cf6"></div>
-            <div class="av-kpi-icon" style="background:rgba(139,92,246,0.12)">
-              <v-icon size="20" color="#8b5cf6">mdi-package-variant-closed</v-icon>
+            <div class="av-kpi-accent" style="background:#C88A00"></div>
+            <div class="av-kpi-icon" style="background:rgba(255,184,0,0.12)">
+              <v-icon size="20" color="#C88A00">mdi-package-variant-closed</v-icon>
             </div>
             <div class="av-kpi-body">
               <div class="av-kpi-lbl">Ítems Vendidos (12M)</div>
-              <div class="av-kpi-val" style="color:#8b5cf6">{{ fmtNum(data.kpis.totalItems) }}</div>
+              <div class="av-kpi-val" style="color:#C88A00">{{ fmtNum(data.kpis.totalItems) }}</div>
               <div class="av-kpi-sub">unidades en detalle</div>
             </div>
           </div>
@@ -121,7 +121,7 @@
         <!-- FILA 1: Historial mensual -->
         <div class="av-card av-card-full">
           <div class="av-card-header">
-            <v-icon size="18" color="#06b6d4">mdi-chart-bar</v-icon>
+            <v-icon size="18" color="#C88A00">mdi-chart-bar</v-icon>
             <span class="av-card-title">Histórico — Últimos 12 Meses</span>
             <select v-model="selMetrica" class="metrica-sel" @change="onMetricaChange">
               <option v-for="mt in METRICAS" :key="mt.value" :value="mt.value">{{ mt.label }}</option>
@@ -143,9 +143,9 @@
           </div>
           <div class="av-card">
             <div class="av-card-header">
-              <v-icon size="18" color="#8b5cf6">mdi-store-outline</v-icon>
+              <v-icon size="18" color="#C88A00">mdi-store-outline</v-icon>
               <span class="av-card-title">Distribución por Local</span>
-              <span class="av-card-badge" style="background:rgba(139,92,246,.12);color:#8b5cf6">12 meses</span>
+              <span class="av-card-badge" style="background:rgba(255,184,0,.12);color:#C88A00">12 meses</span>
             </div>
             <div ref="chartDonutRef" class="chart-area chart-area--sm"></div>
           </div>
@@ -171,7 +171,7 @@
         <!-- FILA 4: Tabla detalle mensual -->
         <div class="av-card av-card-full">
           <div class="av-card-header">
-            <v-icon size="18" color="#06b6d4">mdi-table</v-icon>
+            <v-icon size="18" color="#C88A00">mdi-table</v-icon>
             <span class="av-card-title">Detalle Mensual</span>
           </div>
           <div class="av-table-wrap">
@@ -463,7 +463,7 @@ function renderMeses() {
       { name: label,     type: 'bar',  data: vals },
       { name: 'Promedio', type: 'line', data: Array(labels.length).fill(prom) },
     ],
-    colors: ['#06b6d4', '#f59e0b'],
+    colors: ['#C88A00', '#f59e0b'],
     stroke: { width: [0, 3], curve: 'straight', dashArray: [0, 8] },
     dataLabels: { enabled: false },
     plotOptions: { bar: { columnWidth: '50%', borderRadius: 4, borderRadiusApplication: 'end' } },
@@ -498,7 +498,7 @@ function renderDia() {
     chart: { type: 'bar', height: 310, toolbar: { show: false }, fontFamily: 'Inter,sans-serif', background: 'transparent', animations: { enabled: true, speed: 500 } },
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: [{ name: 'Promedio', data: vals }],
-    colors: vals.map(v => v === maxV && maxV > 0 ? '#f59e0b' : '#06b6d4'),
+    colors: vals.map(v => v === maxV && maxV > 0 ? '#f59e0b' : '#C88A00'),
     plotOptions: { bar: { horizontal: true, borderRadius: 4, distributed: true, barHeight: '58%' } },
     xaxis: { categories: cats, labels: { style: { colors: fg, fontSize: '11px' }, formatter: v => fmt(v) } },
     yaxis: { labels: { style: { colors: fg, fontSize: '13px', fontWeight: 700 } } },
@@ -530,7 +530,7 @@ function renderDonut() {
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: vals,
     labels,
-    colors: ['#06b6d4','#f59e0b','#8b5cf6','#22c55e','#ef4444','#f97316','#0ea5e9','#a855f7','#10b981','#ec4899'],
+    colors: ['#3F3F46','#f59e0b','#C88A00','#22c55e','#ef4444','#f97316','#0ea5e9','#C88A00','#10b981','#ec4899'],
     legend: { position: 'bottom', labels: { colors: fg }, fontSize: '12px', offsetY: 4 },
     tooltip: { y: { formatter: v => fmt(v) } },
     dataLabels: { enabled: true, style: { fontSize: '11px', fontFamily: 'Inter,sans-serif' }, dropShadow: { enabled: false } },
@@ -610,7 +610,7 @@ function renderCategorias() {
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: vals,
     labels,
-    colors: ['#06b6d4','#f59e0b','#8b5cf6','#22c55e','#ef4444','#f97316','#0ea5e9','#a855f7','#10b981','#ec4899'],
+    colors: ['#3F3F46','#f59e0b','#C88A00','#22c55e','#ef4444','#f97316','#0ea5e9','#C88A00','#10b981','#ec4899'],
     legend: { position: 'bottom', labels: { colors: fg }, fontSize: '12px', offsetY: 4 },
     tooltip: { y: { formatter: v => fmt(v) } },
     dataLabels: { enabled: true, style: { fontSize: '11px', fontFamily: 'Inter,sans-serif' }, dropShadow: { enabled: false } },
@@ -648,7 +648,7 @@ onBeforeUnmount(() => {
 
 /* Breadcrumb */
 .av-breadcrumb { display: flex; align-items: center; gap: 6px; }
-.bc-root    { font-size: 11px; font-weight: 700; color: #06b6d4; text-transform: uppercase; }
+.bc-root    { font-size: 11px; font-weight: 700; color: #C88A00; text-transform: uppercase; }
 .bc-sep     { color: rgba(var(--v-theme-on-surface), 0.3); }
 .bc-cat     { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.5); }
 .bc-current { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.8); font-weight: 500; }
@@ -657,7 +657,7 @@ onBeforeUnmount(() => {
 .av-header      { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .av-header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .av-header-left { display: flex; align-items: center; gap: 16px; }
-.av-icon-wrap   { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg,#06b6d4,#0e7490); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(6,182,212,.35); flex-shrink: 0; }
+.av-icon-wrap   { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg,#C88A00,#C88A00); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(6,182,212,.35); flex-shrink: 0; }
 .av-title { font-size: 22px; font-weight: 800; margin: 0; }
 .av-sub   { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 
@@ -675,7 +675,7 @@ onBeforeUnmount(() => {
 .ccosto-trigger {
   display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
   border: 1px solid rgba(6,182,212,.35); background: rgba(6,182,212,.08); cursor: pointer;
-  font-size: 12px; font-weight: 600; color: #06b6d4; white-space: nowrap;
+  font-size: 12px; font-weight: 600; color: #C88A00; white-space: nowrap;
   transition: background .15s;
 }
 .ccosto-trigger:hover { background: rgba(6,182,212,.16); }
@@ -724,7 +724,7 @@ onBeforeUnmount(() => {
 .av-card-title  { font-size: 13px; font-weight: 700; color: rgba(var(--v-theme-on-surface),.85); flex: 1; }
 .av-card-badge  {
   font-size: 10px; font-weight: 700; letter-spacing: .4px;
-  background: rgba(6,182,212,.1); color: #06b6d4;
+  background: rgba(6,182,212,.1); color: #C88A00;
   padding: 2px 9px; border-radius: 20px; white-space: nowrap;
 }
 
@@ -737,7 +737,7 @@ onBeforeUnmount(() => {
 .metrica-sel {
   border: 1px solid rgba(6,182,212,.35);
   background: rgba(6,182,212,.08);
-  color: #06b6d4;
+  color: #C88A00;
   padding: 4px 10px;
   border-radius: 8px;
   font-size: 12px;

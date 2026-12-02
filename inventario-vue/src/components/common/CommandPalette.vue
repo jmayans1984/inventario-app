@@ -1,5 +1,5 @@
 <template>
-  <v-dialog :model-value="modelValue" max-width="640" scrim="rgba(10,10,15,.55)" @update:model-value="cerrar">
+  <v-dialog transition="rm-dialog" :model-value="modelValue" max-width="640" scrim="rgba(10,10,15,.55)" @update:model-value="cerrar">
     <div class="cp-card" @keydown.esc="cerrar" @keydown.up.prevent="mover(-1)" @keydown.down.prevent="mover(1)" @keydown.enter.prevent="elegirActivo">
       <div class="cp-input-row">
         <v-icon size="19" color="rgba(var(--v-theme-on-surface),.4)">mdi-magnify</v-icon>

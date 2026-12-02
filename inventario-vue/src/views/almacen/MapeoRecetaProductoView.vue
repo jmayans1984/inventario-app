@@ -72,7 +72,7 @@
       </div>
 
       <!-- ══════════ DIALOG NUEVO/EDITAR MAPEO ══════════ -->
-      <v-dialog v-model="dlg" max-width="560" persistent>
+      <v-dialog transition="rm-dialog" v-model="dlg" max-width="560" persistent>
         <v-card class="modal-card">
           <div class="modal-header">
             <v-icon color="success" class="mr-2">mdi-link-variant</v-icon>

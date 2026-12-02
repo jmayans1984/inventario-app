@@ -110,7 +110,7 @@
     </div>
 
     <!-- DIALOG RECALCULAR COSTOS -->
-    <v-dialog v-model="dlgRecalcular" max-width="420" persistent>
+    <v-dialog transition="rm-dialog" v-model="dlgRecalcular" max-width="420" persistent>
       <v-card rounded="xl">
         <v-card-text class="pa-6">
           <div class="d-flex align-center mb-4" style="gap:12px">

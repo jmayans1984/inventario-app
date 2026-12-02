@@ -26,8 +26,8 @@
           </div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-icon" style="background:rgba(139,92,246,.15)">
-            <v-icon color="#8b5cf6">mdi-truck-fast-outline</v-icon>
+          <div class="kpi-icon" style="background:rgba(255,184,0,.15)">
+            <v-icon color="#C88A00">mdi-truck-fast-outline</v-icon>
           </div>
           <div>
             <div class="kpi-val">{{ kpiEnReparto }}</div>
@@ -54,7 +54,7 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-icon" style="background:rgba(6,182,212,.15)">
-            <v-icon color="#0891b2">mdi-cash-multiple</v-icon>
+            <v-icon color="#C88A00">mdi-cash-multiple</v-icon>
           </div>
           <div>
             <div class="kpi-val">{{ fmtMonto(kpiTotal) }}</div>
@@ -152,7 +152,7 @@
       </div>
 
       <!-- ===== MODAL VER DETALLE ===== -->
-      <v-dialog v-model="modalVer" max-width="640" scrollable>
+      <v-dialog transition="rm-dialog" v-model="modalVer" max-width="640" scrollable>
         <v-card class="modal-card">
           <div class="modal-header">
             <v-icon color="primary" class="mr-2">mdi-clipboard-text-outline</v-icon>
@@ -288,7 +288,7 @@
       </v-dialog>
 
       <!-- ===== MODAL GENERAR FACTURA ===== -->
-      <v-dialog v-model="modalFactura" max-width="460" persistent>
+      <v-dialog transition="rm-dialog" v-model="modalFactura" max-width="460" persistent>
         <v-card class="modal-card">
           <div class="modal-header">
             <v-icon color="success" class="mr-2">mdi-receipt-text-plus-outline</v-icon>
@@ -332,7 +332,7 @@
       </v-dialog>
 
       <!-- ===== MODAL PREVISUALIZAR SOPORTE ===== -->
-      <v-dialog v-model="modalSoporte" max-width="720">
+      <v-dialog transition="rm-dialog" v-model="modalSoporte" max-width="720">
         <v-card class="modal-card">
           <div class="modal-header">
             <v-icon color="primary" class="mr-2">mdi-image-outline</v-icon>
@@ -557,7 +557,7 @@ onMounted(cargar)
 .tabs-row { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
 .tab-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 20px; border: 1px solid rgba(var(--v-theme-on-surface),.12); background: transparent; cursor: pointer; font-size: 12px; font-weight: 600; color: rgba(var(--v-theme-on-surface),.6); transition: all .15s; }
 .tab-btn:hover { background: rgba(var(--v-theme-on-surface),.04); }
-.tab-btn.active { background: #06b6d4; border-color: #06b6d4; color: #fff; }
+.tab-btn.active { background: #C88A00; border-color: #C88A00; color: #fff; }
 .tab-count { background: rgba(var(--v-theme-on-surface),.12); border-radius: 10px; padding: 1px 7px; font-size: 10px; }
 .tab-btn.active .tab-count { background: rgba(255,255,255,.25); }
 
@@ -581,8 +581,8 @@ onMounted(cargar)
 .data-row:last-child td { border-bottom: none; }
 .data-row:hover td { background: rgba(var(--v-theme-on-surface),.02); }
 
-.cod-badge { background: rgba(6,182,212,.12); color: #06b6d4; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700; font-family: monospace; }
-.cod-sm { background: rgba(6,182,212,.1); color: #06b6d4; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; font-family: monospace; }
+.cod-badge { background: rgba(6,182,212,.12); color: #C88A00; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700; font-family: monospace; }
+.cod-sm { background: rgba(6,182,212,.1); color: #C88A00; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; font-family: monospace; }
 .fecha-cell { font-size: 12px; color: rgba(var(--v-theme-on-surface),.7); }
 .empresa-cell { font-weight: 600; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
 .tipo-cell { font-size: 12px; color: rgba(var(--v-theme-on-surface),.65); }
@@ -591,7 +591,7 @@ onMounted(cargar)
 
 /* Estado chips */
 .chip-pendiente { background: rgba(234,179,8,.15); color: #b45309; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
-.chip-autorizada { background: rgba(139,92,246,.15); color: #8b5cf6; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.chip-autorizada { background: rgba(255,184,0,.15); color: #C88A00; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .chip-entregada { background: rgba(59,130,246,.15); color: #2563eb; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .chip-facturada { background: rgba(34,197,94,.15); color: #16a34a; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
 
@@ -618,19 +618,19 @@ onMounted(cargar)
 .prod-table tbody tr:last-child td { border-bottom: none; }
 .prod-table tfoot td { padding: 8px 10px; border-top: 1px solid rgba(var(--v-theme-on-surface),.1); }
 .total-row { background: rgba(var(--v-theme-on-surface),.02); }
-.total-val { color: #06b6d4; font-size: 14px; }
+.total-val { color: #C88A00; font-size: 14px; }
 .empty-row { text-align: center !important; padding: 20px !important; color: rgba(var(--v-theme-on-surface),.35); }
 
 /* Form fields */
 .field-group { margin-bottom: 14px; }
 .field-label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.5); margin-bottom: 5px; }
 .field-input { width: 100%; padding: 9px 12px; border: 1px solid rgba(var(--v-theme-on-surface),.15); border-radius: 8px; font-size: 13px; background: rgba(var(--v-theme-on-surface),.03); color: rgb(var(--v-theme-on-surface)); outline: none; transition: border-color .2s; box-sizing: border-box; resize: vertical; }
-.field-input:focus { border-color: #06b6d4; }
+.field-input:focus { border-color: #C88A00; }
 .mt-3 { margin-top: 12px; }
 
 /* Cantidad input inline */
 .cant-input { width: 80px; padding: 4px 8px; border: 1px solid rgba(var(--v-theme-on-surface),.15); border-radius: 6px; font-size: 13px; background: rgba(var(--v-theme-on-surface),.03); color: rgb(var(--v-theme-on-surface)); outline: none; text-align: right; }
-.cant-input:focus { border-color: #06b6d4; }
+.cant-input:focus { border-color: #C88A00; }
 
 /* Confirm modals */
 .confirm-msg { font-size: 13px; color: rgb(var(--v-theme-on-surface)); line-height: 1.6; }
@@ -652,15 +652,15 @@ onMounted(cargar)
 .soporte-badge-none { color:rgba(var(--v-theme-on-surface),.3); font-size:12px; }
 
 /* Soportes de entrega */
-.soporte-count { background: rgba(6,182,212,.15); color: #0891b2; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 10px; }
+.soporte-count { background: rgba(6,182,212,.15); color: #C88A00; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 10px; }
 .soporte-empty { display: flex; align-items: center; gap: 8px; padding: 16px 0; color: rgba(var(--v-theme-on-surface),.35); font-size: 12px; }
 .soporte-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-top: 8px; }
 .soporte-thumb { border: 1px solid rgba(var(--v-theme-on-surface),.1); border-radius: 8px; overflow: hidden; cursor: pointer; transition: box-shadow .15s, transform .15s; background: rgba(var(--v-theme-on-surface),.02); }
-.soporte-thumb:hover { box-shadow: 0 4px 14px rgba(6,182,212,.2); transform: translateY(-2px); border-color: #06b6d4; }
+.soporte-thumb:hover { box-shadow: 0 4px 14px rgba(6,182,212,.2); transform: translateY(-2px); border-color: #C88A00; }
 .thumb-img { width: 100%; height: 100px; object-fit: cover; display: block; }
 .thumb-pdf { width: 100%; height: 100px; display: flex; align-items: center; justify-content: center; background: rgba(239,68,68,.05); }
 .thumb-info { padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; }
-.thumb-num { font-size: 11px; font-weight: 700; color: #06b6d4; }
+.thumb-num { font-size: 11px; font-weight: 700; color: #C88A00; }
 .thumb-fecha { font-size: 10px; color: rgba(var(--v-theme-on-surface),.45); }
 
 /* Preview modal */
@@ -668,8 +668,8 @@ onMounted(cargar)
 .soporte-full-img { width: 100%; max-height: 520px; object-fit: contain; border-radius: 8px; background: rgba(var(--v-theme-on-surface),.03); border: 1px solid rgba(var(--v-theme-on-surface),.08); }
 .soporte-pdf-msg { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 40px; color: rgba(var(--v-theme-on-surface),.5); font-size: 13px; }
 .soporte-meta { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); }
-.soporte-num-badge { background: rgba(6,182,212,.12); color: #0891b2; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 10px; }
-.descargar-link { display: flex; align-items: center; gap: 4px; color: #06b6d4; text-decoration: none; font-weight: 600; font-size: 12px; }
+.soporte-num-badge { background: rgba(6,182,212,.12); color: #C88A00; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 10px; }
+.descargar-link { display: flex; align-items: center; gap: 4px; color: #C88A00; text-decoration: none; font-weight: 600; font-size: 12px; }
 .descargar-link:hover { text-decoration: underline; }
 
 @media (max-width: 900px) {

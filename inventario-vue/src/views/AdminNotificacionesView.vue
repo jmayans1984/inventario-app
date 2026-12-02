@@ -21,7 +21,7 @@
           </div>
         </div>
         <v-btn
-          color="#0891b2"
+          color="#C88A00"
           variant="elevated"
           prepend-icon="mdi-plus"
           @click="abrirFormulario()"
@@ -33,7 +33,7 @@
       <!-- TABLA -->
       <div class="admin-notif-table-wrap">
         <div v-if="loading" class="admin-notif-loading">
-          <v-progress-circular indeterminate color="#0891b2" size="36" />
+          <v-progress-circular indeterminate color="#C88A00" size="36" />
         </div>
 
         <template v-else-if="tipos.length === 0">
@@ -58,7 +58,7 @@
             <tr v-for="tipo in tipos" :key="tipo.id">
               <td class="icon-cell">
                 <div class="icon-preview">
-                  <v-icon :icon="tipo.icon" color="#0891b2" size="20"></v-icon>
+                  <v-icon :icon="tipo.icon" color="#C88A00" size="20"></v-icon>
                 </div>
               </td>
               <td class="valor-cell"><span class="badge-valor">{{ tipo.valor }}</span></td>
@@ -78,7 +78,7 @@
                   icon
                   size="small"
                   variant="text"
-                  color="#0891b2"
+                  color="#C88A00"
                   @click="editarTipo(tipo)"
                 >
                   <v-icon size="18">mdi-pencil</v-icon>
@@ -99,7 +99,7 @@
       </div>
 
       <!-- DIÁLOGO DE FORMULARIO -->
-      <v-dialog v-model="mostrarFormulario" max-width="600">
+      <v-dialog transition="rm-dialog" v-model="mostrarFormulario" max-width="600">
         <v-card>
           <v-card-title class="bg-cyan-50">
             {{ editando ? 'Editar Tipo de Notificación' : 'Nuevo Tipo de Notificación' }}
@@ -148,7 +148,7 @@
                 hint="Usa iconos de Material Design Icons"
               />
               <div class="icon-preview-form">
-                <v-icon :icon="formulario.icon" size="32" color="#0891b2"></v-icon>
+                <v-icon :icon="formulario.icon" size="32" color="#C88A00"></v-icon>
               </div>
             </div>
 
@@ -174,7 +174,7 @@
             <v-spacer></v-spacer>
             <v-btn variant="text" @click="cerrarFormulario">Cancelar</v-btn>
             <v-btn
-              color="#0891b2"
+              color="#C88A00"
               variant="elevated"
               :loading="guardando"
               @click="guardar"
@@ -186,7 +186,7 @@
       </v-dialog>
 
       <!-- DIÁLOGO DE CONFIRMACIÓN -->
-      <v-dialog v-model="mostrarConfirm" max-width="400">
+      <v-dialog transition="rm-dialog" v-model="mostrarConfirm" max-width="400">
         <v-card>
           <v-card-title class="bg-red-50">Confirmar eliminación</v-card-title>
           <v-card-text class="pt-4">
@@ -359,7 +359,7 @@ onMounted(cargar)
 .admin-notif-container { padding: 24px; max-width: 1200px; margin: 0 auto; }
 
 .admin-notif-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
-.bc-root { font-size: 12px; font-weight: 700; color: #06b6d4; text-transform: uppercase; letter-spacing: .5px; }
+.bc-root { font-size: 12px; font-weight: 700; color: #C88A00; text-transform: uppercase; letter-spacing: .5px; }
 .bc-sep { color: rgba(var(--v-theme-on-surface),.3); }
 .bc-current { font-size: 12px; color: rgba(var(--v-theme-on-surface),.8); font-weight: 500; }
 
@@ -372,7 +372,7 @@ onMounted(cargar)
 }
 
 .admin-notif-header-left { display: flex; align-items: center; gap: 16px; }
-.admin-notif-icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg,#0891b2,#06b6d4); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(8,145,178,.35); flex-shrink: 0; }
+.admin-notif-icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg,#C88A00,#C88A00); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(8,145,178,.35); flex-shrink: 0; }
 .admin-notif-title { font-size: 20px; font-weight: 800; letter-spacing: .5px; margin: 0; }
 .admin-notif-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 
@@ -428,7 +428,7 @@ onMounted(cargar)
 .icon-cell { width: 60px; text-align: center; }
 .icon-preview { padding: 4px 0; }
 .valor-cell { width: 120px; }
-.badge-valor { background: rgba(8,145,178,.15); color: #0891b2; padding: 4px 8px; border-radius: 4px; font-weight: 700; font-size: 11px; font-family: monospace; display: inline-block; }
+.badge-valor { background: rgba(8,145,178,.15); color: #C88A00; padding: 4px 8px; border-radius: 4px; font-weight: 700; font-size: 11px; font-family: monospace; display: inline-block; }
 .label-cell { width: 180px; font-weight: 500; }
 .desc-cell { max-width: 250px; color: rgba(var(--v-theme-on-surface),.6); font-size: 12px; }
 .estado-cell { width: 100px; }

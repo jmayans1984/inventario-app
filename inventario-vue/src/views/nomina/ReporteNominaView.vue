@@ -469,7 +469,7 @@ async function exportarHoras(fila) {
       .tfoot td { background: #fdf2f8; font-weight: 700; font-size: 10.5px; border-top: 2px solid #f9a8d4; padding: 5px 9px; }
       .badge { font-size: 8.5px; font-weight: 700; padding: 1px 6px; border-radius: 3px; white-space: nowrap; }
       .w2    { background: #dcfce7; color: #15803d; }
-      .c1099 { background: #ede9fe; color: #7c3aed; }
+      .c1099 { background: #FFF4D6; color: #C88A00; }
       .tipo  { background: #f3f4f6; color: #4b5563; }
       .text-amber { color: #b45309; }
       @media print { body { padding: 12px; } .section { page-break-inside: avoid; } }
@@ -725,15 +725,15 @@ async function generarPDF(fechaInicio, fechaFin) {
       .text-red  { color: #ef4444; }
       .text-green{ color: #22c55e; }
       .text-amber{ color: #f59e0b; }
-      .text-purple{color: #8b5cf6; }
+      .text-purple{color: #C88A00; }
       .badge { font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 3px; }
-      .w2    { background: #ede9fe; color: #7c3aed; }
+      .w2    { background: #FFF4D6; color: #C88A00; }
       .c1099 { background: #fef3c7; color: #b45309; }
       .parcial { background: #fef3c7; color: #b45309; margin-left: 6px; }
       .nota { font-size: 9.5px; color: #6b7280; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 5px; padding: 5px 8px; margin-bottom: 8px; }
-      tr.mes-head td { background: #f5f3ff; font-weight: 700; border-top: 1.5px solid #c4b5fd; }
-      tr.mes-head td:first-child { color: #6d28d9; }
-      .pct-bar { height: 5px; border-radius: 3px; background: linear-gradient(90deg,#ec4899,#8b5cf6); display: inline-block; min-width: 2px; }
+      tr.mes-head td { background: #FFF4D6; font-weight: 700; border-top: 1.5px solid #FFF4D6; }
+      tr.mes-head td:first-child { color: #C88A00; }
+      .pct-bar { height: 5px; border-radius: 3px; background: linear-gradient(90deg,#ec4899,#C88A00); display: inline-block; min-width: 2px; }
       @media print { body { padding: 12px; } }
     `
 

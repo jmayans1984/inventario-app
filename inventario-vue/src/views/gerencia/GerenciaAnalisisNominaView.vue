@@ -115,7 +115,7 @@
         <div class="an-row3">
           <div class="an-card">
             <div class="an-card-header">
-              <v-icon size="18" color="#8b5cf6">mdi-store-outline</v-icon>
+              <v-icon size="18" color="#C88A00">mdi-store-outline</v-icon>
               <span class="an-card-title">Costo por Local / CC</span>
             </div>
             <div ref="chartDonutRef" class="chart-area chart-area--sm"></div>
@@ -418,7 +418,7 @@ function renderDonut() {
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: dist.map(r => Math.round(parseFloat(r.costo_total))),
     labels: dist.map(r => String(r.ccosto_nombre || r.ccosto)),
-    colors: ['#0ea5e9','#f59e0b','#8b5cf6','#22c55e','#ef4444','#f97316','#06b6d4','#a855f7','#10b981','#ec4899'],
+    colors: ['#0ea5e9','#f59e0b','#C88A00','#22c55e','#ef4444','#f97316','#3F3F46','#C88A00','#10b981','#ec4899'],
     legend: { position: 'bottom', labels: { colors: fg }, fontSize: '12px', offsetY: 4 },
     dataLabels: { enabled: true, formatter: v => v.toFixed(1) + '%' },
     stroke: { show: false },
@@ -469,7 +469,7 @@ function renderEmpleados() {
     chart: { type: 'area', height: 310, toolbar: { show: false }, fontFamily: 'Inter,sans-serif', background: 'transparent', animations: { enabled: true, speed: 700 } },
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: [{ name: 'Empleados', data: serie.map(r => parseInt(r.empleados) || 0) }],
-    colors: ['#8b5cf6'],
+    colors: ['#C88A00'],
     stroke: { width: 3, curve: 'smooth' },
     fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.35, opacityTo: 0.02 } },
     dataLabels: { enabled: false },

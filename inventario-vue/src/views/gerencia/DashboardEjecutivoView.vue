@@ -26,7 +26,7 @@
           <v-btn color="#0f172a" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
             Informe PDF
           </v-btn>
-          <v-btn color="#06b6d4" variant="flat" prepend-icon="mdi-refresh" :loading="loading" @click="cargar">
+          <v-btn color="#C88A00" variant="flat" prepend-icon="mdi-refresh" :loading="loading" @click="cargar">
             Actualizar
           </v-btn>
         </div>
@@ -51,12 +51,12 @@
             <label>Hasta</label>
             <CampoFecha v-model="fechaFin" class="date-input" @change="quickActivo=''" />
           </div>
-          <v-btn color="#06b6d4" variant="flat" size="small" @click="cargar">Aplicar</v-btn>
+          <v-btn color="#C88A00" variant="flat" size="small" @click="cargar">Aplicar</v-btn>
         </div>
       </div>
 
       <div v-if="loading" class="loading-full">
-        <v-progress-circular indeterminate color="#06b6d4" size="48" />
+        <v-progress-circular indeterminate color="#C88A00" size="48" />
         <p>Cargando datos...</p>
       </div>
 
@@ -104,7 +104,7 @@
           <!-- Facturas por estado -->
           <div class="panel">
             <div class="panel-title">
-              <v-icon size="16" color="#06b6d4" class="mr-1">mdi-receipt-text-outline</v-icon>
+              <v-icon size="16" color="#C88A00" class="mr-1">mdi-receipt-text-outline</v-icon>
               Facturas por Estado
             </div>
             <div class="estado-list">
@@ -151,7 +151,7 @@
           <!-- Órdenes por estado -->
           <div class="panel">
             <div class="panel-title">
-              <v-icon size="16" color="#06b6d4" class="mr-1">mdi-clipboard-list-outline</v-icon>
+              <v-icon size="16" color="#C88A00" class="mr-1">mdi-clipboard-list-outline</v-icon>
               Órdenes de Compra por Estado
             </div>
             <div class="estado-list" v-if="ordenesTotales > 0">
@@ -164,7 +164,7 @@
                 <span class="estado-val">{{ oc.count }}</span>
               </div>
               <div class="estado-row resumen-row">
-                <span class="estado-dot" style="background:#06b6d4"></span>
+                <span class="estado-dot" style="background:#C88A00"></span>
                 <span class="estado-name fw-bold">Valor Total</span>
                 <div class="estado-bar-wrap"></div>
                 <span class="estado-val fw-bold cyan-txt">{{ fmtMonto(ordenesValorTotal) }}</span>
@@ -180,7 +180,7 @@
           <!-- Tendencia 6 meses -->
           <div class="panel">
             <div class="panel-title">
-              <v-icon size="16" color="#06b6d4" class="mr-1">mdi-chart-bar</v-icon>
+              <v-icon size="16" color="#C88A00" class="mr-1">mdi-chart-bar</v-icon>
               Facturación — Últimos 6 Meses
             </div>
             <div v-if="data.tendencia_facturacion.length === 0" class="empty-panel">Sin datos de tendencia</div>
@@ -195,7 +195,7 @@
               </div>
             </div>
             <div class="chart-legend">
-              <span class="leg-item"><span class="leg-dot" style="background:#06b6d4"></span>Facturado</span>
+              <span class="leg-item"><span class="leg-dot" style="background:#C88A00"></span>Facturado</span>
               <span class="leg-item"><span class="leg-dot" style="background:#22c55e"></span>Cobrado</span>
             </div>
           </div>
@@ -203,7 +203,7 @@
           <!-- Top clientes -->
           <div class="panel">
             <div class="panel-title">
-              <v-icon size="16" color="#06b6d4" class="mr-1">mdi-trophy-outline</v-icon>
+              <v-icon size="16" color="#C88A00" class="mr-1">mdi-trophy-outline</v-icon>
               Top Clientes por Facturación
             </div>
             <div v-if="data.top_clientes.length === 0" class="empty-panel">Sin datos en el período</div>
@@ -245,10 +245,10 @@
           </div>
           <div class="panel">
             <div class="panel-title">
-              <v-icon size="16" :color="saldoNeto >= 0 ? '#06b6d4' : '#ef4444'" class="mr-1">mdi-scale-balance</v-icon>
+              <v-icon size="16" :color="saldoNeto >= 0 ? '#C88A00' : '#ef4444'" class="mr-1">mdi-scale-balance</v-icon>
               Saldo Neto
             </div>
-            <div class="fin-big" :style="{ color: saldoNeto >= 0 ? '#06b6d4' : '#ef4444' }">
+            <div class="fin-big" :style="{ color: saldoNeto >= 0 ? '#C88A00' : '#ef4444' }">
               {{ fmtMonto(saldoNeto) }}
             </div>
             <div class="fin-sub">Ingresos − Egresos del período</div>
@@ -416,14 +416,14 @@ onMounted(() => {
 
 /* Breadcrumb */
 .breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.45); }
-.bc-root { color: #06b6d4; }
+.bc-root { color: #C88A00; }
 .bc-sep  { color: rgba(var(--v-theme-on-surface),.25) !important; }
 .bc-current { color: rgba(var(--v-theme-on-surface),.7); }
 
 /* Header */
 .page-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
 .header-left { display: flex; align-items: center; gap: 14px; }
-.header-icon { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg,#06b6d4,#0891b2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.header-icon { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg,#C88A00,#C88A00); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .page-title { font-size: 17px; font-weight: 800; letter-spacing: .5px; margin: 0; }
 .page-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 
@@ -432,13 +432,13 @@ onMounted(() => {
 .filtro-quick { display: flex; gap: 6px; flex-wrap: wrap; }
 .quick-btn { padding: 5px 14px; border-radius: 20px; border: 1px solid rgba(var(--v-theme-on-surface),.12); background: transparent; cursor: pointer; font-size: 12px; font-weight: 600; color: rgba(var(--v-theme-on-surface),.6); transition: all .15s; }
 .quick-btn:hover { background: rgba(var(--v-theme-on-surface),.04); }
-.quick-btn.active { background: #06b6d4; border-color: #06b6d4; color: #fff; }
+.quick-btn.active { background: #C88A00; border-color: #C88A00; color: #fff; }
 .filtro-sep { width: 1px; height: 32px; background: rgba(var(--v-theme-on-surface),.1); }
 .filtro-dates { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .date-field { display: flex; flex-direction: column; gap: 2px; }
 .date-field label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: rgba(var(--v-theme-on-surface),.45); }
 .date-input { padding: 5px 8px; border: 1px solid rgba(var(--v-theme-on-surface),.15); border-radius: 7px; font-size: 12px; background: rgba(var(--v-theme-on-surface),.03); color: rgb(var(--v-theme-on-surface)); outline: none; }
-.date-input:focus { border-color: #06b6d4; }
+.date-input:focus { border-color: #C88A00; }
 
 /* Loading */
 .loading-full { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 80px; color: rgba(var(--v-theme-on-surface),.4); font-size: 13px; }
@@ -447,10 +447,10 @@ onMounted(() => {
 .pdf-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
 .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
 .kpi-card { border-radius: 14px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; color: white; }
-.kpi-cyan   { background: linear-gradient(135deg,#06b6d4,#0891b2); }
+.kpi-cyan   { background: linear-gradient(135deg,#C88A00,#C88A00); }
 .kpi-green  { background: linear-gradient(135deg,#22c55e,#16a34a); }
 .kpi-orange { background: linear-gradient(135deg,#f59e0b,#d97706); }
-.kpi-purple { background: linear-gradient(135deg,#8b5cf6,#7c3aed); }
+.kpi-purple { background: linear-gradient(135deg,#C88A00,#C88A00); }
 .kpi-icon-wrap { width: 44px; height: 44px; background: rgba(255,255,255,.2); border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .kpi-val { font-size: 18px; font-weight: 800; line-height: 1.1; }
 .kpi-lbl { font-size: 11px; font-weight: 600; opacity: .85; margin-top: 2px; }
@@ -475,7 +475,7 @@ onMounted(() => {
 .estado-val { width: 36px; text-align: right; font-weight: 700; color: rgb(var(--v-theme-on-surface)); flex-shrink: 0; }
 .resumen-row { margin-top: 6px; padding-top: 10px; border-top: 1px solid rgba(var(--v-theme-on-surface),.07); }
 .fw-bold { font-weight: 700 !important; }
-.cyan-txt { color: #06b6d4; font-size: 13px; }
+.cyan-txt { color: #C88A00; font-size: 13px; }
 
 /* Cobro bar */
 .cobro-section { margin-top: 16px; }
@@ -488,7 +488,7 @@ onMounted(() => {
 .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; }
 .bar-val-top { font-size: 9px; font-weight: 600; color: rgba(var(--v-theme-on-surface),.5); height: 14px; white-space: nowrap; }
 .bar-outer { flex: 1; width: 100%; display: flex; align-items: flex-end; gap: 2px; position: relative; }
-.bar-fill-fact { flex: 1; background: #06b6d4; border-radius: 4px 4px 0 0; transition: height .4s; min-height: 2px; }
+.bar-fill-fact { flex: 1; background: #C88A00; border-radius: 4px 4px 0 0; transition: height .4s; min-height: 2px; }
 .bar-fill-cob  { flex: 1; background: #22c55e; border-radius: 4px 4px 0 0; transition: height .4s; min-height: 2px; }
 .bar-mes { font-size: 9px; color: rgba(var(--v-theme-on-surface),.5); font-weight: 600; text-align: center; white-space: nowrap; }
 .chart-legend { display: flex; gap: 14px; margin-top: 10px; justify-content: center; }
@@ -498,11 +498,11 @@ onMounted(() => {
 /* Top clientes */
 .top-list { display: flex; flex-direction: column; gap: 10px; }
 .top-row { display: flex; align-items: center; gap: 10px; }
-.top-rank { width: 22px; height: 22px; border-radius: 50%; background: rgba(6,182,212,.12); color: #0891b2; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.top-rank { width: 22px; height: 22px; border-radius: 50%; background: rgba(6,182,212,.12); color: #C88A00; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .top-info { flex: 1; min-width: 0; }
 .top-name { font-size: 12px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
 .top-bar-wrap { height: 5px; background: rgba(var(--v-theme-on-surface),.07); border-radius: 3px; overflow: hidden; }
-.top-bar { height: 100%; background: linear-gradient(90deg,#06b6d4,#0891b2); border-radius: 3px; transition: width .4s; }
+.top-bar { height: 100%; background: linear-gradient(90deg,#C88A00,#C88A00); border-radius: 3px; transition: width .4s; }
 .top-montos { text-align: right; flex-shrink: 0; }
 .top-total { display: block; font-size: 12px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); }
 .top-cobrado { font-size: 10px; color: rgba(var(--v-theme-on-surface),.45); }

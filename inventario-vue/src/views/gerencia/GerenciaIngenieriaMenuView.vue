@@ -275,7 +275,7 @@ const filtroClase = ref('TODOS')
 const CUADRANTES = [
   { key: 'ESTRELLA', label: 'Estrellas',          color: '#22c55e', icon: 'mdi-star-outline',        desc: 'Se venden mucho y dejan mucho. No les toques el precio.' },
   { key: 'CABALLO',  label: 'Caballos de batalla', color: '#0ea5e9', icon: 'mdi-horse-variant',      desc: 'Se venden mucho pero dejan poco. Sube precio o baja costo.' },
-  { key: 'ENIGMA',   label: 'Enigmas',             color: '#8b5cf6', icon: 'mdi-help-rhombus-outline', desc: 'Dejan mucho pero se venden poco. Promociónalos.' },
+  { key: 'ENIGMA',   label: 'Enigmas',             color: '#C88A00', icon: 'mdi-help-rhombus-outline', desc: 'Dejan mucho pero se venden poco. Promociónalos.' },
   { key: 'PERRO',    label: 'Perros',              color: '#ef4444', icon: 'mdi-thumb-down-outline', desc: 'Ni se venden ni dejan. Candidatos a salir.' },
 ]
 const FILTROS_CLASE = [

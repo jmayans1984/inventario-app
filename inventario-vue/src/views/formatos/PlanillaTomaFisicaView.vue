@@ -22,7 +22,7 @@
         </div>
         <v-btn
           v-if="!loading && productosAgrupados.length > 0"
-          color="#8b5cf6"
+          color="#C88A00"
           variant="elevated"
           prepend-icon="mdi-printer"
           @click="imprimir"
@@ -33,7 +33,7 @@
 
       <!-- CARGANDO -->
       <div v-if="loading" class="ptf-loading no-print">
-        <v-progress-circular indeterminate color="#8b5cf6" size="36" />
+        <v-progress-circular indeterminate color="#C88A00" size="36" />
         <span>Cargando planilla...</span>
       </div>
 
@@ -265,12 +265,12 @@ onMounted(cargar)
 /* ── CONTROLES (pantalla) ── */
 .ptf-container { padding: 24px; max-width: 1000px; margin: 0 auto; }
 .ptf-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
-.bc-root { font-size: 12px; font-weight: 700; color: #8b5cf6; text-transform: uppercase; }
+.bc-root { font-size: 12px; font-weight: 700; color: #C88A00; text-transform: uppercase; }
 .bc-sep { color: rgba(var(--v-theme-on-surface),.3); }
 .bc-current { font-size: 12px; color: rgba(var(--v-theme-on-surface),.8); font-weight: 500; }
 .ptf-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
 .ptf-controls-left { display: flex; align-items: center; gap: 16px; }
-.ptf-icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg,#8b5cf6,#7c3aed); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(139,92,246,.35); flex-shrink: 0; }
+.ptf-icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg,#C88A00,#C88A00); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(255,184,0,.35); flex-shrink: 0; }
 .ptf-title { font-size: 20px; font-weight: 800; margin: 0; }
 .ptf-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 .ptf-loading { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 80px; font-size: 13px; color: rgba(var(--v-theme-on-surface),.5); }

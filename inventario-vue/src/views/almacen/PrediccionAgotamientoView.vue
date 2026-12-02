@@ -99,7 +99,7 @@
     </div>
 
     <!-- POPUP: GRÁFICOS DE CONSUMO -->
-    <v-dialog v-model="dlgDetalle" max-width="640" scrollable>
+    <v-dialog transition="rm-dialog" v-model="dlgDetalle" max-width="640" scrollable>
       <v-card v-if="productoDetalle" class="dt-card">
         <div class="dt-header">
           <div class="dt-icon-wrap"><v-icon size="18" color="white">mdi-chart-bar</v-icon></div>
@@ -188,7 +188,7 @@
     </v-dialog>
 
     <!-- POPUP: GRID DE DETALLE (consumo día a día) -->
-    <v-dialog v-model="dlgGridDetalle" max-width="560" scrollable>
+    <v-dialog transition="rm-dialog" v-model="dlgGridDetalle" max-width="560" scrollable>
       <v-card v-if="productoDetalle" class="dt-card">
         <div class="dt-header">
           <div class="dt-icon-wrap"><v-icon size="18" color="white">mdi-table</v-icon></div>

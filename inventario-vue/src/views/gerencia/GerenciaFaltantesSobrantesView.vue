@@ -44,10 +44,10 @@
               <CampoFecha v-model="hasta" class="ac-date-input" />
             </div>
           </div>
-          <v-btn color="#0891b2" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
+          <v-btn color="#C88A00" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
             Informe PDF
           </v-btn>
-          <v-btn color="#0891b2" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
+          <v-btn color="#C88A00" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
             Actualizar
           </v-btn>
         </div>
@@ -63,7 +63,7 @@
 
       <!-- LOADING -->
       <div v-if="loading" class="fc-loading">
-        <v-progress-circular indeterminate color="#0891b2" size="48" />
+        <v-progress-circular indeterminate color="#C88A00" size="48" />
         <p>Analizando tomas físicas...</p>
       </div>
 
@@ -131,13 +131,13 @@
             </div>
           </div>
           <div class="fc-kpi">
-            <div class="fc-kpi-accent" style="background:#6366f1"></div>
-            <div class="fc-kpi-icon" style="background:rgba(99,102,241,0.12)">
-              <v-icon size="20" color="#6366f1">mdi-package-variant-closed</v-icon>
+            <div class="fc-kpi-accent" style="background:#C88A00"></div>
+            <div class="fc-kpi-icon" style="background:rgba(255,184,0,0.12)">
+              <v-icon size="20" color="#C88A00">mdi-package-variant-closed</v-icon>
             </div>
             <div class="fc-kpi-body">
               <div class="fc-kpi-lbl">Productos Afectados</div>
-              <div class="fc-kpi-val" style="color:#6366f1">{{ data.kpis.productosAfectados }}</div>
+              <div class="fc-kpi-val" style="color:#C88A00">{{ data.kpis.productosAfectados }}</div>
               <div class="fc-kpi-sub">con faltante o sobrante</div>
             </div>
           </div>
@@ -146,7 +146,7 @@
         <!-- GRÁFICO EVOLUCIÓN MENSUAL -->
         <div class="fc-card fc-card-full">
           <div class="fc-card-header">
-            <v-icon size="18" color="#0891b2">mdi-chart-bar</v-icon>
+            <v-icon size="18" color="#C88A00">mdi-chart-bar</v-icon>
             <span class="fc-card-title">Evolución Mensual de Sobrantes y Faltantes</span>
             <div class="fs-toggle">
               <button :class="{ active: modoGlobal === 'valor' }" @click="setModoGlobal('valor')">Valor $</button>
@@ -159,7 +159,7 @@
         <!-- TABLA RANKING -->
         <div class="fc-card fc-card-full">
           <div class="fc-card-header">
-            <v-icon size="18" color="#0891b2">mdi-format-list-numbered</v-icon>
+            <v-icon size="18" color="#C88A00">mdi-format-list-numbered</v-icon>
             <span class="fc-card-title">Ranking de Productos</span>
             <input v-model="busqueda" placeholder="Buscar producto..." class="ac-search" />
           </div>
@@ -257,7 +257,7 @@
         <!-- DETALLE PRODUCTO -->
         <div v-if="productoSel" ref="detalleRef" class="fc-card fc-card-full ac-detalle">
           <div class="fc-card-header">
-            <v-icon size="18" color="#0891b2">mdi-chart-line</v-icon>
+            <v-icon size="18" color="#C88A00">mdi-chart-line</v-icon>
             <span class="fc-card-title">Detalle: {{ productoSel.producto_nombre }}</span>
             <div class="fs-toggle">
               <button :class="{ active: modoDetalle === 'valor' }" @click="setModoDetalle('valor')">Valor $</button>
@@ -269,7 +269,7 @@
           </div>
 
           <div v-if="loadingDetalle" class="fc-loading" style="padding:40px 0">
-            <v-progress-circular indeterminate color="#0891b2" size="36" />
+            <v-progress-circular indeterminate color="#C88A00" size="36" />
             <p>Cargando movimiento del producto...</p>
           </div>
 
@@ -306,7 +306,7 @@
 
             <!-- Gráfico movimiento del producto -->
             <div class="fc-card-header" style="margin-top:16px">
-              <v-icon size="16" color="#0891b2">mdi-chart-timeline-variant</v-icon>
+              <v-icon size="16" color="#C88A00">mdi-chart-timeline-variant</v-icon>
               <span class="fc-card-title" style="font-size:12px">
                 Movimiento Mensual — {{ modoDetalle === 'valor' ? 'Valor $' : 'Cantidad' }}
               </span>
@@ -315,7 +315,7 @@
 
             <!-- Tabla histórico de tomas -->
             <div class="fc-card-header" style="margin-top:18px">
-              <v-icon size="16" color="#8b5cf6">mdi-history</v-icon>
+              <v-icon size="16" color="#C88A00">mdi-history</v-icon>
               <span class="fc-card-title" style="font-size:12px">Histórico de Tomas Físicas</span>
             </div>
             <div class="fc-table-wrap">
@@ -616,7 +616,7 @@ function renderMensual() {
     series: [
       { name: 'Sobrante', data: sobrante, color: '#22c55e' },
       { name: 'Faltante', data: faltante, color: '#ef4444' },
-      { name: 'Neto', data: neto, color: '#6366f1' },
+      { name: 'Neto', data: neto, color: '#C88A00' },
     ],
     stroke: { width: 2.5, curve: 'smooth' },
     markers: { size: 5, strokeColors: '#fff', strokeWidth: 2, hover: { size: 7 } },
@@ -735,7 +735,7 @@ onBeforeUnmount(() => {
 .fc-header-left { display: flex; align-items: center; gap: 16px; }
 .fc-icon-wrap {
   width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
-  background: linear-gradient(135deg, #06b6d4, #0891b2);
+  background: linear-gradient(135deg, #C88A00, #C88A00);
   display: flex; align-items: center; justify-content: center;
 }
 .fc-title { font-size: 22px; font-weight: 800; margin: 0 0 2px; color: rgb(var(--v-theme-on-surface)); }
@@ -767,7 +767,7 @@ onBeforeUnmount(() => {
   background: rgb(var(--v-theme-surface)); color: rgba(var(--v-theme-on-surface), 0.7);
   cursor: pointer; transition: all 0.15s;
 }
-.fs-preset:hover { background: rgba(6,182,212,0.1); color: #0891b2; border-color: rgba(6,182,212,0.4); }
+.fs-preset:hover { background: rgba(6,182,212,0.1); color: #C88A00; border-color: rgba(6,182,212,0.4); }
 
 /* TOGGLE valor/cantidad */
 .fs-toggle {
@@ -779,7 +779,7 @@ onBeforeUnmount(() => {
   background: transparent; color: rgba(var(--v-theme-on-surface), 0.55); border: none;
   transition: all 0.15s;
 }
-.fs-toggle button.active { background: #0891b2; color: white; }
+.fs-toggle button.active { background: #C88A00; color: white; }
 
 /* LOADING / EMPTY */
 .fc-loading, .fc-empty {

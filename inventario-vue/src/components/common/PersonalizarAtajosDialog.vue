@@ -1,5 +1,5 @@
 <template>
-  <v-dialog :model-value="modelValue" max-width="720" scrollable @update:model-value="$emit('update:modelValue', $event)">
+  <v-dialog transition="rm-dialog" :model-value="modelValue" max-width="720" scrollable @update:model-value="$emit('update:modelValue', $event)">
     <div class="pa-card">
       <div class="pa-head">
         <div>
@@ -62,7 +62,7 @@
     </div>
 
     <!-- Selector de íconos -->
-    <v-dialog v-model="iconDialog" max-width="560" scrollable>
+    <v-dialog transition="rm-dialog" v-model="iconDialog" max-width="560" scrollable>
       <div class="pa-card">
         <div class="pa-head">
           <div class="pa-title">Elegir ícono</div>

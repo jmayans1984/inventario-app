@@ -280,7 +280,7 @@ onMounted(cargar)
 .bcv-cant { text-align: right; font-weight: 700; color: var(--indigo) !important; }
 .mono { font-variant-numeric: tabular-nums; }
 .bcv-cod-badge { background: rgba(6,182,212,.15); color: var(--indigo); padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 12px; font-family: monospace; }
-.bcv-und-badge { background: rgba(139,92,246,.12); color: var(--indigo); padding: 2px 7px; border-radius: 5px; font-size: 12px; font-weight: 600; }
+.bcv-und-badge { background: rgba(255,184,0,.12); color: var(--indigo); padding: 2px 7px; border-radius: 5px; font-size: 12px; font-weight: 600; }
 .bcv-empty-dash { color: rgba(var(--v-theme-on-surface),.3); }
 .bcv-chip-on, .bcv-chip-off { display: inline-flex; align-items: center; justify-content: center; min-width: 86px; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
 .bcv-chip-on { background: var(--success-wash); color: var(--success); }

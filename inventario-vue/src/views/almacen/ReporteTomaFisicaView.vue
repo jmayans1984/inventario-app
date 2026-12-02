@@ -602,7 +602,7 @@ function exportarPDF() {
 /* KPIs Nuevos (5 Métricas) */
 .rc-kpis-new { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding-bottom: 16px; }
 .rc-kpi-new { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 10px; background: rgba(var(--v-theme-on-surface),.03); border: 1px solid rgba(var(--v-theme-on-surface),.08); }
-.kpi-icon { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #06b6d4, #0891b2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.kpi-icon { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #C88A00, #C88A00); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .kpi-lbl { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: rgba(var(--v-theme-on-surface),.45); }
 .kpi-val { font-size: 18px; font-weight: 800; margin-top: 2px; }
 .kpi-sub { font-size: 11px; color: rgba(var(--v-theme-on-surface),.5); margin-top: 2px; }

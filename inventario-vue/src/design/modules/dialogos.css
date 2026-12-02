@@ -1,0 +1,46 @@
+/* ══════════════════════════════════════════════════════════════════════
+   VENTANAS Y POPUPS DE TODA LA APP
+   Encabezados de modal con degradé de color → encabezado claro con
+   icono dorado (mismo lenguaje que los formularios de Contabilidad).
+   ══════════════════════════════════════════════════════════════════════ */
+html.rm-premium .v-dialog :is(.dlg-header, .modal-header, .rcpopup-header, .cp-dlg-head, .ap-dlg-head, .form-header) {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(180deg, #FFFBF0 0%, #FFFFFF 100%) !important;
+  border-bottom: 1px solid var(--rm-hairline) !important;
+  color: var(--rm-ink) !important;
+  box-shadow: none !important;
+}
+html.rm-premium .v-dialog :is(.dlg-header, .modal-header, .rcpopup-header, .cp-dlg-head, .ap-dlg-head)::before {
+  content: ''; position: absolute; inset: -60% -10% auto auto; width: 50%; height: 220%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 184, 0, 0.16), transparent 72%);
+}
+html.rm-premium .v-dialog :is(.dlg-header, .modal-header, .rcpopup-header, .cp-dlg-head, .ap-dlg-head, .form-header) :is(h1, h2, h3, h4, [class*="title"], [class*="Title"]) {
+  color: var(--rm-ink) !important; font-weight: 800 !important; letter-spacing: -0.015em !important;
+}
+html.rm-premium .v-dialog :is(.dlg-header, .modal-header, .rcpopup-header, .cp-dlg-head, .ap-dlg-head, .form-header) :is(p, small, [class*="sub"], [class*="desc"]) {
+  color: var(--rm-ink-3) !important; opacity: 1 !important;
+}
+html.rm-premium .v-dialog :is(.dlg-header, .modal-header, .rcpopup-header, .cp-dlg-head, .ap-dlg-head, .form-header) :is(.v-icon, .v-btn, button) { color: var(--rm-ink-2) !important; }
+html.rm-premium .v-dialog :is(.dlg-header, .modal-header, .rcpopup-header, .cp-dlg-head, .ap-dlg-head, .form-header) [class*="-icon"]:not(.v-icon):not(.mdi):not(.v-btn):not([class*="v-btn"]) {
+  background: linear-gradient(180deg, #FFCB3D, #FFB800 60%, #F2AE00) !important;
+  border: 0 !important; border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(140, 90, 0, 0.25), 0 8px 18px -8px rgba(200, 138, 0, 0.8);
+  animation: rm-pop 520ms var(--rm-spring) 120ms both;
+}
+html.rm-premium .v-dialog :is(.dlg-header, .modal-header, .rcpopup-header, .cp-dlg-head, .ap-dlg-head, .form-header) [class*="-icon"]:not(.v-icon):not(.mdi):not(.v-btn):not([class*="v-btn"]) .v-icon { color: #171717 !important; }
+
+/* Pies de modal */
+html.rm-premium .v-dialog :is(.dlg-footer, .modal-footer, .dlg-actions, .form-actions) {
+  border-top: 1px solid var(--rm-hairline) !important;
+  background: color-mix(in srgb, var(--rm-surface-sunken) 50%, #fff) !important;
+}
+
+/* Tarjetas/cuerpos internos de los modales: relieve sutil en vez de bordes duros */
+html.rm-premium .v-dialog :is(.dlg-section, .dlg-card-section, .form-section) {
+  border: 0 !important; border-radius: 14px !important; box-shadow: var(--rm-e1) !important; background: #fff !important;
+}
+html.rm-premium .v-dialog .v-card-text > * { animation: rm-rise-sm 420ms var(--rm-ease-out) both; }
+
+/* Alertas y avisos en línea de toda la app */
+html.rm-premium .v-alert--variant-tonal { border-radius: 12px; }
+html.rm-premium .v-chip--variant-tonal, html.rm-premium .v-chip--variant-flat { border-radius: 999px; }

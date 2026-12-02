@@ -233,7 +233,7 @@
     </div>
 
     <!-- ── DIALOG APROBAR NÓMINA ── -->
-    <v-dialog v-model="dlgAprobar" max-width="480">
+    <v-dialog transition="rm-dialog" v-model="dlgAprobar" max-width="480">
       <v-card rounded="lg">
         <v-card-title class="pa-4 pb-2" style="font-size:15px;font-weight:700">
           <v-icon size="18" color="success" class="mr-2">mdi-check-circle</v-icon>
@@ -310,7 +310,7 @@
     </v-dialog>
 
     <!-- ── DIALOG DESAPROBAR NÓMINA ── -->
-    <v-dialog v-model="dlgDesaprobar" max-width="460">
+    <v-dialog transition="rm-dialog" v-model="dlgDesaprobar" max-width="460">
       <v-card rounded="lg">
         <v-card-title class="pa-4 pb-2" style="font-size:15px;font-weight:700">
           <v-icon size="18" color="warning" class="mr-2">mdi-undo-variant</v-icon>
@@ -344,7 +344,7 @@
     </v-dialog>
 
     <!-- ── DIALOG NUEVA NÓMINA ── -->
-    <v-dialog v-model="dlgNueva" max-width="460">
+    <v-dialog transition="rm-dialog" v-model="dlgNueva" max-width="460">
       <v-card rounded="lg">
         <v-card-title class="pa-4 pb-2" style="font-size:15px;font-weight:700">
           Nueva Nómina Semanal

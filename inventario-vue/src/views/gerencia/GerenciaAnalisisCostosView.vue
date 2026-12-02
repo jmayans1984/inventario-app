@@ -39,10 +39,10 @@
               <CampoFecha v-model="hasta" class="ac-date-input" />
             </div>
           </div>
-          <v-btn color="#6366f1" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
+          <v-btn color="#C88A00" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
             Informe PDF
           </v-btn>
-          <v-btn color="#6366f1" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
+          <v-btn color="#C88A00" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
             Actualizar
           </v-btn>
         </div>
@@ -50,7 +50,7 @@
 
       <!-- LOADING -->
       <div v-if="loading" class="fc-loading">
-        <v-progress-circular indeterminate color="#6366f1" size="48" />
+        <v-progress-circular indeterminate color="#C88A00" size="48" />
         <p>Analizando costos de compra...</p>
       </div>
 
@@ -59,24 +59,24 @@
         <!-- KPI CARDS -->
         <div class="fc-kpis">
           <div class="fc-kpi">
-            <div class="fc-kpi-accent" style="background:#6366f1"></div>
-            <div class="fc-kpi-icon" style="background:rgba(99,102,241,0.12)">
-              <v-icon size="20" color="#6366f1">mdi-package-variant-closed</v-icon>
+            <div class="fc-kpi-accent" style="background:#C88A00"></div>
+            <div class="fc-kpi-icon" style="background:rgba(255,184,0,0.12)">
+              <v-icon size="20" color="#C88A00">mdi-package-variant-closed</v-icon>
             </div>
             <div class="fc-kpi-body">
               <div class="fc-kpi-lbl">Total Comprado</div>
-              <div class="fc-kpi-val" style="color:#6366f1">{{ fmt(data.kpis.totalComprado) }}</div>
+              <div class="fc-kpi-val" style="color:#C88A00">{{ fmt(data.kpis.totalComprado) }}</div>
               <div class="fc-kpi-sub">{{ data.kpis.totalEntradas }} entradas de almacén</div>
             </div>
           </div>
           <div class="fc-kpi">
-            <div class="fc-kpi-accent" style="background:#8b5cf6"></div>
-            <div class="fc-kpi-icon" style="background:rgba(139,92,246,0.12)">
-              <v-icon size="20" color="#8b5cf6">mdi-cube-outline</v-icon>
+            <div class="fc-kpi-accent" style="background:#C88A00"></div>
+            <div class="fc-kpi-icon" style="background:rgba(255,184,0,0.12)">
+              <v-icon size="20" color="#C88A00">mdi-cube-outline</v-icon>
             </div>
             <div class="fc-kpi-body">
               <div class="fc-kpi-lbl">Productos Analizados</div>
-              <div class="fc-kpi-val" style="color:#8b5cf6">{{ data.kpis.productosAnalizados }}</div>
+              <div class="fc-kpi-val" style="color:#C88A00">{{ data.kpis.productosAnalizados }}</div>
               <div class="fc-kpi-sub">con al menos 1 compra</div>
             </div>
           </div>
@@ -133,7 +133,7 @@
         <!-- TABLA RANKING -->
         <div class="fc-card fc-card-full">
           <div class="fc-card-header">
-            <v-icon size="18" color="#6366f1">mdi-format-list-numbered</v-icon>
+            <v-icon size="18" color="#C88A00">mdi-format-list-numbered</v-icon>
             <span class="fc-card-title">Ranking de Productos por Variación de Precio</span>
             <input v-model="busqueda" placeholder="Buscar producto..." class="ac-search" />
           </div>
@@ -187,7 +187,7 @@
         <!-- DETALLE PRODUCTO -->
         <div v-if="productoSel" ref="detalleRef" class="fc-card fc-card-full ac-detalle">
           <div class="fc-card-header">
-            <v-icon size="18" color="#6366f1">mdi-chart-line</v-icon>
+            <v-icon size="18" color="#C88A00">mdi-chart-line</v-icon>
             <span class="fc-card-title">Detalle: {{ productoSel.producto_nombre }}</span>
             <button class="ac-close-btn" @click="productoSel = null; detalle = null">
               <v-icon size="18">mdi-close</v-icon>
@@ -195,7 +195,7 @@
           </div>
 
           <div v-if="loadingDetalle" class="fc-loading" style="padding:40px 0">
-            <v-progress-circular indeterminate color="#6366f1" size="36" />
+            <v-progress-circular indeterminate color="#C88A00" size="36" />
             <p>Cargando histórico...</p>
           </div>
 
@@ -210,7 +210,7 @@
             <div class="ac-mini-kpis">
               <div class="ac-mini-kpi">
                 <span class="ac-mini-lbl">Precio Actual</span>
-                <span class="ac-mini-val" style="color:#6366f1">{{ fmtNum(detalle.kpis.precioActual) }}</span>
+                <span class="ac-mini-val" style="color:#C88A00">{{ fmtNum(detalle.kpis.precioActual) }}</span>
               </div>
               <div class="ac-mini-kpi">
                 <span class="ac-mini-lbl">Variación Total</span>
@@ -249,7 +249,7 @@
 
             <!-- Gráfico líneas histórico -->
             <div class="fc-card-header" style="margin-top:16px">
-              <v-icon size="16" color="#6366f1">mdi-chart-line</v-icon>
+              <v-icon size="16" color="#C88A00">mdi-chart-line</v-icon>
               <span class="fc-card-title" style="font-size:12px">Evolución del Precio de Compra</span>
             </div>
             <div ref="chartHistRef" class="chart-area"></div>
@@ -259,7 +259,7 @@
               <!-- Histórico de compras -->
               <div class="fc-card" style="margin-bottom:0">
                 <div class="fc-card-header">
-                  <v-icon size="16" color="#8b5cf6">mdi-history</v-icon>
+                  <v-icon size="16" color="#C88A00">mdi-history</v-icon>
                   <span class="fc-card-title" style="font-size:12px">Histórico de Compras</span>
                 </div>
                 <div class="fc-table-wrap">
@@ -482,7 +482,7 @@ function renderHistorico() {
   const { fg, grid } = themeColors()
   const hist = detalle.value.historico
   const proveedores = [...new Set(hist.map(h => h.proveedor_nombre || 'Sin proveedor'))]
-  const COLORS = ['#6366f1','#10b981','#f59e0b','#ef4444','#0ea5e9','#8b5cf6','#ec4899','#06b6d4']
+  const COLORS = ['#C88A00','#10b981','#f59e0b','#ef4444','#0ea5e9','#C88A00','#ec4899','#3F3F46']
 
   const series = proveedores.map((prov, i) => ({
     name: prov,
@@ -569,7 +569,7 @@ onBeforeUnmount(() => { chartHist?.destroy(); chartHist = null })
 .fc-header-left { display: flex; align-items: center; gap: 16px; }
 .fc-icon-wrap {
   width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
-  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  background: linear-gradient(135deg, #C88A00, #C88A00);
   display: flex; align-items: center; justify-content: center;
 }
 .fc-title { font-size: 22px; font-weight: 800; margin: 0 0 2px; color: rgb(var(--v-theme-on-surface)); }
@@ -647,7 +647,7 @@ onBeforeUnmount(() => { chartHist?.destroy(); chartHist = null })
 .fc-table .tr { text-align: right; }
 .fc-tr:hover { background: rgba(var(--v-theme-on-surface), 0.03); }
 .ac-tr-click { cursor: pointer; }
-.ac-row-selected { background: rgba(99, 102, 241, 0.07) !important; }
+.ac-row-selected { background: rgba(255,184,0, 0.07) !important; }
 .font-weight-bold { font-weight: 700; }
 .font-weight-medium { font-weight: 600; }
 .text-dim { color: rgba(var(--v-theme-on-surface), 0.45); }
@@ -670,7 +670,7 @@ onBeforeUnmount(() => { chartHist?.destroy(); chartHist = null })
 }
 
 /* Detalle */
-.ac-detalle { border: 2px solid rgba(99, 102, 241, 0.3); }
+.ac-detalle { border: 2px solid rgba(255,184,0, 0.3); }
 .ac-close-btn {
   margin-left: auto; background: transparent; border: none; cursor: pointer;
   color: rgba(var(--v-theme-on-surface), 0.5); border-radius: 8px; padding: 4px 6px;

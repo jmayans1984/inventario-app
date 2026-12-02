@@ -400,7 +400,7 @@ function saltarSiguiente(p) {
 
 .cp-capa-badge {
   display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(139,92,246,.1); color: #8b5cf6;
+  background: rgba(255,184,0,.1); color: #C88A00;
   border-radius: 8px; padding: 6px 12px;
   font-size: 11.5px; font-weight: 700; white-space: nowrap;
 }
@@ -491,11 +491,11 @@ function saltarSiguiente(p) {
 .receta-select:focus {
   outline: none;
   border-color: var(--indigo);
-  box-shadow: 0 0 0 3px rgba(99,102,241,.12);
+  box-shadow: 0 0 0 3px rgba(255,184,0,.12);
 }
 .receta-select--activa {
   border-color: var(--indigo);
-  background-color: rgba(99,102,241,.06);
+  background-color: rgba(255,184,0,.06);
   color: rgb(var(--v-theme-on-surface));
   font-weight: 500;
 }

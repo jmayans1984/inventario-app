@@ -66,7 +66,7 @@
       </div>
 
       <!-- MODAL -->
-      <v-dialog v-model="modal" max-width="560">
+      <v-dialog transition="rm-dialog" v-model="modal" max-width="560">
         <v-card class="modal-card">
           <div class="modal-header">
             <v-icon color="success" class="mr-2">mdi-factory</v-icon>

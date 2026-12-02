@@ -617,7 +617,7 @@ function exportarPDF() {
 .kpi-trend-blue   { background: rgba(59,130,246,0.1);  color: #3b82f6; }
 .kpi-trend-green  { background: rgba(16,185,129,0.1);  color: var(--success); }
 .kpi-trend-red    { background: rgba(239,68,68,0.1);   color: var(--error); }
-.kpi-trend-purple { background: rgba(139,92,246,0.1);  color: var(--indigo); }
+.kpi-trend-purple { background: rgba(255,184,0,0.1);  color: var(--indigo); }
 
 .kpi-value {
   font-size: 20px; font-weight: 800; line-height: 1;

@@ -282,8 +282,8 @@ const KPIS = [
 
 // Paleta por sede: se reparte por índice y se reutiliza en todas las gráficas
 // y en la tabla, para que un color signifique siempre la misma sede.
-const PALETA = ['#4f46e5', '#0891b2', '#b8720b', '#15803d', '#dc2626',
-                '#7c3aed', '#db2777', '#0284c7', '#65a30d', '#ea580c']
+const PALETA = ['#C88A00', '#3F3F46', '#b8720b', '#15803d', '#dc2626',
+                '#C88A00', '#db2777', '#0284c7', '#65a30d', '#ea580c']
 
 // ── Fechas ────────────────────────────────────────────────────────
 function primerDiaMes() {
@@ -513,7 +513,7 @@ function pintarMix() {
   // La base aquí es el recaudo (tarjetas + efectivo + otros), no la venta:
   // es la única forma de que el reparto entre medios sume 100%.
   const medios = [
-    { key: 'tarjetas', label: 'Tarjetas',     color: '#4f46e5' },
+    { key: 'tarjetas', label: 'Tarjetas',     color: '#C88A00' },
     { key: 'efectivo', label: 'Efectivo',     color: '#15803d' },
     { key: 'otros',    label: 'Otros medios', color: '#b8720b' },
   ]

@@ -131,7 +131,7 @@
       </div>
 
       <!-- ═══════════════ DIALOG CREAR / EDITAR ═══════════════ -->
-      <v-dialog v-model="dlgForm" max-width="1000" scrollable>
+      <v-dialog transition="rm-dialog" v-model="dlgForm" max-width="1000" scrollable>
         <v-card rounded="lg" class="dlg-card">
           <div class="dlg-header">
             <div class="dlg-header-left">
@@ -307,7 +307,7 @@
                     <!-- Cabecera de grupo (se omite en orden alfabético) -->
                     <tr v-if="!grupo.plano" class="pg-grupo-row">
                       <td colspan="9" class="pg-grupo-cell">
-                        <v-icon size="13" class="mr-1" style="color:#8b5cf6">mdi-folder-outline</v-icon>
+                        <v-icon size="13" class="mr-1" style="color:#C88A00">mdi-folder-outline</v-icon>
                         <span class="pg-grupo-name">{{ grupo.nombre }}</span>
                         <span class="pg-grupo-count">{{ grupo.items.length }} producto{{ grupo.items.length !== 1 ? 's' : '' }}</span>
                       </td>
@@ -389,7 +389,7 @@
       </v-dialog>
 
       <!-- ═══════════════ DIALOG DETALLE PROMEDIO DE VENTAS ═══════════════ -->
-      <v-dialog v-model="dlgVentasDetalle" max-width="420">
+      <v-dialog transition="rm-dialog" v-model="dlgVentasDetalle" max-width="420">
         <v-card rounded="lg">
           <div class="ventas-dlg-header">
             <v-icon color="white" size="18" class="mr-2">mdi-chart-line</v-icon>
@@ -433,7 +433,7 @@
       </v-dialog>
 
       <!-- ═══════════════ DIALOG DETALLE (VER / ESTADO) ═══════════════ -->
-      <v-dialog v-model="dlgDetalle" max-width="680" scrollable>
+      <v-dialog transition="rm-dialog" v-model="dlgDetalle" max-width="680" scrollable>
         <v-card rounded="lg" class="dlg-card" v-if="detalleActivo">
           <div class="dlg-header" :style="`background:linear-gradient(135deg,${estadoColor(detalleActivo.estado)},${estadoColor(detalleActivo.estado)}cc)`">
             <div class="dlg-header-left">
@@ -574,7 +574,7 @@
       <!-- Mismo resumen previo que la light antes de registrar: faltantes,
            sobrantes y sin diferencias, con el aviso de que se registra lo
            realmente despachado y no lo requerido. -->
-      <v-dialog v-model="dlgConfirmar" max-width="560" scrollable>
+      <v-dialog transition="rm-dialog" v-model="dlgConfirmar" max-width="560" scrollable>
         <v-card rounded="lg" class="dlg-card" v-if="detalleActivo">
           <div class="dlg-header" style="background:linear-gradient(135deg,#10b981,#059669)">
             <div class="dlg-header-left">
@@ -659,7 +659,7 @@
 
       <!-- ═══════════════ DIALOG ANÁLISIS DE FALTANTES ═══════════════ -->
       <!-- Importar pedidos de food trucks (enlace de pedido) -->
-      <v-dialog v-model="dlgImportar" max-width="720" scrollable>
+      <v-dialog transition="rm-dialog" v-model="dlgImportar" max-width="720" scrollable>
         <v-card rounded="lg">
           <v-card-title class="pt-5 px-6">Pedidos pendientes · {{ form.cc_destino ? (ccostos.find((c) => c.codigo === form.cc_destino)?.nombre || form.cc_destino) : "" }}</v-card-title>
           <v-card-text class="px-6">
@@ -691,7 +691,7 @@
         </v-card>
       </v-dialog>
 
-      <v-dialog v-model="dlgAnalisis" max-width="900" scrollable>
+      <v-dialog transition="rm-dialog" v-model="dlgAnalisis" max-width="900" scrollable>
         <v-card rounded="lg" class="dlg-card">
           <div class="dlg-header" style="background:linear-gradient(135deg,#3b82f6,#2563eb)">
             <div class="dlg-header-left">
@@ -1092,7 +1092,7 @@ function estadoLabel(e) {
 }
 
 function estadoColor(e) {
-  return { PENDIENTE:'#f59e0b', EN_PICKING:'#3b82f6', EN_PACKING:'#8b5cf6', COMPLETADO:'#10b981', CANCELADO:'#6b7280' }[e] || '#047857'
+  return { PENDIENTE:'#f59e0b', EN_PICKING:'#3b82f6', EN_PACKING:'#C88A00', COMPLETADO:'#10b981', CANCELADO:'#6b7280' }[e] || '#047857'
 }
 
 // ── Edición de cantidades (picking / packing) ─────────────────
@@ -1692,7 +1692,7 @@ function imprimirDespacho(o) {
   let filas = ''
   for (const [, grupo] of gruposMap) {
     filas += `<tr>
-      <td colspan="6" style="padding:3px 8px;background:#f3f0ff;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#7c3aed;border-bottom:1px solid #e5e7eb">
+      <td colspan="6" style="padding:3px 8px;background:#f3f0ff;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#C88A00;border-bottom:1px solid #e5e7eb">
         ${grupo.nombre}
       </td>
     </tr>`
@@ -1778,7 +1778,7 @@ function imprimirFaltantes() {
   let filas = ''
   for (const [, items] of gruposMap) {
     filas += `<tr>
-      <td colspan="5" style="padding:3px 8px;background:#f3f0ff;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#7c3aed;border-bottom:1px solid #e5e7eb">
+      <td colspan="5" style="padding:3px 8px;background:#f3f0ff;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#C88A00;border-bottom:1px solid #e5e7eb">
         ${items[0].grupo_nombre || 'Sin Grupo'}
       </td>
     </tr>`
@@ -1887,7 +1887,7 @@ onMounted(async () => {
 
 .badge-id  { background: rgba(4,120,87,.12); color: var(--success); padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 12px; font-family: monospace; }
 .badge-cod { background: rgba(6,182,212,.12); color: var(--indigo); padding: 2px 7px; border-radius: 6px; font-weight: 700; font-size: 11px; font-family: monospace; }
-.badge-und { background: rgba(139,92,246,.12); color: var(--indigo); padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+.badge-und { background: rgba(255,184,0,.12); color: var(--indigo); padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 600; }
 .multiplo-hint { font-size: 10px; font-weight: 700; color: var(--indigo); margin-top: 2px; text-align: center; }
 .td-fecha   { font-size: 12px; color: rgba(var(--v-theme-on-surface),.7); }
 .td-destino { display: flex; align-items: center; gap: 6px; font-weight: 500; flex-wrap: wrap; }
@@ -1899,7 +1899,7 @@ onMounted(async () => {
 .estado-chip { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; display: inline-block; }
 .est-PENDIENTE  { background: rgba(245,158,11,.12); color: var(--gold); }
 .est-EN_PICKING { background: rgba(59,130,246,.12); color: var(--indigo); }
-.est-EN_PACKING { background: rgba(139,92,246,.12); color: var(--indigo); }
+.est-EN_PACKING { background: rgba(255,184,0,.12); color: var(--indigo); }
 .est-COMPLETADO { background: rgba(16,185,129,.12); color: var(--success); }
 .est-CANCELADO  { background: rgba(107,114,128,.12); color: #6b7280; }
 
@@ -1980,7 +1980,7 @@ onMounted(async () => {
 .pg-cant  { width: 130px; text-align: right !important; }
 .pg-th-hint { display: block; font-size: 9px; font-weight: 600; color: var(--indigo); text-transform: none; letter-spacing: 0; margin-top: 1px; }
 
-.pg-grupo-row  { background: rgba(139,92,246,.06); }
+.pg-grupo-row  { background: rgba(255,184,0,.06); }
 .pg-grupo-cell { padding: 6px 10px !important; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.06) !important; }
 .pg-grupo-name { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--indigo); }
 .pg-grupo-count{ font-size: 11px; color: rgba(var(--v-theme-on-surface),.4); margin-left: 8px; }
@@ -2080,7 +2080,7 @@ onMounted(async () => {
 .det-val       { font-size: 13px; font-weight: 600; }
 .det-obs       { font-size: 13px; color: rgba(var(--v-theme-on-surface),.6); font-style: italic; padding: 8px 12px; background: rgba(var(--v-theme-on-surface),.03); border-radius: 6px; }
 .det-acciones  { display: flex; gap: 8px; }
-.det-grupo-row { background: rgba(139,92,246,.07); }
+.det-grupo-row { background: rgba(255,184,0,.07); }
 .det-grupo-cell { padding: 5px 10px !important; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--indigo); border-bottom: 1px solid rgba(var(--v-theme-on-surface),.06) !important; }
 
 /* Verificación de inventario */
@@ -2099,7 +2099,7 @@ onMounted(async () => {
 .ana-row-ok { background: rgba(16,185,129,.04); }
 .ana-row-falta { background: rgba(239,68,68,.04); }
 .ana-table tbody tr:hover { background: rgba(59,130,246,.08); }
-.badge-cod { font-family: monospace; font-size: 11px; font-weight: 700; background: rgba(99,102,241,.1); color: #6366f1; padding: 3px 8px; border-radius: 4px; }
+.badge-cod { font-family: monospace; font-size: 11px; font-weight: 700; background: rgba(255,184,0,.1); color: #C88A00; padding: 3px 8px; border-radius: 4px; }
 .badge-und { font-size: 10px; font-weight: 700; background: rgba(59,130,246,.1); color: var(--indigo); padding: 2px 6px; border-radius: 4px; }
 .stock-pos { color: var(--success); font-weight: 600; }
 .stock-zero { color: #6b7280; }

@@ -119,7 +119,7 @@
     </div>
 
     <!-- DIALOG ANULAR -->
-    <v-dialog v-model="dlgAnular" max-width="440">
+    <v-dialog transition="rm-dialog" v-model="dlgAnular" max-width="440">
       <v-card class="ca-dialog">
         <div class="ca-dialog-title">ANULAR MARCAJE</div>
         <div class="ca-dialog-body">
@@ -145,7 +145,7 @@
     </v-dialog>
 
     <!-- DIALOG MARCAJE MANUAL -->
-    <v-dialog v-model="dlgManual" max-width="440">
+    <v-dialog transition="rm-dialog" v-model="dlgManual" max-width="440">
       <v-card class="ca-dialog">
         <div class="ca-dialog-title">MARCAJE MANUAL</div>
         <div class="ca-dialog-body">

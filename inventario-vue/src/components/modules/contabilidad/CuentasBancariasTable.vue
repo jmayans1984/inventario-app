@@ -271,7 +271,7 @@ async function recargar() {
 .cb-data-table { background: transparent !important; width: 100%; }
 
 .table-header {
-  background: linear-gradient(135deg, rgba(79, 70, 229, 0.05) 0%, rgba(99, 102, 241, 0.02) 100%) !important;
+  background: linear-gradient(135deg, rgba(255,184,0, 0.05) 0%, rgba(255,184,0, 0.02) 100%) !important;
   border-bottom: 1.5px solid rgba(var(--v-theme-on-surface), 0.1) !important;
 }
 
@@ -327,7 +327,7 @@ async function recargar() {
 /* Código */
 .codigo-badge {
   display: inline-block;
-  background: rgba(79, 70, 229, 0.15);
+  background: rgba(255,184,0, 0.15);
   color: var(--indigo);
   padding: 4px 10px;
   border-radius: 7px;
@@ -353,7 +353,7 @@ async function recargar() {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.2);
+  box-shadow: 0 2px 6px rgba(255,184,0, 0.2);
 }
 
 .banco-name {

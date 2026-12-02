@@ -77,7 +77,7 @@
     </div>
 
     <!-- DIALOG NUEVO / EDITAR -->
-    <v-dialog v-model="dlg" max-width="420">
+    <v-dialog transition="rm-dialog" v-model="dlg" max-width="420">
       <v-card rounded="xl">
         <v-card-title class="d-flex align-center gap-3 pa-5 pb-3">
           <div class="dlg-icon-wrap"><v-icon size="18" color="white">mdi-tag-multiple-outline</v-icon></div>
@@ -111,7 +111,7 @@
     </v-dialog>
 
     <!-- DIALOG ELIMINAR -->
-    <v-dialog v-model="dlgEliminar" max-width="380">
+    <v-dialog transition="rm-dialog" v-model="dlgEliminar" max-width="380">
       <v-card rounded="xl">
         <v-card-text class="pa-6 text-center">
           <v-icon size="48" color="error" class="mb-3">mdi-alert-circle-outline</v-icon>
