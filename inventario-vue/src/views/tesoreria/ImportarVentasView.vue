@@ -907,7 +907,7 @@
                 <template #item="{ item, props }">
                   <v-list-item v-bind="props">
                     <template #prepend>
-                      <span style="font-family:monospace;font-size:11px;font-weight:700;color:#C88A00;margin-right:8px">{{ item.raw.codigo }}</span>
+                      <span style="font-family: var(--font-numeric);font-size:11px;font-weight:600;color:#C88A00;margin-right:8px">{{ item.raw.codigo }}</span>
                     </template>
                   </v-list-item>
                 </template>
@@ -1133,7 +1133,7 @@
               <v-icon size="24" color="warning">mdi-alert-outline</v-icon>
             </div>
             <div>
-              <div style="font-size:15px;font-weight:700;color:rgb(var(--v-theme-on-surface))">Centros de costo distintos</div>
+              <div style="font-size:15px;font-weight:600;color:rgb(var(--v-theme-on-surface))">Centros de costo distintos</div>
               <div style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.5);margin-top:2px">Los dos archivos tienen ubicaciones diferentes</div>
             </div>
           </div>
@@ -2172,7 +2172,7 @@ function limpiarFormularioImportacion() {
 
 /* ── Breadcrumb ────────────────────────────────────── */
 .breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
-.bc-root { font-size: 11px; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: 0.5px; }
+.bc-root { font-size: 11px; font-weight: 600; color: var(--indigo); text-transform: uppercase; letter-spacing: 0.5px; }
 .bc-cat  { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.4); }
 .bc-cur  { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.7); font-weight: 600; }
 
@@ -2185,7 +2185,7 @@ function limpiarFormularioImportacion() {
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 6px 20px rgba(245,158,11,0.38); flex-shrink: 0;
 }
-.iv-title { font-size: 21px; font-weight: 800; color: rgb(var(--v-theme-on-surface)); letter-spacing: 0.4px; margin: 0; }
+.iv-title { font-size: 21px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); letter-spacing: 0.4px; margin: 0; }
 .iv-sub   { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.45); margin: 3px 0 0; }
 
 /* ── Drop zones ────────────────────────────────────── */
@@ -2212,7 +2212,7 @@ function limpiarFormularioImportacion() {
 }
 .drop-icon-blue   { background: linear-gradient(135deg,#3b82f6,#2563eb); }
 .drop-icon-purple { background: linear-gradient(135deg,var(--indigo),var(--indigo)); }
-.drop-title { font-size: 15px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); }
+.drop-title { font-size: 15px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 .drop-sub   { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.45); }
 .drop-hint  { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.3); margin-top: 4px; }
 .drop-hint code { background: rgba(var(--v-theme-on-surface),0.06); padding: 2px 6px; border-radius: 4px; }
@@ -2291,7 +2291,7 @@ function limpiarFormularioImportacion() {
   border-color: rgba(var(--v-theme-on-surface), 0.18);
   border-bottom-color: rgb(var(--v-theme-surface));
   z-index: 2;
-  font-weight: 700;
+  font-weight: 600;
 }
 .sheet-tab--loading { opacity: 0.75; }
 
@@ -2302,7 +2302,7 @@ function limpiarFormularioImportacion() {
 }
 
 .sheet-badge {
-  font-size: 9px; font-weight: 800;
+  font-size: 9px; font-weight: 600;
   padding: 1px 6px; border-radius: 20px;
 }
 .sheet-badge-purple { background: rgba(255,184,0,0.13); color: var(--indigo); }
@@ -2333,7 +2333,7 @@ function limpiarFormularioImportacion() {
   width: 36px; height: 36px; border-radius: 10px;
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.iv-section-title { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: rgb(var(--v-theme-on-surface)); }
+.iv-section-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: rgb(var(--v-theme-on-surface)); }
 .iv-section-sub   { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.45); margin-top: 2px; }
 
 /* ── KPI Grid ──────────────────────────────────────── */
@@ -2350,8 +2350,8 @@ function limpiarFormularioImportacion() {
   box-shadow: 0 1px 4px rgba(0,0,0,0.04);
 }
 .kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.kpi-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.5); }
-.kpi-val { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.kpi-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.5); }
+.kpi-val { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .kpi-blue      { border-left: 3px solid #3b82f6; } .kpi-val-blue      { color: #3b82f6; }
 .kpi-green     { border-left: 3px solid var(--success); } .kpi-val-green     { color: var(--success); }
@@ -2375,7 +2375,7 @@ function limpiarFormularioImportacion() {
   flex-wrap: wrap; gap: 8px;
 }
 .iv-card-title {
-  font-size: 12px; font-weight: 700; text-transform: uppercase;
+  font-size: 12px; font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.7);
   display: flex; align-items: center;
 }
@@ -2417,15 +2417,15 @@ function limpiarFormularioImportacion() {
 }
 
 .rs-lbl { font-size: 12.5px; color: rgba(var(--v-theme-on-surface), 0.75); flex: 1; }
-.rs-lbl-bold { font-weight: 700; color: rgb(var(--v-theme-on-surface)); }
+.rs-lbl-bold { font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 
 .rs-val {
   font-variant-numeric: tabular-nums; font-size: 13px;
   font-weight: 600; text-align: right; white-space: nowrap;
   color: rgba(var(--v-theme-on-surface), 0.7);
 }
-.rs-val-big   { font-size: 15px; font-weight: 800; }
-.rs-val-grand { font-size: 17px; font-weight: 800; }
+.rs-val-big   { font-size: 15px; font-weight: 600; }
+.rs-val-grand { font-size: 17px; font-weight: 600; }
 
 .rs-pos    { color: var(--success); }
 .rs-neg    { color: var(--error); }
@@ -2435,7 +2435,7 @@ function limpiarFormularioImportacion() {
 
 /* ── Categoría chips ───────────────────────────────── */
 .cat-chip {
-  font-size: 10px; font-weight: 700; padding: 3px 10px;
+  font-size: 10px; font-weight: 600; padding: 3px 10px;
   border-radius: 20px; cursor: pointer;
   border: 1px solid rgba(var(--v-theme-on-surface), 0.15);
   color: rgba(var(--v-theme-on-surface), 0.6);
@@ -2450,7 +2450,7 @@ function limpiarFormularioImportacion() {
 .art-tabla { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .art-tabla thead th {
   padding: 10px 12px; text-align: left;
-  font-size: 9.5px; font-weight: 700; letter-spacing: 0.5px;
+  font-size: 9.5px; font-weight: 600; letter-spacing: 0.5px;
   text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.5);
   background: rgba(var(--v-theme-on-surface), 0.04);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
@@ -2461,7 +2461,7 @@ function limpiarFormularioImportacion() {
 .tr-cat-header { background: rgba(255,184,0,0.04); border-top: 1px solid rgba(255,184,0,0.15); }
 .tr-cat-header td { padding: 7px 12px; }
 .cat-badge {
-  font-size: 9.5px; font-weight: 800; text-transform: uppercase;
+  font-size: 9.5px; font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.6px; color: var(--indigo);
   background: rgba(255,184,0,0.1); border: 1px solid rgba(255,184,0,0.2);
   padding: 2px 10px; border-radius: 20px;
@@ -2476,21 +2476,21 @@ function limpiarFormularioImportacion() {
   border-bottom: 2px solid rgba(var(--v-theme-on-surface), 0.08);
 }
 .tr-subtotal td { padding: 8px 12px; }
-.subtotal-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: rgba(var(--v-theme-on-surface), 0.5); }
-.subtotal-val { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; color: rgba(var(--v-theme-on-surface), 0.7); }
+.subtotal-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: rgba(var(--v-theme-on-surface), 0.5); }
+.subtotal-val { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; color: rgba(var(--v-theme-on-surface), 0.7); }
 
 .tr-total {
   background: rgba(var(--v-theme-on-surface), 0.07);
   border-top: 2px solid rgba(var(--v-theme-on-surface), 0.15);
 }
 .tr-total td { padding: 10px 12px; }
-.total-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.7); }
-.total-val { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.total-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.7); }
+.total-val { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .col-right    { text-align: right !important; }
 .td-nombre    { font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 .td-sku       { font-variant-numeric: tabular-nums; font-size: 11.5px; color: rgba(var(--v-theme-on-surface), 0.5); }
-.td-num       { font-weight: 700; color: rgb(var(--v-theme-on-surface)); }
+.td-num       { font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 .td-monto     { font-variant-numeric: tabular-nums; font-weight: 500; }
 .variante-tag { font-size: 10px; font-weight: 600; color: var(--indigo); background: rgba(255,184,0,0.1); padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
 
@@ -2526,9 +2526,9 @@ function limpiarFormularioImportacion() {
 .consumo-empty-hint code { background: rgba(var(--v-theme-on-surface), 0.06); padding: 1px 5px; border-radius: 3px; font-size: 10.5px; }
 
 .tr-consumo { vertical-align: middle; }
-.td-idx { font-size: 11px; font-weight: 700; color: rgba(var(--v-theme-on-surface), 0.3); text-align: center; }
+.td-idx { font-size: 11px; font-weight: 600; color: rgba(var(--v-theme-on-surface), 0.3); text-align: center; }
 .td-und { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.5); font-weight: 600; }
-.consumo-total-val { font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 800; color: var(--error); }
+.consumo-total-val { font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 600; color: var(--error); }
 
 .td-recetas { padding: 8px 12px !important; }
 .recetas-wrap { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -2537,7 +2537,7 @@ function limpiarFormularioImportacion() {
   background: rgba(255,184,0,0.07); border: 1px solid rgba(255,184,0,0.15);
   border-radius: 5px; padding: 2px 7px; font-size: 10.5px; cursor: default;
 }
-.receta-sku { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--indigo); }
+.receta-sku { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--indigo); }
 .receta-subtotal { color: rgba(var(--v-theme-on-surface), 0.55); font-weight: 500; }
 
 /* ── Misc ──────────────────────────────────────────── */
@@ -2576,7 +2576,7 @@ function limpiarFormularioImportacion() {
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .rcpopup-title-wrap { flex: 1; min-width: 0; }
-.rcpopup-title { font-size: 15px; font-weight: 800; color: white; }
+.rcpopup-title { font-size: 15px; font-weight: 600; color: white; }
 .rcpopup-sub   { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 2px; }
 
 .rcpopup-total-row {
@@ -2585,12 +2585,12 @@ function limpiarFormularioImportacion() {
   background: rgba(255,184,0,0.06);
   border-bottom: 1px solid rgba(255,184,0,0.12);
 }
-.rcpopup-total-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface),0.5); }
-.rcpopup-total-val { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--indigo); }
+.rcpopup-total-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface),0.5); }
+.rcpopup-total-val { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--indigo); }
 
 .rcpopup-body { padding: 0; }
 
-.rcpopup-receta-nombre { font-weight: 700; font-size: 12.5px; color: rgb(var(--v-theme-on-surface)); }
+.rcpopup-receta-nombre { font-weight: 600; font-size: 12.5px; color: rgb(var(--v-theme-on-surface)); }
 .rcpopup-receta-sku    { font-variant-numeric: tabular-nums; font-size: 10px; color: rgba(var(--v-theme-on-surface),0.4); margin-top: 2px; }
 
 /* ── Columna inventario en Modificadores ───────────── */
@@ -2599,7 +2599,7 @@ function limpiarFormularioImportacion() {
 }
 .mod-inv-badge {
   display: inline-flex; align-items: center; gap: 3px;
-  font-size: 9.5px; font-weight: 700; padding: 2px 7px;
+  font-size: 9.5px; font-weight: 600; padding: 2px 7px;
   border-radius: 20px;
 }
 .mod-inv-ok   { background: rgba(16,185,129,0.1);  color: var(--success); border: 1px solid rgba(16,185,129,0.2); }
@@ -2631,7 +2631,7 @@ function limpiarFormularioImportacion() {
   background: rgba(var(--v-theme-on-surface),0.02);
 }
 .config-new-title {
-  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface),0.5);
   margin-bottom: 10px; display: flex; align-items: center;
 }
@@ -2643,7 +2643,7 @@ function limpiarFormularioImportacion() {
 .config-tipo-toggle { flex-shrink: 0; }
 
 .tipo-badge {
-  font-size: 9.5px; font-weight: 800; padding: 2px 8px;
+  font-size: 9.5px; font-weight: 600; padding: 2px 8px;
   border-radius: 20px; letter-spacing: 0.3px;
 }
 .tipo-suma  { background: rgba(16,185,129,0.1);  color: var(--success); border: 1px solid rgba(16,185,129,0.2); }
@@ -2672,7 +2672,7 @@ function limpiarFormularioImportacion() {
 }
 
 .imp-cfg-title {
-  font-size: 11px; font-weight: 800; letter-spacing: 0.6px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.6px;
   color: var(--indigo); text-transform: uppercase;
 }
 
@@ -2709,7 +2709,7 @@ function limpiarFormularioImportacion() {
 }
 
 .imp-cfg-label {
-  font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+  font-size: 9.5px; font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.45);
   display: flex; align-items: center;
 }
@@ -2735,7 +2735,7 @@ function limpiarFormularioImportacion() {
 
 .imp-cfg-empresa-code {
   font-variant-numeric: tabular-nums;
-  font-size: 16px; font-weight: 800;
+  font-size: 16px; font-weight: 600;
   color: var(--indigo);
 }
 
@@ -2783,19 +2783,19 @@ function limpiarFormularioImportacion() {
   margin-bottom: 14px; display: flex; align-items: center;
 }
 .rs-dlg-cta-badge {
-  font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 800;
+  font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 600;
   background: rgba(6,182,212,0.1); color: var(--indigo);
   border: 1px solid rgba(6,182,212,0.25);
   border-radius: 4px; padding: 2px 6px;
 }
 .rs-dlg-nocta { font-size: 10px; color: var(--gold); display: flex; align-items: center; gap: 3px; }
 .rs-dlg-estado {
-  font-size: 9px; font-weight: 800; letter-spacing: 0.3px;
+  font-size: 9px; font-weight: 600; letter-spacing: 0.3px;
   background: rgba(245,158,11,0.1); color: var(--gold);
   border: 1px solid rgba(245,158,11,0.2); border-radius: 4px; padding: 2px 6px;
 }
 .rs-dlg-omitido {
-  font-size: 9px; font-weight: 700; color: rgba(var(--v-theme-on-surface), 0.3);
+  font-size: 9px; font-weight: 600; color: rgba(var(--v-theme-on-surface), 0.3);
   background: rgba(var(--v-theme-on-surface), 0.05);
   border-radius: 4px; padding: 2px 6px;
 }
@@ -2826,7 +2826,7 @@ function limpiarFormularioImportacion() {
   display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
 }
 .rs-conflict-banner-title {
-  font-size: 15px; font-weight: 700; color: var(--gold);
+  font-size: 15px; font-weight: 600; color: var(--gold);
 }
 .rs-conflict-banner-msg {
   font-size: 13px; color: rgba(var(--v-theme-on-surface), 0.85); line-height: 1.7;
@@ -2835,7 +2835,7 @@ function limpiarFormularioImportacion() {
   display: flex; flex-direction: column; align-items: center; gap: 14px;
   padding: 32px 24px; text-align: center;
 }
-.rs-dlg-success-title { font-size: 16px; font-weight: 700; color: var(--success); }
+.rs-dlg-success-title { font-size: 16px; font-weight: 600; color: var(--success); }
 .rs-dlg-success-sub   { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.5); margin-top: 4px; }
 .rs-dlg-success-codigos {
   display: flex; flex-direction: column; gap: 4px; width: 100%;
@@ -2848,15 +2848,15 @@ function limpiarFormularioImportacion() {
   font-size: 12px;
 }
 .rs-dlg-codigo {
-  font-variant-numeric: tabular-nums; font-weight: 700; font-size: 11px;
+  font-variant-numeric: tabular-nums; font-weight: 600; font-size: 11px;
   color: rgba(var(--v-theme-on-surface), 0.4);
 }
 .rs-dlg-ccta {
-  font-variant-numeric: tabular-nums; font-weight: 800;
+  font-variant-numeric: tabular-nums; font-weight: 600;
   color: var(--indigo); background: rgba(6,182,212,0.08);
   border-radius: 4px; padding: 1px 5px; font-size: 11px;
 }
-.rs-dlg-cval { margin-left: auto; font-weight: 700; color: var(--success); font-size: 12px; }
+.rs-dlg-cval { margin-left: auto; font-weight: 600; color: var(--success); font-size: 12px; }
 .txt-red { color: var(--error); }
 
 /* ── Editor Config General ─────────────────────────── */
@@ -2875,7 +2875,7 @@ function limpiarFormularioImportacion() {
 
 .imp-cfg-code-chip {
   font-variant-numeric: tabular-nums;
-  font-size: 10px; font-weight: 700;
+  font-size: 10px; font-weight: 600;
   background: rgba(245,158,11,0.1); color: var(--gold);
   border: 1px solid rgba(245,158,11,0.25);
   border-radius: 4px; padding: 1px 5px; margin-right: 4px;

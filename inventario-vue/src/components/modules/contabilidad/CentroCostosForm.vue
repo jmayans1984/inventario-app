@@ -216,7 +216,7 @@ function cerrar() {
 
 .form-header-title {
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 600;
   color: rgb(var(--v-theme-on-surface));
   margin: 0;
 }

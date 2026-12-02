@@ -23,6 +23,6 @@ import PageHeader from '../../components/common/PageHeader.vue'
 .view-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 .wip-card { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),0.08); border-radius: 16px; padding: 64px 32px; text-align: center; }
 .wip-icon { color: var(--gold); opacity: 0.4; display: block; margin: 0 auto 20px; }
-.wip-title { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
+.wip-title { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
 .wip-sub { font-size: 14px; color: rgba(var(--v-theme-on-surface),0.5); margin: 0; }
 </style>

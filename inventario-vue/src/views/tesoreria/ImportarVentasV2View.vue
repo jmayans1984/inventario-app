@@ -1571,7 +1571,7 @@ async function importarTodas() {
   border-radius: 12px; padding: 16px;
 }
 .ivc-card-hdr { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
-.ivc-card-ttl { font-size: 12px; font-weight: 800; letter-spacing: .5px; }
+.ivc-card-ttl { font-size: 12px; font-weight: 600; letter-spacing: .5px; }
 .ivc-card-sub { font-size: 11px; color: rgba(var(--v-theme-on-surface), .45); margin-left: auto; }
 .ivc-cfg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
 .ivc-cfg-nota {
@@ -1583,10 +1583,10 @@ async function importarTodas() {
 .ivc-cfg-nota-warn { background: rgba(180,83,9,.12); color: var(--warning); }
 .ivc-field { display: flex; flex-direction: column; gap: 5px; }
 .ivc-label {
-  font-size: 9.5px; font-weight: 800; letter-spacing: .8px;
+  font-size: 9.5px; font-weight: 600; letter-spacing: .8px;
   color: rgba(var(--v-theme-on-surface), .5);
 }
-.ivc-label-sm { font-size: 9px; font-weight: 800; letter-spacing: .7px; color: rgba(var(--v-theme-on-surface), .45); }
+.ivc-label-sm { font-size: 9px; font-weight: 600; letter-spacing: .7px; color: rgba(var(--v-theme-on-surface), .45); }
 .ivc-input {
   border: 1px solid rgba(var(--v-theme-on-surface), .18);
   background: rgb(var(--v-theme-surface)); color: rgb(var(--v-theme-on-surface));
@@ -1607,7 +1607,7 @@ async function importarTodas() {
 .ivc-hint-warn { color: var(--warning); }
 .ivc-link {
   border: none; background: transparent; cursor: pointer; padding: 0 2px;
-  font-size: 11.5px; font-weight: 700; color: var(--indigo); text-decoration: underline;
+  font-size: 11.5px; font-weight: 600; color: var(--indigo); text-decoration: underline;
 }
 
 /* Zona de carga */
@@ -1619,7 +1619,7 @@ async function importarTodas() {
   transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
 }
 .ivc-drop:hover, .ivc-drop-on { border-color: var(--indigo); background: var(--indigo-wash); }
-.ivc-drop-ttl { font-size: 14px; font-weight: 700; }
+.ivc-drop-ttl { font-size: 14px; font-weight: 600; }
 .ivc-drop-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface), .6); text-align: center; max-width: 520px; }
 .ivc-drop-sub2 { font-size: 11px; color: rgba(var(--v-theme-on-surface), .4); }
 
@@ -1635,7 +1635,7 @@ async function importarTodas() {
   padding: 10px 14px; border-radius: 10px;
   background: rgba(var(--v-theme-on-surface), .03);
 }
-.ivc-file-name { font-size: 12.5px; font-weight: 700; }
+.ivc-file-name { font-size: 12.5px; font-weight: 600; }
 .ivc-file-meta { font-size: 11px; color: rgba(var(--v-theme-on-surface), .5); }
 
 /* Sedes */
@@ -1651,14 +1651,14 @@ async function importarTodas() {
 .ivc-sede-mal { border-left-color: var(--error); }
 .ivc-sede-hdr { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .ivc-check input, .ivc-check-inline input { width: 16px; height: 16px; accent-color: var(--success); cursor: pointer; }
-.ivc-check-inline { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; font-weight: 700; cursor: pointer; }
+.ivc-check-inline { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; font-weight: 600; cursor: pointer; }
 .ivc-sede-id { min-width: 150px; }
-.ivc-sede-loc { font-size: 15px; font-weight: 800; }
+.ivc-sede-loc { font-size: 15px; font-weight: 600; }
 .ivc-sede-meta { font-size: 11px; color: rgba(var(--v-theme-on-surface), .5); margin-top: 1px; }
 .ivc-sede-cc { min-width: 210px; display: flex; flex-direction: column; gap: 4px; }
 .ivc-sede-total { margin-left: auto; text-align: right; }
-.ivc-sede-total-lbl { font-size: 9.5px; font-weight: 800; letter-spacing: .7px; color: rgba(var(--v-theme-on-surface), .45); }
-.ivc-sede-total-val { font-size: 19px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--success); }
+.ivc-sede-total-lbl { font-size: 9.5px; font-weight: 600; letter-spacing: .7px; color: rgba(var(--v-theme-on-surface), .45); }
+.ivc-sede-total-val { font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--success); }
 
 .ivc-sede-aviso {
   display: flex; align-items: flex-start; gap: 7px;
@@ -1678,7 +1678,7 @@ async function importarTodas() {
   display: flex; flex-direction: column; gap: 14px;
 }
 .ivc-grupo-ttl {
-  font-size: 9px; font-weight: 800; letter-spacing: .9px;
+  font-size: 9px; font-weight: 600; letter-spacing: .9px;
   color: rgba(var(--v-theme-on-surface), .35); margin-bottom: 7px;
 }
 .ivc-sede-body {
@@ -1692,7 +1692,7 @@ async function importarTodas() {
   color: rgba(var(--v-theme-on-surface), .45);
 }
 .ivc-mini-val {
-  font-size: 13.5px; font-weight: 700; line-height: 1.25;
+  font-size: 13.5px; font-weight: 600; line-height: 1.25;
   font-variant-numeric: tabular-nums;
 }
 /* Separador antes del bloque de formas de pago */
@@ -1709,7 +1709,7 @@ async function importarTodas() {
 .ivc-det-btn {
   display: flex; align-items: center; gap: 5px;
   border: none; background: transparent; cursor: pointer;
-  font-size: 11.5px; font-weight: 700; color: var(--indigo);
+  font-size: 11.5px; font-weight: 600; color: var(--indigo);
   padding: 4px 6px; border-radius: 7px;
 }
 .ivc-det-btn:hover { background: var(--indigo-wash); }
@@ -1727,7 +1727,7 @@ async function importarTodas() {
 .ivc-tab:hover { border-color: var(--indigo); color: var(--indigo); }
 .ivc-tab-on { background: var(--indigo-wash); border-color: var(--indigo); color: var(--indigo); }
 .ivc-tab-n {
-  font-size: 10px; font-weight: 800;
+  font-size: 10px; font-weight: 600;
   background: rgba(var(--v-theme-on-surface), .1);
   padding: 1px 6px; border-radius: 9px;
 }
@@ -1740,7 +1740,7 @@ async function importarTodas() {
   position: sticky; top: 0; z-index: 1;
   background: rgb(var(--v-theme-surface));
   text-align: left; padding: 8px 10px;
-  font-size: 9.5px; font-weight: 800; letter-spacing: .5px;
+  font-size: 9.5px; font-weight: 600; letter-spacing: .5px;
   color: rgba(var(--v-theme-on-surface), .5);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), .1);
   white-space: nowrap;
@@ -1753,17 +1753,17 @@ async function importarTodas() {
 .ivc-tabla tfoot td {
   position: sticky; bottom: 0;
   background: rgba(var(--v-theme-on-surface), .04);
-  padding: 8px 10px; font-size: 10px; font-weight: 800; letter-spacing: .4px;
+  padding: 8px 10px; font-size: 10px; font-weight: 600; letter-spacing: .4px;
   border-top: 1px solid rgba(var(--v-theme-on-surface), .12);
 }
 .ivc-tabla .r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ivc-tabla .b { font-weight: 800; }
+.ivc-tabla .b { font-weight: 600; }
 .ivc-tabla .dim { color: rgba(var(--v-theme-on-surface), .5); }
 .ivc-td-nom { font-weight: 600; }
 .ivc-td-alias { font-weight: 400; font-size: 10.5px; color: rgba(var(--v-theme-on-surface), .45); margin-left: 4px; }
 .ivc-td-origen { max-width: 320px; }
 .ivc-sku {
-  font-family: var(--font-mono, monospace); font-size: 10.5px; font-weight: 700;
+  font-family: var(--font-numeric); font-size: 10.5px; font-weight: 600;
   background: rgba(var(--v-theme-on-surface), .07);
   padding: 1px 6px; border-radius: 4px;
 }
@@ -1781,7 +1781,7 @@ async function importarTodas() {
 }
 .ivc-tabla-err { color: var(--error); }
 .ivc-th-sub { font-weight: 600; opacity: .65; text-transform: none; letter-spacing: 0; }
-.ivc-sobre { color: var(--warning); font-weight: 700; }
+.ivc-sobre { color: var(--warning); font-weight: 600; }
 .ivc-det-err { color: var(--error); }
 
 /* Conciliación de las dos valoraciones */
@@ -1792,12 +1792,12 @@ async function importarTodas() {
 }
 .ivc-conc-ttl {
   display: flex; align-items: center; gap: 6px;
-  font-size: 10px; font-weight: 800; letter-spacing: .7px;
+  font-size: 10px; font-weight: 600; letter-spacing: .7px;
   color: rgba(var(--v-theme-on-surface), .55); margin-bottom: 10px;
 }
 .ivc-conc-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
 .ivc-conc-lbl {
-  font-size: 9.5px; font-weight: 800; letter-spacing: .6px;
+  font-size: 9.5px; font-weight: 600; letter-spacing: .6px;
   color: var(--indigo); margin-bottom: 6px;
 }
 .ivc-conc-row {
@@ -1807,11 +1807,11 @@ async function importarTodas() {
 .ivc-conc-row span:last-child { font-variant-numeric: tabular-nums; font-weight: 600; }
 .ivc-conc-row-tot {
   border-top: 1px solid rgba(var(--v-theme-on-surface), .1);
-  margin-top: 4px; padding-top: 6px; font-weight: 800;
+  margin-top: 4px; padding-top: 6px; font-weight: 600;
   color: rgb(var(--v-theme-on-surface));
 }
-.ivc-conc-row-tot span:last-child { font-weight: 800; }
-.ivc-conc-dif { color: var(--warning); font-weight: 700; }
+.ivc-conc-row-tot span:last-child { font-weight: 600; }
+.ivc-conc-dif { color: var(--warning); font-weight: 600; }
 .ivc-conc-dif-ok { color: var(--success); }
 .ivc-conc-nota {
   font-size: 10.5px; line-height: 1.45;
@@ -1827,9 +1827,9 @@ async function importarTodas() {
 }
 .ivc-footer-tot { display: flex; gap: 28px; flex-wrap: wrap; }
 .ivc-footer-item { display: flex; flex-direction: column; gap: 2px; }
-.ivc-footer-lbl { font-size: 9.5px; font-weight: 800; letter-spacing: .7px; color: rgba(var(--v-theme-on-surface), .45); }
-.ivc-footer-val { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.ivc-footer-val-big { font-size: 21px; font-weight: 900; color: var(--success); }
+.ivc-footer-lbl { font-size: 9.5px; font-weight: 600; letter-spacing: .7px; color: rgba(var(--v-theme-on-surface), .45); }
+.ivc-footer-val { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ivc-footer-val-big { font-size: 21px; font-weight: 600; color: var(--success); }
 .ivc-footer-act { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
 /* ── Resumen del día vs. el mismo día de la semana anterior ── */
@@ -1841,7 +1841,7 @@ async function importarTodas() {
 .ivc-res-tabla { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .ivc-res-tabla thead th {
   padding: 6px 10px; text-align: left;
-  font-size: 9.5px; font-weight: 800; letter-spacing: .6px;
+  font-size: 9.5px; font-weight: 600; letter-spacing: .6px;
   color: rgba(var(--v-theme-on-surface), .45);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), .1);
   white-space: nowrap;
@@ -1849,15 +1849,15 @@ async function importarTodas() {
 .ivc-res-tabla td { padding: 5px 10px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), .05); }
 .ivc-res-tabla .tr { text-align: right; }
 .ivc-res-grupo td {
-  padding: 8px 10px 4px; font-size: 9.5px; font-weight: 800; letter-spacing: .6px;
+  padding: 8px 10px 4px; font-size: 9.5px; font-weight: 600; letter-spacing: .6px;
   color: var(--indigo); border-bottom: none;
 }
 .ivc-res-num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
-.ivc-res-pct { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.ivc-res-pct { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
 .ivc-res-ant { color: rgba(var(--v-theme-on-surface), .5); font-weight: 500; }
 .ivc-res-destacada td {
   background: rgba(var(--v-theme-on-surface), .035);
-  font-weight: 800; font-size: 13px;
+  font-weight: 600; font-size: 13px;
 }
 .ivc-up   { color: var(--success); }
 .ivc-down { color: var(--error); }
@@ -1868,7 +1868,7 @@ async function importarTodas() {
   border-top: 1px solid rgba(var(--v-theme-on-surface), .08);
 }
 .ivc-res-sedes-ttl {
-  font-size: 9.5px; font-weight: 800; letter-spacing: .6px;
+  font-size: 9.5px; font-weight: 600; letter-spacing: .6px;
   color: rgba(var(--v-theme-on-surface), .45); margin-bottom: 5px;
 }
 .ivc-res-sede {
@@ -1888,7 +1888,7 @@ async function importarTodas() {
 .ivc-btn-reemplazar {
   display: inline-flex; align-items: center; gap: 5px; margin-top: 6px;
   border: 1px solid var(--warning); background: transparent; color: var(--warning);
-  font-size: 11.5px; font-weight: 700; cursor: pointer;
+  font-size: 11.5px; font-weight: 600; cursor: pointer;
   padding: 5px 11px; border-radius: 8px;
   transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
 }
@@ -1930,10 +1930,10 @@ async function importarTodas() {
   55%  { transform: scale(1.06); }
   100% { transform: scale(1); }
 }
-.prg-ttl { font-size: 15.5px; font-weight: 800; }
+.prg-ttl { font-size: 15.5px; font-weight: 600; }
 .prg-sub { font-size: 11.5px; color: rgba(var(--v-theme-on-surface),.5); margin-top: 2px; }
 .prg-pct {
-  margin-left: auto; font-size: 19px; font-weight: 900;
+  margin-left: auto; font-size: 19px; font-weight: 600;
   font-variant-numeric: tabular-nums; color: rgba(var(--v-theme-on-surface),.35);
 }
 
@@ -1969,20 +1969,20 @@ async function importarTodas() {
   border: 1.5px solid rgba(var(--v-theme-on-surface),.28);
 }
 .prg-paso-txt { flex: 1; min-width: 0; }
-.prg-paso-loc { font-size: 13px; font-weight: 700; }
+.prg-paso-loc { font-size: 13px; font-weight: 600; }
 .prg-paso-cc  { font-weight: 500; font-size: 11.5px; color: rgba(var(--v-theme-on-surface),.5); margin-left: 4px; }
 .prg-paso-det {
   font-size: 11px; color: rgba(var(--v-theme-on-surface),.55);
   margin-top: 3px; display: flex; flex-wrap: wrap; gap: 4px; line-height: 1.5;
 }
 .prg-chip {
-  font-size: 10px; font-weight: 700;
+  font-size: 10px; font-weight: 600;
   background: rgba(21,128,61,.13); color: var(--success);
   padding: 1px 7px; border-radius: 10px;
   animation: prgFila 200ms ease-out both;
 }
 .prg-paso-monto {
-  font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums;
+  font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums;
   margin-top: 1px; white-space: nowrap;
 }
 
@@ -2006,12 +2006,12 @@ async function importarTodas() {
 }
 .prg-comp-hdr { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .prg-comp-lbl {
-  font-size: 10px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), .5);
 }
 .prg-comp-badge {
   display: inline-flex; align-items: center; gap: 3px;
-  font-size: 12.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
 }
 .prg-comp-up   { color: var(--success); background: rgba(21,128,61,.12); }
 .prg-comp-down { color: var(--error);   background: rgba(220,38,38,.12); }
@@ -2032,7 +2032,7 @@ async function importarTodas() {
 .prg-comp-sede-val { font-variant-numeric: tabular-nums; font-weight: 600; }
 .prg-comp-sede-pct {
   min-width: 62px; text-align: right;
-  font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+  font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums;
   background: none; padding: 0;
 }
 .prg-comp-sede-nd { color: rgba(var(--v-theme-on-surface), .35); font-weight: 500; }

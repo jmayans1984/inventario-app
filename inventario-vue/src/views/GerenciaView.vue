@@ -76,15 +76,15 @@ const { secciones, seccionesTodas, dialogAbierto, guardar, restablecer } =
 .mod-hero { border-radius: 16px; padding: 24px 28px; margin-bottom: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
 .mod-hero-left { display: flex; align-items: center; gap: 16px; }
 .mod-hero-icon { width: 52px; height: 52px; border-radius: 13px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.mod-hero-title { font-size: 22px; font-weight: 900; color: white; letter-spacing: .5px; }
+.mod-hero-title { font-size: 22px; font-weight: 600; color: white; letter-spacing: .5px; }
 .mod-hero-sub { font-size: 13px; color: rgba(255,255,255,.7); margin-top: 3px; }
-.mod-section-label { font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface),.35); margin: 20px 0 10px; }
+.mod-section-label { font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface),.35); margin: 20px 0 10px; }
 .mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 4px; }
 .mod-card { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.07); cursor: pointer; transition: all .15s; }
 .mod-card:hover { border-color: var(--indigo); background: color-mix(in srgb, var(--indigo) 4%, transparent); transform: translateX(3px); }
 .mod-card-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .mod-card-body { flex: 1; min-width: 0; }
-.mod-card-title { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.mod-card-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
 .mod-card-desc { font-size: 11px; color: rgba(var(--v-theme-on-surface),.5); line-height: 1.4; }
 .mod-card-arrow { flex-shrink: 0; opacity: .5; transition: opacity .15s; }
 .mod-card:hover .mod-card-arrow { opacity: 1; }

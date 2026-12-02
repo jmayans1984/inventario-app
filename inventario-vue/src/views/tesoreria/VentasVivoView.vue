@@ -509,7 +509,7 @@ onBeforeUnmount(() => { cerrar(); clearTimeout(reintento) })
 /* Indicador de conexión */
 .vv-estado {
   display: inline-flex; align-items: center; gap: 7px;
-  font-size: 11.5px; font-weight: 700;
+  font-size: 11.5px; font-weight: 600;
   padding: 6px 12px; border-radius: 20px;
 }
 .vv-punto { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
@@ -550,11 +550,11 @@ onBeforeUnmount(() => { cerrar(); clearTimeout(reintento) })
   border-radius: 9px; padding: 9px 12px;
   margin: -3px -3px 12px;
 }
-.vv-critico-ttl { font-size: 12.5px; font-weight: 900; letter-spacing: .3px; }
+.vv-critico-ttl { font-size: 12.5px; font-weight: 600; letter-spacing: .3px; }
 .vv-critico-sub { font-size: 10.5px; opacity: .9; margin-top: 1px; font-variant-numeric: tabular-nums; }
 .vv-panel-hdr { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.vv-panel-nom { font-size: 15px; font-weight: 800; }
-.vv-panel-total { font-size: 19px; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--success); }
+.vv-panel-nom { font-size: 15px; font-weight: 600; }
+.vv-panel-total { font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--success); }
 .vv-panel-meta { font-size: 10.5px; color: rgba(var(--v-theme-on-surface),.45); margin-top: 2px; }
 
 .vv-tabs { display: flex; gap: 5px; margin: 12px 0 10px; flex-wrap: wrap; }
@@ -568,7 +568,7 @@ onBeforeUnmount(() => { cerrar(); clearTimeout(reintento) })
 .vv-tab:hover { border-color: var(--indigo); color: var(--indigo); }
 .vv-tab-on { background: var(--indigo-wash); border-color: var(--indigo); color: var(--indigo); }
 .vv-tab-n {
-  font-size: 9.5px; font-weight: 800;
+  font-size: 9.5px; font-weight: 600;
   background: rgba(var(--v-theme-on-surface),.1);
   padding: 1px 5px; border-radius: 8px;
 }
@@ -580,7 +580,7 @@ onBeforeUnmount(() => { cerrar(); clearTimeout(reintento) })
   border-radius: 12px; padding: 16px;
 }
 .vv-card-hdr { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-.vv-card-ttl { font-size: 11.5px; font-weight: 800; letter-spacing: .5px; }
+.vv-card-ttl { font-size: 11.5px; font-weight: 600; letter-spacing: .5px; }
 .vv-card-sub { font-size: 10.5px; color: rgba(var(--v-theme-on-surface),.45); margin-left: auto; }
 
 .vv-vacio {
@@ -601,14 +601,14 @@ onBeforeUnmount(() => { cerrar(); clearTimeout(reintento) })
 .vv-orden-cancelada { border-left-color: var(--error); opacity: .6; }
 .vv-orden-top { display: flex; align-items: center; gap: 8px; }
 .vv-hora { font-size: 11px; color: rgba(var(--v-theme-on-surface),.45); }
-.vv-orden-total { font-size: 14.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--success); }
+.vv-orden-total { font-size: 14.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--success); }
 .vv-orden-items { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
 .vv-item {
   font-size: 11px; background: rgba(var(--v-theme-on-surface),.05);
   padding: 2px 8px; border-radius: 6px;
 }
 .vv-item-var { color: rgba(var(--v-theme-on-surface),.45); margin-left: 3px; }
-.vv-cancelada-tag { font-size: 10.5px; color: var(--error); font-weight: 700; margin-top: 6px; }
+.vv-cancelada-tag { font-size: 10.5px; color: var(--error); font-weight: 600; margin-top: 6px; }
 
 /* Entrada de órdenes nuevas: aparecen desde arriba, sin rebote */
 .vv-lista-enter-active { transition: opacity 260ms cubic-bezier(.23,1,.32,1), transform 260ms cubic-bezier(.23,1,.32,1); }
@@ -620,7 +620,7 @@ onBeforeUnmount(() => { cerrar(); clearTimeout(reintento) })
 .vv-tabla thead th {
   position: sticky; top: 0; background: rgb(var(--v-theme-surface));
   text-align: left; padding: 6px 8px;
-  font-size: 9.5px; font-weight: 800; letter-spacing: .4px;
+  font-size: 9.5px; font-weight: 600; letter-spacing: .4px;
   color: rgba(var(--v-theme-on-surface),.45);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface),.1);
 }
@@ -653,7 +653,7 @@ onBeforeUnmount(() => { cerrar(); clearTimeout(reintento) })
 .vv-cg-mostrador { background: var(--indigo); }
 .vv-cg-delivery  { background: var(--gold); }
 .vv-cg-online    { background: var(--success); }
-.vv-meta-dlv { color: var(--gold); font-weight: 700; }
+.vv-meta-dlv { color: var(--gold); font-weight: 600; }
 
 /* Franja de metricas de la sede */
 .vv-metricas {
@@ -666,7 +666,7 @@ onBeforeUnmount(() => { cerrar(); clearTimeout(reintento) })
 }
 .vv-metricas div { line-height: 1.2; min-width: 0; }
 .vv-metricas b {
-  display: block; font-size: 15px; font-weight: 800;
+  display: block; font-size: 15px; font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
@@ -704,7 +704,7 @@ onBeforeUnmount(() => { cerrar(); clearTimeout(reintento) })
 .vv-fc {
   display: block;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   color: rgba(var(--v-theme-on-surface),.45);
   font-variant-numeric: tabular-nums;
 }
@@ -731,7 +731,7 @@ onBeforeUnmount(() => { cerrar(); clearTimeout(reintento) })
 .vv-pl-propina  { color: rgba(var(--v-theme-on-surface),.4); font-style: italic; }
 .vv-tabla tbody td { padding: 5px 8px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.04); }
 .vv-tabla .r { text-align: right; font-variant-numeric: tabular-nums; }
-.vv-tabla .b { font-weight: 700; }
+.vv-tabla .b { font-weight: 600; }
 .vv-tabla .dim { color: rgba(var(--v-theme-on-surface),.5); }
 .vv-recorte {
   font-size: 10.5px; line-height: 1.4;

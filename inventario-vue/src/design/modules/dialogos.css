@@ -5,7 +5,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 html.rm-premium .v-dialog :is(.dlg-header, .modal-header, .rcpopup-header, .cp-dlg-head, .ap-dlg-head, .form-header) {
   position: relative; overflow: hidden; isolation: isolate;
-  background: linear-gradient(180deg, #FFFBF0 0%, #FFFFFF 100%) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--rm-surface, #fff) 93%, #FFB800) 0%, var(--rm-surface, #fff) 100%) !important;
   border-bottom: 1px solid var(--rm-hairline) !important;
   color: var(--rm-ink) !important;
   box-shadow: none !important;
@@ -15,7 +15,7 @@ html.rm-premium .v-dialog :is(.dlg-header, .modal-header, .rcpopup-header, .cp-d
   background: radial-gradient(closest-side, rgba(255, 184, 0, 0.16), transparent 72%);
 }
 html.rm-premium .v-dialog :is(.dlg-header, .modal-header, .rcpopup-header, .cp-dlg-head, .ap-dlg-head, .form-header) :is(h1, h2, h3, h4, [class*="title"], [class*="Title"]) {
-  color: var(--rm-ink) !important; font-weight: 800 !important; letter-spacing: -0.015em !important;
+  color: var(--rm-ink) !important;
 }
 html.rm-premium .v-dialog :is(.dlg-header, .modal-header, .rcpopup-header, .cp-dlg-head, .ap-dlg-head, .form-header) :is(p, small, [class*="sub"], [class*="desc"]) {
   color: var(--rm-ink-3) !important; opacity: 1 !important;
@@ -32,12 +32,12 @@ html.rm-premium .v-dialog :is(.dlg-header, .modal-header, .rcpopup-header, .cp-d
 /* Pies de modal */
 html.rm-premium .v-dialog :is(.dlg-footer, .modal-footer, .dlg-actions, .form-actions) {
   border-top: 1px solid var(--rm-hairline) !important;
-  background: color-mix(in srgb, var(--rm-surface-sunken) 50%, #fff) !important;
+  background: color-mix(in srgb, var(--rm-surface-sunken) 50%, var(--rm-surface, #fff)) !important;
 }
 
 /* Tarjetas/cuerpos internos de los modales: relieve sutil en vez de bordes duros */
 html.rm-premium .v-dialog :is(.dlg-section, .dlg-card-section, .form-section) {
-  border: 0 !important; border-radius: 14px !important; box-shadow: var(--rm-e1) !important; background: #fff !important;
+  border: 0 !important; border-radius: 14px !important; box-shadow: var(--rm-e1) !important; background: var(--rm-surface, #fff) !important;
 }
 html.rm-premium .v-dialog .v-card-text > * { animation: rm-rise-sm 420ms var(--rm-ease-out) both; }
 

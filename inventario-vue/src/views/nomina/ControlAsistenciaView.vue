@@ -364,7 +364,7 @@ onMounted(() => {
   display: flex; align-items: center; gap: 6px;
   padding: 8px 14px; border-radius: 9px; border: 1px solid rgba(var(--v-theme-on-surface), 0.12);
   background: transparent; color: rgba(var(--v-theme-on-surface), 0.6);
-  font-size: 11px; font-weight: 800; letter-spacing: 0.5px; cursor: pointer;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.5px; cursor: pointer;
   transition: all 0.15s;
 }
 .ca-tab:hover { background: rgba(var(--v-theme-on-surface), 0.05); }
@@ -374,7 +374,7 @@ onMounted(() => {
   color: var(--indigo);
 }
 .ca-tab-badge {
-  background: var(--error); color: #fff; font-size: 9px; font-weight: 800;
+  background: var(--error); color: #fff; font-size: 9px; font-weight: 600;
   padding: 1px 6px; border-radius: 9px;
 }
 
@@ -400,7 +400,7 @@ onMounted(() => {
 .ca-table thead { background: rgba(var(--v-theme-on-surface), 0.04); }
 .ca-table th {
   padding: 10px 14px; text-align: left;
-  font-size: 10px; font-weight: 800; letter-spacing: 0.8px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.8px;
   color: rgba(var(--v-theme-on-surface), 0.4); text-transform: uppercase;
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
 }
@@ -415,7 +415,7 @@ onMounted(() => {
 .ca-nota-pin { font-size: 10px; color: var(--error); margin-top: 2px; }
 .ca-acciones { display: flex; gap: 2px; white-space: nowrap; }
 
-.ca-chip { font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.4px; display: inline-block; }
+.ca-chip { font-size: 9px; font-weight: 600; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.4px; display: inline-block; }
 .chip-entrada { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
 .chip-salida  { background: color-mix(in srgb, var(--error) 13%, transparent); color: var(--error); }
 .chip-valido  { background: color-mix(in srgb, var(--success) 13%, transparent); color: var(--success); }
@@ -423,11 +423,11 @@ onMounted(() => {
 .chip-anulado { background: rgba(var(--v-theme-on-surface), 0.08); color: rgba(var(--v-theme-on-surface), 0.45); }
 
 .ca-dialog { padding: 20px; }
-.ca-dialog-title { font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+.ca-dialog-title { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
 .ca-dialog-msg { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.55); line-height: 1.5; margin: 0 0 12px; }
 .ca-dialog-body { display: flex; flex-direction: column; gap: 12px; }
 .ca-field { display: flex; flex-direction: column; gap: 4px; }
-.ca-field label { font-size: 10px; font-weight: 700; color: rgba(var(--v-theme-on-surface), 0.5); text-transform: uppercase; letter-spacing: 0.4px; }
+.ca-field label { font-size: 10px; font-weight: 600; color: rgba(var(--v-theme-on-surface), 0.5); text-transform: uppercase; letter-spacing: 0.4px; }
 .ca-input {
   height: 38px; padding: 0 12px; border-radius: 8px;
   border: 1px solid rgba(var(--v-theme-on-surface), 0.2);

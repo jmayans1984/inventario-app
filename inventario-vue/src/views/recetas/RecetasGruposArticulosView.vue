@@ -270,7 +270,7 @@ onMounted(cargar)
 .ga-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .ga-table thead tr { background: rgba(var(--v-theme-on-surface),.04); }
 .ga-table th {
-  padding: 10px 16px; text-align: left; font-size: 11px; font-weight: 700;
+  padding: 10px 16px; text-align: left; font-size: 11px; font-weight: 600;
   letter-spacing: .04em; color: rgba(var(--v-theme-on-surface),.55);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface),.08); white-space: nowrap;
 }
@@ -287,8 +287,8 @@ onMounted(cargar)
 
 .cod-chip {
   display: inline-block; background: rgba(var(--v-theme-on-surface),.07);
-  border-radius: 6px; padding: 2px 8px; font-family: monospace;
-  font-size: 12px; font-weight: 700; letter-spacing: .5px;
+  border-radius: 6px; padding: 2px 8px; font-family: var(--font-numeric);
+  font-size: 12px; font-weight: 600; letter-spacing: .5px;
 }
 
 .dlg-icon-wrap { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg,#f59e0b,#d97706); display: flex; align-items: center; justify-content: center; }

@@ -147,8 +147,8 @@
             </div>
             <!-- Total -->
             <div class="ing-panel-total">
-              <span style="grid-column:1/6; font-weight:700; font-size:11.5px;">COSTO TOTAL</span>
-              <span class="iph-sub mono" style="font-weight:800; color:#f59e0b; font-size:13px;">
+              <span style="grid-column:1/6; font-weight:600; font-size:11.5px;">COSTO TOTAL</span>
+              <span class="iph-sub mono" style="font-weight:600; color:#f59e0b; font-size:13px;">
                 {{ fmt(costoTotalReceta(receta.codigo)) }}
               </span>
               <span></span>
@@ -425,7 +425,7 @@ function fechaHoraGen() {
 .rf-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 .rf-filters { display: flex; gap: 12px; margin-bottom: 16px; align-items: center; flex-wrap: wrap; }
-.sel-badge { font-size: 12px; font-weight: 700; color: #f59e0b; background: rgba(245,158,11,.1); padding: 4px 10px; border-radius: 20px; }
+.sel-badge { font-size: 12px; font-weight: 600; color: #f59e0b; background: rgba(245,158,11,.1); padding: 4px 10px; border-radius: 20px; }
 
 .rf-empty { text-align: center; padding: 80px 20px; color: rgba(var(--v-theme-on-surface),.4); }
 .rf-empty p { font-size: 14px; margin: 8px 0 0; }
@@ -446,7 +446,7 @@ function fechaHoraGen() {
   border-bottom: 2px solid rgba(var(--v-theme-on-surface),.08);
   height: 38px;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .4px;
   color: rgba(var(--v-theme-on-surface),.5);
@@ -465,17 +465,17 @@ function fechaHoraGen() {
 .rf-row--sub { border-left: 3px solid rgba(255,184,0,.3); }
 .rf-row:last-child { border-bottom: none; }
 
-.mono-cod { font-family: monospace; font-size: 11px; color: rgba(var(--v-theme-on-surface),.6); }
+.mono-cod { font-family: var(--font-numeric); font-size: 11px; color: rgba(var(--v-theme-on-surface),.6); }
 .fw-500 { font-weight: 500; }
 .text-muted { color: rgba(var(--v-theme-on-surface),.45); font-size: 11px; }
 .text-error { color: #ef4444; }
 .text-amber { color: #f59e0b; }
-.font-mono { font-family: monospace; }
+.font-mono { font-family: var(--font-numeric); }
 
-.badge-rec  { background: rgba(6,182,212,.12); color: #C88A00; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
-.badge-sub  { background: rgba(255,184,0,.12); color: #C88A00; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
-.ings-count { background: rgba(var(--v-theme-on-surface),.08); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 12px; }
-.pct-badge  { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 12px; }
+.badge-rec  { background: rgba(6,182,212,.12); color: #C88A00; font-size: 9.5px; font-weight: 600; padding: 2px 6px; border-radius: 4px; }
+.badge-sub  { background: rgba(255,184,0,.12); color: #C88A00; font-size: 9.5px; font-weight: 600; padding: 2px 6px; border-radius: 4px; }
+.ings-count { background: rgba(var(--v-theme-on-surface),.08); font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 12px; }
+.pct-badge  { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 12px; }
 
 /* Panel expandido */
 .rf-ing-panel {
@@ -494,7 +494,7 @@ function fechaHoraGen() {
 }
 .ing-panel-head {
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .4px;
   color: rgba(var(--v-theme-on-surface),.45);
@@ -512,13 +512,13 @@ function fechaHoraGen() {
   padding: 5px 0 2px;
   border-top: 1px solid rgba(var(--v-theme-on-surface),.1);
   margin-top: 3px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .iph-cant, .iph-vunit, .iph-sub, .iph-pct { text-align: right; }
 .iph-und, .iph-tipo { text-align: center; }
 
-.mono { font-family: monospace; }
+.mono { font-family: var(--font-numeric); }
 
 .badge-sub-sm { font-size: 9px; color: #C88A00; background: rgba(255,184,0,.1); padding: 1px 5px; border-radius: 3px; }
 .badge-art-sm { font-size: 9px; color: #C88A00; background: rgba(20,184,166,.1); padding: 1px 5px; border-radius: 3px; }

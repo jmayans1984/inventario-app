@@ -10,7 +10,7 @@
       </span>
     </div>
     <p class="kpi-label">{{ label }}</p>
-    <p v-rm-count class="kpi-value num-mono" :style="valueColor ? { color: valueColor } : null">{{ value }}</p>
+    <p class="kpi-value num-mono" :style="valueColor ? { color: valueColor } : null"><RmMoney v-if="esImporte" :texto="String(value)" /><span v-else v-rm-count>{{ value }}</span></p>
     <p v-if="hint" class="kpi-hint">{{ hint }}</p>
   </div>
 </template>
@@ -32,6 +32,9 @@ const props = defineProps({
   /** Índice para escalonar la animación de entrada dentro de una grilla */
   index: { type: Number, default: 0 },
 })
+
+// Importes (llevan símbolo monetario): jerarquía símbolo/entero/decimales y reserva de ancho. Lo demás, contador simple.
+const esImporte = computed(() => /[$€£]/.test(String(props.value)))
 
 const trendDirection = computed(() => {
   if (props.trendUp === true) return 'kpi-trend--up'
@@ -80,8 +83,8 @@ const trendDirection = computed(() => {
   align-items: center;
   gap: 2px;
   font-size: var(--text-xs);
-  font-weight: 700;
-  font-family: var(--font-mono);
+  font-weight: 600;
+  font-family: var(--font-numeric);
 }
 .kpi-trend--up { color: var(--success); }
 .kpi-trend--down { color: var(--error); }
@@ -89,7 +92,7 @@ const trendDirection = computed(() => {
 
 .kpi-label {
   font-size: var(--text-xs);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
   color: var(--ink-600);

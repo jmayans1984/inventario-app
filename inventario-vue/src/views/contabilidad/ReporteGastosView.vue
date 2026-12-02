@@ -931,7 +931,7 @@ async function generarPDF() {
 
 .filters-title {
   font-size: clamp(1rem, 1.2vw, 1.3rem);
-  font-weight: 800;
+  font-weight: 600;
   color: rgb(var(--v-theme-on-surface));
   letter-spacing: -0.4px;
   margin: 0;
@@ -961,7 +961,7 @@ async function generarPDF() {
   align-items: center;
   gap: 8px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.8px;
   text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.6);
@@ -1111,7 +1111,7 @@ async function generarPDF() {
   align-items: center;
   gap: 5px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 3px 9px;
   border-radius: 20px;
   width: fit-content;
@@ -1140,7 +1140,7 @@ async function generarPDF() {
   border: none;
   border-radius: 11px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   box-shadow: 0 4px 12px rgba(255,184,0, 0.25);
@@ -1168,7 +1168,7 @@ async function generarPDF() {
 }
 
 .btn-text {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* ════════════════════════════════════════════════════════════════ */
@@ -1264,7 +1264,7 @@ async function generarPDF() {
   background: var(--indigo);
   color: white;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   padding: 5px 12px;
   border-radius: 8px;
   letter-spacing: 0.6px;
@@ -1281,7 +1281,7 @@ async function generarPDF() {
 
 .cuenta-nombre-modern {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: rgb(var(--v-theme-on-surface));
   white-space: nowrap;
   overflow: hidden;
@@ -1298,7 +1298,7 @@ async function generarPDF() {
   background: linear-gradient(135deg, var(--indigo), #C88A00);
   color: white;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   padding: 6px 16px;
   border-radius: 20px;
   white-space: nowrap;
@@ -1324,7 +1324,7 @@ async function generarPDF() {
   background: rgba(var(--v-theme-on-surface), 0.04);
   color: rgba(var(--v-theme-on-surface), 0.6);
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.8px;
   text-transform: uppercase;
   padding: 12px;
@@ -1391,7 +1391,7 @@ async function generarPDF() {
   background: rgba(255,184,0, 0.15);
   color: var(--indigo);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 3px 8px;
   border-radius: 6px;
   letter-spacing: 0.3px;
@@ -1443,7 +1443,7 @@ async function generarPDF() {
 .amount-value {
   font-size: 13px;
   color: var(--indigo);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .subtotal-row-modern {
@@ -1454,7 +1454,7 @@ async function generarPDF() {
 
 .subtotal-label-modern {
   text-align: right;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 12px;
   color: rgba(var(--v-theme-on-surface), 0.8);
   padding: 13px 12px;
@@ -1496,7 +1496,7 @@ async function generarPDF() {
 
 .tg-label-modern {
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.8);
@@ -1504,7 +1504,7 @@ async function generarPDF() {
 
 .tg-value-modern {
   font-size: clamp(1.5rem, 3vw, 2.5rem);
-  font-weight: 900;
+  font-weight: 600;
   color: white;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.5px;
@@ -1535,7 +1535,7 @@ async function generarPDF() {
 
 .empty-title, .initial-title {
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 600;
   margin: 16px 0 8px;
   color: rgb(var(--v-theme-on-surface));
 }
@@ -1686,11 +1686,11 @@ async function generarPDF() {
   animation: rm-card-in var(--rm-d-card) var(--rm-ease-out) both;
 }
 .rg-dist-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 0 10px 12px; }
-.rg-dist-eyebrow { margin: 0; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rm-ink-4); }
-.rg-dist-title { margin: 2px 0 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--rm-ink); }
+.rg-dist-eyebrow { margin: 0; font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rm-ink-4); }
+.rg-dist-title { margin: 2px 0 0; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: var(--rm-ink); }
 .rg-dist-total { text-align: right; }
-.rg-dist-total span { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rm-ink-4); }
-.rg-dist-total b { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; color: var(--rm-ink); font-variant-numeric: tabular-nums; }
+.rg-dist-total span { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rm-ink-4); }
+.rg-dist-total b { font-size: 22px; font-weight: 600; letter-spacing: -0.03em; color: var(--rm-ink); font-variant-numeric: tabular-nums; }
 
 .grupo-block-modern { animation: rm-card-in var(--rm-d-card) var(--rm-ease-out) both !important; animation-delay: var(--stagger, 0ms) !important; }
 .grupo-header-modern { border-bottom: 1px solid var(--rm-hairline) !important; background: transparent !important; }
@@ -1698,10 +1698,10 @@ async function generarPDF() {
 .grupo-count-modern { color: var(--rm-ink-4) !important; }
 .grupo-subtotal-pill {
   background: var(--rm-accent-wash) !important; color: var(--rm-accent-strong) !important; border: 0 !important;
-  font-family: var(--rm-font) !important; font-variant-numeric: tabular-nums; font-weight: 800 !important;
+  font-family: var(--font-ui) !important; font-variant-numeric: tabular-nums; font-weight: 600 !important;
   border-radius: 999px !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 22%, transparent);
 }
-.badge-pill, .badge-pill-secondary { border-radius: 999px !important; font-weight: 700 !important; }
+.badge-pill, .badge-pill-secondary { border-radius: 999px !important; font-weight: 600 !important; }
 .total-general-modern {
   border: 0 !important; border-radius: var(--rm-r-lg) !important;
   background: #171717 !important;
@@ -1709,5 +1709,5 @@ async function generarPDF() {
   animation: rm-rise 520ms var(--rm-ease-out) both;
 }
 .tg-label-modern { color: rgba(245, 241, 232, 0.6) !important; letter-spacing: 0.12em !important; }
-.tg-value-modern { color: #FFB800 !important; font-weight: 800 !important; letter-spacing: -0.03em !important; }
+.tg-value-modern { color: #FFB800 !important; font-weight: 600 !important; letter-spacing: -0.03em !important; }
 </style>

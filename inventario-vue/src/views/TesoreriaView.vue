@@ -25,7 +25,7 @@
             <div class="tes-kpi-icon"><v-icon size="18" color="var(--info)">mdi-bank-outline</v-icon></div>
             <div>
               <div class="tes-kpi-val">
-                <span v-if="!saldosLoading">{{ fmt(saldoBancos) }}</span>
+                <RmMoney v-if="!saldosLoading" :texto="fmt(saldoBancos)" />
                 <span v-else class="tes-kpi-skel"></span>
               </div>
               <div class="tes-kpi-lbl">Saldo en bancos</div>
@@ -35,7 +35,7 @@
             <div class="tes-kpi-icon"><v-icon size="18" color="var(--error)">mdi-credit-card-outline</v-icon></div>
             <div>
               <div class="tes-kpi-val">
-                <span v-if="!saldosLoading">{{ fmt(deudaTarjetas) }}</span>
+                <RmMoney v-if="!saldosLoading" :texto="fmt(deudaTarjetas)" />
                 <span v-else class="tes-kpi-skel"></span>
               </div>
               <div class="tes-kpi-lbl">Deuda tarjetas</div>
@@ -45,7 +45,7 @@
             <div class="tes-kpi-icon"><v-icon size="18" color="var(--success)">mdi-cash-register</v-icon></div>
             <div>
               <div class="tes-kpi-val">
-                <span v-if="!ventasLoading">{{ fmt(ventasMes.ventas_netas) }}</span>
+                <RmMoney v-if="!ventasLoading" :texto="fmt(ventasMes.ventas_netas)" />
                 <span v-else class="tes-kpi-skel"></span>
               </div>
               <div class="tes-kpi-lbl">Ventas netas del mes</div>
@@ -55,7 +55,7 @@
             <div class="tes-kpi-icon"><v-icon size="18" color="var(--gold)">mdi-percent-outline</v-icon></div>
             <div>
               <div class="tes-kpi-val">
-                <span v-if="!ventasLoading">{{ fmt(ventasMes.comisiones) }}</span>
+                <RmMoney v-if="!ventasLoading" :texto="fmt(ventasMes.comisiones)" />
                 <span v-else class="tes-kpi-skel"></span>
               </div>
               <div class="tes-kpi-lbl">Comisiones del mes</div>
@@ -397,7 +397,7 @@ onMounted(() => {
   border: 1px solid rgba(255,255,255,.18);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.tes-hero-title { font-size: 24px; font-weight: 900; color: white; letter-spacing: 1px; }
+.tes-hero-title { font-size: 24px; font-weight: 600; color: white; letter-spacing: 1px; }
 .tes-hero-sub { font-size: 13px; color: rgba(255,255,255,.65); margin-top: 3px; }
 .tes-hero-fecha {
   display: flex; align-items: center; gap: 6px;
@@ -422,7 +422,7 @@ onMounted(() => {
   background: rgba(255,255,255,.1);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.tes-kpi-val { font-size: 17px; font-weight: 800; color: white; line-height: 1.1; white-space: nowrap; }
+.tes-kpi-val { font-size: 17px; font-weight: 600; color: white; line-height: 1.1; white-space: nowrap; }
 .tes-kpi-lbl { font-size: 10px; font-weight: 600; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .4px; margin-top: 1px; }
 .tes-kpi-skel { display: inline-block; width: 60px; height: 16px; border-radius: 4px; background: rgba(255,255,255,.2); animation: tesPulse 1.2s ease-in-out infinite; }
 @keyframes tesPulse { 0%,100% { opacity: .4 } 50% { opacity: .9 } }
@@ -435,7 +435,7 @@ onMounted(() => {
 .tes-sec { margin-bottom: 22px; }
 .tes-sec-label {
   display: flex; align-items: center; gap: 6px;
-  font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+  font-size: 11px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), .45);
   margin-bottom: 10px;
 }
@@ -458,7 +458,7 @@ onMounted(() => {
   box-shadow: 0 3px 8px rgba(0,0,0,.15);
 }
 .tes-card-body { flex: 1; min-width: 0; }
-.tes-card-title { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.tes-card-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
 .tes-card-desc { font-size: 11px; color: rgba(var(--v-theme-on-surface), .5); line-height: 1.35; }
 .tes-card-arrow { flex-shrink: 0; opacity: 0; transform: translateX(-4px); transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out); }
 .tes-card:hover .tes-card-arrow { opacity: 1; transform: translateX(0); }
@@ -471,10 +471,10 @@ onMounted(() => {
   border-radius: 14px; padding: 16px;
 }
 .tes-panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.tes-panel-title { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .8px; color: rgba(var(--v-theme-on-surface), .6); }
+.tes-panel-title { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .8px; color: rgba(var(--v-theme-on-surface), .6); }
 .tes-panel-link {
   border: none; background: transparent; cursor: pointer;
-  font-size: 11px; font-weight: 700; color: var(--indigo);
+  font-size: 11px; font-weight: 600; color: var(--indigo);
   padding: 2px 6px; border-radius: 6px; transition: background-color 150ms var(--ease-out);
 }
 .tes-panel-link:hover { background: var(--indigo-wash); }
@@ -493,12 +493,12 @@ onMounted(() => {
 .tes-cta-info { min-width: 0; }
 .tes-cta-nombre { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tes-cta-meta { font-size: 10px; color: rgba(var(--v-theme-on-surface), .45); margin-top: 1px; }
-.tes-cta-saldo { flex-shrink: 0; font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--success); }
+.tes-cta-saldo { flex-shrink: 0; font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 600; color: var(--success); }
 .tes-cta-total {
   display: flex; align-items: center; justify-content: space-between;
   margin-top: 8px; padding: 10px 10px 2px;
   border-top: 2px solid rgba(var(--v-theme-on-surface), .08);
-  font-size: 11px; font-weight: 800; letter-spacing: .4px;
+  font-size: 11px; font-weight: 600; letter-spacing: .4px;
 }
 .tes-cta-total span:last-child { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--success); }
 .tes-neg { color: var(--error) !important; }
@@ -507,7 +507,7 @@ onMounted(() => {
 /* Separador tarjetas de crédito */
 .tes-tarjetas-header {
   display: flex; align-items: center; gap: 6px;
-  font-size: 10px; font-weight: 800; letter-spacing: .8px;
+  font-size: 10px; font-weight: 600; letter-spacing: .8px;
   color: rgba(var(--v-theme-on-surface), .5);
   margin-top: 14px; padding: 8px 10px 4px;
   border-top: 1px dashed rgba(var(--v-theme-on-surface), .1);
@@ -517,7 +517,7 @@ onMounted(() => {
   display: flex; align-items: center; justify-content: space-between;
   margin-top: 10px; padding: 10px 10px 2px;
   border-top: 2px solid rgba(var(--v-theme-on-surface), .12);
-  font-size: 12px; font-weight: 900; letter-spacing: .4px;
+  font-size: 12px; font-weight: 600; letter-spacing: .4px;
 }
 .tes-cta-neta span:last-child { font-variant-numeric: tabular-nums; font-size: 14px; }
 
@@ -528,9 +528,9 @@ onMounted(() => {
 }
 .tes-vta-row:hover { background: rgba(var(--v-theme-on-surface), .03); }
 .tes-vta-lbl { display: flex; align-items: center; font-size: 12px; color: rgba(var(--v-theme-on-surface), .65); }
-.tes-vta-val { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; }
+.tes-vta-val { font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 600; }
 .tes-vta-destacada { background: rgba(16,185,129,.06); }
-.tes-vta-destacada .tes-vta-lbl { font-weight: 700; color: rgb(var(--v-theme-on-surface)); }
+.tes-vta-destacada .tes-vta-lbl { font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 .tes-vta-destacada .tes-vta-val { font-size: 13px; }
 .tes-vta-sep { height: 1px; background: rgba(var(--v-theme-on-surface), .07); margin: 6px 4px; }
 </style>

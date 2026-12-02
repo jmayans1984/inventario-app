@@ -355,7 +355,7 @@ function toggleSeleccion(id, val) {
 
 .th {
   font-size: 10px !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   letter-spacing: 0.8px !important;
   text-transform: uppercase !important;
   color: rgba(var(--v-theme-on-surface), 0.65) !important;
@@ -411,7 +411,7 @@ function toggleSeleccion(id, val) {
   padding: 4px 10px;
   border-radius: 7px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.3px;
   font-variant-numeric: tabular-nums;
 }
@@ -450,7 +450,7 @@ function toggleSeleccion(id, val) {
 .estado-toggle {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 5px 14px; border-radius: 20px;
-  font-size: 11px; font-weight: 700; letter-spacing: .4px;
+  font-size: 11px; font-weight: 600; letter-spacing: .4px;
   border: 1.5px solid transparent; cursor: pointer; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .estado-toggle:disabled { opacity: 0.6; cursor: wait; }
@@ -471,7 +471,7 @@ function toggleSeleccion(id, val) {
 
 .empty-title {
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 600;
   color: rgb(var(--v-theme-on-surface));
   margin-top: 16px;
 }
@@ -515,6 +515,6 @@ function toggleSeleccion(id, val) {
 
 /* Diálogos */
 .confirm-icon { display: flex; justify-content: center; margin-bottom: 16px; }
-.confirm-title { font-size: 16px; font-weight: 800; text-align: center; margin: 12px 0 8px; letter-spacing: -0.3px; }
+.confirm-title { font-size: 16px; font-weight: 600; text-align: center; margin: 12px 0 8px; letter-spacing: -0.3px; }
 .confirm-message { font-size: 14px; color: rgba(var(--v-theme-on-surface), 0.65); text-align: center; margin: 0; }
 </style>

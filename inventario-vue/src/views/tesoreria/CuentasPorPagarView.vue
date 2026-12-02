@@ -432,8 +432,8 @@
               </tbody>
               <tfoot>
                 <tr>
-                  <td colspan="3" style="font-weight:800">TOTAL DEL PAGO</td>
-                  <td class="td-num" style="font-weight:800">{{ money(totalPagoMultiple) }}</td>
+                  <td colspan="3" style="font-weight:600">TOTAL DEL PAGO</td>
+                  <td class="td-num" style="font-weight:600">{{ money(totalPagoMultiple) }}</td>
                   <td></td>
                 </tr>
               </tfoot>
@@ -915,7 +915,7 @@ onMounted(async () => {
   background: linear-gradient(135deg, #0369a1, #075985);
   display: flex; align-items: center; justify-content: center;
 }
-.cp-title { font-size: 17px; font-weight: 800; letter-spacing: 0.6px; line-height: 1.2; }
+.cp-title { font-size: 17px; font-weight: 600; letter-spacing: 0.6px; line-height: 1.2; }
 .cp-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.45); margin-top: 2px; }
 .cp-header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
@@ -948,8 +948,8 @@ onMounted(async () => {
   border-radius: 12px; padding: 16px 18px;
 }
 .cp-kpi-accent { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; }
-.cp-kpi-lbl { font-size: 10px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.45); }
-.cp-kpi-val { font-size: 22px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.cp-kpi-lbl { font-size: 10px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.45); }
+.cp-kpi-val { font-size: 22px; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
 .cp-kpi-foot { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.4); margin-top: 2px; }
 
 /* CARD */
@@ -961,7 +961,7 @@ onMounted(async () => {
 .cp-card-head {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   padding: 13px 18px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.07);
-  font-size: 11px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.6);
 }
 .cp-card-note { font-weight: 500; text-transform: none; letter-spacing: 0; color: rgba(var(--v-theme-on-surface), 0.35); }
@@ -979,8 +979,8 @@ onMounted(async () => {
 .cp-aging-item { display: flex; flex-direction: column; align-items: center; gap: 7px; }
 .cp-aging-bar-wrap { height: 76px; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
 .cp-aging-bar { width: 60%; max-width: 74px; border-radius: 5px 5px 0 0; transition: height 200ms cubic-bezier(0.23,1,0.32,1); }
-.cp-aging-val { font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: rgba(var(--v-theme-on-surface), 0.4); }
-.cp-aging-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: rgba(var(--v-theme-on-surface), 0.42); }
+.cp-aging-val { font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: rgba(var(--v-theme-on-surface), 0.4); }
+.cp-aging-lbl { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: rgba(var(--v-theme-on-surface), 0.42); }
 
 /* SELECCIÓN MÚLTIPLE */
 .cp-selbar {
@@ -996,7 +996,7 @@ onMounted(async () => {
 .cp-table-scroll { overflow-x: auto; }
 .cp-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .cp-table th {
-  padding: 10px 13px; font-size: 10px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+  padding: 10px 13px; font-size: 10px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.45);
   border-bottom: 1.5px solid rgba(var(--v-theme-on-surface), 0.1);
   background: rgba(var(--v-theme-on-surface), 0.03);
@@ -1010,7 +1010,7 @@ onMounted(async () => {
 .td-nom { font-weight: 600; }
 .td-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .td-dim { font-weight: 500; color: rgba(var(--v-theme-on-surface), 0.5); }
-.td-saldo { font-weight: 800; }
+.td-saldo { font-weight: 600; }
 .td-mini { text-align: center; }
 
 .cp-tr { cursor: pointer; transition: background 140ms ease-out; }
@@ -1020,18 +1020,18 @@ onMounted(async () => {
 .cp-chevron--open { transform: rotate(90deg); color: #0369a1; }
 
 .cp-chip {
-  font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; margin-left: 6px;
+  font-size: 9px; font-weight: 600; padding: 2px 6px; border-radius: 4px; margin-left: 6px;
   background: rgba(3,105,161,0.13); color: #0369a1; letter-spacing: 0.3px;
 }
 .cp-badge {
-  font-size: 9.5px; font-weight: 800; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.4px;
+  font-size: 9.5px; font-weight: 600; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.4px;
 }
 .cp-badge--pendiente { background: rgba(239,68,68,0.13);  color: #ef4444; }
 .cp-badge--parcial   { background: rgba(240,168,60,0.15); color: #d98613; }
 .cp-badge--pagada    { background: rgba(34,197,94,0.13);  color: #16a34a; }
 
 .cp-tfoot td {
-  padding: 11px 13px; font-weight: 800; font-variant-numeric: tabular-nums;
+  padding: 11px 13px; font-weight: 600; font-variant-numeric: tabular-nums;
   background: rgba(var(--v-theme-on-surface), 0.05);
   border-top: 2px solid rgba(var(--v-theme-on-surface), 0.12);
 }
@@ -1042,7 +1042,7 @@ onMounted(async () => {
 .cp-detalle-load { display: flex; align-items: center; gap: 10px; padding: 18px 44px; font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.45); }
 .cp-sub-title {
   display: flex; align-items: center; gap: 6px; margin-top: 6px;
-  font-size: 10.5px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.5);
 }
 .cp-subtable { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -1059,7 +1059,7 @@ onMounted(async () => {
 .cp-dlg-head {
   display: flex; align-items: center; gap: 9px;
   padding: 16px 20px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-  font-size: 14px; font-weight: 800; letter-spacing: 0.3px;
+  font-size: 14px; font-weight: 600; letter-spacing: 0.3px;
 }
 .cp-dlg-body { padding: 18px 20px; }
 .cp-dlg-foot {

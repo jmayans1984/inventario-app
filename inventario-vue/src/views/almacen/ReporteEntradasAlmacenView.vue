@@ -212,10 +212,10 @@ function imprimir() {
 
 /* BREADCRUMB */
 .breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
-.bc-root { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: rgba(var(--v-theme-on-surface), 0.4); text-transform: uppercase; }
+.bc-root { font-size: 11px; font-weight: 600; letter-spacing: 1px; color: rgba(var(--v-theme-on-surface), 0.4); text-transform: uppercase; }
 .bc-sep { color: rgba(var(--v-theme-on-surface), 0.25); }
 .bc-cat { font-size: 11px; font-weight: 600; color: rgba(var(--v-theme-on-surface), 0.5); }
-.bc-current { font-size: 11px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); }
+.bc-current { font-size: 11px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 
 /* HEADER */
 .ea-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
@@ -224,7 +224,7 @@ function imprimir() {
   background: linear-gradient(135deg, #0c4a6e, var(--indigo));
   display: flex; align-items: center; justify-content: center;
 }
-.ea-title { font-size: 22px; font-weight: 800; margin: 0 0 2px; color: rgb(var(--v-theme-on-surface)); text-transform: uppercase; }
+.ea-title { font-size: 22px; font-weight: 600; margin: 0 0 2px; color: rgb(var(--v-theme-on-surface)); text-transform: uppercase; }
 .ea-subtitle { font-size: 13px; color: rgba(var(--v-theme-on-surface), 0.5); margin: 0; }
 
 /* FORM CARD */
@@ -253,9 +253,9 @@ function imprimir() {
   padding: 14px 16px;
   display: flex; flex-direction: column; gap: 4px;
 }
-.ea-kpi-label { font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.45); }
-.ea-kpi-value { font-size: 22px; font-weight: 800; color: var(--indigo); }
-.ea-kpi-value--sm { font-size: 13px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); }
+.ea-kpi-label { font-size: 10px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.45); }
+.ea-kpi-value { font-size: 22px; font-weight: 600; color: var(--indigo); }
+.ea-kpi-value--sm { font-size: 13px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 
 /* TABLE CARD */
 .ea-table-card {
@@ -277,7 +277,7 @@ function imprimir() {
 }
 .ea-table thead { background: rgba(var(--v-theme-on-surface), 0.04); }
 .ea-table thead th {
-  padding: 11px 12px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+  padding: 11px 12px; font-size: 11px; font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.55);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
   white-space: nowrap; text-align: center;
@@ -300,16 +300,16 @@ function imprimir() {
 .td-entrada   { text-align: center; }
 .badge-entrada {
   background: rgba(8, 145, 178, 0.12); color: var(--indigo);
-  padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700;
+  padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600;
 }
 .td-gasto     { text-align: center; font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.6); }
 .td-proveedor { text-align: left; }
 .td-producto  { text-align: left; }
 .td-und       { text-align: center; font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.5); }
-.td-cantidad  { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.td-cantidad  { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 .td-precio    { text-align: right; font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.6); }
-.td-subtotal  { text-align: right; font-weight: 700; color: var(--indigo); font-variant-numeric: tabular-nums; }
-.ea-kpi-value--money { font-size: 16px; font-weight: 800; color: var(--indigo); }
+.td-subtotal  { text-align: right; font-weight: 600; color: var(--indigo); font-variant-numeric: tabular-nums; }
+.ea-kpi-value--money { font-size: 16px; font-weight: 600; color: var(--indigo); }
 
 .ea-table-footer {
   padding: 12px 16px;

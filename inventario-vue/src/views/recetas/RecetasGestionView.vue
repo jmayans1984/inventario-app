@@ -303,6 +303,6 @@ onMounted(cargar)
 .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
 .rg-table-card { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 16px; overflow: hidden; }
 .rg-table-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 0; gap: 12px; flex-wrap: wrap; }
-.rg-table-title { font-size: 14px; font-weight: 700; }
-.font-mono { font-family: monospace; }
+.rg-table-title { font-size: 14px; font-weight: 600; }
+.font-mono { font-family: var(--font-numeric); }
 </style>

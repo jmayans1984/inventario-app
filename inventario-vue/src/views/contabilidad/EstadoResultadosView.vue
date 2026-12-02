@@ -661,7 +661,7 @@ async function generarPDF() {
   background: rgb(var(--v-theme-surface));
 }
 .modo-btn {
-  padding: 8px 16px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.3px;
+  padding: 8px 16px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.3px;
   color: rgba(var(--v-theme-on-surface), 0.55);
   background: transparent; border: none; cursor: pointer; transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
 }
@@ -710,9 +710,9 @@ async function generarPDF() {
 }
 .er-card-full { width: 100%; }
 .er-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-.er-card-title { font-size: 13.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: rgb(var(--v-theme-on-surface)); flex: 1; display: flex; align-items: center; gap: 8px; }
+.er-card-title { font-size: 13.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: rgb(var(--v-theme-on-surface)); flex: 1; display: flex; align-items: center; gap: 8px; }
 .er-card-badge {
-  font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 10px;
+  font-size: 10.5px; font-weight: 600; padding: 3px 9px; border-radius: 10px;
   background: var(--indigo-wash); color: var(--indigo); white-space: nowrap; text-transform: none;
 }
 
@@ -720,7 +720,7 @@ async function generarPDF() {
 .er-table-wrap { overflow-x: auto; }
 .er-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
 .er-table thead th {
-  text-align: right; font-size: 9.5px; font-weight: 800; letter-spacing: 0.4px;
+  text-align: right; font-size: 9.5px; font-weight: 600; letter-spacing: 0.4px;
   color: rgba(var(--v-theme-on-surface), 0.5); text-transform: uppercase;
   padding: 5px 8px; border-bottom: 2px solid rgba(var(--v-theme-on-surface), 0.15);
   white-space: nowrap;
@@ -739,13 +739,13 @@ async function generarPDF() {
 .text-dim { color: rgba(var(--v-theme-on-surface), 0.4); font-style: italic; }
 
 .er-row-grupo-header td {
-  font-weight: 800; font-size: 10.5px; letter-spacing: 0.5px; text-transform: uppercase;
+  font-weight: 600; font-size: 10.5px; letter-spacing: 0.5px; text-transform: uppercase;
   color: var(--indigo); padding: 16px 8px 4px;
   border-bottom: 1px solid var(--indigo-wash);
 }
 .er-row-cuenta td { border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.04); }
 .er-row-subtotal td {
-  font-weight: 700; background: transparent;
+  font-weight: 600; background: transparent;
   padding: 3.5px 8px;
   border-top: 1px solid rgba(var(--v-theme-on-surface), 0.15);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
@@ -753,16 +753,16 @@ async function generarPDF() {
 /* Columna % sobre venta: fuente 2px más pequeña que los valores, alineada al final */
 .th-pct { color: rgba(var(--v-theme-on-surface), 0.45) !important; }
 .td-pct { font-size: 9.5px; color: rgba(var(--v-theme-on-surface), 0.5); text-align: right; }
-.er-row-subtotal .td-pct { color: var(--indigo); font-weight: 700; }
+.er-row-subtotal .td-pct { color: var(--indigo); font-weight: 600; }
 .er-row-total .td-pct { color: rgba(255,255,255,0.85); }
 .er-row-total td {
-  background: var(--indigo); color: white; font-weight: 800; font-size: 14px;
+  background: var(--indigo); color: white; font-weight: 600; font-size: 14px;
   padding: 12px 10px;
 }
 
 .badge-info {
   background: var(--info-wash); color: var(--info);
-  font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 8px; margin-left: 6px;
+  font-size: 9.5px; font-weight: 600; padding: 2px 7px; border-radius: 8px; margin-left: 6px;
   text-transform: uppercase;
 }
 
@@ -803,7 +803,7 @@ async function generarPDF() {
   width: 100%; border-collapse: collapse; font-size: 11px;
 }
 .detalle-table thead th {
-  text-align: left; font-size: 9px; font-weight: 800; letter-spacing: 0.4px;
+  text-align: left; font-size: 9px; font-weight: 600; letter-spacing: 0.4px;
   text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.45);
   padding: 4px 8px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.1);
   white-space: nowrap;
@@ -833,12 +833,12 @@ async function generarPDF() {
 
 .dt-total-row { border-top: 1px solid rgba(var(--v-theme-on-surface), 0.15); }
 .dt-total-label {
-  font-weight: 700; font-size: 10px;
+  font-weight: 600; font-size: 10px;
   color: rgba(var(--v-theme-on-surface), 0.6);
   text-transform: uppercase; letter-spacing: 0.3px;
 }
 .dt-total-row td:last-child {
-  font-weight: 800; color: var(--indigo); font-size: 11.5px;
+  font-weight: 600; color: var(--indigo); font-size: 11.5px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -902,7 +902,7 @@ async function generarPDF() {
 .er-row-subtotal td { background: color-mix(in srgb, var(--rm-surface-sunken) 70%, transparent) !important; border-top: 1px solid var(--rm-hairline-strong); color: var(--rm-ink); }
 .er-row-subtotal .td-pct { color: var(--rm-accent-strong); }
 .er-row-total td {
-  background: #171717 !important; color: #fff; font-size: 14px; font-weight: 800; padding: 14px 12px;
+  background: #171717 !important; color: #fff; font-size: 14px; font-weight: 600; padding: 14px 12px;
   letter-spacing: -0.01em;
 }
 .er-row-total td:first-child { border-radius: 12px 0 0 12px; }

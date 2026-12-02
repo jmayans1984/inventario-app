@@ -148,14 +148,14 @@
 
       <div v-else-if="liqSelId && !cargando" class="nom-card estado-vacio">
         <v-icon size="40" color="rgba(var(--v-theme-on-surface),0.15)">mdi-file-document-outline</v-icon>
-        <div style="margin-top:10px;font-weight:700">Sin líneas de nómina</div>
+        <div style="margin-top:10px;font-weight:600">Sin líneas de nómina</div>
         <div style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.4);margin-top:4px">
           Esta nómina no tiene recibos calculados. Calcula la nómina primero.
         </div>
       </div>
       <div v-else-if="!liqSelId" class="nom-card estado-vacio">
         <v-icon size="40" color="rgba(var(--v-theme-on-surface),0.15)">mdi-cash-register</v-icon>
-        <div style="margin-top:10px;font-weight:700">Selecciona una nómina</div>
+        <div style="margin-top:10px;font-weight:600">Selecciona una nómina</div>
         <div style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.4);margin-top:4px">
           Elige una nómina aprobada del selector para ver los recibos de pago.
         </div>
@@ -459,7 +459,7 @@ onMounted(cargar)
 .nom-card { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),0.07); border-radius: 14px; }
 .drw-select { height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid rgba(var(--v-theme-on-surface),0.2); background: rgb(var(--v-theme-surface)); color: rgb(var(--v-theme-on-surface)); font-size: 12px; outline: none; }
 
-.estado-badge { font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 4px; }
+.estado-badge { font-size: 9px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
 .estado-borrador  { background: rgba(148,163,184,0.15); color: #94a3b8; }
 .estado-aprobada  { background: var(--success-wash);  color: var(--success); }
 .estado-pagada    { background: var(--info-wash);   color: var(--info); }
@@ -472,29 +472,29 @@ onMounted(cargar)
 .rec-print-btn { flex-shrink: 0; }
 
 .rec-header { background: var(--indigo); padding: 0; }
-.rec-empresa { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.8px; }
-.rec-titulo  { font-size: 15px; font-weight: 800; color: #fff; margin: 2px 0; }
+.rec-empresa { font-size: 10px; font-weight: 600; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.8px; }
+.rec-titulo  { font-size: 15px; font-weight: 600; color: #fff; margin: 2px 0; }
 .rec-periodo { font-size: 11px; color: rgba(255,255,255,0.55); }
 
 .rec-emp-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.08); }
-.rec-emp-nombre { font-size: 14px; font-weight: 700; }
+.rec-emp-nombre { font-size: 14px; font-weight: 600; }
 .rec-emp-tipo { font-size: 11px; color: rgba(var(--v-theme-on-surface),0.5); display: flex; align-items: center; gap: 6px; margin-top: 2px; }
-.rec-badge { font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 3px; }
+.rec-badge { font-size: 9px; font-weight: 600; padding: 2px 5px; border-radius: 3px; }
 .badge-w2   { background: var(--indigo-wash); color: var(--indigo); }
 .badge-1099 { background: var(--gold-wash); color: var(--gold); }
-.rec-neto-big { text-align: right; font-size: 22px; font-weight: 800; color: var(--success); }
+.rec-neto-big { text-align: right; font-size: 22px; font-weight: 600; color: var(--success); }
 
-.rec-section-title { font-size: 9px; font-weight: 800; letter-spacing: 0.8px; color: rgba(var(--v-theme-on-surface),0.45); text-transform: uppercase; padding: 6px 16px 3px; }
+.rec-section-title { font-size: 9px; font-weight: 600; letter-spacing: 0.8px; color: rgba(var(--v-theme-on-surface),0.45); text-transform: uppercase; padding: 6px 16px 3px; }
 .rec-table { width: 100%; border-collapse: collapse; font-size: 11px; }
-.rec-table th { padding: 4px 10px; text-align: left; font-size: 9px; font-weight: 800; color: rgba(var(--v-theme-on-surface),0.4); text-transform: uppercase; background: rgba(var(--v-theme-on-surface),0.03); }
+.rec-table th { padding: 4px 10px; text-align: left; font-size: 9px; font-weight: 600; color: rgba(var(--v-theme-on-surface),0.4); text-transform: uppercase; background: rgba(var(--v-theme-on-surface),0.03); }
 .rec-table td { padding: 4px 10px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.05); }
 .rec-total-row td { background: rgba(var(--v-theme-on-surface),0.04); font-size: 12px; padding: 6px 10px; border-top: 1px solid rgba(var(--v-theme-on-surface),0.1); }
 .ta-r { text-align: right !important; }
 
 .rec-net-footer { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: color-mix(in srgb, var(--success) 6%, transparent); border-top: 1px solid color-mix(in srgb, var(--success) 15%, transparent); }
 .rec-ytd-label { font-size: 9px; color: rgba(var(--v-theme-on-surface),0.45); text-transform: uppercase; letter-spacing: 0.5px; }
-.rec-ytd-val   { font-size: 13px; font-weight: 700; }
-.rec-net-amount { font-size: 20px; font-weight: 800; color: var(--success); text-align: right; }
+.rec-ytd-val   { font-size: 13px; font-weight: 600; }
+.rec-net-amount { font-size: 20px; font-weight: 600; color: var(--success); text-align: right; }
 
 .estado-vacio { padding: 40px; text-align: center; display: flex; flex-direction: column; align-items: center; }
 </style>

@@ -467,7 +467,7 @@ onMounted(async () => {
 .tabla-wrapper { overflow-x: auto; }
 .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .data-table thead { background: rgba(var(--v-theme-on-surface), 0.04); }
-.data-table thead th { padding: 12px 10px; text-align: left; font-weight: 700; font-size: 11px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.6); border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08); white-space: nowrap; }
+.data-table thead th { padding: 12px 10px; text-align: left; font-weight: 600; font-size: 11px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.6); border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08); white-space: nowrap; }
 .data-table tbody tr { border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.05); }
 .data-table tbody tr:hover { background: rgba(var(--v-theme-on-surface), 0.02); }
 .data-table tbody td { padding: 10px 10px; color: rgb(var(--v-theme-on-surface)); vertical-align: middle; }
@@ -487,11 +487,11 @@ onMounted(async () => {
 .col-egreso { width: 120px; text-align: right; }
 .col-acciones { width: 60px; text-align: center; }
 
-.badge-numero { background: var(--indigo-wash); color: var(--indigo); padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; font-variant-numeric: tabular-nums; }
+.badge-numero { background: var(--indigo-wash); color: var(--indigo); padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 11px; font-variant-numeric: tabular-nums; }
 .badge-cheque { background: rgba(var(--v-theme-on-surface),0.07); color: rgba(var(--v-theme-on-surface),0.7); padding: 2px 7px; border-radius: 5px; font-size: 12px; font-variant-numeric: tabular-nums; }
 
-.monto-ingreso { font-weight: 700; color: var(--success); font-variant-numeric: tabular-nums; }
-.monto-egreso { font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+.monto-ingreso { font-weight: 600; color: var(--success); font-variant-numeric: tabular-nums; }
+.monto-egreso { font-weight: 600; color: var(--gold); font-variant-numeric: tabular-nums; }
 .text-muted { color: rgba(var(--v-theme-on-surface), 0.3); font-size: 12px; }
 
 .tabla-empty { text-align: center !important; padding: 40px !important; }
@@ -511,7 +511,7 @@ onMounted(async () => {
 .detalle-error { color: var(--error); }
 .detalle-table { border-collapse: collapse; font-size: 12.5px; margin: 6px 0 10px 46px; width: calc(100% - 46px); }
 .detalle-table thead th {
-  padding: 6px 10px; text-align: left; font-size: 10px; font-weight: 800;
+  padding: 6px 10px; text-align: left; font-size: 10px; font-weight: 600;
   text-transform: uppercase; letter-spacing: 0.4px;
   color: rgba(var(--v-theme-on-surface), 0.45);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
@@ -523,13 +523,13 @@ onMounted(async () => {
 .detalle-table tfoot td {
   padding: 8px 10px;
   border-top: 2px solid rgba(var(--v-theme-on-surface), 0.12);
-  font-weight: 800; font-size: 11.5px;
+  font-weight: 600; font-size: 11.5px;
   letter-spacing: .3px; text-transform: uppercase;
 }
 .detalle-total-row td:first-child { color: rgba(var(--v-theme-on-surface), 0.55); }
 .det-tag {
   display: inline-block; margin-left: 7px;
-  font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px;
+  font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .3px;
   padding: 1px 6px; border-radius: 4px; vertical-align: middle;
 }
 .det-tag-nueva { color: var(--indigo); background: var(--indigo-wash); }

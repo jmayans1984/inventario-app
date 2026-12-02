@@ -359,7 +359,7 @@ onMounted(cargar)
 .admin-notif-container { padding: 24px; max-width: 1200px; margin: 0 auto; }
 
 .admin-notif-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
-.bc-root { font-size: 12px; font-weight: 700; color: #C88A00; text-transform: uppercase; letter-spacing: .5px; }
+.bc-root { font-size: 12px; font-weight: 600; color: #C88A00; text-transform: uppercase; letter-spacing: .5px; }
 .bc-sep { color: rgba(var(--v-theme-on-surface),.3); }
 .bc-current { font-size: 12px; color: rgba(var(--v-theme-on-surface),.8); font-weight: 500; }
 
@@ -373,7 +373,7 @@ onMounted(cargar)
 
 .admin-notif-header-left { display: flex; align-items: center; gap: 16px; }
 .admin-notif-icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg,#C88A00,#C88A00); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(8,145,178,.35); flex-shrink: 0; }
-.admin-notif-title { font-size: 20px; font-weight: 800; letter-spacing: .5px; margin: 0; }
+.admin-notif-title { font-size: 20px; font-weight: 600; letter-spacing: .5px; margin: 0; }
 .admin-notif-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 
 .admin-notif-table-wrap { margin-bottom: 24px; }
@@ -397,7 +397,7 @@ onMounted(cargar)
 .admin-notif-table th {
   padding: 12px 14px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .4px;
   color: rgba(var(--v-theme-on-surface),.6);
@@ -428,7 +428,7 @@ onMounted(cargar)
 .icon-cell { width: 60px; text-align: center; }
 .icon-preview { padding: 4px 0; }
 .valor-cell { width: 120px; }
-.badge-valor { background: rgba(8,145,178,.15); color: #C88A00; padding: 4px 8px; border-radius: 4px; font-weight: 700; font-size: 11px; font-family: monospace; display: inline-block; }
+.badge-valor { background: rgba(8,145,178,.15); color: #C88A00; padding: 4px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; font-family: var(--font-numeric); display: inline-block; }
 .label-cell { width: 180px; font-weight: 500; }
 .desc-cell { max-width: 250px; color: rgba(var(--v-theme-on-surface),.6); font-size: 12px; }
 .estado-cell { width: 100px; }
@@ -436,7 +436,7 @@ onMounted(cargar)
 
 /* FORMULARIO */
 .form-group { margin-bottom: 16px; }
-.form-label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; color: rgba(var(--v-theme-on-surface),.6); margin-bottom: 6px; }
+.form-label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .3px; color: rgba(var(--v-theme-on-surface),.6); margin-bottom: 6px; }
 .icon-preview-form { margin-top: 8px; padding: 12px; background: rgba(8,145,178,.08); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
 .error-message { padding: 8px 12px; background: rgba(239,68,68,.08); border-left: 3px solid #ef4444; border-radius: 4px; color: #ef4444; font-size: 12px; }
 .bg-cyan-50 { background: rgba(8,145,178,.05) !important; }

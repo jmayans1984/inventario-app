@@ -331,7 +331,7 @@ watch(
 
 .preview-title {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0;
   color: rgb(var(--v-theme-on-surface));
 }
@@ -366,7 +366,7 @@ watch(
 
 .toolbar-label {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: rgba(var(--v-theme-on-surface), 0.5);
   text-transform: uppercase;
 }

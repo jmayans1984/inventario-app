@@ -95,7 +95,7 @@
                   </v-icon>
                 </td>
                 <td>
-                  <div style="font-weight:700;font-size:12px">{{ l.apellido }}, {{ l.nombre }}</div>
+                  <div style="font-weight:600;font-size:12px">{{ l.apellido }}, {{ l.nombre }}</div>
                   <div v-if="l.empresa_contratista" style="font-size:10px;color:rgba(var(--v-theme-on-surface),0.4)">{{ l.empresa_contratista }}</div>
                 </td>
                 <td>
@@ -218,14 +218,14 @@
       <!-- ── ESTADO VACÍO ── -->
       <div v-else-if="liqSelId && !cargando" class="nom-card estado-vacio">
         <v-icon size="48" color="rgba(var(--v-theme-on-surface),0.15)">mdi-calculator-variant-outline</v-icon>
-        <div style="margin-top:12px;font-weight:700">Nómina sin calcular</div>
+        <div style="margin-top:12px;font-weight:600">Nómina sin calcular</div>
         <div style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.4);margin-top:4px">
           Haz clic en <strong>"Calcular"</strong> para procesar las horas del horario y generar los valores de pago.
         </div>
       </div>
       <div v-else-if="!liqSelId" class="nom-card estado-vacio">
         <v-icon size="48" color="rgba(var(--v-theme-on-surface),0.15)">mdi-cash-register</v-icon>
-        <div style="margin-top:12px;font-weight:700">Selecciona una nómina</div>
+        <div style="margin-top:12px;font-weight:600">Selecciona una nómina</div>
         <div style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.4);margin-top:4px">
           O crea una nueva con el botón <strong>"+ Nueva Nómina"</strong>
         </div>
@@ -235,7 +235,7 @@
     <!-- ── DIALOG APROBAR NÓMINA ── -->
     <v-dialog transition="rm-dialog" v-model="dlgAprobar" max-width="480">
       <v-card rounded="lg">
-        <v-card-title class="pa-4 pb-2" style="font-size:15px;font-weight:700">
+        <v-card-title class="pa-4 pb-2" style="font-size:15px;font-weight:600">
           <v-icon size="18" color="success" class="mr-2">mdi-check-circle</v-icon>
           Aprobar Nómina
         </v-card-title>
@@ -312,14 +312,14 @@
     <!-- ── DIALOG DESAPROBAR NÓMINA ── -->
     <v-dialog transition="rm-dialog" v-model="dlgDesaprobar" max-width="460">
       <v-card rounded="lg">
-        <v-card-title class="pa-4 pb-2" style="font-size:15px;font-weight:700">
+        <v-card-title class="pa-4 pb-2" style="font-size:15px;font-weight:600">
           <v-icon size="18" color="warning" class="mr-2">mdi-undo-variant</v-icon>
           Desaprobar Nómina
         </v-card-title>
         <v-card-text class="pa-4 pt-2">
           <div class="aprobar-resumen">
             <div class="aprobar-item"><span>Período</span><span>{{ fmtFecha(liqActual?.semana_inicio) }} — {{ fmtFecha(liqActual?.semana_fin) }}</span></div>
-            <div class="aprobar-item"><span>Estado actual</span><span style="color:var(--success);font-weight:700">APROBADA</span></div>
+            <div class="aprobar-item"><span>Estado actual</span><span style="color:var(--success);font-weight:600">APROBADA</span></div>
             <div class="aprobar-item bold"><span>Estado resultante</span><span style="color:var(--warning)">BORRADOR</span></div>
           </div>
           <div class="aprobar-advertencia mt-3" style="border-color:color-mix(in srgb, var(--warning) 35%, transparent);background:color-mix(in srgb, var(--warning) 7%, transparent)">
@@ -346,7 +346,7 @@
     <!-- ── DIALOG NUEVA NÓMINA ── -->
     <v-dialog transition="rm-dialog" v-model="dlgNueva" max-width="460">
       <v-card rounded="lg">
-        <v-card-title class="pa-4 pb-2" style="font-size:15px;font-weight:700">
+        <v-card-title class="pa-4 pb-2" style="font-size:15px;font-weight:600">
           Nueva Nómina Semanal
         </v-card-title>
         <v-card-text class="pa-4 pt-2">
@@ -587,13 +587,13 @@ onMounted(cargar)
 
 /* Pasos */
 .pasos-bar { display: flex; align-items: center; gap: 0; background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),0.07); border-radius: 12px; padding: 12px 20px; }
-.paso { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: rgba(var(--v-theme-on-surface),0.3); }
+.paso { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: rgba(var(--v-theme-on-surface),0.3); }
 .paso.activo { color: rgba(var(--v-theme-on-surface),0.6); }
 .paso.completado { color: var(--success); }
 .paso-linea { flex: 1; height: 1px; background: rgba(var(--v-theme-on-surface),0.1); margin: 0 12px; }
 
 /* Estado badges */
-.estado-badge { font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 4px; }
+.estado-badge { font-size: 9px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
 .estado-borrador { background: color-mix(in srgb, #94a3b8 15%, transparent); color: #94a3b8; }
 .estado-aprobada { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
 .estado-pagada   { background: color-mix(in srgb, var(--indigo) 15%, transparent); color: var(--indigo); }
@@ -604,16 +604,16 @@ onMounted(cargar)
 /* Tabla */
 .nom-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .nom-table thead { background: rgba(var(--v-theme-on-surface),0.04); }
-.nom-table th { padding: 9px 10px; text-align: left; font-size: 9px; font-weight: 800; letter-spacing: 0.8px; color: rgba(var(--v-theme-on-surface),0.4); text-transform: uppercase; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.08); white-space: nowrap; }
+.nom-table th { padding: 9px 10px; text-align: left; font-size: 9px; font-weight: 600; letter-spacing: 0.8px; color: rgba(var(--v-theme-on-surface),0.4); text-transform: uppercase; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.08); white-space: nowrap; }
 .nom-row td { padding: 10px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.05); transition: background 0.1s; }
 .nom-row:hover td { background: color-mix(in srgb, var(--indigo) 4%, transparent); }
 .ta-r { text-align: right !important; }
 .ta-c { text-align: center !important; }
-.bold { font-weight: 700; }
+.bold { font-weight: 600; }
 .dim  { color: rgba(var(--v-theme-on-surface),0.5); }
-.neto { color: var(--success); font-weight: 800; }
-.ot-hrs { color: var(--error); font-weight: 700; }
-.nom-badge { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+.neto { color: var(--success); font-weight: 600; }
+.ot-hrs { color: var(--error); font-weight: 600; }
+.nom-badge { font-size: 9px; font-weight: 600; padding: 2px 6px; border-radius: 4px; }
 .badge-w2   { background: color-mix(in srgb, var(--indigo) 15%, transparent); color: var(--indigo); }
 .badge-1099 { background: color-mix(in srgb, var(--gold) 15%, transparent); color: var(--gold); }
 .footer-row td { background: rgba(var(--v-theme-on-surface),0.04); border-top: 2px solid rgba(var(--v-theme-on-surface),0.1); padding: 8px 10px; }
@@ -623,11 +623,11 @@ onMounted(cargar)
 .expand-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; padding: 16px 20px; }
 .expand-section { padding: 0 12px; border-right: 1px solid rgba(var(--v-theme-on-surface),0.06); }
 .expand-section:last-child { border-right: none; }
-.expand-titulo { font-size: 9px; font-weight: 800; letter-spacing: 0.8px; color: rgba(var(--v-theme-on-surface),0.35); text-transform: uppercase; margin-bottom: 8px; }
+.expand-titulo { font-size: 9px; font-weight: 600; letter-spacing: 0.8px; color: rgba(var(--v-theme-on-surface),0.35); text-transform: uppercase; margin-bottom: 8px; }
 .expand-item { display: flex; justify-content: space-between; font-size: 11px; padding: 3px 0; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.04); }
 .expand-item span:last-child { font-weight: 600; }
-.neto-resumen { font-weight: 800 !important; color: var(--success); border-top: 1px solid rgba(var(--v-theme-on-surface),0.1); margin-top: 4px; padding-top: 6px; }
-.expand-total { font-weight: 800 !important; border-top: 1px solid rgba(var(--v-theme-on-surface),0.1); margin-top: 4px; padding-top: 6px; color: rgba(var(--v-theme-on-surface),0.8); }
+.neto-resumen { font-weight: 600 !important; color: var(--success); border-top: 1px solid rgba(var(--v-theme-on-surface),0.1); margin-top: 4px; padding-top: 6px; }
+.expand-total { font-weight: 600 !important; border-top: 1px solid rgba(var(--v-theme-on-surface),0.1); margin-top: 4px; padding-top: 6px; color: rgba(var(--v-theme-on-surface),0.8); }
 .resumen .expand-item { font-size: 12px; }
 
 /* Empty state */
@@ -637,16 +637,16 @@ onMounted(cargar)
 .drw-select { height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid rgba(var(--v-theme-on-surface),0.15); background: rgb(var(--v-theme-surface)); color: rgb(var(--v-theme-on-surface)); font-size: 12px; outline: none; width: 100%; }
 .drw-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .drw-field { display: flex; flex-direction: column; gap: 4px; }
-.drw-field label { font-size: 10px; font-weight: 700; color: rgba(var(--v-theme-on-surface),0.5); text-transform: uppercase; }
+.drw-field label { font-size: 10px; font-weight: 600; color: rgba(var(--v-theme-on-surface),0.5); text-transform: uppercase; }
 .drw-input { height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid rgba(var(--v-theme-on-surface),0.15); background: rgba(var(--v-theme-on-surface),0.03); color: rgb(var(--v-theme-on-surface)); font-size: 12px; outline: none; width: 100%; box-sizing: border-box; }
 .mb-3 { margin-bottom: 12px; } .mt-3 { margin-top: 12px; } .pt-2 { padding-top: 8px !important; } .pa-4 { padding: 16px; } .pb-2 { padding-bottom: 8px !important; } .pt-0 { padding-top: 0 !important; }
-.periodo-preview { margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--indigo); display: flex; align-items: center; gap: 6px; }
+.periodo-preview { margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--indigo); display: flex; align-items: center; gap: 6px; }
 /* Dialog aprobar */
 .aprobar-resumen { background: rgba(var(--v-theme-on-surface),0.03); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
 .aprobar-item { display: flex; justify-content: space-between; font-size: 12px; }
 .aprobar-item span:last-child { font-weight: 600; }
-.aprobar-item.bold { border-top: 1px solid rgba(var(--v-theme-on-surface),0.08); padding-top: 6px; margin-top: 2px; font-weight: 700; }
-.aprobar-item.neto span { color: var(--success); font-weight: 800; font-size: 13px; }
+.aprobar-item.bold { border-top: 1px solid rgba(var(--v-theme-on-surface),0.08); padding-top: 6px; margin-top: 2px; font-weight: 600; }
+.aprobar-item.neto span { color: var(--success); font-weight: 600; font-size: 13px; }
 .prorate-info { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--warning); background: color-mix(in srgb, var(--warning) 8%, transparent); padding: 8px 12px; border-radius: 8px; }
 .aprobar-advertencia { display: flex; align-items: flex-start; gap: 8px; font-size: 11px; color: rgba(var(--v-theme-on-surface),0.5); background: color-mix(in srgb, var(--error) 5%, transparent); padding: 8px 12px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--error) 10%, transparent); }
 </style>

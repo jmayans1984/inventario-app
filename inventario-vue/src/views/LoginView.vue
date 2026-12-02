@@ -392,7 +392,7 @@ const toggleTema = () => {
   background: rgba(255, 193, 61, 0.08);
   color: rgba(255, 248, 223, 0.76);
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -433,7 +433,7 @@ const toggleTema = () => {
   margin: 0;
   color: color-mix(in srgb, currentColor 58%, transparent);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -443,7 +443,7 @@ const toggleTema = () => {
   margin: 10px 0 0;
   font-size: clamp(38px, 4.8vw, 60px);
   line-height: 0.96;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: 0;
 }
 
@@ -477,7 +477,7 @@ const toggleTema = () => {
     inset 0 0 0 1px rgba(255, 248, 223, 0.075),
     0 12px 28px rgba(0, 0, 0, 0.12);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   transition:
     transform var(--dur-base) var(--ease-out),
     background-color var(--dur-base) var(--ease-out),
@@ -492,9 +492,9 @@ const toggleTema = () => {
 
 .module-index {
   color: rgba(255, 193, 61, 0.66);
-  font-family: var(--font-mono);
+  font-family: var(--font-numeric);
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .module-card--active {
@@ -527,7 +527,7 @@ const toggleTema = () => {
 
 .stage-footer strong {
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .login-panel {
@@ -585,7 +585,7 @@ const toggleTema = () => {
   gap: 10px;
   margin-bottom: 34px;
   font-size: 13px;
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .mobile-logo {
@@ -606,7 +606,7 @@ const toggleTema = () => {
   color: var(--login-ink);
   font-size: 31px;
   line-height: 1.1;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: 0;
 }
 
@@ -629,7 +629,7 @@ const toggleTema = () => {
 .field-lbl {
   color: var(--login-muted);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .field-wrap {
@@ -750,7 +750,7 @@ const toggleTema = () => {
   cursor: pointer;
   font-family: inherit;
   font-size: 14px;
-  font-weight: 900;
+  font-weight: 600;
   transition:
     transform var(--dur-fast) var(--ease-out),
     box-shadow var(--dur-base) var(--ease-out),
@@ -854,7 +854,7 @@ const toggleTema = () => {
   margin: 0 0 5px;
   color: var(--modal-accent);
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -864,7 +864,7 @@ const toggleTema = () => {
   color: var(--modal-ink);
   font-size: 22px;
   line-height: 1.12;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: 0;
 }
 
@@ -883,9 +883,9 @@ const toggleTema = () => {
   border-radius: 8px;
   background: color-mix(in srgb, var(--modal-accent) 14%, transparent);
   color: var(--modal-accent);
-  font-family: var(--font-mono);
+  font-family: var(--font-numeric);
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .empresa-list {
@@ -950,7 +950,7 @@ const toggleTema = () => {
 .empresa-copy strong {
   color: var(--modal-ink);
   font-size: 13px;
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .empresa-copy small {
@@ -984,7 +984,7 @@ const toggleTema = () => {
   cursor: pointer;
   font-family: inherit;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   transition:
     transform var(--dur-fast) var(--ease-out),
     border-color var(--dur-base) var(--ease-out),

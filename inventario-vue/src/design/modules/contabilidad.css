@@ -7,9 +7,6 @@
 /* Estado de Resultados: hoja contable compacta (alta densidad a propósito) */
 html.rm-premium[data-rm-module="contabilidad"] .er-table thead th {
   padding: 8px 10px !important;
-  font-size: 10px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.08em !important;
   color: var(--rm-ink-3) !important;
   background: var(--rm-surface) !important;
   border-bottom: 1px solid var(--rm-hairline-strong) !important;
@@ -24,8 +21,6 @@ html.rm-premium[data-rm-module="contabilidad"] .er-table .er-row-grupo-header td
   background: transparent !important;
   color: var(--rm-accent-strong) !important;
   padding: 18px 10px 6px !important;
-  font-size: 10.5px !important;
-  letter-spacing: 0.1em !important;
   border-bottom: 1px solid var(--rm-hairline) !important;
 }
 html.rm-premium[data-rm-module="contabilidad"] .er-table .er-row-expandible:hover td { background: var(--rm-surface-hover) !important; }
@@ -33,15 +28,12 @@ html.rm-premium[data-rm-module="contabilidad"] .er-table .er-row-expanded td { b
 html.rm-premium[data-rm-module="contabilidad"] .er-table .er-row-subtotal td {
   background: color-mix(in srgb, var(--rm-surface-sunken) 75%, transparent) !important;
   color: var(--rm-ink) !important;
-  font-weight: 700 !important;
   border-top: 1px solid var(--rm-hairline-strong) !important;
 }
 html.rm-premium[data-rm-module="contabilidad"] .er-table .er-row-total td {
   background: #171717 !important;
   color: #fff !important;
   padding: 14px 12px !important;
-  font-size: 14px !important;
-  font-weight: 800 !important;
   border: 0 !important;
 }
 html.rm-premium[data-rm-module="contabilidad"] .er-table .er-row-total .td-pct { color: rgba(255, 255, 255, 0.75) !important; }

@@ -217,7 +217,7 @@ function elegirIcono(name) {
   padding: 18px 20px 14px;
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), .08);
 }
-.pa-title { font-size: 15px; font-weight: 800; }
+.pa-title { font-size: 15px; font-weight: 600; }
 .pa-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface), .55); margin-top: 3px; line-height: 1.4; }
 .pa-x {
   border: none; background: transparent; cursor: pointer; border-radius: 8px;
@@ -229,7 +229,7 @@ function elegirIcono(name) {
 .pa-body { padding: 14px 20px; overflow-y: auto; flex: 1; }
 .pa-sec { margin-bottom: 18px; }
 .pa-sec-label {
-  font-size: 10px; font-weight: 800; letter-spacing: 1.1px; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; letter-spacing: 1.1px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), .42); margin-bottom: 8px;
 }
 .pa-item {
@@ -256,7 +256,7 @@ function elegirIcono(name) {
 }
 .pa-icon-btn:hover { border-color: var(--indigo); }
 .pa-txt { flex: 1; min-width: 0; }
-.pa-txt-title { font-size: 13px; font-weight: 700; }
+.pa-txt-title { font-size: 13px; font-weight: 600; }
 .pa-txt-desc {
   font-size: 11px; color: rgba(var(--v-theme-on-surface), .5);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -287,7 +287,7 @@ function elegirIcono(name) {
 .pa-foot-right { display: flex; gap: 8px; }
 .pa-btn {
   border: none; cursor: pointer; border-radius: 9px;
-  padding: 9px 15px; font-size: 12.5px; font-weight: 700;
+  padding: 9px 15px; font-size: 12.5px; font-weight: 600;
   transition: background-color 150ms ease-out, transform 150ms ease-out;
 }
 .pa-btn:active { transform: scale(.97); }

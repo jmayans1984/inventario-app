@@ -68,8 +68,8 @@ function pct(v) {
 .rm-bars__fila--click:focus-visible { outline: 2px solid var(--rm-focus-ring, #b8720b); outline-offset: 1px; }
 .rm-bars__top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
 .rm-bars__label { font-size: 12.5px; font-weight: 600; color: var(--rm-ink-2, inherit); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.rm-bars__valor { display: inline-flex; align-items: baseline; gap: 6px; flex-shrink: 0; font-size: 12.5px; font-weight: 700; color: var(--rm-ink, inherit); font-variant-numeric: tabular-nums; }
-.rm-bars__pct { font-size: 10.5px; font-weight: 700; color: var(--rm-ink-4, #999); min-width: 40px; text-align: right; }
+.rm-bars__valor { display: inline-flex; align-items: baseline; gap: 6px; flex-shrink: 0; font-size: 12.5px; font-weight: 600; color: var(--rm-ink, inherit); font-variant-numeric: tabular-nums; }
+.rm-bars__pct { font-size: 10.5px; font-weight: 600; color: var(--rm-ink-4, #999); min-width: 40px; text-align: right; }
 .rm-bars__pista { height: 6px; border-radius: 999px; background: var(--rm-skel-a, rgba(0, 0, 0, 0.06)); overflow: hidden; }
 .rm-bars__barra {
   height: 100%;

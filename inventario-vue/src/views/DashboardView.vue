@@ -89,7 +89,7 @@
             </div>
           </div>
           <div class="dx-kpi-val">
-            <span v-if="!cargando">{{ fmt(resumen?.ventasMes?.total) }}</span>
+            <RmMoney v-if="!cargando" :texto="fmt(resumen?.ventasMes?.total)" />
             <span v-else class="dx-skel"></span>
           </div>
           <div v-if="!cargando && resumen?.ventasMes?.variacion !== null" class="dx-kpi-trend" :class="trendClass(resumen?.ventasMes?.variacion)">
@@ -106,7 +106,7 @@
             </div>
           </div>
           <div class="dx-kpi-val">
-            <span v-if="!cargando">{{ fmt(resumen?.gastos?.total) }}</span>
+            <RmMoney v-if="!cargando" :texto="fmt(resumen?.gastos?.total)" />
             <span v-else class="dx-skel"></span>
           </div>
           <div v-if="!cargando && resumen?.gastos?.variacion !== null" class="dx-kpi-trend" :class="trendClass(resumen?.gastos?.variacion, true)">
@@ -123,7 +123,7 @@
             </div>
           </div>
           <div class="dx-kpi-val">
-            <span v-if="!cargando">{{ resumen?.facturasPend?.cantidad || 0 }}</span>
+            <span v-if="!cargando" v-rm-count>{{ resumen?.facturasPend?.cantidad || 0 }}</span>
             <span v-else class="dx-skel"></span>
           </div>
           <div v-if="!cargando" class="dx-kpi-trend dx-trend-neutral">
@@ -568,7 +568,7 @@ function renderCurva() {
   chartCurva = new ApexCharts(curvaRef.value, {
     chart: {
       type: 'area', height: 240, toolbar: { show: false },
-      fontFamily: "'Plus Jakarta Sans', sans-serif", background: 'transparent',
+      fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent',
       animations: { enabled: true, speed: 500 },
     },
     theme: { mode: oscuro ? 'dark' : 'light' },
@@ -670,7 +670,7 @@ function renderComp() {
   chartComp = new ApexCharts(compRef.value, {
     chart: {
       type: 'bar', height: 320, toolbar: { show: false },
-      fontFamily: "'Plus Jakarta Sans', sans-serif", background: 'transparent',
+      fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent',
       animations: { enabled: true, speed: 450 },
     },
     theme: { mode: oscuro ? 'dark' : 'light' },
@@ -926,12 +926,12 @@ function fmt(val) {
 .dx-greet { display: flex; align-items: center; gap: 16px; }
 .dx-greet-emoji { font-size: 40px; line-height: 1; filter: drop-shadow(0 2px 10px rgba(0,0,0,.4)); }
 .dx-greet-lbl { font-size: 13px; font-weight: 500; color: rgba(255,255,255,.5); letter-spacing: .3px; }
-.dx-greet-name { font-size: 26px; font-weight: 900; color: white; letter-spacing: -.3px; line-height: 1.15; }
-.dx-greet-empresa { font-size: 11px; font-weight: 700; color: var(--sidebar-accent); letter-spacing: .8px; text-transform: uppercase; margin-top: 2px; }
+.dx-greet-name { font-size: 26px; font-weight: 600; color: white; letter-spacing: -.3px; line-height: 1.15; }
+.dx-greet-empresa { font-size: 11px; font-weight: 600; color: var(--sidebar-accent); letter-spacing: .8px; text-transform: uppercase; margin-top: 2px; }
 
 /* Reloj */
 .dx-clock { text-align: center; }
-.dx-clock-time { font-size: 38px; font-weight: 800; color: white; letter-spacing: -1px; font-variant-numeric: tabular-nums; line-height: 1; }
+.dx-clock-time { font-size: 38px; font-weight: 600; color: white; letter-spacing: -1px; font-variant-numeric: tabular-nums; line-height: 1; }
 .dx-clock-date { font-size: 12px; color: rgba(255,255,255,.45); margin-top: 5px; }
 
 /* Clima actual */
@@ -943,7 +943,7 @@ function fmt(val) {
   min-width: 190px; min-height: 72px;
 }
 .dx-weather-icon { font-size: 40px; line-height: 1; }
-.dx-weather-temp { font-size: 24px; font-weight: 900; color: white; line-height: 1; }
+.dx-weather-temp { font-size: 24px; font-weight: 600; color: white; line-height: 1; }
 .dx-weather-cond { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.75); margin-top: 3px; }
 .dx-weather-loc { display: flex; align-items: center; gap: 3px; font-size: 10px; color: rgba(255,255,255,.5); margin-top: 2px; }
 .dx-weather-skel { width: 140px; height: 44px; border-radius: 8px; background: rgba(255,255,255,.08); animation: dxPulse 1.2s ease-in-out infinite; }
@@ -971,10 +971,10 @@ function fmt(val) {
 }
 .dx-kpi:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0,0,0,.08); border-color: var(--kc); }
 .dx-kpi-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-.dx-kpi-lbl { font-size: 10px; font-weight: 800; letter-spacing: .8px; color: rgba(var(--v-theme-on-surface), .45); }
+.dx-kpi-lbl { font-size: 10px; font-weight: 600; letter-spacing: .8px; color: rgba(var(--v-theme-on-surface), .45); }
 .dx-kpi-ic { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
-.dx-kpi-val { font-size: 24px; font-weight: 800; letter-spacing: -.5px; line-height: 1; margin-bottom: 8px; }
-.dx-kpi-trend { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; }
+.dx-kpi-val { font-size: 24px; font-weight: 600; letter-spacing: -.5px; line-height: 1; margin-bottom: 8px; }
+.dx-kpi-trend { display: flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; }
 .dx-trend-up   { color: var(--success); }
 .dx-trend-down { color: var(--error); }
 .dx-trend-neutral { color: rgba(var(--v-theme-on-surface), .45); }
@@ -997,13 +997,13 @@ function fmt(val) {
 .dx-panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .dx-panel-title {
   display: flex; align-items: center; gap: 8px;
-  font-size: 11px; font-weight: 800; letter-spacing: .8px;
+  font-size: 11px; font-weight: 600; letter-spacing: .8px;
   color: rgba(var(--v-theme-on-surface), .6);
 }
 .dx-panel-title-ic { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
 .dx-panel-link {
   border: none; background: transparent; cursor: pointer;
-  font-size: 11px; font-weight: 700; color: var(--indigo);
+  font-size: 11px; font-weight: 600; color: var(--indigo);
   padding: 2px 6px; border-radius: 6px; transition: background .15s;
 }
 .dx-panel-link:hover { background: var(--indigo-wash); }
@@ -1015,7 +1015,7 @@ function fmt(val) {
   background: var(--error); color: white;
   min-width: 22px; text-align: center;
   padding: 2px 8px; border-radius: 11px;
-  font-size: 11px; font-weight: 900;
+  font-size: 11px; font-weight: 600;
 }
 .dx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .dx-chip {
@@ -1023,7 +1023,7 @@ function fmt(val) {
   border: 1px solid color-mix(in srgb, var(--cc) 30%, transparent);
   background: color-mix(in srgb, var(--cc) 7%, transparent);
   border-radius: 20px; padding: 5px 11px;
-  font-size: 11px; font-weight: 700; color: var(--cc);
+  font-size: 11px; font-weight: 600; color: var(--cc);
   cursor: pointer; transition: background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
 }
 .dx-chip:hover { background: color-mix(in srgb, var(--cc) 15%, transparent); transform: translateY(-1px); }
@@ -1031,7 +1031,7 @@ function fmt(val) {
   background: var(--cc); color: white;
   min-width: 18px; text-align: center;
   padding: 1px 6px; border-radius: 9px;
-  font-size: 10px; font-weight: 900;
+  font-size: 10px; font-weight: 600;
 }
 
 .dx-alerts-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 32px 0; }
@@ -1040,7 +1040,7 @@ function fmt(val) {
   background: var(--success-wash);
   display: flex; align-items: center; justify-content: center; margin-bottom: 6px;
 }
-.dx-alerts-empty-title { font-size: 14px; font-weight: 800; }
+.dx-alerts-empty-title { font-size: 14px; font-weight: 600; }
 .dx-alerts-empty-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface), .45); }
 
 .dx-alert-list { display: flex; flex-direction: column; gap: 4px; }
@@ -1071,7 +1071,7 @@ function fmt(val) {
   display: flex; align-items: center; justify-content: center; gap: 4px;
   border: none; background: rgba(var(--v-theme-on-surface), .04);
   border-radius: 9px; padding: 8px;
-  font-size: 11px; font-weight: 700; color: rgba(var(--v-theme-on-surface), .55);
+  font-size: 11px; font-weight: 600; color: rgba(var(--v-theme-on-surface), .55);
   cursor: pointer; transition: background .15s; margin-top: 4px;
 }
 .dx-alert-more:hover { background: rgba(var(--v-theme-on-surface), .08); }
@@ -1100,7 +1100,7 @@ function fmt(val) {
 }
 .dx-band-title {
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: .1em;
   color: rgba(var(--v-theme-on-surface), .78);
 }
@@ -1111,7 +1111,7 @@ function fmt(val) {
 .dx-band-link {
   margin-left: auto;
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--gold);
   background: none;
   border: none;
@@ -1147,12 +1147,12 @@ function fmt(val) {
 }
 .dx-vivo-sede:last-child { border-right: none; }
 .dx-vivo-nombre {
-  font-size: 11px; font-weight: 800; letter-spacing: .08em;
+  font-size: 11px; font-weight: 600; letter-spacing: .08em;
   text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), .58);
 }
 .dx-vivo-monto {
-  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+  font-family: var(--font-numeric); font-variant-numeric: tabular-nums;
   font-size: 23px; font-weight: 600; letter-spacing: -.02em;
 }
 .dx-vivo-pie {
@@ -1160,8 +1160,8 @@ function fmt(val) {
   font-size: 12px; color: rgba(var(--v-theme-on-surface), .6);
 }
 .dx-vivo-pct {
-  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-  font-weight: 700; font-size: 11.5px;
+  font-family: var(--font-numeric); font-variant-numeric: tabular-nums;
+  font-weight: 600; font-size: 11.5px;
   padding: 1px 7px; border-radius: 999px;
 }
 .dx-pct-ok   { color: var(--success); background: var(--success-wash); }
@@ -1176,8 +1176,8 @@ function fmt(val) {
 .dx-curva-delta {
   margin-left: auto;
   display: inline-flex; align-items: center; gap: 3px;
-  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-  font-size: 12px; font-weight: 700;
+  font-family: var(--font-numeric); font-variant-numeric: tabular-nums;
+  font-size: 12px; font-weight: 600;
 }
 
 /* ── Requiere atención ─────────────────────────────────────── */
@@ -1191,11 +1191,11 @@ function fmt(val) {
 .dx-atencion-click:hover { background: rgba(var(--v-theme-on-surface), .035); }
 .dx-atencion-sev { width: 3px; align-self: stretch; border-radius: 2px; flex-shrink: 0; }
 .dx-atencion-cuerpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.dx-atencion-titulo { font-size: 13.5px; font-weight: 700; }
+.dx-atencion-titulo { font-size: 13.5px; font-weight: 600; }
 .dx-atencion-desc { font-size: 12px; color: rgba(var(--v-theme-on-surface), .58); }
 .dx-atencion-monto {
-  font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-  font-size: 16px; font-weight: 800; white-space: nowrap;
+  font-family: var(--font-numeric); font-variant-numeric: tabular-nums;
+  font-size: 16px; font-weight: 600; white-space: nowrap;
 }
 
 /* Sin la columna derecha, el centro de alertas ocupa todo el ancho. */
@@ -1235,7 +1235,7 @@ function fmt(val) {
 .dx-sel {
   font-family: inherit;
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: rgb(var(--v-theme-on-surface));
   background: rgb(var(--v-theme-surface));
   border: 1px solid rgba(var(--v-theme-on-surface), .18);
@@ -1264,7 +1264,7 @@ function fmt(val) {
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 5px 6px 5px 9px;
   border-radius: 999px;
   /* Respaldo primero: si el navegador no soporta color-mix, la declaracion
@@ -1312,13 +1312,13 @@ function fmt(val) {
 .dx-comp-tit-izq { display: flex; flex-direction: column; gap: 2px; }
 .dx-comp-tit-lbl {
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), .55);
 }
 .dx-comp-tit-val {
-  font-family: var(--font-mono);
+  font-family: var(--font-numeric);
   font-variant-numeric: tabular-nums;
   font-size: 32px;
   font-weight: 600;
@@ -1335,14 +1335,14 @@ function fmt(val) {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-family: var(--font-mono);
+  font-family: var(--font-numeric);
   font-variant-numeric: tabular-nums;
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -.02em;
 }
 .dx-comp-tit-ant {
-  font-family: var(--font-mono);
+  font-family: var(--font-numeric);
   font-variant-numeric: tabular-nums;
   font-size: 11.5px;
   color: rgba(var(--v-theme-on-surface), .5);
@@ -1352,7 +1352,7 @@ function fmt(val) {
 .dx-graf { padding: 4px 8px 12px; }
 .dx-graf-cap {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: .07em;
   text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), .48);

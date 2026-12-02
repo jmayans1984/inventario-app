@@ -2028,7 +2028,7 @@ function fmtFecha(f) {
 .wiz-header-title {
   color: white;
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.3px;
   margin: 0;
 }
@@ -2091,13 +2091,13 @@ function fmtFecha(f) {
   width: 26px; height: 26px; border-radius: 50%;
   background: rgba(var(--v-theme-on-surface), 0.08);
   color: rgba(var(--v-theme-on-surface), 0.5);
-  font-size: 12px; font-weight: 800;
+  font-size: 12px; font-weight: 600;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
 }
 .wiz-step-active .wiz-step-num { background: var(--indigo); color: white; }
 .wiz-step-done .wiz-step-num { background: var(--success); color: white; }
-.wiz-step-title { font-size: 12.5px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); }
+.wiz-step-title { font-size: 12.5px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 .wiz-step-active .wiz-step-title { color: var(--indigo); }
 .wiz-step-sub {
   font-size: 10.5px; color: rgba(var(--v-theme-on-surface), 0.45);
@@ -2121,7 +2121,7 @@ function fmtFecha(f) {
 .wiz-pane { display: flex; flex-direction: column; gap: 18px; }
 .wiz-pane-title {
   display: flex; align-items: center; gap: 8px;
-  font-size: 15px; font-weight: 800; color: rgb(var(--v-theme-on-surface));
+  font-size: 15px; font-weight: 600; color: rgb(var(--v-theme-on-surface));
 }
 .wiz-pane-hint {
   font-size: 12px; font-weight: 500;
@@ -2162,12 +2162,12 @@ function fmtFecha(f) {
 .dist-card-num {
   width: 24px; height: 24px; border-radius: 50%;
   background: rgba(14,165,233,0.12); color: #0ea5e9;
-  font-size: 11px; font-weight: 800;
+  font-size: 11px; font-weight: 600;
   display: flex; align-items: center; justify-content: center;
 }
 .dist-card-total {
   margin-left: auto;
-  font-family: monospace; font-size: 15px; font-weight: 800; color: #0ea5e9;
+  font-family: var(--font-numeric); font-size: 15px; font-weight: 600; color: #0ea5e9;
 }
 
 /* Chip materia prima */
@@ -2182,7 +2182,7 @@ function fmtFecha(f) {
   border-radius: 18px;
   padding: 6px 14px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: all .15s;
 }
@@ -2198,7 +2198,7 @@ function fmtFecha(f) {
   padding: 1px 7px;
   border-radius: 9px;
   font-size: 9px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* ═══ RESUMEN (paso 3) ═══════════════════════════════════════════════ */
@@ -2212,19 +2212,19 @@ function fmtFecha(f) {
   gap: 10px 20px;
 }
 .resumen-row { display: flex; flex-direction: column; gap: 2px; }
-.resumen-lbl { font-size: 10px; font-weight: 800; letter-spacing: 0.6px; color: rgba(var(--v-theme-on-surface), 0.45); text-transform: uppercase; }
+.resumen-lbl { font-size: 10px; font-weight: 600; letter-spacing: 0.6px; color: rgba(var(--v-theme-on-surface), 0.45); text-transform: uppercase; }
 .resumen-val { font-size: 13.5px; font-weight: 600; }
 
 /* Tabla de líneas */
 .lineas-tabla { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .lineas-tabla thead th {
   text-align: left; padding: 8px 10px;
-  font-size: 10px; font-weight: 800; letter-spacing: 0.5px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.5px;
   color: rgba(var(--v-theme-on-surface), 0.45);
   border-bottom: 2px solid rgba(var(--v-theme-on-surface), 0.08);
 }
 .lineas-tabla tbody td { padding: 9px 10px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.05); }
-.col-right { text-align: right; font-family: monospace; }
+.col-right { text-align: right; font-family: var(--font-numeric); }
 .col-center { text-align: center; }
 
 /* ═══ TOTALES ════════════════════════════════════════════════════════ */
@@ -2245,14 +2245,14 @@ function fmtFecha(f) {
 }
 .tot-lbl {
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.6px;
   color: rgba(var(--v-theme-on-surface), 0.45);
 }
 .tot-val {
-  font-family: monospace;
+  font-family: var(--font-numeric);
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 600;
 }
 .tot-val-final { color: var(--indigo); font-size: 20px; }
 .tot-nota {
@@ -2285,7 +2285,7 @@ function fmtFecha(f) {
   gap: 7px;
   padding: 10px 13px;
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: rgba(var(--v-theme-on-surface), 0.7);
   background: rgba(240, 168, 60, 0.06);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
@@ -2302,7 +2302,7 @@ function fmtFecha(f) {
 .cxp-incluir-tabla thead th {
   padding: 6px 12px;
   font-size: 9.5px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.5px;
   text-transform: uppercase;
   text-align: left;
@@ -2360,9 +2360,9 @@ function fmtFecha(f) {
 }
 .cxp-toggle input:focus-visible ~ .v-icon { outline: 2px solid var(--indigo); outline-offset: 2px; border-radius: 4px; }
 .cxp-txt { display: flex; flex-direction: column; gap: 2px; }
-.cxp-txt strong { font-size: 13px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); }
+.cxp-txt strong { font-size: 13px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 .cxp-txt small { font-size: 11.5px; line-height: 1.45; color: rgba(var(--v-theme-on-surface), 0.5); }
-.val-cxp { color: #f0a83c; font-weight: 700; }
+.val-cxp { color: #f0a83c; font-weight: 600; }
 
 /* ═══ SENTIDO DEL MOVIMIENTO BANCARIO ════════════════════════════════ */
 .sentido-toggle {
@@ -2389,7 +2389,7 @@ function fmtFecha(f) {
 }
 .sentido-btn:hover { background: rgba(var(--v-theme-on-surface), 0.05); }
 .sentido-txt { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
-.sentido-txt strong { font-size: 12.5px; font-weight: 700; }
+.sentido-txt strong { font-size: 12.5px; font-weight: 600; }
 .sentido-txt small { font-size: 10.5px; opacity: 0.75; }
 
 /* Egreso (izquierda) activo */
@@ -2406,7 +2406,7 @@ function fmtFecha(f) {
   background: color-mix(in srgb, var(--success) 10%, rgb(var(--v-theme-surface)));
 }
 
-.val-ingreso { color: var(--success); font-weight: 700; }
+.val-ingreso { color: var(--success); font-weight: 600; }
 .val-egreso  { color: rgba(var(--v-theme-on-surface), 0.75); }
 
 /* ═══ MATERIA PRIMA (sub-dialog) ═════════════════════════════════════ */
@@ -2437,7 +2437,7 @@ function fmtFecha(f) {
 }
 .prov-dlg-header {
   display: flex; align-items: center;
-  font-size: 14px; font-weight: 700;
+  font-size: 14px; font-weight: 600;
   background: rgba(var(--v-theme-on-surface), 0.04);
   padding: 14px 18px;
 }
@@ -2448,7 +2448,7 @@ function fmtFecha(f) {
 .ni-origen-toggle { display: flex; gap: 8px; margin-bottom: 16px; }
 .ni-origen-btn {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 9px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  padding: 9px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
   cursor: pointer; border: 2px solid rgba(var(--v-theme-on-surface), 0.12);
   background: transparent; color: rgba(var(--v-theme-on-surface), 0.6);
   transition: all 0.15s;
@@ -2485,7 +2485,7 @@ function fmtFecha(f) {
 }
 .mp-th {
   font-size: 9.5px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.7px;
   text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.5);
@@ -2519,9 +2519,9 @@ function fmtFecha(f) {
   min-height: 40px;
 }
 .mp-sub-val {
-  font-family: var(--font-mono);
+  font-family: var(--font-numeric);
   font-size: 13.5px;
-  font-weight: 800;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--gold-strong);
 }
@@ -2559,7 +2559,7 @@ function fmtFecha(f) {
 }
 .mp-pres-lbl {
   font-size: 9.5px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.4px;
   text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.38);
@@ -2574,7 +2574,7 @@ function fmtFecha(f) {
   background: rgba(245,158,11,0.08);
   color: var(--gold-strong);
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.6;
   cursor: pointer;
   white-space: nowrap;
@@ -2582,7 +2582,7 @@ function fmtFecha(f) {
 }
 .mp-pres-chip:hover { background: rgba(245,158,11,0.18); border-color: var(--gold); }
 .mp-pres-cont {
-  font-family: var(--font-mono);
+  font-family: var(--font-numeric);
   font-weight: 600;
   opacity: 0.7;
 }
@@ -2599,7 +2599,7 @@ function fmtFecha(f) {
 .mp-tfoot-lbl {
   grid-column: 1 / 5;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.6px;
   text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.7);
@@ -2613,9 +2613,9 @@ function fmtFecha(f) {
 .mp-tfoot-val {
   grid-column: 4;
   text-align: right;
-  font-family: var(--font-mono);
+  font-family: var(--font-numeric);
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--gold-strong);
 }
@@ -2627,12 +2627,12 @@ function fmtFecha(f) {
 .pres-dlg-preview {
   margin-top: 10px; padding: 8px 12px; border-radius: 8px;
   background: rgba(245,158,11,0.1); color: var(--gold-strong);
-  font-family: monospace; font-size: 14px; font-weight: 700; text-align: center;
+  font-family: var(--font-numeric); font-size: 14px; font-weight: 600; text-align: center;
 }
 .mp-prod-meta { font-size: 9px; color: rgba(var(--v-theme-on-surface), 0.4); display: inline-flex; align-items: center; gap: 4px; }
 .mp-origen-tag {
   font-size: 7.5px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.3px;
   padding: 1px 5px;
   border-radius: 6px;
@@ -2658,7 +2658,7 @@ function fmtFecha(f) {
   display: flex;
   align-items: center;
   padding: 16px 20px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 15px;
   background: rgba(245,158,11,0.08);
   border-bottom: 1px solid rgba(245,158,11,0.2);
@@ -2682,9 +2682,9 @@ function fmtFecha(f) {
   border-bottom: 1px solid rgba(var(--v-theme-on-surface),.06);
 }
 .dup-item:last-child { border-bottom: none; }
-.dup-cod { font-family: monospace; font-weight: 700; color: var(--gold); }
+.dup-cod { font-family: var(--font-numeric); font-weight: 600; color: var(--gold); }
 .dup-fecha { color: rgba(var(--v-theme-on-surface),.6); }
-.dup-total { margin-left: auto; font-family: monospace; font-weight: 600; }
+.dup-total { margin-left: auto; font-family: var(--font-numeric); font-weight: 600; }
 
 /* ═══ FOOTER ═════════════════════════════════════════════════════════ */
 .wiz-footer {
@@ -2728,9 +2728,9 @@ function fmtFecha(f) {
   animation: rm-pop 560ms var(--rm-spring) 120ms both;
 }
 .wiz-header-icon :deep(.v-icon) { color: #1b1508 !important; }
-.wiz-header-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; animation: rm-rise-sm 420ms var(--rm-ease-out) 80ms both; }
+.wiz-header-title { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; animation: rm-rise-sm 420ms var(--rm-ease-out) 80ms both; }
 .wiz-header-sub { color: rgba(245, 241, 232, 0.6); animation: rm-rise-sm 420ms var(--rm-ease-out) 140ms both; }
-.codigo-badge { font-family: var(--rm-mono); background: rgba(245, 241, 232, 0.08); border-color: rgba(245, 241, 232, 0.16); }
+.codigo-badge { font-family: var(--font-numeric); background: rgba(245, 241, 232, 0.08); border-color: rgba(245, 241, 232, 0.16); }
 
 .wiz-sidebar { background: var(--rm-surface-sunken); border-right: 1px solid var(--rm-hairline); padding: 18px 12px; gap: 2px; }
 .wiz-step { position: relative; padding: 11px 10px; border-radius: 12px; transition: background-color var(--rm-d-hover) var(--rm-ease-out), transform var(--rm-d-tab) var(--rm-spring-soft); }
@@ -2765,16 +2765,16 @@ function fmtFecha(f) {
 
 /* ═══════════ Tema gerencial claro (blanco + dorado) ═══════════ */
 .wiz-header {
-  background: linear-gradient(180deg, #FFFBF0 0%, #FFFFFF 100%) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--rm-surface, #fff) 93%, #FFB800) 0%, var(--rm-surface, #fff) 100%) !important;
   box-shadow: inset 0 -1px 0 rgba(23, 23, 23, 0.07) !important;
 }
 .wiz-header::before { background: radial-gradient(closest-side, rgba(255, 184, 0, 0.18), transparent 72%) !important; }
 .wiz-header-icon { background: linear-gradient(180deg, #FFCB3D, #FFB800 60%, #F2AE00) !important; }
 .wiz-header-title { color: #171717 !important; }
 .wiz-header-sub { color: #71717A !important; }
-.codigo-badge { background: #FFFFFF !important; color: #C88A00 !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(200, 138, 0, 0.35), 0 1px 2px rgba(23, 23, 23, 0.06); font-style: normal !important; }
+.codigo-badge { background: var(--rm-surface, #fff) !important; color: #C88A00 !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(200, 138, 0, 0.35), 0 1px 2px rgba(23, 23, 23, 0.06); font-style: normal !important; }
 .wiz-header :deep(.v-btn) { color: #3F3F46 !important; }
-.wiz-progress { height: 3px; background: #F6F7F9; overflow: hidden; }
+.wiz-progress { height: 3px; background: var(--rm-surface-sunken, #F6F7F9); overflow: hidden; }
 .wiz-progress-fill {
   display: block; height: 100%; width: 100%;
   background: linear-gradient(90deg, #FFCB3D, #FFB800 60%, #C88A00);

@@ -782,8 +782,8 @@ onMounted(() => {
 .ra-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 .ra-filters { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
 .ra-table-card { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 16px; overflow: hidden; }
-.font-mono { font-family: monospace; font-size: 13px; }
-kbd { background: rgba(var(--v-theme-on-surface),.1); border-radius: 4px; padding: 1px 5px; font-size: 11px; font-family: monospace; }
+.font-mono { font-family: var(--font-numeric); font-size: 13px; }
+kbd { background: rgba(var(--v-theme-on-surface),.1); border-radius: 4px; padding: 1px 5px; font-size: 11px; font-family: var(--font-numeric); }
 
 /* inline precio compra */
 .precio-inline-wrap { display: flex; align-items: center; gap: 3px; }
@@ -792,7 +792,7 @@ kbd { background: rgba(var(--v-theme-on-surface),.1); border-radius: 4px; paddin
   width: 110px; height: 28px; padding: 0 7px;
   background: rgba(var(--v-theme-on-surface),.05);
   border: 1px solid rgba(var(--v-theme-on-surface),.13);
-  border-radius: 7px; font-size: 13px; font-family: monospace; font-weight: 600;
+  border-radius: 7px; font-size: 13px; font-family: var(--font-numeric); font-weight: 600;
   color: rgb(var(--v-theme-on-surface)); outline: none;
   transition: border .15s, background .15s; text-align: right;
 }
@@ -808,7 +808,7 @@ kbd { background: rgba(var(--v-theme-on-surface),.1); border-radius: 4px; paddin
 /* ── Tabla agrupada ── */
 .ra-table thead th {
   font-size: 11px !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   text-transform: uppercase;
   letter-spacing: .5px;
   color: rgba(var(--v-theme-on-surface),.5) !important;
@@ -824,7 +824,7 @@ kbd { background: rgba(var(--v-theme-on-surface),.1); border-radius: 4px; paddin
 }
 .group-nombre {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: #d97706;
   text-transform: uppercase;
   letter-spacing: .6px;
@@ -868,7 +868,7 @@ kbd { background: rgba(var(--v-theme-on-surface),.1); border-radius: 4px; paddin
 }
 .dlg-rec-total {
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 600;
   color: #C88A00;
   display: flex;
   align-items: baseline;
@@ -876,7 +876,7 @@ kbd { background: rgba(var(--v-theme-on-surface),.1); border-radius: 4px; paddin
 }
 .rec-list-table thead th {
   font-size: 11px !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   text-transform: uppercase;
   letter-spacing: .5px;
   color: rgba(var(--v-theme-on-surface),.5) !important;

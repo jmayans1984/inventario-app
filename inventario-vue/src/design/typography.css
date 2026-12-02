@@ -1,0 +1,443 @@
+/* ══════════════════════════════════════════════════════════════════════
+   RESTMANAGER · SISTEMA TIPOGRÁFICO CENTRALIZADO
+   ──────────────────────────────────────────────────────────────────────
+   Poppins  → interfaz (títulos, menús, botones, etiquetas, formularios,
+              encabezados de tabla, mensajes…)
+   Inter    → información numérica y financiera (importes, KPI, códigos,
+              fechas, cantidades, totales, ejes de gráficos…)
+
+   TODO cambio de tipografía (familia, tamaño, peso, interlineado) se hace
+   aquí, en los tokens de :root. Los componentes solo leen estas variables.
+   Las cifras se reconocen por: (1) clases de este archivo (.t-money, .t-num…),
+   (2) selectores por nombre de clase, y (3) design/numeric.js, que marca
+   automáticamente las celdas de tabla con importes, porcentajes, fechas y
+   códigos (atributo data-n).
+   ══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Familias ── */
+  --font-ui: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  --font-numeric: 'Inter Variable', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: var(--font-ui);          /* alias de compatibilidad (código antiguo) */
+  --font-mono: var(--font-numeric);     /* alias: lo «mono» ahora es Inter tabular */
+  --rm-font: var(--font-ui);
+  --rm-mono: var(--font-numeric);
+
+  /* ── Pesos (solo 3 en todo el sistema) ── */
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+
+  /* ── Escala ── */
+  --text-2xs: 10px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 20px;
+  --text-3xl: 24px;
+  --text-4xl: 28px;
+  --text-5xl: 32px;
+
+  /* ── Títulos ── */
+  --heading-app: 17px;
+  --heading-module: 20px;
+  --heading-page: 24px;
+  --heading-report: 22px;
+  --heading-modal: 19px;
+  --heading-section: 16px;
+  --heading-section-sub: 13px;
+  --heading-panel: 14px;
+  --heading-form: 15px;
+  --heading-card: 12px;
+  --heading-group: 13px;
+  --text-page-sub: 12px;
+  --text-card-desc: 11px;
+  --text-crumb: 10px;
+
+  /* ── Navegación ── */
+  --nav-primary: 12px;
+  --nav-secondary: 11.5px;
+  --nav-category: 10px;
+  --nav-tab: 12px;
+  --nav-user: 12px;
+  --nav-company: 10px;
+  --nav-version: 10px;
+
+  /* ── Botones ── */
+  --btn-primary: 13px;
+  --btn-secondary: 12px;
+  --btn-small: 11px;
+
+  /* ── Formularios ── */
+  --input-font-size: 13px;
+  --input-label-size: 11px;
+  --input-placeholder-size: 12px;
+  --input-helper-size: 10.5px;
+  --input-message-size: 11px;
+  --input-numeric-size: 13px;
+  --input-currency-size: 14px;
+  --input-select-size: 12px;
+  --input-check-size: 12px;
+
+  /* ── Tablas ── */
+  --table-title-size: 14px;
+  --table-header-size: 11px;
+  --table-body-size: 12px;
+  --table-numeric-size: 12px;
+  --table-currency-size: 12.5px;
+  --table-code-size: 11px;
+  --table-status-size: 10px;
+  --table-total-size: 13px;
+  --table-grand-total-size: 15px;
+  --table-pager-size: 11px;
+
+  /* ── KPI e indicadores ── */
+  --kpi-label-size: 11px;
+  --kpi-primary-size: 32px;
+  --kpi-secondary-size: 26px;
+  --kpi-compact-size: 20px;
+  --kpi-small-size: 17px;
+  --kpi-highlight-size: 28px;
+  --kpi-total-size: 34px;
+  --kpi-delta-size: 12px;
+  --kpi-desc-size: 10px;
+  --kpi-compare-size: 11px;
+
+  /* ── Gráficos ── */
+  --chart-title-size: 14px;
+  --chart-sub-size: 11px;
+  --chart-axis-size: 10px;
+  --chart-legend-size: 10px;
+  --chart-value-size: 11px;
+  --chart-center-size: 24px;
+  --chart-tooltip-title-size: 11px;
+  --chart-tooltip-value-size: 12px;
+
+  /* ── Ventanas modales ── */
+  --modal-title-size: 19px;
+  --modal-desc-size: 11px;
+  --modal-section-size: 14px;
+  --modal-step-size: 12px;
+  --modal-step-desc-size: 10px;
+  --modal-step-num-size: 13px;
+  --modal-total-size: 20px;
+
+  /* ── Avisos y auxiliares ── */
+  --toast-title-size: 12px;
+  --toast-desc-size: 11px;
+  --toast-time-size: 10px;
+  --badge-size: 10px;
+  --tooltip-size: 11px;
+  --loading-size: 12px;
+
+  /* ── Interlineado ── */
+  --line-height-title: 1.25;
+  --line-height-subtitle: 1.35;
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.4;
+  --line-height-relaxed: 1.5;
+  --line-height-desc: 1.45;
+  --line-height-kpi: 1.1;
+
+  /* ── Tracking ── */
+  --tracking-title: -0.5px;
+  --tracking-subtitle: -0.2px;
+  --tracking-kpi: -0.5px;
+  --tracking-normal: 0;
+  --tracking-th: 0.2px;
+  --tracking-caps: 0.5px;
+}
+
+/* Las reglas viven en una capa: un !important de capa gana a cualquier !important sin capa
+   (estilos de cada pantalla, Vuetify, otros archivos), sin guerras de especificidad. */
+@layer rm-type {
+/* ── Cifras tabulares: dígitos de ancho fijo, alineación y estabilidad al animar ── */
+.t-num, .t-money, .t-pct, .t-code, .t-date, .t-kpi, .t-total,
+[data-n], .num-tabular, .num-mono {
+  font-family: var(--font-numeric) !important;
+  font-variant-numeric: tabular-nums lining-nums !important;
+  font-feature-settings: 'tnum' 1, 'lnum' 1 !important;
+  letter-spacing: 0 !important;
+}
+
+/* ══════════════════ Base global ══════════════════ */
+html, body {
+  font-family: var(--font-ui) !important;
+  font-weight: var(--font-regular) !important;
+  line-height: var(--line-height-relaxed) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.v-application,
+.v-application :is(input, textarea, select, button, optgroup, label, table, th, td,
+  .v-btn, .v-field, .v-field__input, .v-label, .v-field-label, .v-messages, .v-list, .v-list-item,
+  .v-list-item-title, .v-list-item-subtitle, .v-chip, .v-tab, .v-tabs, .v-alert, .v-card, .v-card-title,
+  .v-card-text, .v-card-actions, .v-table, .v-data-table, .v-pagination, .v-snackbar, .v-tooltip,
+  .v-select__selection, .v-selection-control, .v-radio, .v-checkbox, .v-switch, .v-toolbar-title, .v-badge,
+  .v-breadcrumbs, .v-menu, .v-dialog, .v-overlay__content,
+  .text-h1, .text-h2, .text-h3, .text-h4, .text-h5, .text-h6, .text-subtitle-1, .text-subtitle-2,
+  .text-body-1, .text-body-2, .text-button, .text-caption, .text-overline) {
+  font-family: var(--font-ui) !important;
+}
+/* Menús y diálogos de Vuetify viven fuera de .v-application (teleport): se cubren aparte */
+.v-overlay-container, .v-overlay-container :is(.v-list, .v-list-item, .v-list-item-title, .v-card, .v-btn, .v-field, .v-messages, .v-label) {
+  font-family: var(--font-ui) !important;
+}
+.v-application :is(.v-btn, .v-field__input, .v-list-item-title, .v-chip) { text-transform: none; }
+
+strong, b, h1, h2, h3, h4, h5, h6, th { font-weight: var(--font-semibold) !important; }
+code, kbd, samp, pre { font-family: var(--font-numeric) !important; font-variant-numeric: tabular-nums lining-nums !important; }
+
+/* ══════════════════ Títulos y encabezados ══════════════════ */
+.t-title-page, .page-title {
+  font-family: var(--font-ui) !important; font-size: var(--heading-page) !important; font-weight: var(--font-semibold) !important;
+  line-height: var(--line-height-title) !important; letter-spacing: var(--tracking-title) !important;
+}
+.t-subtitle-page, .page-description {
+  font-family: var(--font-ui) !important; font-size: var(--text-page-sub) !important; font-weight: var(--font-regular) !important;
+  line-height: var(--line-height-desc) !important; letter-spacing: var(--tracking-normal) !important;
+}
+.t-title-section {
+  font-family: var(--font-ui) !important; font-size: var(--heading-section) !important; font-weight: var(--font-semibold) !important;
+  line-height: var(--line-height-subtitle) !important; letter-spacing: var(--tracking-subtitle) !important;
+}
+.t-subtitle-section { font-family: var(--font-ui) !important; font-size: var(--heading-section-sub) !important; font-weight: var(--font-medium) !important; line-height: var(--line-height-subtitle) !important; }
+.t-title-panel { font-family: var(--font-ui) !important; font-size: var(--heading-panel) !important; font-weight: var(--font-semibold) !important; line-height: var(--line-height-subtitle) !important; letter-spacing: var(--tracking-subtitle) !important; }
+.t-title-card { font-family: var(--font-ui) !important; font-size: var(--heading-card) !important; font-weight: var(--font-medium) !important; line-height: var(--line-height-subtitle) !important; }
+.t-desc { font-family: var(--font-ui) !important; font-size: var(--text-card-desc) !important; font-weight: var(--font-regular) !important; line-height: var(--line-height-desc) !important; }
+.t-crumb, .page-crumbs .crumb {
+  font-family: var(--font-ui) !important; font-size: var(--text-crumb) !important; font-weight: var(--font-medium) !important;
+  line-height: var(--line-height-subtitle) !important; letter-spacing: var(--tracking-caps) !important; text-transform: uppercase;
+}
+.t-label { font-family: var(--font-ui) !important; font-size: var(--input-label-size) !important; font-weight: var(--font-medium) !important; line-height: var(--line-height-subtitle) !important; }
+.t-helper { font-family: var(--font-ui) !important; font-size: var(--input-helper-size) !important; font-weight: var(--font-regular) !important; line-height: var(--line-height-desc) !important; }
+.t-caps { text-transform: uppercase; letter-spacing: var(--tracking-caps) !important; font-size: var(--nav-category) !important; font-weight: var(--font-semibold) !important; }
+
+/* Encabezado de pantalla (PageHeader) y portadas */
+.page-header .page-title { font-size: var(--heading-page) !important; font-weight: var(--font-semibold) !important; letter-spacing: var(--tracking-title) !important; line-height: var(--line-height-title) !important; }
+.page-header .page-description { font-size: var(--text-page-sub) !important; font-weight: var(--font-regular) !important; letter-spacing: var(--tracking-normal) !important; }
+.page-header .page-crumbs .crumb { font-size: var(--text-crumb) !important; font-weight: var(--font-medium) !important; letter-spacing: var(--tracking-caps) !important; }
+:is(.cbl-hero-title, .tes-hero-title, .alm-hero-title, .nom-hero-title, .mod-hero-title) {
+  font-size: var(--heading-page) !important; font-weight: var(--font-semibold) !important;
+  letter-spacing: var(--tracking-title) !important; line-height: var(--line-height-title) !important; text-transform: none !important;
+}
+:is(.cbl-hero-sub, .tes-hero-sub, .alm-hero-sub, .nom-hero-sub, .mod-hero-sub) { font-size: var(--text-page-sub) !important; font-weight: var(--font-regular) !important; line-height: var(--line-height-desc) !important; }
+:is(.cbl-hero-fecha, .tes-hero-fecha, .alm-hero-fecha, .nom-hero-fecha) { font-family: var(--font-numeric) !important; font-size: var(--text-xs) !important; font-weight: var(--font-regular) !important; font-variant-numeric: tabular-nums lining-nums !important; }
+:is(.cbl-hero-eyebrow) { font-size: var(--nav-category) !important; font-weight: var(--font-medium) !important; letter-spacing: var(--tracking-caps) !important; }
+:is(.cbl-card-title, .tes-card-title, .alm-card-title, .nom-card-title, .mod-card-title) { font-size: var(--heading-card) !important; font-weight: var(--font-medium) !important; line-height: var(--line-height-subtitle) !important; letter-spacing: 0 !important; }
+:is(.cbl-card-desc, .tes-card-desc, .alm-card-desc, .nom-card-desc, .mod-card-desc) { font-size: var(--text-card-desc) !important; font-weight: var(--font-regular) !important; line-height: var(--line-height-desc) !important; }
+:is(.cbl-panel-title, .tes-panel-title, .alm-panel-title, .nom-panel-title, .pyg-card-title, .mov-title, .preq-title, .er-card-title, .rg-dist-title) {
+  font-size: var(--heading-panel) !important; font-weight: var(--font-semibold) !important; letter-spacing: var(--tracking-subtitle) !important; text-transform: none !important; line-height: var(--line-height-subtitle) !important;
+}
+:is(.cbl-sec-label, .tes-sec-label, .alm-sec-label, .nom-sec-label) { font-size: var(--nav-category) !important; font-weight: var(--font-semibold) !important; letter-spacing: var(--tracking-caps) !important; }
+
+/* ══════════════════ Botones ══════════════════ */
+.v-application .v-btn, .v-overlay-container .v-btn {
+  font-family: var(--font-ui) !important;
+  font-weight: var(--font-medium) !important;
+  line-height: var(--line-height-tight) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+/* El tamaño se fija en el texto (no en el botón): Vuetify dimensiona los iconos con el font-size del botón */
+.v-application .v-btn:not(.v-btn--icon) .v-btn__content, .v-overlay-container .v-btn:not(.v-btn--icon) .v-btn__content { font-size: var(--btn-secondary) !important; }
+.v-application .v-btn.bg-primary:not(.v-btn--icon) .v-btn__content, .v-application .v-btn--size-large:not(.v-btn--icon) .v-btn__content,
+.v-overlay-container .v-btn.bg-primary:not(.v-btn--icon) .v-btn__content { font-size: var(--btn-primary) !important; }
+.v-application .v-btn--size-small:not(.v-btn--icon) .v-btn__content, .v-application .v-btn--size-x-small:not(.v-btn--icon) .v-btn__content,
+.v-overlay-container .v-btn--size-small:not(.v-btn--icon) .v-btn__content { font-size: var(--btn-small) !important; }
+.v-application a, .t-link { font-size: inherit !important; font-weight: var(--font-medium) !important; }
+
+/* ══════════════════ Formularios ══════════════════ */
+.v-application .v-field { font-family: var(--font-ui) !important; font-size: var(--input-font-size) !important; line-height: var(--line-height-normal) !important; }
+.v-application .v-field__input, .v-application .v-field input, .v-application .v-field textarea,
+.v-application .v-select__selection, .v-application .v-select__selection-text, .v-application .v-autocomplete__selection {
+  font-family: var(--font-ui) !important; font-size: var(--input-font-size) !important; font-weight: var(--font-regular) !important;
+  line-height: var(--line-height-normal) !important; letter-spacing: 0 !important;
+}
+.v-application .v-select .v-field__input, .v-application .v-select .v-select__selection-text, .v-application .v-autocomplete .v-field__input { font-size: var(--input-select-size) !important; }
+.v-application .v-field-label, .v-application .v-label.v-field-label {
+  font-family: var(--font-ui) !important; font-size: var(--input-label-size) !important; font-weight: var(--font-medium) !important; letter-spacing: 0 !important;
+}
+.v-application .v-field--active .v-field-label { font-size: var(--input-label-size) !important; }
+.v-application input::placeholder, .v-application textarea::placeholder, .v-application .v-field__input::placeholder {
+  font-family: var(--font-ui) !important; font-size: var(--input-placeholder-size) !important; font-weight: var(--font-regular) !important;
+}
+.v-application .v-messages, .v-application .v-messages__message { font-family: var(--font-ui) !important; font-size: var(--input-helper-size) !important; font-weight: var(--font-regular) !important; line-height: var(--line-height-desc) !important; }
+.v-application .v-input--error .v-messages__message, .v-application .v-field--error .v-messages__message { font-size: var(--input-message-size) !important; font-weight: var(--font-medium) !important; }
+.v-application .v-label:not(.v-field-label), .v-application .v-selection-control .v-label, .v-application .v-radio .v-label, .v-application .v-switch .v-label {
+  font-family: var(--font-ui) !important; font-size: var(--input-check-size) !important; font-weight: var(--font-medium) !important; opacity: 1;
+}
+/* Campos numéricos, monetarios, fechas y horas → Inter */
+.v-application input:is([type="number"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [inputmode="decimal"], [inputmode="numeric"], [data-n]),
+.v-application .campo-fecha input, .v-application .rm-input-num input {
+  font-family: var(--font-numeric) !important; font-variant-numeric: tabular-nums lining-nums !important; font-feature-settings: 'tnum' 1, 'lnum' 1 !important;
+  font-size: var(--input-numeric-size) !important; font-weight: var(--font-medium) !important; letter-spacing: 0 !important;
+}
+.v-application input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"]) { font-weight: var(--font-regular) !important; }
+.v-application input[data-n="money"], .v-application .rm-input-money input { font-size: var(--input-currency-size) !important; }
+.v-application input:is([type="number"], [inputmode="decimal"], [inputmode="numeric"], [data-n="money"], [data-n="num"], [data-n="pct"]) { text-align: right; }
+
+/* ══════════════════ Tablas ══════════════════ */
+.v-application table, .v-overlay-container table { font-family: var(--font-ui) !important; font-size: var(--table-body-size) !important; line-height: var(--line-height-normal) !important; }
+.v-application table thead th, .v-application table th, .v-overlay-container table th,
+.v-application .v-table > .v-table__wrapper > table > thead > tr > th {
+  font-family: var(--font-ui) !important; font-size: var(--table-header-size) !important; font-weight: var(--font-semibold) !important;
+  letter-spacing: var(--tracking-th) !important; line-height: var(--line-height-normal) !important;
+}
+.v-application table tbody td, .v-overlay-container table tbody td, .v-application table tfoot td,
+.v-application .v-table > .v-table__wrapper > table > tbody > tr > td {
+  font-family: var(--font-ui) !important; font-size: var(--table-body-size) !important; font-weight: var(--font-regular) !important; line-height: var(--line-height-normal) !important;
+}
+/* Celdas numéricas detectadas por numeric.js (data-n = money | num | pct | date | code) */
+.v-application table [data-n], .v-overlay-container table [data-n] {
+  font-family: var(--font-numeric) !important; font-size: var(--table-numeric-size) !important; font-weight: var(--font-regular) !important;
+  font-variant-numeric: tabular-nums lining-nums !important; font-feature-settings: 'tnum' 1, 'lnum' 1 !important; letter-spacing: 0 !important; white-space: nowrap;
+}
+.v-application table [data-n="money"], .v-overlay-container table [data-n="money"] { font-size: var(--table-currency-size) !important; font-weight: var(--font-medium) !important; }
+.v-application table :is([data-n="pct"], [data-n="qty"]), .v-overlay-container table :is([data-n="pct"], [data-n="qty"]) { font-weight: var(--font-medium) !important; }
+.v-application table [data-n="code"], .v-overlay-container table [data-n="code"] { font-size: var(--table-code-size) !important; font-weight: var(--font-medium) !important; }
+.v-application table [data-n="date"], .v-overlay-container table [data-n="date"], .v-application table [data-n="doc"], .v-overlay-container table [data-n="doc"] { font-weight: var(--font-regular) !important; }
+/* Columnas de cifras alineadas a la derecha (th y td de la misma columna los marca numeric.js) */
+.v-application table :is(th, td)[data-col="num"], .v-overlay-container table :is(th, td)[data-col="num"] { text-align: right !important; }
+/* Totales y subtotales */
+.v-application table :is(tfoot td, tr[class*="total"] td, tr[class*="Total"] td, td[class*="total"], .tr-total td, .er-row-total td),
+.v-overlay-container table :is(tfoot td, tr[class*="total"] td) {
+  font-family: var(--font-numeric) !important; font-size: var(--table-total-size) !important; font-weight: var(--font-semibold) !important;
+  font-variant-numeric: tabular-nums lining-nums !important;
+}
+.v-application table :is(tr[class*="subtotal"] td, .er-row-subtotal td, td[class*="subtotal"]) { font-size: var(--text-sm) !important; font-weight: var(--font-medium) !important; font-family: var(--font-numeric) !important; font-variant-numeric: tabular-nums lining-nums !important; }
+.v-application :is(.total-general-modern, .tg-value-modern, [class*="grand-total"], [class*="total-general"]) { font-family: var(--font-numeric) !important; font-size: var(--table-grand-total-size) !important; font-weight: var(--font-semibold) !important; font-variant-numeric: tabular-nums lining-nums !important; letter-spacing: 0 !important; }
+.v-application .er-row-total td { font-size: var(--table-grand-total-size) !important; }
+/* Estados / badges / chips de registro */
+.v-application :is(.badge-centro, .badge-forma-pago, .badge-por-pagar, .badge-ingreso, .badge-grupo, .badge-pill, .badge-pill-secondary, .estado-badge, [class*="status-badge"], [class*="estado-"]) {
+  font-family: var(--font-ui) !important; font-size: var(--table-status-size) !important; font-weight: var(--font-medium) !important; letter-spacing: 0 !important;
+}
+/* Códigos internos y SKU */
+.v-application :is(.codigo-badge, .badge-codigo, .badge-codigo-moderno, .cuenta-badge-modern, .badge-cc-dlg, [class*="sku"]):not(table):not(th):not(td):not(.v-btn) {
+  font-family: var(--font-numeric) !important; font-size: var(--table-code-size) !important; font-weight: var(--font-medium) !important;
+  font-variant-numeric: tabular-nums lining-nums !important; letter-spacing: 0 !important;
+}
+/* Paginación y conteo de registros */
+.v-application :is(.page-info, .page-size-label, .table-footer, .pagination, .pagination-wrapper) { font-family: var(--font-ui) !important; font-size: var(--table-pager-size) !important; font-weight: var(--font-regular) !important; }
+.v-application :is(.page-size-btn, .page-info b, .page-info strong) { font-family: var(--font-numeric) !important; font-size: var(--table-pager-size) !important; font-weight: var(--font-medium) !important; font-variant-numeric: tabular-nums lining-nums !important; }
+.v-application .v-pagination .v-btn { font-family: var(--font-numeric) !important; font-size: var(--table-pager-size) !important; font-weight: var(--font-medium) !important; }
+.v-application :is(.table-empty, .empty-state, .empty-text, .er-empty, .mov-empty, .mov-vacio) { font-family: var(--font-ui) !important; font-size: var(--text-sm) !important; font-weight: var(--font-regular) !important; }
+
+/* ══════════════════ KPI e indicadores ══════════════════ */
+:is(.kpi-label, .cbl-kpi-lbl, .tes-kpi-lbl, .alm-kpi-lbl, .nom-kpi-lbl, .dx-kpi-lbl, .ccosto-name) {
+  font-family: var(--font-ui) !important; font-size: var(--kpi-label-size) !important; font-weight: var(--font-medium) !important;
+  letter-spacing: var(--tracking-caps) !important; line-height: var(--line-height-subtitle) !important;
+}
+.kpi-card .kpi-value, .kpi-value {
+  font-family: var(--font-numeric) !important; font-size: var(--kpi-secondary-size) !important; font-weight: var(--font-semibold) !important;
+  letter-spacing: var(--tracking-kpi) !important; line-height: var(--line-height-kpi) !important;
+  font-variant-numeric: tabular-nums lining-nums !important; font-feature-settings: 'tnum' 1, 'lnum' 1 !important;
+}
+:is(.cbl-kpi-val, .tes-kpi-val, .alm-kpi-val, .nom-kpi-val, .dx-kpi-val, .ccosto-amount) {
+  font-family: var(--font-numeric) !important; font-size: var(--kpi-compact-size) !important; font-weight: var(--font-semibold) !important;
+  letter-spacing: var(--tracking-kpi) !important; line-height: var(--line-height-kpi) !important; font-variant-numeric: tabular-nums lining-nums !important;
+}
+:is(.cbl-hero-result-val, .rg-dist-total b) { font-family: var(--font-numeric) !important; font-size: var(--kpi-highlight-size) !important; font-weight: var(--font-semibold) !important; letter-spacing: var(--tracking-kpi) !important; line-height: var(--line-height-kpi) !important; font-variant-numeric: tabular-nums lining-nums !important; }
+:is(.kpi-trend, .ccosto-comparison, .delta-badge, .trend-text, .dx-kpi-trend) { font-family: var(--font-numeric) !important; font-size: var(--kpi-delta-size) !important; font-weight: var(--font-semibold) !important; font-variant-numeric: tabular-nums lining-nums !important; }
+:is(.kpi-hint, .cbl-kpi-share, .ccosto-subtitle, .cbl-pyg-meta, .delta-vs) { font-family: var(--font-ui) !important; font-size: var(--kpi-desc-size) !important; font-weight: var(--font-regular) !important; }
+:is(.cbl-kpi-share, .ccosto-subtitle, .delta-vs) { font-variant-numeric: tabular-nums lining-nums !important; }
+:is(.cbl-pyg-val, .cbl-gasto-val, .cbl-preliq-val, .pyg-value, .mov-total, .preq-value, .rm-bars__valor) { font-family: var(--font-numeric) !important; font-size: var(--text-sm) !important; font-weight: var(--font-medium) !important; font-variant-numeric: tabular-nums lining-nums !important; letter-spacing: 0 !important; }
+:is(.cbl-pyg-val-bold, .cbl-preliq-pos) { font-size: var(--table-total-size) !important; font-weight: var(--font-semibold) !important; }
+:is(.cbl-gasto-meta, .mov-fecha, .cbl-cierre-mes-lbl) { font-family: var(--font-numeric) !important; font-size: var(--text-2xs) !important; font-weight: var(--font-regular) !important; font-variant-numeric: tabular-nums lining-nums !important; }
+.rm-delta-icon { width: 1em; height: 1em; vertical-align: -0.12em; }
+
+/* KPI con jerarquía monetaria (RmMoney): símbolo 75 % · entero 100 % · decimales 70 % */
+.rm-money { display: inline-grid; align-items: baseline; font-family: var(--font-numeric) !important; font-variant-numeric: tabular-nums lining-nums !important; font-feature-settings: 'tnum' 1, 'lnum' 1 !important; letter-spacing: var(--tracking-kpi) !important; }
+.rm-money > * { grid-area: 1 / 1; white-space: nowrap; }
+.rm-money__ghost { visibility: hidden; }
+.rm-money__sym { font-size: 0.75em !important; font-weight: var(--font-medium) !important; margin-right: 0.04em; }
+.rm-money__int { font-size: 1em !important; font-weight: var(--font-semibold) !important; }
+.rm-money__dec { font-size: 0.7em !important; font-weight: var(--font-medium) !important; }
+.rm-money__sfx { font-size: 0.75em !important; font-weight: var(--font-medium) !important; margin-left: 0.15em; }
+.rm-money--neg .rm-money__int, .rm-money--neg .rm-money__sym { color: inherit; }
+
+/* ══════════════════ Gráficos ══════════════════ */
+.apexcharts-canvas, .apexcharts-canvas * { font-family: var(--font-numeric) !important; }
+.apexcharts-text, .apexcharts-xaxis-label, .apexcharts-yaxis-label, .apexcharts-datalabel, .apexcharts-datalabels text, .apexcharts-xaxis-title-text, .apexcharts-yaxis-title-text {
+  font-family: var(--font-numeric) !important; font-size: var(--chart-axis-size) !important; font-weight: var(--font-regular) !important; font-variant-numeric: tabular-nums lining-nums !important; letter-spacing: 0 !important;
+}
+.apexcharts-datalabel, .apexcharts-datalabels text, .apexcharts-data-labels text { font-size: var(--chart-value-size) !important; font-weight: var(--font-medium) !important; }
+.apexcharts-legend-text { font-family: var(--font-ui) !important; font-size: var(--chart-legend-size) !important; font-weight: var(--font-medium) !important; letter-spacing: 0 !important; }
+.apexcharts-tooltip, .apexcharts-tooltip * { font-family: var(--font-ui) !important; }
+.apexcharts-tooltip-title { font-size: var(--chart-tooltip-title-size) !important; font-weight: var(--font-semibold) !important; }
+.apexcharts-tooltip-text, .apexcharts-tooltip-text-y-value, .apexcharts-tooltip-text-y-label { font-size: var(--chart-tooltip-value-size) !important; }
+.apexcharts-tooltip-text-y-value, .apexcharts-tooltip-text-goals-value, .apexcharts-tooltip-text-z-value { font-family: var(--font-numeric) !important; font-weight: var(--font-medium) !important; font-variant-numeric: tabular-nums lining-nums !important; }
+.apexcharts-datalabel-label { font-family: var(--font-ui) !important; font-size: var(--chart-axis-size) !important; font-weight: var(--font-regular) !important; }
+.apexcharts-datalabel-value { font-family: var(--font-numeric) !important; font-size: var(--chart-center-size) !important; font-weight: var(--font-semibold) !important; font-variant-numeric: tabular-nums lining-nums !important; }
+.apexcharts-title-text { font-family: var(--font-ui) !important; font-size: var(--chart-title-size) !important; font-weight: var(--font-semibold) !important; }
+.apexcharts-subtitle-text { font-family: var(--font-ui) !important; font-size: var(--chart-sub-size) !important; font-weight: var(--font-regular) !important; }
+/* Gráficos propios del sistema (src/design/components) */
+:is(.rm-bars__label) { font-family: var(--font-ui) !important; font-size: var(--text-sm) !important; font-weight: var(--font-regular) !important; }
+:is(.rm-bars__pct, .rm-bars__meta, .rm-wf__valor, .rm-cols__tip, .rm-cols__ejes span) { font-family: var(--font-numeric) !important; font-variant-numeric: tabular-nums lining-nums !important; }
+.rm-wf__valor { font-size: var(--chart-value-size) !important; font-weight: var(--font-medium) !important; }
+:is(.rm-wf__label, .rm-cols__ejes span) { font-size: var(--chart-axis-size) !important; font-weight: var(--font-regular) !important; letter-spacing: 0 !important; text-transform: none !important; }
+.rm-wf__label { font-family: var(--font-numeric) !important; }
+.rm-cols__tip { font-size: var(--chart-tooltip-value-size) !important; font-weight: var(--font-medium) !important; }
+.rm-cols__tip b { font-family: var(--font-ui) !important; font-size: var(--chart-tooltip-title-size) !important; font-weight: var(--font-semibold) !important; letter-spacing: 0 !important; text-transform: none !important; }
+
+/* ══════════════════ Ventanas modales y asistentes ══════════════════ */
+:is(.form-header-title, .wiz-header-title, .dlg-title, .dlg-header-title, .modal-title, .header-title, .rcpopup-title) {
+  font-family: var(--font-ui) !important; font-size: var(--modal-title-size) !important; font-weight: var(--font-semibold) !important;
+  letter-spacing: var(--tracking-subtitle) !important; line-height: var(--line-height-subtitle) !important; text-transform: none !important;
+}
+:is(.form-header-sub, .wiz-header-sub, .dlg-sub, .dlg-header-sub, .modal-sub, .header-sub) { font-family: var(--font-ui) !important; font-size: var(--modal-desc-size) !important; font-weight: var(--font-regular) !important; line-height: var(--line-height-desc) !important; }
+.v-application .v-card-title, .v-overlay-container .v-card-title { font-size: var(--modal-title-size) !important; font-weight: var(--font-semibold) !important; letter-spacing: var(--tracking-subtitle) !important; line-height: var(--line-height-subtitle) !important; }
+:is(.wiz-pane-title, .cfg-section-hdr, .iv-section-header) { font-family: var(--font-ui) !important; font-size: var(--modal-section-size) !important; font-weight: var(--font-semibold) !important; letter-spacing: var(--tracking-subtitle) !important; text-transform: none !important; }
+.wiz-step-title { font-size: var(--modal-step-size) !important; font-weight: var(--font-medium) !important; }
+.wiz-step-active .wiz-step-title { font-weight: var(--font-semibold) !important; }
+.wiz-step-sub { font-size: var(--modal-step-desc-size) !important; font-weight: var(--font-regular) !important; }
+.wiz-step-num { font-family: var(--font-numeric) !important; font-size: var(--modal-step-num-size) !important; font-weight: var(--font-semibold) !important; font-variant-numeric: tabular-nums lining-nums !important; }
+:is(.wiz-footer .v-btn, .form-actions .v-btn) { font-size: var(--btn-primary) !important; }
+
+/* ══════════════════ Avisos, tooltips, badges ══════════════════ */
+.rm-toast__titulo { font-family: var(--font-ui) !important; font-size: var(--toast-title-size) !important; font-weight: var(--font-semibold) !important; letter-spacing: 0 !important; }
+.rm-toast__detalle { font-family: var(--font-ui) !important; font-size: var(--toast-desc-size) !important; font-weight: var(--font-regular) !important; }
+.v-application .v-alert, .v-application .v-snackbar__content { font-family: var(--font-ui) !important; font-size: var(--text-sm) !important; font-weight: var(--font-medium) !important; line-height: var(--line-height-desc) !important; }
+.v-tooltip > .v-overlay__content { font-family: var(--font-ui) !important; font-size: var(--tooltip-size) !important; font-weight: var(--font-regular) !important; line-height: var(--line-height-normal) !important; }
+.v-application .v-badge__badge { font-family: var(--font-numeric) !important; font-size: var(--badge-size) !important; font-weight: var(--font-semibold) !important; font-variant-numeric: tabular-nums lining-nums !important; }
+.v-application .v-chip { font-size: var(--badge-size) !important; font-weight: var(--font-medium) !important; letter-spacing: 0 !important; }
+:is(.notif-count, .mobile-badge, .fav-badge, .sidebar-notif-count) { font-family: var(--font-numeric) !important; font-size: var(--badge-size) !important; font-weight: var(--font-semibold) !important; font-variant-numeric: tabular-nums lining-nums !important; }
+:is(.cbl-loading, .er-loading-txt, .cont-dash-loading p, .er-loading p) { font-family: var(--font-ui) !important; font-size: var(--loading-size) !important; font-weight: var(--font-regular) !important; }
+.v-application .v-tab { font-size: var(--nav-tab) !important; font-weight: var(--font-medium) !important; letter-spacing: 0 !important; text-transform: none !important; }
+.v-application .v-tab--selected { font-weight: var(--font-semibold) !important; }
+.v-application .v-menu .v-list-item-title, .v-overlay-container .v-list-item-title { font-size: var(--text-sm) !important; font-weight: var(--font-regular) !important; letter-spacing: 0 !important; }
+.v-overlay-container .v-list-item { min-height: 34px; }
+.v-application .v-list-item-subtitle { font-size: var(--text-card-desc) !important; font-weight: var(--font-regular) !important; }
+
+/* ══════════════════ Reportes financieros y contables ══════════════════ */
+:is(.er-row-grupo-header td, .grupo-header-modern, .er-row-grupo-header) { font-family: var(--font-ui) !important; font-size: var(--heading-group) !important; font-weight: var(--font-semibold) !important; letter-spacing: 0 !important; text-transform: none !important; }
+:is(.cuenta-nombre-modern, .td-cuenta) { font-family: var(--font-ui) !important; font-size: var(--text-sm) !important; font-weight: var(--font-regular) !important; }
+:is(.grupo-subtotal-pill, .subtotal-value-modern, .subtotal-label-modern) { font-family: var(--font-numeric) !important; font-size: var(--table-total-size) !important; font-weight: var(--font-semibold) !important; font-variant-numeric: tabular-nums lining-nums !important; }
+.er-table .tr, .er-table td.tr, .er-table th.tr { text-align: right; }
+
+/* ══════════════════ Responsive: escala compacta en pantallas pequeñas ══════════════════ */
+@media (max-width: 600px) {
+  :root {
+    --heading-page: 20px;
+    --heading-modal: 17px;
+    --modal-title-size: 17px;
+    --kpi-primary-size: 26px;
+    --kpi-secondary-size: 22px;
+    --kpi-compact-size: 18px;
+    --kpi-total-size: 28px;
+    --kpi-highlight-size: 24px;
+  }
+  .v-application .v-field__input, .v-application .v-field input, .v-application .v-field textarea { font-size: 14px !important; } /* evita el zoom automático de iOS al enfocar */
+}
+
+}
+
+/* ══════════════════ Movimiento tipográfico ══════════════════ */
+@keyframes rm-title-in { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: none; } }
+.page-title, .t-title-page { animation: rm-title-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.page-description { animation: rm-title-in 480ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both; }
+@media (prefers-reduced-motion: reduce) { .page-title, .page-description, .t-title-page { animation: none !important; } }

@@ -135,11 +135,11 @@
                 </td>
                 <td class="col-num text-right font-mono">{{ fmtN(r.total_cant) }}</td>
                 <td class="col-num text-right font-mono">{{ fmtD(r.vr_unit_prom) }}</td>
-                <td class="col-num text-right font-mono" style="color:#22c55e;font-weight:700">
+                <td class="col-num text-right font-mono" style="color:#22c55e;font-weight:600">
                   {{ fmtD(r.total_ventas) }}
                 </td>
                 <td class="col-num text-right font-mono" style="color:#ef4444">{{ fmtD(r.costo_mp_unit) }}</td>
-                <td class="col-num text-right font-mono" style="color:#ef4444;font-weight:700">
+                <td class="col-num text-right font-mono" style="color:#ef4444;font-weight:600">
                   {{ fmtD(r.total_costo_mp) }}
                 </td>
                 <td class="col-pct">
@@ -393,7 +393,7 @@ onMounted(fetchCcostos)
 .vv-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .vv-table thead tr { background: rgba(var(--v-theme-on-surface),.04); }
 .vv-table th {
-  padding: 10px 12px; text-align: left; font-size: 10px; font-weight: 700;
+  padding: 10px 12px; text-align: left; font-size: 10px; font-weight: 600;
   letter-spacing: .04em; color: rgba(var(--v-theme-on-surface),.55);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface),.08); white-space: nowrap;
 }
@@ -421,12 +421,12 @@ onMounted(fetchCcostos)
 
 /* % visual */
 .pct-cell { display: flex; align-items: center; }
-.pct-num  { font-size: 13px; font-weight: 700; min-width: 48px; text-align: right; }
+.pct-num  { font-size: 13px; font-weight: 600; min-width: 48px; text-align: right; }
 
 /* barra */
 .bar-bg   { width: 100%; height: 8px; background: rgba(var(--v-theme-on-surface),.08); border-radius: 4px; overflow: hidden; }
 .bar-fill { height: 100%; border-radius: 4px; transition: width .4s; }
 
-.font-mono { font-family: monospace; }
+.font-mono { font-family: var(--font-numeric); }
 .text-right { text-align: right; }
 </style>

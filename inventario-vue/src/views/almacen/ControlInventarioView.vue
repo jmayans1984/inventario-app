@@ -25,6 +25,6 @@ import PageHeader from '../../components/common/PageHeader.vue'
 .view-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 .info-card { background: rgb(var(--v-theme-surface)); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px 32px; text-align: center; }
 .info-icon { color: var(--indigo); opacity: 0.4; margin-bottom: 16px; }
-.info-card h3 { font-size: 18px; font-weight: 700; margin: 16px 0 8px; }
+.info-card h3 { font-size: 18px; font-weight: 600; margin: 16px 0 8px; }
 .info-card p { font-size: 14px; color: var(--ink-600); margin: 0; }
 </style>

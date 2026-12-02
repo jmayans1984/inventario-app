@@ -297,7 +297,7 @@ onMounted(cargar)
 .prx-container { padding: 24px; max-width: 1600px; margin: 0 auto; }
 
 .prx-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
-.bc-root    { font-size: 12px; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: .5px; }
+.bc-root    { font-size: 12px; font-weight: 600; color: var(--indigo); text-transform: uppercase; letter-spacing: .5px; }
 .bc-sep     { color: rgba(var(--v-theme-on-surface),.3); }
 .bc-cat     { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); }
 .bc-current { font-size: 12px; color: rgba(var(--v-theme-on-surface),.8); font-weight: 500; }
@@ -305,7 +305,7 @@ onMounted(cargar)
 .prx-header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
 .prx-header-left { display: flex; align-items: center; gap: 16px; }
 .prx-icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg,var(--gold),var(--gold)); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(245,158,11,.35); flex-shrink: 0; }
-.prx-title { font-size: 20px; font-weight: 800; letter-spacing: .5px; margin: 0; }
+.prx-title { font-size: 20px; font-weight: 600; letter-spacing: .5px; margin: 0; }
 .prx-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 
 .prx-controles { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
@@ -332,7 +332,7 @@ onMounted(cargar)
   border-radius: 8px;
   margin: 20px 0 12px 0;
 }
-.grupo-nombre { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--indigo); }
+.grupo-nombre { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; color: var(--indigo); }
 .grupo-count { font-size: 11px; color: rgba(var(--v-theme-on-surface),.4); margin-left: auto; }
 
 .prx-table {
@@ -352,7 +352,7 @@ onMounted(cargar)
 .prx-table th {
   padding: 12px 14px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .4px;
   color: rgba(var(--v-theme-on-surface),.6);
@@ -389,7 +389,7 @@ onMounted(cargar)
   width: 70px;
 }
 
-.badge-cod { background: rgba(6,182,212,.15); color: var(--indigo); padding: 4px 8px; border-radius: 4px; font-weight: 700; font-size: 11px; font-family: monospace; display: inline-block; }
+.badge-cod { background: rgba(6,182,212,.15); color: var(--indigo); padding: 4px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; font-family: var(--font-numeric); display: inline-block; }
 
 .nombre-cell { font-weight: 500; min-width: 160px; }
 .desc-cell { font-size: 12px; color: rgba(var(--v-theme-on-surface),.55); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: help; }

@@ -250,8 +250,8 @@
                         </div>
                       </template>
                       <div v-if="ingredientes.length > 0" class="ing-tbl-total">
-                        <span class="col-nombre" style="grid-column:1/6;font-weight:700;font-size:13px;">COSTO TOTAL ({{ ingredientes.length }} ingredientes)</span>
-                        <span class="col-sub font-mono" style="font-weight:800;font-size:16px;color:#f59e0b;">{{ fmt(costoTotal) }}</span>
+                        <span class="col-nombre" style="grid-column:1/6;font-weight:600;font-size:13px;">COSTO TOTAL ({{ ingredientes.length }} ingredientes)</span>
+                        <span class="col-sub font-mono" style="font-weight:600;font-size:16px;color:#f59e0b;">{{ fmt(costoTotal) }}</span>
                         <span class="col-del"></span>
                       </div>
                     </div>
@@ -1176,7 +1176,7 @@ function fechaHoraGen() {
 /* Oculta la columna expand nativa de Vuetify */
 :deep(.v-data-table__th--expand),
 :deep(.v-data-table__td--expand) { width: 0 !important; min-width: 0 !important; padding: 0 !important; overflow: hidden; }
-.font-mono { font-family: 'Courier New', monospace; }
+.font-mono { font-family: var(--font-numeric); }
 
 /* ── DIALOG INGREDIENTES ── */
 .ing-dlg-header {
@@ -1192,7 +1192,7 @@ function fechaHoraGen() {
   box-shadow: 0 4px 12px rgba(245,158,11,.35);
 }
 .ing-dlg-titles { flex: 1; min-width: 0; }
-.ing-dlg-receta-nombre { font-size: 17px; font-weight: 800; color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ing-dlg-receta-nombre { font-size: 17px; font-weight: 600; color: white; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ing-dlg-receta-meta { font-size: 12px; color: rgba(255,255,255,.5); margin-top: 2px; }
 .ing-dlg-header-right { display: flex; align-items: center; flex-shrink: 0; gap: 6px; }
 
@@ -1204,7 +1204,7 @@ function fechaHoraGen() {
   flex-shrink: 0;
 }
 .ing-add-label {
-  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  font-size: 10px; font-weight: 600; letter-spacing: 1px;
   color: rgba(var(--v-theme-on-surface), .4); text-transform: uppercase;
   margin-bottom: 10px;
 }
@@ -1222,7 +1222,7 @@ function fechaHoraGen() {
 }
 .ing-tbl-head {
   padding-top: 10px; padding-bottom: 10px;
-  font-size: 10px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), .45);
   background: rgba(var(--v-theme-on-surface), .03);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), .08);
@@ -1253,7 +1253,7 @@ function fechaHoraGen() {
 }
 .subprod-header-title {
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   color: #C88A00;
   text-transform: uppercase;
   letter-spacing: .6px;
@@ -1275,7 +1275,7 @@ function fechaHoraGen() {
 }
 .subprod-grid-head span {
   font-size: 8.5px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .4px;
   color: #C88A00;
@@ -1297,8 +1297,8 @@ function fechaHoraGen() {
 .sg-nom { color: rgba(var(--v-theme-on-surface),.8); }
 .sg-cant { text-align: center; color: rgba(var(--v-theme-on-surface),.7); }
 .sg-und  { text-align: center; color: rgba(var(--v-theme-on-surface),.5); font-size: 10px; }
-.sg-vunit { text-align: right; font-family: monospace; color: rgba(var(--v-theme-on-surface),.6); }
-.sg-sub  { text-align: right; font-family: monospace; color: #f59e0b; font-weight: 600; }
+.sg-vunit { text-align: right; font-family: var(--font-numeric); color: rgba(var(--v-theme-on-surface),.6); }
+.sg-sub  { text-align: right; font-family: var(--font-numeric); color: #f59e0b; font-weight: 600; }
 
 .subprod-loading {
   display: flex;
@@ -1337,11 +1337,11 @@ function fechaHoraGen() {
 .ing-item-nombre { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .badge-sub {
-  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
+  font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px;
   background: rgba(255,184,0,.15); color: #C88A00; letter-spacing: .4px;
 }
 .badge-art {
-  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
+  font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px;
   background: rgba(20,184,166,.12); color: #C88A00; letter-spacing: .4px;
 }
 
@@ -1360,8 +1360,8 @@ function fechaHoraGen() {
   flex-shrink: 0;
 }
 .resumen-item { display: flex; flex-direction: column; align-items: center; }
-.resumen-lbl { font-size: 10px; font-weight: 700; letter-spacing: .6px; color: rgba(var(--v-theme-on-surface), .4); text-transform: uppercase; margin-bottom: 1px; }
-.resumen-val { font-size: 15px; font-weight: 800; font-family: 'Courier New', monospace; }
+.resumen-lbl { font-size: 10px; font-weight: 600; letter-spacing: .6px; color: rgba(var(--v-theme-on-surface), .4); text-transform: uppercase; margin-bottom: 1px; }
+.resumen-val { font-size: 15px; font-weight: 600; font-family: var(--font-numeric); }
 .resumen-sep { font-size: 18px; color: rgba(var(--v-theme-on-surface), .2); font-weight: 300; }
 
 /* ── FOOTER ── */
@@ -1384,13 +1384,13 @@ function fechaHoraGen() {
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 3px 10px rgba(245,158,11,.3);
 }
-.form-dlg-title { font-size: 15px; font-weight: 700; color: white; line-height: 1.2; }
+.form-dlg-title { font-size: 15px; font-weight: 600; color: white; line-height: 1.2; }
 .form-dlg-sub { font-size: 11px; color: rgba(255,255,255,.45); margin-top: 2px; }
 
 .form-dlg-body { padding: 20px 20px 16px; }
 
 .form-field-label {
-  font-size: 10px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), .4); margin-bottom: 10px;
 }
 .form-field-sublabel {
@@ -1440,7 +1440,7 @@ function fechaHoraGen() {
   gap: 8px;
 }
 .prod-tbl-head2 {
-  font-size: 10px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), .4);
   background: rgba(var(--v-theme-on-surface), .03);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), .08);
@@ -1464,7 +1464,7 @@ function fechaHoraGen() {
   background: rgba(245,158,11,.06);
 }
 .exp-ing-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.exp-ing-nombre { font-size: 13px; font-weight: 700; }
+.exp-ing-nombre { font-size: 13px; font-weight: 600; }
 
 /* ── FILA EXPANDIDA INLINE ── */
 .exp-panel {
@@ -1489,7 +1489,7 @@ function fechaHoraGen() {
   font-size: 12px;
 }
 .exp-prod-head {
-  font-size: 10px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface),.4);
   background: rgba(13,148,136,.07);
   border-bottom: 1px solid rgba(13,148,136,.12);

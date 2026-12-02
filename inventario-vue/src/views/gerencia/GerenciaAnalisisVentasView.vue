@@ -457,7 +457,7 @@ function renderMeses() {
   const label  = METRICAS.find(m => m.value === campo)?.label || campo
 
   chartMeses = new ApexCharts(chartMesesRef.value, {
-    chart: { type: 'bar', height: 330, toolbar: { show: false }, fontFamily: 'Inter,sans-serif', background: 'transparent', animations: { enabled: true, speed: 500 } },
+    chart: { type: 'bar', height: 330, toolbar: { show: false }, fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent', animations: { enabled: true, speed: 500 } },
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: [
       { name: label,     type: 'bar',  data: vals },
@@ -495,13 +495,13 @@ function renderDia() {
   const maxV = Math.max(...vals)
 
   chartDia = new ApexCharts(chartDiaRef.value, {
-    chart: { type: 'bar', height: 310, toolbar: { show: false }, fontFamily: 'Inter,sans-serif', background: 'transparent', animations: { enabled: true, speed: 500 } },
+    chart: { type: 'bar', height: 310, toolbar: { show: false }, fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent', animations: { enabled: true, speed: 500 } },
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: [{ name: 'Promedio', data: vals }],
     colors: vals.map(v => v === maxV && maxV > 0 ? '#f59e0b' : '#C88A00'),
     plotOptions: { bar: { horizontal: true, borderRadius: 4, distributed: true, barHeight: '58%' } },
     xaxis: { categories: cats, labels: { style: { colors: fg, fontSize: '11px' }, formatter: v => fmt(v) } },
-    yaxis: { labels: { style: { colors: fg, fontSize: '13px', fontWeight: 700 } } },
+    yaxis: { labels: { style: { colors: fg, fontSize: '13px', fontWeight: 600 } } },
     grid:  { borderColor: grid, strokeDashArray: 4 },
     legend: { show: false },
     tooltip: { y: { formatter: v => fmt(v) } },
@@ -526,14 +526,14 @@ function renderDonut() {
   const vals   = dist.map(r => Math.round(parseFloat(r.total_ventas)))
 
   chartDonut = new ApexCharts(chartDonutRef.value, {
-    chart: { type: 'donut', height: 310, fontFamily: 'Inter,sans-serif', background: 'transparent', animations: { enabled: true, speed: 500 } },
+    chart: { type: 'donut', height: 310, fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent', animations: { enabled: true, speed: 500 } },
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: vals,
     labels,
     colors: ['#3F3F46','#f59e0b','#C88A00','#22c55e','#ef4444','#f97316','#0ea5e9','#C88A00','#10b981','#ec4899'],
     legend: { position: 'bottom', labels: { colors: fg }, fontSize: '12px', offsetY: 4 },
     tooltip: { y: { formatter: v => fmt(v) } },
-    dataLabels: { enabled: true, style: { fontSize: '11px', fontFamily: 'Inter,sans-serif' }, dropShadow: { enabled: false } },
+    dataLabels: { enabled: true, style: { fontSize: '11px', fontFamily: "'Inter Variable', Inter, sans-serif" }, dropShadow: { enabled: false } },
     plotOptions: {
       pie: {
         donut: {
@@ -561,7 +561,7 @@ function renderTop() {
   const vals   = top.map(r => Math.round(parseFloat(r.total_ventas)))
 
   chartTop = new ApexCharts(chartTopRef.value, {
-    chart: { type: 'bar', height: 390, toolbar: { show: false }, fontFamily: 'Inter,sans-serif', background: 'transparent', animations: { enabled: true, speed: 500 } },
+    chart: { type: 'bar', height: 390, toolbar: { show: false }, fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent', animations: { enabled: true, speed: 500 } },
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: [{ name: 'Total Ventas', data: vals }],
     colors: ['#22c55e'],
@@ -606,14 +606,14 @@ function renderCategorias() {
   const vals   = cats.map(r => parseFloat(r.total_ventas) || 0)
 
   chartCat = new ApexCharts(chartCatRef.value, {
-    chart: { type: 'donut', height: 310, fontFamily: 'Inter,sans-serif', background: 'transparent', animations: { enabled: true, speed: 500 } },
+    chart: { type: 'donut', height: 310, fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent', animations: { enabled: true, speed: 500 } },
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: vals,
     labels,
     colors: ['#3F3F46','#f59e0b','#C88A00','#22c55e','#ef4444','#f97316','#0ea5e9','#C88A00','#10b981','#ec4899'],
     legend: { position: 'bottom', labels: { colors: fg }, fontSize: '12px', offsetY: 4 },
     tooltip: { y: { formatter: v => fmt(v) } },
-    dataLabels: { enabled: true, style: { fontSize: '11px', fontFamily: 'Inter,sans-serif' }, dropShadow: { enabled: false } },
+    dataLabels: { enabled: true, style: { fontSize: '11px', fontFamily: "'Inter Variable', Inter, sans-serif" }, dropShadow: { enabled: false } },
     plotOptions: {
       pie: {
         donut: {
@@ -648,7 +648,7 @@ onBeforeUnmount(() => {
 
 /* Breadcrumb */
 .av-breadcrumb { display: flex; align-items: center; gap: 6px; }
-.bc-root    { font-size: 11px; font-weight: 700; color: #C88A00; text-transform: uppercase; }
+.bc-root    { font-size: 11px; font-weight: 600; color: #C88A00; text-transform: uppercase; }
 .bc-sep     { color: rgba(var(--v-theme-on-surface), 0.3); }
 .bc-cat     { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.5); }
 .bc-current { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.8); font-weight: 500; }
@@ -658,7 +658,7 @@ onBeforeUnmount(() => {
 .av-header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .av-header-left { display: flex; align-items: center; gap: 16px; }
 .av-icon-wrap   { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg,#C88A00,#C88A00); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(6,182,212,.35); flex-shrink: 0; }
-.av-title { font-size: 22px; font-weight: 800; margin: 0; }
+.av-title { font-size: 22px; font-weight: 600; margin: 0; }
 .av-sub   { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 
 /* Filter bar */
@@ -688,7 +688,7 @@ onBeforeUnmount(() => {
 }
 .cc-item   { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 7px; cursor: pointer; font-size: 13px; user-select: none; }
 .cc-item:hover { background: rgba(var(--v-theme-on-surface),.05); }
-.cc-todos  { font-weight: 700; }
+.cc-todos  { font-weight: 600; }
 .cc-label  { flex: 1; }
 .cc-divider { height: 1px; background: rgba(var(--v-theme-on-surface),.07); margin: 4px 0; }
 
@@ -709,8 +709,8 @@ onBeforeUnmount(() => {
 .av-kpi-accent { width: 4px; border-radius: 0 4px 4px 0; align-self: stretch; flex-shrink: 0; }
 .av-kpi-icon   { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .av-kpi-body   { flex: 1; min-width: 0; }
-.av-kpi-lbl    { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: rgba(var(--v-theme-on-surface),.45); margin-bottom: 3px; }
-.av-kpi-val    { font-size: 18px; font-weight: 800; letter-spacing: -.4px; line-height: 1.1; margin-bottom: 3px; }
+.av-kpi-lbl    { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .8px; color: rgba(var(--v-theme-on-surface),.45); margin-bottom: 3px; }
+.av-kpi-val    { font-size: 18px; font-weight: 600; letter-spacing: -.4px; line-height: 1.1; margin-bottom: 3px; }
 .av-kpi-sub    { font-size: 11px; color: rgba(var(--v-theme-on-surface),.4); }
 
 /* Cards */
@@ -721,9 +721,9 @@ onBeforeUnmount(() => {
 }
 .av-card-full   { width: 100%; }
 .av-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
-.av-card-title  { font-size: 13px; font-weight: 700; color: rgba(var(--v-theme-on-surface),.85); flex: 1; }
+.av-card-title  { font-size: 13px; font-weight: 600; color: rgba(var(--v-theme-on-surface),.85); flex: 1; }
 .av-card-badge  {
-  font-size: 10px; font-weight: 700; letter-spacing: .4px;
+  font-size: 10px; font-weight: 600; letter-spacing: .4px;
   background: rgba(6,182,212,.1); color: #C88A00;
   padding: 2px 9px; border-radius: 20px; white-space: nowrap;
 }
@@ -758,7 +758,7 @@ onBeforeUnmount(() => {
 .av-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .av-table thead tr { background: rgba(var(--v-theme-on-surface),.04); }
 .av-table th {
-  padding: 9px 14px; font-size: 10px; font-weight: 700;
+  padding: 9px 14px; font-size: 10px; font-weight: 600;
   letter-spacing: .05em; color: rgba(var(--v-theme-on-surface),.5);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface),.08);
   white-space: nowrap; text-align: left;
@@ -771,14 +771,14 @@ onBeforeUnmount(() => {
 .text-dim { color: rgba(var(--v-theme-on-surface),.45); }
 
 .av-tfoot td {
-  padding: 9px 14px; font-weight: 800;
+  padding: 9px 14px; font-weight: 600;
   background: rgba(var(--v-theme-on-surface),.045);
   border-top: 2px solid rgba(var(--v-theme-on-surface),.12);
   border-bottom: none;
 }
 
-.badge-pos { background: rgba(34,197,94,.12); color: #22c55e; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; }
-.badge-neg { background: rgba(239,68,68,.12); color: #ef4444; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.badge-pos { background: rgba(34,197,94,.12); color: #22c55e; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+.badge-neg { background: rgba(239,68,68,.12); color: #ef4444; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; }
 
 /* Loading / empty */
 .av-loading, .av-empty {

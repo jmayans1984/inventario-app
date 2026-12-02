@@ -413,7 +413,7 @@ async function fetchProveedores() {
 
 .th {
   font-size: 10px !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   letter-spacing: 0.8px !important;
   text-transform: uppercase !important;
   color: rgba(var(--v-theme-on-surface), 0.65) !important;
@@ -486,7 +486,7 @@ async function fetchProveedores() {
 
 .codigo-col {
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .codigo-badge {
@@ -496,7 +496,7 @@ async function fetchProveedores() {
   padding: 4px 10px;
   border-radius: 7px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.3px;
 }
 
@@ -563,7 +563,7 @@ async function fetchProveedores() {
 
 .empty-title {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   color: rgb(var(--v-theme-on-surface));
   margin-top: 12px;
 }
@@ -598,7 +598,7 @@ async function fetchProveedores() {
 
 .confirm-title {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
   margin: 12px 0 8px;
 }

@@ -382,7 +382,7 @@ function renderEvolucion() {
   const label  = METRICAS.find(m => m.value === campo)?.label || campo
 
   chartEvol = new ApexCharts(chartEvolRef.value, {
-    chart: { type: 'bar', height: 340, toolbar: { show: false }, fontFamily: 'Inter,sans-serif', background: 'transparent', animations: { enabled: true, speed: 600, animateGradually: { enabled: true, delay: 60 } } },
+    chart: { type: 'bar', height: 340, toolbar: { show: false }, fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent', animations: { enabled: true, speed: 600, animateGradually: { enabled: true, delay: 60 } } },
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: [
       { name: label,      type: 'bar',  data: vals },
@@ -414,7 +414,7 @@ function renderDonut() {
   if (!dist.length) return
 
   chartDonut = new ApexCharts(chartDonutRef.value, {
-    chart: { type: 'donut', height: 310, fontFamily: 'Inter,sans-serif', background: 'transparent', animations: { enabled: true, speed: 600 } },
+    chart: { type: 'donut', height: 310, fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent', animations: { enabled: true, speed: 600 } },
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: dist.map(r => Math.round(parseFloat(r.costo_total))),
     labels: dist.map(r => String(r.ccosto_nombre || r.ccosto)),
@@ -436,7 +436,7 @@ function renderHoras() {
   const labels = serie.map(r => r.label)
 
   chartHoras = new ApexCharts(chartHorasRef.value, {
-    chart: { type: 'bar', height: 310, stacked: true, toolbar: { show: false }, fontFamily: 'Inter,sans-serif', background: 'transparent', animations: { enabled: true, speed: 600 } },
+    chart: { type: 'bar', height: 310, stacked: true, toolbar: { show: false }, fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent', animations: { enabled: true, speed: 600 } },
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: [
       { name: 'Horas Regulares', data: serie.map(r => Math.round(parseFloat(r.horas_regulares) || 0)) },
@@ -466,7 +466,7 @@ function renderEmpleados() {
   const labels = serie.map(r => r.label)
 
   chartEmp = new ApexCharts(chartEmpRef.value, {
-    chart: { type: 'area', height: 310, toolbar: { show: false }, fontFamily: 'Inter,sans-serif', background: 'transparent', animations: { enabled: true, speed: 700 } },
+    chart: { type: 'area', height: 310, toolbar: { show: false }, fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent', animations: { enabled: true, speed: 700 } },
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: [{ name: 'Empleados', data: serie.map(r => parseInt(r.empleados) || 0) }],
     colors: ['#C88A00'],
@@ -494,7 +494,7 @@ function renderTop() {
   if (!top.length) return
 
   chartTop = new ApexCharts(chartTopRef.value, {
-    chart: { type: 'bar', height: 390, toolbar: { show: false }, fontFamily: 'Inter,sans-serif', background: 'transparent', animations: { enabled: true, speed: 600, animateGradually: { enabled: true, delay: 50 } } },
+    chart: { type: 'bar', height: 390, toolbar: { show: false }, fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent', animations: { enabled: true, speed: 600, animateGradually: { enabled: true, delay: 50 } } },
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: [{ name: 'Costo Empresa', data: top.map(r => Math.round(parseFloat(r.costo_empresa))) }],
     colors: ['#22c55e'],
@@ -520,10 +520,10 @@ onBeforeUnmount(destroyAll)
 
 /* BREADCRUMB */
 .an-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
-.bc-root { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: rgba(var(--v-theme-on-surface), 0.4); text-transform: uppercase; }
+.bc-root { font-size: 11px; font-weight: 600; letter-spacing: 1px; color: rgba(var(--v-theme-on-surface), 0.4); text-transform: uppercase; }
 .bc-sep { color: rgba(var(--v-theme-on-surface), 0.25); }
 .bc-cat { font-size: 11px; font-weight: 600; color: rgba(var(--v-theme-on-surface), 0.5); }
-.bc-current { font-size: 11px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); }
+.bc-current { font-size: 11px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 
 /* HEADER */
 .an-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
@@ -533,7 +533,7 @@ onBeforeUnmount(destroyAll)
   background: linear-gradient(135deg, #0ea5e9, #0369a1);
   display: flex; align-items: center; justify-content: center;
 }
-.an-title { font-size: 22px; font-weight: 800; margin: 0 0 2px; color: rgb(var(--v-theme-on-surface)); }
+.an-title { font-size: 22px; font-weight: 600; margin: 0 0 2px; color: rgb(var(--v-theme-on-surface)); }
 .an-sub { font-size: 13px; color: rgba(var(--v-theme-on-surface), 0.5); margin: 0; }
 .an-header-right { display: flex; align-items: center; gap: 12px; }
 
@@ -544,7 +544,7 @@ onBeforeUnmount(destroyAll)
   background: rgb(var(--v-theme-surface));
 }
 .agrup-btn {
-  padding: 8px 18px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.3px;
+  padding: 8px 18px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.3px;
   color: rgba(var(--v-theme-on-surface), 0.55);
   background: transparent; border: none; cursor: pointer;
   transition: all 0.18s ease;
@@ -569,8 +569,8 @@ onBeforeUnmount(destroyAll)
 }
 .an-kpi-accent { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
 .an-kpi-icon { width: 42px; height: 42px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.an-kpi-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.45); }
-.an-kpi-val { font-size: 20px; font-weight: 800; line-height: 1.2; margin: 2px 0; }
+.an-kpi-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.45); }
+.an-kpi-val { font-size: 20px; font-weight: 600; line-height: 1.2; margin: 2px 0; }
 .an-kpi-sub { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.4); }
 
 /* CARDS */
@@ -581,9 +581,9 @@ onBeforeUnmount(destroyAll)
 }
 .an-card-full { width: 100%; }
 .an-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-.an-card-title { font-size: 13.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: rgb(var(--v-theme-on-surface)); flex: 1; }
+.an-card-title { font-size: 13.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: rgb(var(--v-theme-on-surface)); flex: 1; }
 .an-card-badge {
-  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px;
+  font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 12px;
   background: rgba(14,165,233,0.12); color: #0ea5e9; white-space: nowrap;
 }
 .metrica-sel {
@@ -604,7 +604,7 @@ onBeforeUnmount(destroyAll)
 .an-table-wrap { overflow-x: auto; }
 .an-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .an-table th {
-  text-align: left; font-size: 10.5px; font-weight: 800; letter-spacing: 0.5px;
+  text-align: left; font-size: 10.5px; font-weight: 600; letter-spacing: 0.5px;
   color: rgba(var(--v-theme-on-surface), 0.45); text-transform: uppercase;
   padding: 10px 12px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.1);
   white-space: nowrap;
@@ -613,13 +613,13 @@ onBeforeUnmount(destroyAll)
 .an-table .tr { text-align: right; }
 .an-tr:hover { background: rgba(var(--v-theme-on-surface), 0.03); }
 .text-dim { color: rgba(var(--v-theme-on-surface), 0.45); }
-.ot-warn { color: #ef4444; font-weight: 700; }
+.ot-warn { color: #ef4444; font-weight: 600; }
 .badge-pos {
   background: rgba(34,197,94,0.12); color: #16a34a;
-  font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 10px;
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 10px;
 }
 .badge-neg {
   background: rgba(239,68,68,0.12); color: #ef4444;
-  font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 10px;
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 10px;
 }
 </style>

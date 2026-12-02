@@ -266,7 +266,7 @@ async function exportarExcel() {
 .data-table thead th {
   padding: 14px 12px;
   text-align: left;
-  font-weight: 800;
+  font-weight: 600;
   color: rgba(var(--v-theme-on-surface), 0.65);
   font-size: 10px;
   letter-spacing: 0.8px;
@@ -319,7 +319,7 @@ async function exportarExcel() {
 }
 
 .cell-codigo {
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -328,7 +328,7 @@ async function exportarExcel() {
   color: var(--indigo);
   padding: 4px 10px;
   border-radius: 7px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 11px;
   letter-spacing: 0.3px;
 }
@@ -338,7 +338,7 @@ async function exportarExcel() {
   color: #b8720b;
   padding: 4px 10px;
   border-radius: 7px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 11px;
   letter-spacing: 0.3px;
 }

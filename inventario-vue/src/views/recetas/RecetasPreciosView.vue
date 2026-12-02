@@ -373,7 +373,7 @@ onMounted(cargar)
 .rp-grid { width: 100%; border-collapse: collapse; font-size: 13px; }
 .rp-grid thead tr { background: rgba(var(--v-theme-on-surface),.04); }
 .rp-grid th {
-  padding: 10px 12px; text-align: left; font-size: 11px; font-weight: 700;
+  padding: 10px 12px; text-align: left; font-size: 11px; font-weight: 600;
   letter-spacing: .04em; color: rgba(var(--v-theme-on-surface),.55);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface),.08);
   white-space: nowrap;
@@ -405,7 +405,7 @@ onMounted(cargar)
 .pct-wrap     { display: flex; align-items: center; gap: 6px; }
 .pct-bar-bg   { flex: 1; height: 6px; background: rgba(var(--v-theme-on-surface),.1); border-radius: 3px; overflow: hidden; min-width: 50px; }
 .pct-bar-fill { height: 100%; border-radius: 3px; transition: width .3s, background .3s; }
-.pct-label    { font-size: 11px; font-weight: 700; min-width: 38px; }
+.pct-label    { font-size: 11px; font-weight: 600; min-width: 38px; }
 
 /* input precio */
 .pv-input-wrap { display: flex; align-items: center; gap: 4px; }
@@ -414,7 +414,7 @@ onMounted(cargar)
   width: 120px; height: 30px; padding: 0 8px;
   background: rgba(var(--v-theme-on-surface),.05);
   border: 1px solid rgba(var(--v-theme-on-surface),.15);
-  border-radius: 8px; font-size: 13px; font-family: monospace; font-weight: 600;
+  border-radius: 8px; font-size: 13px; font-family: var(--font-numeric); font-weight: 600;
   color: rgb(var(--v-theme-on-surface)); outline: none;
   transition: border .15s, background .15s;
   text-align: right;
@@ -433,6 +433,6 @@ onMounted(cargar)
 .estado-ok, .estado-pend, .estado-none { display: flex; justify-content: center; }
 .estado-none { color: rgba(var(--v-theme-on-surface),.2); font-size: 12px; }
 
-.font-mono { font-family: monospace; }
+.font-mono { font-family: var(--font-numeric); }
 .text-right { text-align: right; }
 </style>

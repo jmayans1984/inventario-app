@@ -393,7 +393,7 @@ onMounted(() => {
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .page-title {
-  font-size: 18px; font-weight: 800;
+  font-size: 18px; font-weight: 600;
   color: rgb(var(--v-theme-on-surface)); margin: 0; letter-spacing: 0.5px;
 }
 .page-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.5); margin: 2px 0 0; }
@@ -408,7 +408,7 @@ onMounted(() => {
 .filter-group  { display: flex; flex-direction: column; gap: 6px; }
 .filter-label  {
   display: flex; align-items: center; gap: 5px;
-  font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+  font-size: 10.5px; font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.5);
 }
 .dates-group .dates-row { display: flex; align-items: center; gap: 8px; }
@@ -425,7 +425,7 @@ onMounted(() => {
   display: flex; align-items: center; gap: 6px;
   background: linear-gradient(135deg, var(--indigo), var(--indigo));
   color: white; border: none; border-radius: 8px;
-  padding: 9px 20px; font-size: 13px; font-weight: 700;
+  padding: 9px 20px; font-size: 13px; font-weight: 600;
   cursor: pointer; transition: opacity .2s;
 }
 .btn-consultar:hover    { opacity: .88; }
@@ -454,7 +454,7 @@ onMounted(() => {
 }
 .kpi-info   { display: flex; flex-direction: column; gap: 2px; }
 .kpi-val    {
-  font-size: 16px; font-weight: 800;
+  font-size: 16px; font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: rgb(var(--v-theme-on-surface));
 }
@@ -472,7 +472,7 @@ onMounted(() => {
 .vp-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .vp-table thead th {
   padding: 11px 12px;
-  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.45);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
   white-space: nowrap; text-align: left;
@@ -488,21 +488,21 @@ onMounted(() => {
 .tr-data:hover td { background: rgba(var(--v-theme-on-surface), 0.025); }
 .col-num   { text-align: right !important; font-variant-numeric: tabular-nums; }
 .td-nombre { font-weight: 500; white-space: normal; max-width: 260px; }
-.td-bold   { font-weight: 700; color: var(--indigo); }
+.td-bold   { font-weight: 600; color: var(--indigo); }
 .td-dim    { color: rgba(var(--v-theme-on-surface), 0.5); }
 
 .badge-cod {
   display: inline-block;
   background: rgba(var(--v-theme-on-surface), 0.07);
   border-radius: 4px; padding: 1px 6px;
-  font-size: 10px; font-weight: 700; font-family: monospace;
+  font-size: 10px; font-weight: 600; font-family: var(--font-numeric);
   margin-right: 2px;
 }
 .badge-ccosto {
   display: inline-block;
   background: rgba(6,182,212,0.1); color: var(--indigo);
   border-radius: 4px; padding: 1px 6px;
-  font-size: 10px; font-weight: 700; font-family: monospace;
+  font-size: 10px; font-weight: 600; font-family: var(--font-numeric);
   margin-right: 4px;
 }
 
@@ -523,7 +523,7 @@ onMounted(() => {
 .tr-total td {
   padding: 10px 12px;
   background: rgba(var(--v-theme-on-surface), 0.04);
-  font-weight: 700; font-size: 12.5px;
+  font-weight: 600; font-size: 12.5px;
   border-top: 2px solid rgba(var(--v-theme-on-surface), 0.12);
   white-space: nowrap;
 }

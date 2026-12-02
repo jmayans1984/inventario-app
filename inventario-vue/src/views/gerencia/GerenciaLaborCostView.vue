@@ -359,7 +359,7 @@ function renderMain() {
   const labels = serie.map(r => r.label)
 
   chartMain = new ApexCharts(chartMainRef.value, {
-    chart: { height: 360, toolbar: { show: false }, fontFamily: 'Inter,sans-serif', background: 'transparent', animations: { enabled: true, speed: 600, animateGradually: { enabled: true, delay: 60 } } },
+    chart: { height: 360, toolbar: { show: false }, fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent', animations: { enabled: true, speed: 600, animateGradually: { enabled: true, delay: 60 } } },
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: [
       { name: 'Ventas Netas',  type: 'column', data: serie.map(r => Math.round(r.ventas)) },
@@ -388,7 +388,7 @@ function renderMain() {
         y: umbral.value, yAxisIndex: 2,
         borderColor: '#ef4444', strokeDashArray: 6,
         label: { text: `Umbral ${umbral.value}%`, position: 'left', offsetX: 8,
-                 style: { color: '#fff', background: '#ef4444', fontSize: '10px', fontWeight: 700 } },
+                 style: { color: '#fff', background: '#ef4444', fontSize: '10px', fontWeight: 600 } },
       }],
     },
     grid:  { borderColor: grid, strokeDashArray: 4, padding: { left: 4, right: 4 } },
@@ -409,7 +409,7 @@ function renderCcLines() {
   if (!centros.length) return
 
   chartCcLine = new ApexCharts(chartCcLineRef.value, {
-    chart: { type: 'line', height: 320, toolbar: { show: false }, fontFamily: 'Inter,sans-serif', background: 'transparent', animations: { enabled: true, speed: 700 } },
+    chart: { type: 'line', height: 320, toolbar: { show: false }, fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent', animations: { enabled: true, speed: 700 } },
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: centros.map(c => ({
       name: String(c.nombre),
@@ -444,7 +444,7 @@ function renderRanking() {
   const vals = centros.map(c => parseFloat(c.labor_pct.toFixed(1)))
 
   chartRank = new ApexCharts(chartRankRef.value, {
-    chart: { type: 'bar', height: 320, toolbar: { show: false }, fontFamily: 'Inter,sans-serif', background: 'transparent', animations: { enabled: true, speed: 600, animateGradually: { enabled: true, delay: 60 } } },
+    chart: { type: 'bar', height: 320, toolbar: { show: false }, fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent', animations: { enabled: true, speed: 600, animateGradually: { enabled: true, delay: 60 } } },
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: [{ name: 'Labor %', data: vals }],
     colors: vals.map(v => v > umbral.value ? '#ef4444' : '#22c55e'),
@@ -457,7 +457,7 @@ function renderRanking() {
     yaxis: { labels: { style: { colors: fg, fontSize: '11px' } } },
     annotations: {
       xaxis: [{ x: umbral.value, borderColor: '#ef4444', strokeDashArray: 6,
-        label: { text: `${umbral.value}%`, style: { color: '#fff', background: '#ef4444', fontSize: '10px', fontWeight: 700 } } }],
+        label: { text: `${umbral.value}%`, style: { color: '#fff', background: '#ef4444', fontSize: '10px', fontWeight: 600 } } }],
     },
     grid:  { borderColor: grid, strokeDashArray: 4 },
     legend: { show: false },
@@ -475,10 +475,10 @@ onBeforeUnmount(destroyAll)
 
 /* BREADCRUMB */
 .lc-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
-.bc-root { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: rgba(var(--v-theme-on-surface), 0.4); text-transform: uppercase; }
+.bc-root { font-size: 11px; font-weight: 600; letter-spacing: 1px; color: rgba(var(--v-theme-on-surface), 0.4); text-transform: uppercase; }
 .bc-sep { color: rgba(var(--v-theme-on-surface), 0.25); }
 .bc-cat { font-size: 11px; font-weight: 600; color: rgba(var(--v-theme-on-surface), 0.5); }
-.bc-current { font-size: 11px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); }
+.bc-current { font-size: 11px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 
 /* HEADER */
 .lc-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
@@ -488,7 +488,7 @@ onBeforeUnmount(destroyAll)
   background: linear-gradient(135deg, #f97316, #c2410c);
   display: flex; align-items: center; justify-content: center;
 }
-.lc-title { font-size: 22px; font-weight: 800; margin: 0 0 2px; color: rgb(var(--v-theme-on-surface)); }
+.lc-title { font-size: 22px; font-weight: 600; margin: 0 0 2px; color: rgb(var(--v-theme-on-surface)); }
 .lc-sub { font-size: 13px; color: rgba(var(--v-theme-on-surface), 0.5); margin: 0; }
 .lc-header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
@@ -499,12 +499,12 @@ onBeforeUnmount(destroyAll)
   background: rgb(var(--v-theme-surface));
   border-radius: 10px; padding: 6px 12px;
 }
-.umbral-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: rgba(var(--v-theme-on-surface), 0.5); }
+.umbral-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: rgba(var(--v-theme-on-surface), 0.5); }
 .umbral-input {
-  width: 48px; text-align: right; font-size: 14px; font-weight: 800;
+  width: 48px; text-align: right; font-size: 14px; font-weight: 600;
   color: #f97316; background: transparent; border: none; outline: none;
 }
-.umbral-pct { font-size: 13px; font-weight: 800; color: #f97316; }
+.umbral-pct { font-size: 13px; font-weight: 600; color: #f97316; }
 
 /* TOGGLE */
 .agrup-toggle {
@@ -513,7 +513,7 @@ onBeforeUnmount(destroyAll)
   background: rgb(var(--v-theme-surface));
 }
 .agrup-btn {
-  padding: 8px 18px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.3px;
+  padding: 8px 18px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.3px;
   color: rgba(var(--v-theme-on-surface), 0.55);
   background: transparent; border: none; cursor: pointer;
   transition: all 0.18s ease;
@@ -538,8 +538,8 @@ onBeforeUnmount(destroyAll)
 }
 .lc-kpi-accent { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
 .lc-kpi-icon { width: 42px; height: 42px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.lc-kpi-lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.45); }
-.lc-kpi-val { font-size: 20px; font-weight: 800; line-height: 1.2; margin: 2px 0; }
+.lc-kpi-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.45); }
+.lc-kpi-val { font-size: 20px; font-weight: 600; line-height: 1.2; margin: 2px 0; }
 .lc-kpi-sub { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.4); }
 
 /* CARDS */
@@ -550,9 +550,9 @@ onBeforeUnmount(destroyAll)
 }
 .lc-card-full { width: 100%; }
 .lc-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-.lc-card-title { font-size: 13.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: rgb(var(--v-theme-on-surface)); flex: 1; }
+.lc-card-title { font-size: 13.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: rgb(var(--v-theme-on-surface)); flex: 1; }
 .lc-card-badge {
-  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px;
+  font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 12px;
   background: rgba(239,68,68,0.1); color: #ef4444; white-space: nowrap;
 }
 
@@ -566,7 +566,7 @@ onBeforeUnmount(destroyAll)
 .lc-table-wrap { overflow-x: auto; }
 .lc-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .lc-table th {
-  text-align: left; font-size: 10.5px; font-weight: 800; letter-spacing: 0.5px;
+  text-align: left; font-size: 10.5px; font-weight: 600; letter-spacing: 0.5px;
   color: rgba(var(--v-theme-on-surface), 0.45); text-transform: uppercase;
   padding: 10px 12px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.1);
   white-space: nowrap;
@@ -577,14 +577,14 @@ onBeforeUnmount(destroyAll)
 .text-dim { color: rgba(var(--v-theme-on-surface), 0.45); }
 .badge-pos {
   background: rgba(34,197,94,0.12); color: #16a34a;
-  font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 10px;
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 10px;
 }
 .badge-neg {
   background: rgba(239,68,68,0.12); color: #ef4444;
-  font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 10px;
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 10px;
 }
 .badge-dim {
   background: rgba(148,163,184,0.12); color: #94a3b8;
-  font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 10px;
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 10px;
 }
 </style>

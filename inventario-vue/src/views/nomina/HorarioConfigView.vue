@@ -20,7 +20,7 @@
       <div v-for="config in configs" :key="config.id" class="nom-card">
         <div class="cfg-header">
           <div>
-            <div style="font-weight:700;font-size:14px">{{ config.nombre }}</div>
+            <div style="font-weight:600;font-size:14px">{{ config.nombre }}</div>
             <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.4)">{{ config.descripcion }}</div>
           </div>
           <v-btn size="x-small" variant="text" color="secondary" @click="editar(config)">
@@ -45,7 +45,7 @@
     <v-dialog transition="rm-dialog" v-model="dlg" max-width="700" scrollable>
       <v-card rounded="lg">
         <v-card-title class="pa-4 d-flex justify-space-between align-center">
-          <span style="font-size:15px;font-weight:700">{{ editForm.id ? 'Editar' : 'Nueva' }} Plantilla</span>
+          <span style="font-size:15px;font-weight:600">{{ editForm.id ? 'Editar' : 'Nueva' }} Plantilla</span>
           <v-btn icon="mdi-close" size="small" variant="text" @click="dlg=false"/>
         </v-card-title>
         <v-card-text>
@@ -82,10 +82,10 @@
 
           <!-- RESUMEN TOTAL DE HORAS -->
           <div style="margin-top:20px;padding:16px;background:color-mix(in srgb, var(--indigo) 8%, transparent);border-radius:8px;border:1px solid color-mix(in srgb, var(--indigo) 20%, transparent);text-align:center">
-            <div style="font-size:11px;font-weight:800;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px;text-transform:uppercase">
+            <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px;text-transform:uppercase">
               TOTAL TRABAJADO
             </div>
-            <div style="font-size:32px;font-weight:900;color:var(--indigo);line-height:1.2">
+            <div style="font-size:32px;font-weight:600;color:var(--indigo);line-height:1.2">
               {{ totalHorasSemana.toFixed(2) }}
             </div>
             <div style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.5);font-weight:600;margin-top:6px;text-transform:uppercase">
@@ -224,20 +224,20 @@ onMounted(cargar)
 .cfg-dias-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 0; }
 .cfg-dia { padding: 12px 8px; text-align: center; border-right: 1px solid rgba(var(--v-theme-on-surface),0.06); }
 .cfg-dia:last-child { border-right: none; }
-.cfg-dia-nombre { font-size: 10px; font-weight: 800; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface),0.45); text-transform: uppercase; margin-bottom: 6px; }
+.cfg-dia-nombre { font-size: 10px; font-weight: 600; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface),0.45); text-transform: uppercase; margin-bottom: 6px; }
 .cfg-dia-horas { font-size: 11px; font-weight: 600; color: var(--indigo); }
 .cfg-dia-hrs { font-size: 10px; color: rgba(var(--v-theme-on-surface),0.4); margin-top: 2px; }
 .cfg-midnight { font-size: 9px; background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning); padding: 1px 4px; border-radius: 3px; margin-left: 3px; }
 .cfg-dia-libre { font-size: 10px; color: rgba(var(--v-theme-on-surface),0.25); }
-.cfg-section-title { font-size: 10px; font-weight: 800; letter-spacing: 1px; color: rgba(var(--v-theme-on-surface),0.45); text-transform: uppercase; }
+.cfg-section-title { font-size: 10px; font-weight: 600; letter-spacing: 1px; color: rgba(var(--v-theme-on-surface),0.45); text-transform: uppercase; }
 .mb-2 { margin-bottom: 8px; } .mb-4 { margin-bottom: 16px; }
 .drw-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .drw-field { display: flex; flex-direction: column; gap: 4px; }
-.drw-field label { font-size: 10px; font-weight: 700; color: rgba(var(--v-theme-on-surface),0.5); text-transform: uppercase; }
+.drw-field label { font-size: 10px; font-weight: 600; color: rgba(var(--v-theme-on-surface),0.5); text-transform: uppercase; }
 .drw-input { height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid rgba(var(--v-theme-on-surface),0.15); background: rgba(var(--v-theme-on-surface),0.03); color: rgb(var(--v-theme-on-surface)); font-size: 12px; outline: none; }
 .drw-input:focus { border-color: var(--indigo); }
 .cfg-edit-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.06); flex-wrap: wrap; }
-.cfg-edit-dia { width: 80px; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.cfg-edit-dia { width: 80px; font-size: 12px; font-weight: 600; flex-shrink: 0; }
 .cfg-edit-check { display: flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; }
 .cfg-edit-time { display: flex; flex-direction: column; gap: 2px; }
 .cfg-edit-time label { font-size: 9px; color: rgba(var(--v-theme-on-surface),0.4); }

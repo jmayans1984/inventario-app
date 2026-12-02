@@ -242,8 +242,8 @@ onMounted(() => {
 .notif-wrap { display: flex; flex-direction: column; gap: 20px; }
 
 .breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
-.bc-root { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: rgba(var(--v-theme-on-surface),0.4); text-transform: uppercase; }
-.bc-cur  { font-size: 11px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); }
+.bc-root { font-size: 11px; font-weight: 600; letter-spacing: 1px; color: rgba(var(--v-theme-on-surface),0.4); text-transform: uppercase; }
+.bc-cur  { font-size: 11px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 
 .notif-header { display: flex; align-items: center; gap: 16px; }
 .notif-header-icon {
@@ -251,7 +251,7 @@ onMounted(() => {
   background: linear-gradient(135deg,#C88A00,#C88A00);
   display: flex; align-items: center; justify-content: center;
 }
-.notif-title { font-size: 22px; font-weight: 800; color: rgb(var(--v-theme-on-surface)); margin: 0; letter-spacing: 0.3px; }
+.notif-title { font-size: 22px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); margin: 0; letter-spacing: 0.3px; }
 .notif-sub   { font-size: 13px; color: rgba(var(--v-theme-on-surface),0.45); margin: 2px 0 0; }
 
 .notif-card {
@@ -267,7 +267,7 @@ onMounted(() => {
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .notif-section-title {
-  font-size: 11px; font-weight: 800; letter-spacing: 1.2px;
+  font-size: 11px; font-weight: 600; letter-spacing: 1.2px;
   color: rgba(var(--v-theme-on-surface),0.6); text-transform: uppercase;
 }
 
@@ -295,7 +295,7 @@ onMounted(() => {
 
 .notif-tipo-info { flex: 1; }
 .notif-tipo-label {
-  font-size: 14px; font-weight: 700; color: rgb(var(--v-theme-on-surface));
+  font-size: 14px; font-weight: 600; color: rgb(var(--v-theme-on-surface));
   margin: 0; letter-spacing: 0.2px;
 }
 .notif-tipo-desc {
@@ -309,7 +309,7 @@ onMounted(() => {
 }
 
 .notif-usuarios-label {
-  font-size: 11px; font-weight: 800; letter-spacing: 0.8px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.8px;
   color: rgba(var(--v-theme-on-surface),0.5); text-transform: uppercase;
   display: block; margin-bottom: 12px;
 }

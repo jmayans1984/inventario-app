@@ -207,7 +207,7 @@ function revisarActivos() {
 .ed-color {
   width: 26px; height: 26px;
   border-radius: 6px; cursor: pointer;
-  font-weight: 900; font-size: 13px; line-height: 1;
+  font-weight: 600; font-size: 13px; line-height: 1;
   border: 1px solid rgba(var(--v-theme-on-surface), .16);
   background: transparent;
 }
@@ -240,8 +240,8 @@ function revisarActivos() {
 <!-- Los estilos del contenido no van con scope: se comparten con la vista del
      aviso, para que lo que se escribe se vea exactamente igual al publicarse. -->
 <style>
-.ed-caja h3, .aviso-fmt h3 { font-size: 16px; font-weight: 800; margin: 12px 0 4px; line-height: 1.3; }
-.ed-caja h4, .aviso-fmt h4 { font-size: 14px; font-weight: 700; margin: 10px 0 3px; line-height: 1.3; }
+.ed-caja h3, .aviso-fmt h3 { font-size: 16px; font-weight: 600; margin: 12px 0 4px; line-height: 1.3; }
+.ed-caja h4, .aviso-fmt h4 { font-size: 14px; font-weight: 600; margin: 10px 0 3px; line-height: 1.3; }
 .ed-caja h3:first-child, .aviso-fmt h3:first-child,
 .ed-caja h4:first-child, .aviso-fmt h4:first-child { margin-top: 0; }
 .ed-caja p, .aviso-fmt p { margin: 0 0 8px; }
@@ -254,9 +254,9 @@ function revisarActivos() {
    los dos por debajo del minimo de 4.5. Estos valores si cumplen, y quedan
    fijados aqui para que un cambio de marca no los baje sin que nos demos
    cuenta. */
-.av-destacado { color: #966008; font-weight: 700; }   /* 5.29:1 sobre blanco */
-.av-alerta    { color: #c62828; font-weight: 700; }   /* 5.05:1 */
-.av-exito     { color: #15803d; font-weight: 700; }   /* 5.02:1 */
+.av-destacado { color: #966008; font-weight: 600; }   /* 5.29:1 sobre blanco */
+.av-alerta    { color: #c62828; font-weight: 600; }   /* 5.05:1 */
+.av-exito     { color: #15803d; font-weight: 600; }   /* 5.02:1 */
 .av-tenue     { color: rgba(27, 24, 21, .68); }       /* 6.08:1 */
 
 .v-theme--dark .av-destacado, .v-theme--dark .ed-caja .av-destacado { color: #f0a83c; }

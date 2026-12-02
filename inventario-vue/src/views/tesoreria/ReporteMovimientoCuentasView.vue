@@ -452,7 +452,7 @@ function exportarPDF() {
 
 /* ── Breadcrumb ────────────────────────────────────── */
 .breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
-.bc-root { font-size: 11px; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: 0.5px; }
+.bc-root { font-size: 11px; font-weight: 600; color: var(--indigo); text-transform: uppercase; letter-spacing: 0.5px; }
 .bc-cat  { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.4); }
 .bc-cur  { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.7); font-weight: 600; }
 
@@ -465,7 +465,7 @@ function exportarPDF() {
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 6px 20px rgba(255,184,0,0.38); flex-shrink: 0;
 }
-.rm-title { font-size: 21px; font-weight: 800; color: rgb(var(--v-theme-on-surface)); letter-spacing: 0.4px; margin: 0; }
+.rm-title { font-size: 21px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); letter-spacing: 0.4px; margin: 0; }
 .rm-sub   { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.45); margin: 3px 0 0; }
 
 /* ── Panel filtros ─────────────────────────────────── */
@@ -487,7 +487,7 @@ function exportarPDF() {
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .filtro-content { display: flex; flex-direction: column; gap: 2px; flex: 1; }
-.filtro-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.5); }
+.filtro-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.5); }
 .filtro-btn-wrap { flex-shrink: 0; }
 
 .rm-select {
@@ -529,7 +529,7 @@ function exportarPDF() {
   background: rgba(255,184,0,0.08); border: 2px dashed rgba(255,184,0,0.3);
   display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
 }
-.estado-inicial-title { font-size: 18px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); margin: 0 0 8px; }
+.estado-inicial-title { font-size: 18px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); margin: 0 0 8px; }
 .estado-inicial-sub   { font-size: 13px; color: rgba(var(--v-theme-on-surface), 0.45); line-height: 1.6; margin: 0; }
 
 /* ── Error ─────────────────────────────────────────── */
@@ -538,7 +538,7 @@ function exportarPDF() {
   background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.2);
   border-radius: 12px; padding: 16px 20px; margin-bottom: 24px;
 }
-.error-title  { font-size: 13px; font-weight: 700; color: var(--error); }
+.error-title  { font-size: 13px; font-weight: 600; color: var(--error); }
 .error-detail { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.6); margin-top: 2px; }
 
 /* ── Loading ───────────────────────────────────────── */
@@ -581,7 +581,7 @@ function exportarPDF() {
 .kpi-icon-purple { background: linear-gradient(135deg,var(--indigo),var(--indigo)); }
 
 .kpi-badge {
-  font-size: 9.5px; font-weight: 700;
+  font-size: 9.5px; font-weight: 600;
   display: flex; align-items: center; gap: 3px;
   border-radius: 20px; padding: 3px 8px;
   text-transform: uppercase; letter-spacing: 0.3px;
@@ -592,7 +592,7 @@ function exportarPDF() {
 .kpi-badge-orange { background: rgba(245,158,11,0.1);  color: var(--gold); }
 .kpi-badge-purple { background: rgba(255,184,0,0.1);  color: var(--indigo); }
 
-.kpi-value  { font-size: 20px; font-weight: 800; line-height: 1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.kpi-value  { font-size: 20px; font-weight: 600; line-height: 1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
 .kpi-val-green  { color: var(--success); }
 .kpi-val-red    { color: var(--error); }
 .kpi-val-blue   { color: #3b82f6; }
@@ -612,10 +612,10 @@ function exportarPDF() {
 .resumen-item { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 100px; padding: 0 12px; }
 .resumen-result { border-left: 1px solid rgba(255,255,255,0.15); }
 .resumen-sep { width: 1px; height: 36px; background: rgba(255,255,255,0.1); flex-shrink: 0; }
-.resumen-op { flex-shrink: 0; width: 28px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: rgba(255,255,255,0.3); }
-.resumen-label   { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255,255,255,0.4); }
+.resumen-op { flex-shrink: 0; width: 28px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; color: rgba(255,255,255,0.3); }
+.resumen-label   { font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255,255,255,0.4); }
 .resumen-label-w { color: rgba(255,255,255,0.7); }
-.resumen-value   { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.resumen-value   { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .resumen-white  { color: #fff; }
 .resumen-green  { color: #34d399; }
 .resumen-red    { color: #f87171; }
@@ -640,11 +640,11 @@ function exportarPDF() {
   background: rgba(6,182,212,0.1);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.rm-table-title { font-size: 13px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); text-transform: uppercase; letter-spacing: 0.4px; }
+.rm-table-title { font-size: 13px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); text-transform: uppercase; letter-spacing: 0.4px; }
 .rm-table-sub   { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.45); margin-top: 2px; }
 .rm-table-chips { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
-.chip { font-size: 10px; font-weight: 700; display: flex; align-items: center; gap: 3px; border-radius: 20px; padding: 3px 9px; text-transform: uppercase; letter-spacing: 0.3px; }
+.chip { font-size: 10px; font-weight: 600; display: flex; align-items: center; gap: 3px; border-radius: 20px; padding: 3px 9px; text-transform: uppercase; letter-spacing: 0.3px; }
 .chip-green { background: rgba(16,185,129,0.1);  color: var(--success); border: 1px solid rgba(16,185,129,0.2); }
 .chip-red   { background: rgba(239,68,68,0.1);   color: var(--error); border: 1px solid rgba(239,68,68,0.2); }
 .chip-gray  { background: rgba(var(--v-theme-on-surface),0.06); color: rgba(var(--v-theme-on-surface),0.5); border: 1px solid rgba(var(--v-theme-on-surface),0.1); }
@@ -657,7 +657,7 @@ function exportarPDF() {
   display: flex; align-items: center; justify-content: center;
   margin: 0 auto 16px; border: 2px solid rgba(var(--v-theme-on-surface),0.1);
 }
-.empty-title { font-size: 16px; font-weight: 700; color: rgba(var(--v-theme-on-surface),0.6); margin-bottom: 6px; }
+.empty-title { font-size: 16px; font-weight: 600; color: rgba(var(--v-theme-on-surface),0.6); margin-bottom: 6px; }
 .empty-sub   { font-size: 12px; color: rgba(var(--v-theme-on-surface),0.4); }
 
 /* ── Tabla ─────────────────────────────────────────── */
@@ -666,7 +666,7 @@ function exportarPDF() {
 .rm-tabla thead tr { background: rgba(var(--v-theme-on-surface),0.04); }
 .rm-tabla thead th {
   padding: 11px 14px; text-align: left;
-  font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.5px;
   text-transform: uppercase; color: rgba(var(--v-theme-on-surface),0.5);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.08); white-space: nowrap;
 }
@@ -683,8 +683,8 @@ function exportarPDF() {
 .td-concepto     { color: rgb(var(--v-theme-on-surface)); }
 .td-monto        { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 12px; }
 
-.tipo-ing { background: rgba(16,185,129,0.12); color: var(--success); padding: 3px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 800; }
-.tipo-egr { background: rgba(239,68,68,0.1);  color: var(--error); padding: 3px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 800; }
+.tipo-ing { background: rgba(16,185,129,0.12); color: var(--success); padding: 3px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 600; }
+.tipo-egr { background: rgba(239,68,68,0.1);  color: var(--error); padding: 3px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 600; }
 
 .monto-ing  { color: var(--success); }
 .monto-egr  { color: var(--error); }
@@ -693,6 +693,6 @@ function exportarPDF() {
 /* ── Tfoot ─────────────────────────────────────────── */
 .tr-foot { background: rgba(var(--v-theme-on-surface),0.05); border-top: 2px solid rgba(var(--v-theme-on-surface),0.1); }
 .tr-foot td { padding: 11px 14px; }
-.foot-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface),0.6); }
-.foot-monto { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.foot-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface),0.6); }
+.foot-monto { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
 </style>
