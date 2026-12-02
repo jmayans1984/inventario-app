@@ -902,7 +902,7 @@ async function generarPDF() {
 .er-row-subtotal td { background: color-mix(in srgb, var(--rm-surface-sunken) 70%, transparent) !important; border-top: 1px solid var(--rm-hairline-strong); color: var(--rm-ink); }
 .er-row-subtotal .td-pct { color: var(--rm-accent-strong); }
 .er-row-total td {
-  background: linear-gradient(90deg, #1f1a13, #2a2116) !important; color: #fff; font-size: 14px; font-weight: 800; padding: 14px 12px;
+  background: #171717 !important; color: #fff; font-size: 14px; font-weight: 800; padding: 14px 12px;
   letter-spacing: -0.01em;
 }
 .er-row-total td:first-child { border-radius: 12px 0 0 12px; }

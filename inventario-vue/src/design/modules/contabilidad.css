@@ -37,7 +37,7 @@ html.rm-premium[data-rm-module="contabilidad"] .er-table .er-row-subtotal td {
   border-top: 1px solid var(--rm-hairline-strong) !important;
 }
 html.rm-premium[data-rm-module="contabilidad"] .er-table .er-row-total td {
-  background: linear-gradient(90deg, #1f1a13, #2b2216) !important;
+  background: #171717 !important;
   color: #fff !important;
   padding: 14px 12px !important;
   font-size: 14px !important;

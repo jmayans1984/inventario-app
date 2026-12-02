@@ -61,39 +61,70 @@ html.rm-premium {
   }
 }
 
-/* ── Superficies, profundidad y foco (dependen del tema) ── */
+/* ── Superficies, profundidad y foco (dependen del tema) ──
+   Tema claro "gerencial": blanco predominante, gris #F6F7F9 de apoyo,
+   carbón #171717 para texto y dorado #FFB800 / #C88A00 solo en acciones
+   y elementos activos. Las variables base de la app (--gold, --indigo…) y
+   los colores de Vuetify se redefinen SOLO dentro de este alcance. */
 html.rm-premium,
 html.rm-premium .v-theme--light {
-  --rm-canvas: #f7f5f0;
-  --rm-surface: #ffffff;
-  --rm-surface-raised: #ffffff;
-  --rm-surface-sunken: #f3f0e8;
-  --rm-surface-hover: color-mix(in srgb, var(--gold) 5%, #fbfaf6);
-  --rm-ink: #1b1815;
-  --rm-ink-2: #4a443b;
-  --rm-ink-3: #7a7266;
-  --rm-ink-4: #a7a092;
-  --rm-hairline: rgba(27, 24, 21, 0.08);
-  --rm-hairline-strong: rgba(27, 24, 21, 0.14);
-  --rm-ring: 0 0 0 1px rgba(27, 24, 21, 0.06);
+  /* Paleta de marca */
+  --rm-white: #FFFFFF;
+  --rm-gray-50: #F6F7F9;
+  --rm-gray-100: #EEF0F3;
+  --rm-charcoal: #171717;
+  --rm-gold: #FFB800;
+  --rm-gold-dark: #C88A00;
 
-  --rm-e1: 0 0 0 1px rgba(27, 24, 21, 0.055), 0 1px 2px rgba(27, 24, 21, 0.05);
-  --rm-e2: 0 0 0 1px rgba(27, 24, 21, 0.05), 0 1px 2px rgba(27, 24, 21, 0.04), 0 6px 16px -4px rgba(27, 24, 21, 0.08);
-  --rm-e3: 0 0 0 1px rgba(27, 24, 21, 0.05), 0 2px 4px rgba(27, 24, 21, 0.04), 0 14px 32px -8px rgba(27, 24, 21, 0.14);
-  --rm-e4: 0 0 0 1px rgba(27, 24, 21, 0.06), 0 4px 10px rgba(27, 24, 21, 0.06), 0 28px 64px -12px rgba(27, 24, 21, 0.26);
-  --rm-inner-hi: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  /* Colores base de la app, reinterpretados (sin morados) */
+  --gold: #C88A00;
+  --gold-strong: #A87200;
+  --gold-soft: #FFB800;
+  --on-gold: #171717;
+  --gold-wash: rgba(255, 184, 0, 0.14);
+  --indigo: #3F3F46;
+  --indigo-wash: rgba(63, 63, 70, 0.08);
+  --v-theme-primary: 255, 184, 0;
+  --v-theme-on-primary: 23, 23, 23;
+  --v-theme-secondary: 23, 23, 23;
+  --v-theme-on-secondary: 255, 255, 255;
+  --v-theme-background: 255, 255, 255;
+  --v-theme-on-background: 23, 23, 23;
+  --v-theme-surface: 255, 255, 255;
+  --v-theme-on-surface: 23, 23, 23;
 
-  --rm-accent: var(--gold);
-  --rm-accent-strong: var(--gold-strong);
-  --rm-accent-wash: color-mix(in srgb, var(--gold) 10%, transparent);
-  --rm-focus: 0 0 0 4px color-mix(in srgb, var(--gold) 22%, transparent);
-  --rm-focus-ring: color-mix(in srgb, var(--gold) 70%, #fff);
-  --rm-glass: color-mix(in srgb, #ffffff 74%, transparent);
-  --rm-scrim: rgba(24, 19, 12, 0.34);
-  --rm-skel-a: rgba(27, 24, 21, 0.055);
-  --rm-skel-b: rgba(27, 24, 21, 0.11);
-  --rm-grid-line: rgba(27, 24, 21, 0.07);
-  --rm-spot: color-mix(in srgb, var(--gold) 13%, transparent);
+  --rm-canvas: #FFFFFF;
+  --rm-surface: #FFFFFF;
+  --rm-surface-raised: #FFFFFF;
+  --rm-surface-sunken: #F6F7F9;
+  --rm-surface-hover: #F9FAFB;
+  --rm-ink: #171717;
+  --rm-ink-2: #3F3F46;
+  --rm-ink-3: #71717A;
+  --rm-ink-4: #A1A1AA;
+  --rm-hairline: rgba(23, 23, 23, 0.08);
+  --rm-hairline-strong: rgba(23, 23, 23, 0.14);
+  --rm-ring: 0 0 0 1px rgba(23, 23, 23, 0.06);
+
+  /* Elevación física: borde fino + sombra de contacto + sombra ambiental */
+  --rm-e1: 0 0 0 1px rgba(23, 23, 23, 0.06), 0 1px 2px rgba(23, 23, 23, 0.05);
+  --rm-e2: 0 0 0 1px rgba(23, 23, 23, 0.05), 0 1px 2px rgba(23, 23, 23, 0.05), 0 4px 8px -2px rgba(23, 23, 23, 0.05), 0 12px 24px -8px rgba(23, 23, 23, 0.08);
+  --rm-e3: 0 0 0 1px rgba(23, 23, 23, 0.05), 0 2px 4px rgba(23, 23, 23, 0.05), 0 10px 20px -6px rgba(23, 23, 23, 0.1), 0 24px 44px -14px rgba(23, 23, 23, 0.14);
+  --rm-e4: 0 0 0 1px rgba(23, 23, 23, 0.06), 0 4px 8px rgba(23, 23, 23, 0.06), 0 20px 40px -10px rgba(23, 23, 23, 0.18), 0 48px 90px -24px rgba(23, 23, 23, 0.28);
+  --rm-inner-hi: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --rm-inset: inset 0 1px 2px rgba(23, 23, 23, 0.06), inset 0 0 0 1px rgba(23, 23, 23, 0.1);
+
+  --rm-accent: #FFB800;
+  --rm-accent-strong: #C88A00;
+  --rm-accent-wash: rgba(255, 184, 0, 0.14);
+  --rm-focus: 0 0 0 4px rgba(255, 184, 0, 0.24);
+  --rm-focus-ring: #FFB800;
+  --rm-glass: rgba(255, 255, 255, 0.82);
+  --rm-scrim: rgba(23, 23, 23, 0.26);
+  --rm-skel-a: rgba(23, 23, 23, 0.05);
+  --rm-skel-b: rgba(23, 23, 23, 0.1);
+  --rm-grid-line: rgba(23, 23, 23, 0.06);
+  --rm-spot: rgba(255, 184, 0, 0.12);
 }
 
 html.rm-premium .v-theme--dark {

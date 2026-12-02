@@ -9,7 +9,7 @@
 
         <div class="cbl-hero-top">
           <div class="cbl-hero-left">
-            <div class="cbl-hero-icon"><v-icon size="26" color="#1b1508">mdi-calculator-variant-outline</v-icon></div>
+            <div class="cbl-hero-icon"><v-icon size="24" color="#171717">mdi-calculator-variant-outline</v-icon></div>
             <div>
               <div class="cbl-hero-eyebrow"><span class="rm-live-dot"></span> Mes en curso · {{ mesActual }}</div>
               <h1 class="cbl-hero-title">Contabilidad</h1>
@@ -378,8 +378,8 @@ const seccionesBase = [
   {
     label: 'CONFIGURACIÓN',
     icon: 'mdi-cog-outline',
-    color: '#4F46E5',
-    iconBg: '#4F46E5',
+    color: '#171717',
+    iconBg: '#171717',
     items: [
       { path: '/contabilidad/configuracion/proveedores',       icon: 'mdi-truck-outline',        title: 'Proveedores',       desc: 'Gestiona el catálogo de proveedores' },
       { path: '/contabilidad/configuracion/centros-costos',    icon: 'mdi-sitemap-outline',      title: 'Centros de Costo',  desc: 'Define y gestiona los centros de costo' },
@@ -390,8 +390,8 @@ const seccionesBase = [
   {
     label: 'PROCESOS',
     icon: 'mdi-lightning-bolt-outline',
-    color: '#B8720B',
-    iconBg: '#B8720B',
+    color: '#C88A00',
+    iconBg: '#C88A00',
     items: [
       { path: '/contabilidad/procesos/gastos', icon: 'mdi-receipt-text-outline', title: 'Gestión de Gastos', desc: 'Registro y control de gastos operativos' },
     ],
@@ -399,8 +399,8 @@ const seccionesBase = [
   {
     label: 'REPORTES',
     icon: 'mdi-chart-box-outline',
-    color: '#15803D',
-    iconBg: '#15803D',
+    color: '#52525B',
+    iconBg: '#52525B',
     items: [
       { path: '/contabilidad/reportes/gastos', icon: 'mdi-file-chart-outline', title: 'Reporte de Gastos', desc: 'Análisis por período y centro de costo' },
       { path: '/contabilidad/reportes/estado-resultados', icon: 'mdi-chart-line-stacked', title: 'Estado de Resultados', desc: 'P&L por período y centro de costo' },
@@ -475,11 +475,11 @@ const kpiTiles = computed(() => {
   // Cada egreso se muestra también como % de los ingresos del mes (si los hay).
   const share = (v) => (ing > 0 ? (Number(v) || 0) / ing * 100 : null)
   return [
-    { key: 'ingresos', label: 'Ingresos', icon: 'mdi-cash-plus', color: '#4ade80', path: '/contabilidad/reportes/gastos', total: k.ingresos?.total, cantidad: k.ingresos?.cantidad || 0, share: null },
-    { key: 'comprasMP', label: 'Compras M.P.', icon: 'mdi-factory', color: '#f0a83c', path: '/contabilidad/procesos/gastos', total: k.comprasMP?.total, cantidad: k.comprasMP?.cantidad || 0, share: share(k.comprasMP?.total) },
-    { key: 'nomina', label: 'Nómina', icon: 'mdi-account-tie-outline', color: '#f87171', path: '/contabilidad/reportes/gastos', total: k.nomina?.total, cantidad: k.nomina?.cantidad || 0, share: share(k.nomina?.total) },
-    { key: 'gastosGenerales', label: 'Gastos Generales', icon: 'mdi-chart-line', color: '#818cf8', path: '/contabilidad/reportes/gastos', total: k.gastosGenerales?.total, cantidad: k.gastosGenerales?.cantidad || 0, share: share(k.gastosGenerales?.total) },
-    { key: 'impuestos', label: 'Impuestos', icon: 'mdi-calculator-variant', color: '#f5b85c', path: '/contabilidad/reportes/gastos', total: k.impuestos?.total, cantidad: k.impuestos?.cantidad || 0, share: share(k.impuestos?.total) },
+    { key: 'ingresos', label: 'Ingresos', icon: 'mdi-cash-plus', color: '#15803D', path: '/contabilidad/reportes/gastos', total: k.ingresos?.total, cantidad: k.ingresos?.cantidad || 0, share: null },
+    { key: 'comprasMP', label: 'Compras M.P.', icon: 'mdi-factory', color: '#C88A00', path: '/contabilidad/procesos/gastos', total: k.comprasMP?.total, cantidad: k.comprasMP?.cantidad || 0, share: share(k.comprasMP?.total) },
+    { key: 'nomina', label: 'Nómina', icon: 'mdi-account-tie-outline', color: '#C88A00', path: '/contabilidad/reportes/gastos', total: k.nomina?.total, cantidad: k.nomina?.cantidad || 0, share: share(k.nomina?.total) },
+    { key: 'gastosGenerales', label: 'Gastos Generales', icon: 'mdi-chart-line', color: '#C88A00', path: '/contabilidad/reportes/gastos', total: k.gastosGenerales?.total, cantidad: k.gastosGenerales?.cantidad || 0, share: share(k.gastosGenerales?.total) },
+    { key: 'impuestos', label: 'Impuestos', icon: 'mdi-calculator-variant', color: '#C88A00', path: '/contabilidad/reportes/gastos', total: k.impuestos?.total, cantidad: k.impuestos?.cantidad || 0, share: share(k.impuestos?.total) },
   ]
 })
 
@@ -544,107 +544,94 @@ onMounted(() => {
 /* Portada de Contabilidad — usa los tokens del sistema premium (src/design). */
 .mod-container { padding: 28px 28px 40px; max-width: 1320px; margin: 0 auto; }
 
-/* ═══ HERO ═══ */
+/* ═══ HERO (claro, gerencial) ═══ */
 .cbl-hero {
-  --rm-spot: rgba(240, 168, 60, 0.16);
+  --rm-spot: rgba(255, 184, 0, 0.1);
   position: relative; overflow: hidden; isolation: isolate;
-  border-radius: 22px; padding: 28px 28px 24px;
-  background: linear-gradient(135deg, #17130e 0%, #221b12 52%, #19140d 100%);
-  margin-bottom: 28px;
-  box-shadow: 0 0 0 1px rgba(245, 241, 232, 0.06), 0 30px 60px -28px rgba(23, 19, 14, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  color: #f5f1e8;
+  border-radius: 20px; padding: 24px 24px 20px;
+  background: #FFFFFF;
+  margin-bottom: 26px;
+  box-shadow: var(--rm-e2), var(--rm-inner-hi);
+  color: var(--rm-ink);
   animation: rm-card-in 640ms var(--rm-ease-emph) both;
 }
 .cbl-hero-mesh {
-  position: absolute; inset: -30% -10% auto auto; width: 70%; height: 160%; z-index: -1;
-  background:
-    radial-gradient(closest-side at 70% 30%, rgba(240, 168, 60, 0.22), transparent 70%),
-    radial-gradient(closest-side at 30% 70%, rgba(129, 140, 248, 0.14), transparent 70%);
-  filter: blur(8px);
-  pointer-events: none;
+  position: absolute; inset: -40% -8% auto auto; width: 52%; height: 170%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side at 70% 35%, rgba(255, 184, 0, 0.16), transparent 72%);
 }
 .cbl-hero-grid {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-image:
-    linear-gradient(rgba(245, 241, 232, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(245, 241, 232, 0.035) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse at 80% 0%, #000 0%, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse at 80% 0%, #000 0%, transparent 70%);
+    linear-gradient(rgba(23, 23, 23, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 23, 23, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 85% 0%, #000 0%, transparent 62%);
+  -webkit-mask-image: radial-gradient(ellipse at 85% 0%, #000 0%, transparent 62%);
 }
-.cbl-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 24px; }
-.cbl-hero-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.cbl-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; }
+.cbl-hero-left { display: flex; align-items: center; gap: 16px; min-width: 0; }
 .cbl-hero-icon {
-  width: 54px; height: 54px; border-radius: 16px; flex-shrink: 0;
+  width: 50px; height: 50px; border-radius: 15px; flex-shrink: 0;
   display: grid; place-items: center;
-  background: linear-gradient(145deg, #f5b85c, #d9880f);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 12px 28px -10px rgba(240, 168, 60, 0.75);
+  background: linear-gradient(180deg, #FFCB3D, #FFB800 60%, #F2AE00);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(140, 90, 0, 0.25), 0 10px 22px -10px rgba(200, 138, 0, 0.8);
   animation: rm-pop 620ms var(--rm-spring) 160ms both;
 }
 .cbl-hero-eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
   font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-  color: rgba(245, 241, 232, 0.55);
+  color: var(--rm-ink-3);
   animation: rm-fade 500ms var(--rm-ease-out) 120ms both;
 }
-.cbl-hero-eyebrow .rm-live-dot { color: #4ade80; }
-.cbl-hero-title {
-  margin: 4px 0 0; font-size: 34px; line-height: 1.05; font-weight: 800; letter-spacing: -0.035em; color: #fff;
-  animation: rm-rise 560ms var(--rm-ease-emph) 140ms both;
-}
-.cbl-hero-sub { margin: 6px 0 0; font-size: 13.5px; color: rgba(245, 241, 232, 0.6); animation: rm-rise-sm 560ms var(--rm-ease-out) 200ms both; }
+.cbl-hero-eyebrow .rm-live-dot { color: var(--success); }
+.cbl-hero-title { margin: 3px 0 0; font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -0.035em; color: var(--rm-ink); animation: rm-rise 560ms var(--rm-ease-emph) 140ms both; }
+.cbl-hero-sub { margin: 5px 0 0; font-size: 13px; color: var(--rm-ink-3); animation: rm-rise-sm 560ms var(--rm-ease-out) 200ms both; }
 .cbl-hero-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; animation: rm-slide-left 560ms var(--rm-ease-out) 220ms both; }
 .cbl-hero-fecha {
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: 12px; font-weight: 500; color: rgba(245, 241, 232, 0.62);
-  background: rgba(245, 241, 232, 0.06); padding: 6px 12px; border-radius: 999px;
-  box-shadow: inset 0 0 0 1px rgba(245, 241, 232, 0.08);
+  font-size: 12px; font-weight: 500; color: var(--rm-ink-3);
+  background: var(--rm-surface-sunken); padding: 6px 12px; border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--rm-hairline);
 }
 .cbl-hero-result { text-align: right; }
-.cbl-hero-result-lbl { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245, 241, 232, 0.5); }
+.cbl-hero-result-lbl { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rm-ink-3); }
 .cbl-hero-result-val { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin-top: 2px; }
-.cbl-hero-result.is-pos .cbl-hero-result-val { color: #6ee7a0; }
-.cbl-hero-result.is-neg .cbl-hero-result-val { color: #fca5a5; }
+.cbl-hero-result.is-pos .cbl-hero-result-val { color: var(--success); }
+.cbl-hero-result.is-neg .cbl-hero-result-val { color: var(--error); }
 
-/* KPIs dentro del hero */
-.cbl-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; position: relative; }
+/* KPIs: tarjetas blancas elevadas */
+.cbl-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; position: relative; }
 .cbl-kpi {
   position: relative; overflow: hidden;
-  display: flex; flex-direction: column; gap: 10px; text-align: left;
+  display: flex; flex-direction: column; gap: 9px; text-align: left;
   font: inherit; color: inherit; cursor: pointer;
-  background: linear-gradient(180deg, rgba(245, 241, 232, 0.075), rgba(245, 241, 232, 0.035));
-  border: 0; border-radius: 15px; padding: 14px 15px 13px;
-  box-shadow: inset 0 0 0 1px rgba(245, 241, 232, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, #FFFFFF, #FCFCFD);
+  border: 0; border-radius: 14px; padding: 13px 14px 12px;
+  box-shadow: var(--rm-e1), var(--rm-inner-hi);
   animation: rm-card-in var(--rm-d-card) var(--rm-ease-out) both;
   animation-delay: calc(var(--i) * 55ms + 240ms);
-  transition: transform 380ms var(--rm-spring-soft), box-shadow var(--rm-d-hover) var(--rm-ease-out), background-color var(--rm-d-hover);
+  transition: transform 380ms var(--rm-spring-soft), box-shadow var(--rm-d-tab) var(--rm-ease-out);
 }
-.cbl-kpi::after {
-  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-  background: radial-gradient(160px circle at 0% 0%, color-mix(in srgb, var(--kc) 22%, transparent), transparent 70%);
-  opacity: 0.6; transition: opacity var(--rm-d-tab) var(--rm-ease-out);
-}
-.cbl-kpi:hover { transform: translate3d(0, -3px, 0); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kc) 40%, transparent), 0 14px 30px -16px color-mix(in srgb, var(--kc) 70%, transparent); }
-.cbl-kpi:hover::after { opacity: 1; }
-.cbl-kpi:active { transform: translate3d(0, -1px, 0) scale(0.985); transition-duration: var(--rm-d-instant); }
-.cbl-kpi:focus-visible { outline: 2px solid var(--kc); outline-offset: 2px; }
+.cbl-kpi::after { content: none; }
+.cbl-kpi:hover { transform: translate3d(0, -3px, 0); box-shadow: var(--rm-e3), var(--rm-inner-hi); }
+.cbl-kpi:active { transform: translate3d(0, -1px, 0) scale(0.985); box-shadow: var(--rm-e1); transition-duration: var(--rm-d-instant); }
+.cbl-kpi:focus-visible { outline: 2px solid var(--rm-accent); outline-offset: 2px; }
 .cbl-kpi-head { display: flex; align-items: center; gap: 8px; position: relative; }
 .cbl-kpi-icon {
   width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0;
   display: grid; place-items: center; color: var(--kc);
-  background: color-mix(in srgb, var(--kc) 16%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kc) 26%, transparent);
+  background: color-mix(in srgb, var(--kc) 12%, #fff);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kc) 20%, transparent);
   transition: transform 420ms var(--rm-spring);
 }
 .cbl-kpi:hover .cbl-kpi-icon { transform: scale(1.08) rotate(-5deg); }
-.cbl-kpi-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245, 241, 232, 0.62); }
-.cbl-kpi-val { position: relative; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; color: #fff; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; min-height: 23px; }
-.cbl-kpi-skel { display: inline-block; width: 110px; height: 20px; border-radius: 6px; --rm-skel-a: rgba(245, 241, 232, 0.07); --rm-skel-b: rgba(245, 241, 232, 0.16); }
+.cbl-kpi-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rm-ink-3); }
+.cbl-kpi-val { position: relative; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; color: var(--rm-ink); line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; min-height: 22px; }
+.cbl-kpi-skel { display: inline-block; width: 110px; height: 20px; border-radius: 6px; }
 .cbl-kpi-foot { position: relative; display: flex; align-items: center; gap: 8px; min-height: 14px; }
-.cbl-kpi-track { flex: 1; height: 4px; border-radius: 99px; background: rgba(245, 241, 232, 0.08); overflow: hidden; }
-.cbl-kpi-fill { display: block; height: 100%; border-radius: inherit; background: var(--kc); transform-origin: left; animation: rm-grow-x var(--rm-d-chart) var(--rm-ease-out) both; animation-delay: calc(var(--i) * 70ms + 520ms); box-shadow: 0 0 10px var(--kc); }
-.cbl-kpi-share { font-size: 10.5px; font-weight: 600; color: rgba(245, 241, 232, 0.5); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cbl-kpi-track { flex: 1; height: 4px; border-radius: 99px; background: var(--rm-surface-sunken); box-shadow: inset 0 1px 1px rgba(23, 23, 23, 0.06); overflow: hidden; }
+.cbl-kpi-fill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #FFCB3D, #FFB800); transform-origin: left; animation: rm-grow-x var(--rm-d-chart) var(--rm-ease-out) both; animation-delay: calc(var(--i) * 70ms + 520ms); }
+.cbl-kpi-share { font-size: 10.5px; font-weight: 600; color: var(--rm-ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* ═══ CUERPO ═══ */
 .cbl-body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
@@ -723,12 +710,12 @@ onMounted(() => {
 .cbl-panel-link {
   display: inline-flex; align-items: center; gap: 3px;
   border: none; background: transparent; cursor: pointer; font: inherit;
-  font-size: 11.5px; font-weight: 700; color: var(--indigo);
+  font-size: 11.5px; font-weight: 700; color: var(--rm-accent-strong);
   padding: 4px 8px; border-radius: 8px;
   transition: background-color var(--rm-d-hover) var(--rm-ease-out);
 }
 .cbl-panel-link .v-icon { transition: transform var(--rm-d-tab) var(--rm-spring); }
-.cbl-panel-link:hover { background: var(--indigo-wash); }
+.cbl-panel-link:hover { background: var(--rm-accent-wash); }
 .cbl-panel-link:hover .v-icon { transform: translate3d(2px, 0, 0); }
 .cbl-panel-link:focus-visible { outline: 2px solid var(--indigo); outline-offset: 1px; }
 

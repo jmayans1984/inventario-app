@@ -158,3 +158,8 @@
   }
   html.rm-premium .rm-skel { animation: none; background: var(--rm-skel-b); }
 }
+
+@keyframes rm-slide-right {     /* contenido que entra desde la izquierda (volver un paso) */
+  from { opacity: 0; transform: translate3d(-14px, 0, 0); }
+  to   { opacity: 1; transform: none; }
+}

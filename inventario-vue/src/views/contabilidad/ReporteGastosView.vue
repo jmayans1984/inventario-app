@@ -328,7 +328,7 @@ import { formatMoneda, formatFecha } from '../../utils/formatters'
 import RmBarList from '../../design/components/RmBarList.vue'
 
 // Paleta de la distribución por cuenta (colores del sistema, en orden).
-const COLORES_DIST = ['var(--gold)', 'var(--indigo)', 'var(--success)', 'var(--info)', 'var(--warning)', '#c4552b', '#8b5cf6', '#0d9488']
+const COLORES_DIST = ['#FFB800', '#171717', '#C88A00', '#71717A', '#E0A200', '#3F3F46', '#FFD15C', '#A1A1AA']
 import jsPDF from 'jspdf'
 import autoTable from 'jspdf-autotable'
 
@@ -1295,7 +1295,7 @@ async function generarPDF() {
 }
 
 .grupo-subtotal-pill {
-  background: linear-gradient(135deg, var(--indigo), #6366f1);
+  background: linear-gradient(135deg, var(--indigo), #C88A00);
   color: white;
   font-size: 13px;
   font-weight: 800;
@@ -1470,7 +1470,7 @@ async function generarPDF() {
 
 /* ── Total General ──────────────────────────────────────────────── */
 .total-general-modern {
-  background: linear-gradient(135deg, var(--indigo) 0%, #6366f1 100%);
+  background: linear-gradient(135deg, var(--indigo) 0%, #C88A00 100%);
   border-radius: 14px;
   padding: 24px 28px;
   box-shadow: 0 8px 24px rgba(79, 70, 229, 0.3);
@@ -1660,11 +1660,13 @@ async function generarPDF() {
 .select-wrapper:focus-within .select-icon { transform: translateY(-50%) rotate(180deg) !important; }
 .btn-consultar-modern {
   border-radius: 12px !important;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--indigo) 88%, #fff), var(--indigo)) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.06), 0 8px 20px -10px var(--indigo) !important;
+  color: #171717 !important;
+  background: linear-gradient(180deg, #FFCB3D 0%, #FFB800 55%, #F2AE00 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(140, 90, 0, 0.28), 0 0 0 1px rgba(200, 138, 0, 0.35), 0 8px 18px -8px rgba(200, 138, 0, 0.65) !important;
   transition: transform var(--rm-d-hover) var(--rm-ease-out), box-shadow var(--rm-d-hover) var(--rm-ease-out) !important;
 }
-.btn-consultar-modern:hover:not(:disabled) { transform: translate3d(0, -1px, 0); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.05), 0 14px 28px -12px var(--indigo) !important; }
+.btn-consultar-modern:hover:not(:disabled) { transform: translate3d(0, -1px, 0); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(140, 90, 0, 0.28), 0 0 0 1px rgba(200, 138, 0, 0.4), 0 14px 28px -10px rgba(200, 138, 0, 0.7) !important; }
+.btn-consultar-modern :deep(.v-progress-circular) { color: #171717 !important; }
 .btn-consultar-modern:active:not(:disabled) { transform: scale(0.97); transition-duration: var(--rm-d-instant) !important; }
 .btn-consultar-modern:focus-visible { outline: 2px solid var(--rm-focus-ring); outline-offset: 2px; }
 .btn-consultar-modern .btn-icon .v-icon { transition: transform var(--rm-d-tab) var(--rm-spring); }
@@ -1702,10 +1704,10 @@ async function generarPDF() {
 .badge-pill, .badge-pill-secondary { border-radius: 999px !important; font-weight: 700 !important; }
 .total-general-modern {
   border: 0 !important; border-radius: var(--rm-r-lg) !important;
-  background: linear-gradient(110deg, #17130e, #2a2116) !important;
+  background: #171717 !important;
   box-shadow: 0 24px 50px -28px rgba(23, 19, 14, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
   animation: rm-rise 520ms var(--rm-ease-out) both;
 }
 .tg-label-modern { color: rgba(245, 241, 232, 0.6) !important; letter-spacing: 0.12em !important; }
-.tg-value-modern { color: #f5b85c !important; font-weight: 800 !important; letter-spacing: -0.03em !important; }
+.tg-value-modern { color: #FFB800 !important; font-weight: 800 !important; letter-spacing: -0.03em !important; }
 </style>
