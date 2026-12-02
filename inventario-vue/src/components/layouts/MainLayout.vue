@@ -469,7 +469,7 @@
     <ActualizacionesModal v-model:mostrar="mostrarActualizacionesAuto" @update:mostrar="onCerrarActualizacionesAuto" />
 
     <!-- Confirmación al anclar / quitar un favorito -->
-    <v-dialog v-model="confirmFavAbierto" max-width="400">
+    <v-dialog transition="rm-dialog" v-model="confirmFavAbierto" max-width="400">
       <div class="cf-card">
         <div class="cf-icon" :class="confirmFavQuitar ? 'cf-icon-quitar' : 'cf-icon-anclar'">
           <v-icon size="24" color="white">{{ confirmFavQuitar ? 'mdi-star-off' : 'mdi-star' }}</v-icon>
@@ -1475,7 +1475,7 @@ const handleLogout = () => {
 .notif-item:hover { background: rgba(var(--v-theme-on-surface), 0.03); }
 .notif-sin-leer {
   background: rgba(8,145,178,0.05) !important;
-  border-left: 3px solid #0891b2;
+  border-left: 3px solid #C88A00;
 }
 .notif-icon { flex-shrink: 0; margin-top: 2px; }
 .notif-body { flex: 1; min-width: 0; }

@@ -90,7 +90,7 @@
                   </v-tooltip>
                   <v-tooltip text="Soportes de entrega">
                     <template #activator="{ props }">
-                      <v-btn v-bind="props" icon="mdi-file-image-outline" size="x-small" variant="tonal" color="#06b6d4"
+                      <v-btn v-bind="props" icon="mdi-file-image-outline" size="x-small" variant="tonal" color="#C88A00"
                         @click="abrirSoportes(o)" />
                     </template>
                   </v-tooltip>
@@ -127,7 +127,7 @@
     </div>
 
     <!-- ══ DIALOG NUEVA ORDEN ══ -->
-    <v-dialog v-model="dlgNueva" max-width="1100" scrollable>
+    <v-dialog transition="rm-dialog" v-model="dlgNueva" max-width="1100" scrollable>
       <v-card rounded="xl" style="overflow:hidden;display:flex;flex-direction:column;max-height:88vh">
 
         <!-- Header -->
@@ -278,7 +278,7 @@
     </v-dialog>
 
     <!-- ══ DIALOG DETALLE ORDEN ══ -->
-    <v-dialog v-model="dlgDetalle" max-width="900" scrollable>
+    <v-dialog transition="rm-dialog" v-model="dlgDetalle" max-width="900" scrollable>
       <v-card rounded="xl" style="overflow:hidden;display:flex;flex-direction:column;max-height:88vh">
         <div class="det-header">
           <div class="det-header-left">
@@ -333,7 +333,7 @@
     </v-dialog>
 
     <!-- ══ DIALOG SOPORTES DE ENTREGA ══ -->
-    <v-dialog v-model="dlgSoportes" max-width="640" scrollable>
+    <v-dialog transition="rm-dialog" v-model="dlgSoportes" max-width="640" scrollable>
       <v-card rounded="xl" style="overflow:hidden">
         <div class="det-header">
           <div>
@@ -343,7 +343,7 @@
         </div>
 
         <v-card-text class="pa-4">
-          <v-progress-linear v-if="loadingSoportes" indeterminate color="#06b6d4" height="3" class="mb-3" />
+          <v-progress-linear v-if="loadingSoportes" indeterminate color="#C88A00" height="3" class="mb-3" />
 
           <div v-if="!loadingSoportes && soportes.length === 0" class="det-obs text-center py-6">
             <v-icon size="40" color="rgba(var(--v-theme-on-surface),.15)" class="mb-2 d-block">mdi-file-image-off-outline</v-icon>
@@ -356,7 +356,7 @@
                 <img v-if="s.tipo_mime?.startsWith('image')" :src="s.url" class="soporte-img"
                   @click="abrirImagen(s.url)" />
                 <div v-else class="soporte-file">
-                  <v-icon size="28" color="#06b6d4">mdi-file-pdf-box</v-icon>
+                  <v-icon size="28" color="#C88A00">mdi-file-pdf-box</v-icon>
                   <div class="soporte-name">{{ s.nombre_archivo }}</div>
                 </div>
                 <!-- Botón descargar encima de la imagen -->
@@ -364,7 +364,7 @@
                   icon="mdi-download"
                   size="x-small"
                   variant="flat"
-                  color="#06b6d4"
+                  color="#C88A00"
                   class="soporte-download-btn"
                   @click.stop="descargarSoporte(s)"
                 />
@@ -384,7 +384,7 @@
     </v-dialog>
 
     <!-- ══ LIGHTBOX IMAGEN ══ -->
-    <v-dialog v-model="dlgImagen" max-width="800">
+    <v-dialog transition="rm-dialog" v-model="dlgImagen" max-width="800">
       <v-card rounded="xl" style="overflow:hidden;background:#000">
         <img :src="imagenActual" style="width:100%;max-height:80vh;object-fit:contain" />
         <v-btn icon="mdi-close" size="small" variant="flat" color="white" style="position:absolute;top:8px;right:8px"
@@ -393,7 +393,7 @@
     </v-dialog>
 
     <!-- ══ DIALOG EDITAR ORDEN ══ -->
-    <v-dialog v-model="dlgEditar" max-width="1100" scrollable>
+    <v-dialog transition="rm-dialog" v-model="dlgEditar" max-width="1100" scrollable>
       <v-card rounded="xl" style="overflow:hidden;display:flex;flex-direction:column;max-height:88vh">
 
         <!-- Header -->
@@ -526,7 +526,7 @@
     </v-dialog>
 
     <!-- ══ DIALOG ELIMINAR ══ -->
-    <v-dialog v-model="dlgEliminar" max-width="420">
+    <v-dialog transition="rm-dialog" v-model="dlgEliminar" max-width="420">
       <v-card rounded="xl" class="pa-1">
         <v-card-text class="pa-5 text-center">
           <v-icon size="46" color="error" class="mb-2">mdi-alert-circle-outline</v-icon>
@@ -544,7 +544,7 @@
     </v-dialog>
 
     <!-- ══ DIALOG MARCAR ENTREGADA ══ -->
-    <v-dialog v-model="dlgEntregada" max-width="440">
+    <v-dialog transition="rm-dialog" v-model="dlgEntregada" max-width="440">
       <v-card rounded="xl" class="pa-1">
         <v-card-text class="pa-5 text-center">
           <v-icon size="46" color="#3b82f6" class="mb-2">mdi-package-variant-closed-check</v-icon>
@@ -1340,7 +1340,7 @@ onMounted(cargar)
 .oc-estado-chips { display:flex; gap:6px; flex-wrap:wrap; }
 .estado-chip { padding:3px 12px; border-radius:20px; font-size:11px; font-weight:700; cursor:pointer; border:1.5px solid transparent; transition:all .15s; background:rgba(var(--v-theme-on-surface),.05); color:rgba(var(--v-theme-on-surface),.4); }
 .estado-chip--pendiente.active  { background:rgba(245,158,11,.12);  color:var(--gold-strong); border-color:var(--gold); }
-.estado-chip--en-reparto.active { background:rgba(139,92,246,.12);  color:var(--indigo); border-color:var(--indigo); }
+.estado-chip--en-reparto.active { background:rgba(255,184,0,.12);  color:var(--indigo); border-color:var(--indigo); }
 .estado-chip--entregada.active  { background:rgba(59,130,246,.12);  color:var(--info); border-color:var(--info); }
 .estado-chip--facturada.active  { background:rgba(34,197,94,.12);   color:var(--success); border-color:var(--success); }
 .estado-chip--anulada.active    { background:rgba(239,68,68,.12);   color:var(--error); border-color:var(--error); }
@@ -1364,7 +1364,7 @@ onMounted(cargar)
 
 .estado-badge { padding: 3px 9px; border-radius: 5px; font-size: 10px; font-weight: 700; }
 .estado-pendiente  { background: rgba(245,158,11,.12);  color: var(--gold-strong); }
-.estado-en-reparto { background: rgba(139,92,246,.12);  color: var(--indigo); }
+.estado-en-reparto { background: rgba(255,184,0,.12);  color: var(--indigo); }
 .estado-entregada  { background: rgba(59,130,246,.12);  color: var(--info); }
 .estado-facturada  { background: rgba(34,197,94,.12);   color: var(--success); }
 .estado-cancelada  { background: rgba(239,68,68,.12);   color: var(--error); }

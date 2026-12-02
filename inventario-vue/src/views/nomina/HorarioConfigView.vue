@@ -42,7 +42,7 @@
     </div>
 
     <!-- Dialog editar/crear -->
-    <v-dialog v-model="dlg" max-width="700" scrollable>
+    <v-dialog transition="rm-dialog" v-model="dlg" max-width="700" scrollable>
       <v-card rounded="lg">
         <v-card-title class="pa-4 d-flex justify-space-between align-center">
           <span style="font-size:15px;font-weight:700">{{ editForm.id ? 'Editar' : 'Nueva' }} Plantilla</span>

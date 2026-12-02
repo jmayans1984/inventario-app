@@ -142,7 +142,7 @@
     </div>
 
     <!-- ── DIALOG MARCAR PAGADO ── -->
-    <v-dialog v-model="dlgPagar" max-width="440">
+    <v-dialog transition="rm-dialog" v-model="dlgPagar" max-width="440">
       <v-card rounded="lg">
         <v-card-title class="pa-4 pb-2" style="font-size:15px;font-weight:700">
           <v-icon size="18" color="success" class="mr-2">mdi-check-circle</v-icon>

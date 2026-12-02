@@ -260,7 +260,7 @@ async function exportarExcel() {
 }
 
 .data-table thead {
-  background: linear-gradient(135deg, rgba(79, 70, 229, 0.05) 0%, rgba(99, 102, 241, 0.02) 100%);
+  background: linear-gradient(135deg, rgba(255,184,0, 0.05) 0%, rgba(255,184,0, 0.02) 100%);
 }
 
 .data-table thead th {
@@ -324,7 +324,7 @@ async function exportarExcel() {
 }
 
 .badge-codigo {
-  background: rgba(79, 70, 229, 0.15);
+  background: rgba(255,184,0, 0.15);
   color: var(--indigo);
   padding: 4px 10px;
   border-radius: 7px;

@@ -68,8 +68,8 @@
   --on-gold: #1b1815;
   --gold-wash: rgba(184, 114, 11, 0.1);
 
-  --indigo: #4f46e5;
-  --indigo-wash: rgba(79, 70, 229, 0.1);
+  --indigo: #C88A00;
+  --indigo-wash: rgba(255,184,0, 0.1);
 
   --success: #15803d;
   --success-wash: rgba(21, 128, 61, 0.12);
@@ -112,7 +112,7 @@
   --on-gold: #1b1508;
   --gold-wash: rgba(240, 168, 60, 0.14);
 
-  --indigo: #818cf8;
+  --indigo: #C88A00;
   --indigo-wash: rgba(129, 140, 248, 0.16);
 
   --success: #4ade80;

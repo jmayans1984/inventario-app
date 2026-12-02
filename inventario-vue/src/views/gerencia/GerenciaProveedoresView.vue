@@ -77,7 +77,7 @@
             </div>
           </div>
           <div class="pv-kpi">
-            <div class="pv-kpi-accent" style="background:#8b5cf6"></div>
+            <div class="pv-kpi-accent" style="background:#C88A00"></div>
             <div class="pv-kpi-body">
               <div class="pv-kpi-lbl">Top 5</div>
               <div class="pv-kpi-val">{{ pct(k.pct_top5) }}</div>

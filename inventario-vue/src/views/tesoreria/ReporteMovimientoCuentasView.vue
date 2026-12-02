@@ -463,7 +463,7 @@ function exportarPDF() {
   width: 52px; height: 52px; border-radius: 16px;
   background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo) 100%);
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 6px 20px rgba(139,92,246,0.38); flex-shrink: 0;
+  box-shadow: 0 6px 20px rgba(255,184,0,0.38); flex-shrink: 0;
 }
 .rm-title { font-size: 21px; font-weight: 800; color: rgb(var(--v-theme-on-surface)); letter-spacing: 0.4px; margin: 0; }
 .rm-sub   { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.45); margin: 3px 0 0; }
@@ -512,7 +512,7 @@ function exportarPDF() {
   cursor: pointer; outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-.rm-date:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(139,92,246,0.15); }
+.rm-date:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(255,184,0,0.15); }
 
 .rm-cuenta-badge {
   display: flex; align-items: center; gap: 5px;
@@ -526,7 +526,7 @@ function exportarPDF() {
 .estado-inicial-inner { text-align: center; max-width: 420px; }
 .estado-inicial-icon {
   width: 90px; height: 90px; border-radius: 24px;
-  background: rgba(139,92,246,0.08); border: 2px dashed rgba(139,92,246,0.3);
+  background: rgba(255,184,0,0.08); border: 2px dashed rgba(255,184,0,0.3);
   display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
 }
 .estado-inicial-title { font-size: 18px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); margin: 0 0 8px; }
@@ -590,7 +590,7 @@ function exportarPDF() {
 .kpi-badge-red    { background: rgba(239,68,68,0.1);   color: var(--error); }
 .kpi-badge-blue   { background: rgba(59,130,246,0.1);  color: #3b82f6; }
 .kpi-badge-orange { background: rgba(245,158,11,0.1);  color: var(--gold); }
-.kpi-badge-purple { background: rgba(139,92,246,0.1);  color: var(--indigo); }
+.kpi-badge-purple { background: rgba(255,184,0,0.1);  color: var(--indigo); }
 
 .kpi-value  { font-size: 20px; font-weight: 800; line-height: 1; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
 .kpi-val-green  { color: var(--success); }
@@ -672,7 +672,7 @@ function exportarPDF() {
 }
 .rm-tabla tbody td { padding: 10px 14px; }
 .rm-tabla tbody tr { border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.05); transition: background 0.12s; }
-.rm-tabla tbody tr:hover { background: rgba(139,92,246,0.05) !important; }
+.rm-tabla tbody tr:hover { background: rgba(255,184,0,0.05) !important; }
 .tr-even { background: rgb(var(--v-theme-surface)); }
 .tr-odd  { background: rgba(var(--v-theme-on-surface),0.022); }
 

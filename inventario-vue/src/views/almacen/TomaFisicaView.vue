@@ -15,7 +15,7 @@
       </PageHeader>
 
       <!-- DIALOG AYUDA -->
-      <v-dialog v-model="dlgAyuda" max-width="560">
+      <v-dialog transition="rm-dialog" v-model="dlgAyuda" max-width="560">
         <v-card>
           <v-card-title class="d-flex align-center gap-2 pa-4 pb-2">
             <v-icon color="primary">mdi-help-circle-outline</v-icon>
@@ -156,7 +156,7 @@
       <!-- POPUP: PROCESANDO -->
       <!-- No se puede cerrar manualmente: evita que se cierre por error mientras
            el guardado sigue en curso, sobre todo en un cierre con muchos productos. -->
-      <v-dialog :model-value="mostrarProcesando" persistent max-width="360" no-click-animation>
+      <v-dialog transition="rm-dialog" :model-value="mostrarProcesando" persistent max-width="360" no-click-animation>
         <v-card class="tf-popup tf-popup--procesando">
           <v-progress-circular indeterminate color="primary" size="44" width="4" class="mb-3" />
           <div class="tf-popup-title">{{ modoCierre ? 'Guardando cierre de periodo…' : 'Guardando ajuste…' }}</div>
@@ -165,7 +165,7 @@
       </v-dialog>
 
       <!-- POPUP: CONFIRMACIÓN -->
-      <v-dialog v-model="dlgExito" max-width="420" persistent>
+      <v-dialog transition="rm-dialog" v-model="dlgExito" max-width="420" persistent>
         <v-card class="tf-popup tf-popup--exito">
           <v-icon color="success" size="48" class="mb-2">mdi-check-circle</v-icon>
           <div class="tf-popup-title">{{ modoCierre ? 'Cierre de periodo guardado' : 'Ajuste guardado' }}</div>
@@ -294,7 +294,7 @@
             <span v-if="productosContados === 0" style="color:rgba(var(--v-theme-on-surface),.5)">
               Ingresa el conteo físico de los productos
             </span>
-            <span v-else style="color:#0891b2;font-weight:600">
+            <span v-else style="color:#C88A00;font-weight:600">
               {{ productosContados }} producto{{ productosContados !== 1 ? 's' : '' }} contados —
               {{ productosConDiferencia }} con diferencia
               <span v-if="modoCierre" style="color:var(--indigo)"> · se guardarán los {{ productosContados }}</span>
@@ -323,7 +323,7 @@
       </div>
 
       <!-- DIALOG: MÉTODO DE ORDENACIÓN (solo bodega maestra) -->
-      <v-dialog v-model="dlgOrden" max-width="440" persistent>
+      <v-dialog transition="rm-dialog" v-model="dlgOrden" max-width="440" persistent>
         <v-card>
           <v-card-title class="d-flex align-center gap-2 pa-4">
             <v-icon color="primary">mdi-sort</v-icon>
@@ -347,7 +347,7 @@
       </v-dialog>
 
       <!-- DIALOG CONFLICTO -->
-      <v-dialog v-model="dlgConflicto" max-width="460">
+      <v-dialog transition="rm-dialog" v-model="dlgConflicto" max-width="460">
         <v-card>
           <v-card-title class="d-flex align-center gap-2 pa-4">
             <v-icon color="warning">mdi-alert-circle-outline</v-icon>

@@ -485,7 +485,7 @@ function imprimirEntradasLegacy() {
 // todas esas filas comparten `grupo` (el código de la primera), así que ese es
 // el vínculo real. Los gastos anteriores a esa columna no lo tienen: para ellos
 // se cae al criterio viejo (fecha + proveedor + forma de pago + factura).
-const COLORES_GRUPO = ['#C88A00', '#10b981', '#f0a83c', '#ec4899', '#06b6d4', '#FFB800', '#f43f5e', '#22c55e']
+const COLORES_GRUPO = ['#C88A00', '#10b981', '#f0a83c', '#ec4899', '#3F3F46', '#FFB800', '#f43f5e', '#22c55e']
 
 const gruposFactura = computed(() => {
   const grupos = new Map()
@@ -686,7 +686,7 @@ async function exportarExcel() {
 .search-bar:focus-within {
   background: rgba(var(--v-theme-on-surface), 0.06);
   border-color: var(--indigo);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+  box-shadow: 0 0 0 3px rgba(255,184,0, 0.1);
 }
 
 .search-icon { color: rgba(var(--v-theme-on-surface), 0.4); flex-shrink: 0; }
@@ -769,7 +769,7 @@ async function exportarExcel() {
 
 /* ── ENCABEZADOS MODERNOS ── */
 .data-table thead {
-  background: linear-gradient(135deg, rgba(79, 70, 229, 0.05) 0%, rgba(99, 102, 241, 0.02) 100%);
+  background: linear-gradient(135deg, rgba(255,184,0, 0.05) 0%, rgba(255,184,0, 0.02) 100%);
 }
 
 .data-table thead th {
@@ -879,7 +879,7 @@ async function exportarExcel() {
 .td-codigo { text-align: center; }
 
 .badge-codigo {
-  background: rgba(79, 70, 229, 0.15);
+  background: rgba(255,184,0, 0.15);
   color: var(--indigo);
   padding: 4px 10px;
   border-radius: 7px;
@@ -1077,7 +1077,7 @@ async function exportarExcel() {
   background: linear-gradient(135deg, var(--indigo), #C88A00);
   border-color: var(--indigo);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+  box-shadow: 0 4px 12px rgba(255,184,0, 0.25);
 }
 
 /* ── POPUP ENTRADAS MODERNO ── */
@@ -1181,7 +1181,7 @@ async function exportarExcel() {
 }
 
 .badge-cc-dlg {
-  background: rgba(79, 70, 229, 0.15);
+  background: rgba(255,184,0, 0.15);
   color: var(--indigo);
   padding: 3px 9px;
   border-radius: 7px;

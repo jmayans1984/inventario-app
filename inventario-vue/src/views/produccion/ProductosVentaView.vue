@@ -18,7 +18,7 @@
       <div class="kpi-row">
         <div class="kpi-card">
           <div class="kpi-icon" style="background:rgba(6,182,212,.13)">
-            <v-icon size="20" color="#06b6d4">mdi-package-variant-closed</v-icon>
+            <v-icon size="20" color="#C88A00">mdi-package-variant-closed</v-icon>
           </div>
           <div class="kpi-info">
             <span class="kpi-val">{{ productos.length }}</span>
@@ -35,8 +35,8 @@
           </div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-icon" style="background:rgba(139,92,246,.13)">
-            <v-icon size="20" color="#8b5cf6" >mdi-percent-outline</v-icon>
+          <div class="kpi-icon" style="background:rgba(255,184,0,.13)">
+            <v-icon size="20" color="#C88A00" >mdi-percent-outline</v-icon>
           </div>
           <div class="kpi-info">
             <span class="kpi-val">{{ margenesTxt }}</span>
@@ -103,7 +103,7 @@
               <!-- Fila cabecera de grupo -->
               <tr class="group-header-row">
                 <td colspan="7">
-                  <v-icon size="14" color="#06b6d4" class="mr-1">mdi-folder-outline</v-icon>
+                  <v-icon size="14" color="#C88A00" class="mr-1">mdi-folder-outline</v-icon>
                   <span>{{ grupoNombre }}</span>
                   <span class="group-count">{{ items.length }} producto{{ items.length !== 1 ? 's' : '' }}</span>
                 </td>
@@ -124,10 +124,10 @@
       </div>
 
       <!-- MODAL MÁRGENES DE VENTA -->
-      <v-dialog v-model="modalMargenes" max-width="440" persistent>
+      <v-dialog transition="rm-dialog" v-model="modalMargenes" max-width="440" persistent>
         <v-card class="modal-card">
           <div class="modal-header">
-            <v-icon color="#8b5cf6" class="mr-2">mdi-percent-outline</v-icon>
+            <v-icon color="#C88A00" class="mr-2">mdi-percent-outline</v-icon>
             <span>Márgenes de Venta</span>
             <v-spacer />
             <v-btn icon="mdi-close" size="small" variant="text" @click="modalMargenes = false" />
@@ -155,7 +155,7 @@
           </div>
           <div class="modal-footer">
             <v-btn variant="text" @click="modalMargenes = false">Cancelar</v-btn>
-            <v-btn color="#8b5cf6" variant="flat" :loading="guardandoMargenes" @click="guardarMargenes">
+            <v-btn color="#C88A00" variant="flat" :loading="guardandoMargenes" @click="guardarMargenes">
               Guardar Márgenes
             </v-btn>
           </div>
@@ -313,7 +313,7 @@ onMounted(async () => {
 .crud-table thead th { padding: 10px 12px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.45); border-bottom: 1px solid rgba(var(--v-theme-on-surface),.08); text-align: left; white-space: nowrap; }
 
 /* Fila cabecera de grupo */
-.group-header-row td { padding: 8px 12px 6px; background: rgba(6,182,212,.05); border-top: 1px solid rgba(6,182,212,.12); border-bottom: 1px solid rgba(6,182,212,.08); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #06b6d4; }
+.group-header-row td { padding: 8px 12px 6px; background: rgba(6,182,212,.05); border-top: 1px solid rgba(6,182,212,.12); border-bottom: 1px solid rgba(6,182,212,.08); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #C88A00; }
 .group-count { margin-left: 8px; font-weight: 500; color: rgba(var(--v-theme-on-surface),.4); font-size: 10px; text-transform: none; letter-spacing: 0; }
 
 .col-num { text-align: right !important; font-family: 'Courier New', monospace; }
@@ -321,7 +321,7 @@ onMounted(async () => {
 .data-row:last-child td { border-bottom: none; }
 .data-row:hover td { background: rgba(var(--v-theme-on-surface),.02); }
 .row-warn td:nth-child(4) { color: #f59e0b; font-weight: 700; }
-.cod-badge { background: rgba(6,182,212,.12); color: #06b6d4; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700; font-family: monospace; }
+.cod-badge { background: rgba(6,182,212,.12); color: #C88A00; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700; font-family: monospace; }
 .nombre-cell { font-weight: 500; }
 .dim-cell { color: rgba(var(--v-theme-on-surface),.55); font-size: 12px; }
 .empty-row { text-align: center !important; padding: 48px !important; color: rgba(var(--v-theme-on-surface),.35); }

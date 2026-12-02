@@ -169,7 +169,7 @@
                     <v-btn icon size="x-small" variant="text" @click="abrirDetalle(fact)" title="Ver detalle">
                       <v-icon size="18">mdi-eye-outline</v-icon>
                     </v-btn>
-                    <v-btn icon size="x-small" variant="text" color="#06b6d4" @click="imprimirFactura(fact.codigo)" title="Ver PDF">
+                    <v-btn icon size="x-small" variant="text" color="#C88A00" @click="imprimirFactura(fact.codigo)" title="Ver PDF">
                       <v-icon size="18">mdi-file-pdf-box</v-icon>
                     </v-btn>
                   </div>
@@ -193,7 +193,7 @@
     </div>
 
     <!-- MODAL DETALLE FACTURA -->
-    <v-dialog v-model="dialogOpen" max-width="700">
+    <v-dialog transition="rm-dialog" v-model="dialogOpen" max-width="700">
       <v-card class="form-card">
         <div class="form-header">
           <div class="form-header-left">

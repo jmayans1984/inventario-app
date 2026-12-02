@@ -93,7 +93,7 @@
                 <template #activator="{ props }">
                   <v-btn v-bind="props" icon size="x-small"
                     :variant="isExpanded(internalItem) && rowMode[item.codigo]==='productos' ? 'flat' : 'tonal'"
-                    :color="isExpanded(internalItem) && rowMode[item.codigo]==='productos' ? '#0d9488' : 'teal'"
+                    :color="isExpanded(internalItem) && rowMode[item.codigo]==='productos' ? '#C88A00' : 'teal'"
                     @click="onClickExpand(item, internalItem, isExpanded, toggleExpand)">
                     <v-icon size="16">mdi-package-variant-closed</v-icon>
                   </v-btn>
@@ -203,11 +203,11 @@
                       <template v-for="(ing, idx) in ingredientes" :key="idx">
                         <div class="ing-tbl-row" :class="{ 'ing-tbl-row--sub': ing.tipo==='RECETA', 'ing-tbl-row--alt': idx%2===1 }">
                           <div class="col-nombre ing-item-nombre">
-                            <v-icon v-if="ing.tipo==='RECETA'" size="13" color="#8b5cf6">mdi-link-variant</v-icon>
-                            <v-icon v-else size="13" color="#14b8a6">mdi-food-apple-outline</v-icon>
+                            <v-icon v-if="ing.tipo==='RECETA'" size="13" color="#C88A00">mdi-link-variant</v-icon>
+                            <v-icon v-else size="13" color="#C88A00">mdi-food-apple-outline</v-icon>
                             <span>{{ ing.nombre_item || ing.articulo_nombre || ing.articulo }}</span>
                             <v-btn v-if="ing.tipo==='RECETA'" icon size="x-small" variant="text"
-                              :color="subprodExpandido[idx] ? '#8b5cf6' : 'rgba(139,92,246,0.35)'"
+                              :color="subprodExpandido[idx] ? '#C88A00' : 'rgba(255,184,0,0.35)'"
                               @click="toggleSubprod(ing, idx)" class="expand-btn">
                               <v-icon size="13">{{ subprodExpandido[idx] ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
                             </v-btn>
@@ -231,14 +231,14 @@
                         </div>
                         <div v-if="ing.tipo==='RECETA' && subprodExpandido[idx]" class="subprod-expand">
                           <div v-if="subprodLoading[idx]" class="subprod-loading">
-                            <v-progress-circular size="14" width="2" indeterminate color="#8b5cf6" />
+                            <v-progress-circular size="14" width="2" indeterminate color="#C88A00" />
                             <span>Cargando...</span>
                           </div>
                           <template v-else-if="subprodIngredientes[idx]?.length">
-                            <div class="subprod-header-title"><v-icon size="12" color="#8b5cf6">mdi-link-variant</v-icon> INGREDIENTES DE {{ ing.nombre_item?.toUpperCase() }} (x{{ ing.cantidad }})</div>
+                            <div class="subprod-header-title"><v-icon size="12" color="#C88A00">mdi-link-variant</v-icon> INGREDIENTES DE {{ ing.nombre_item?.toUpperCase() }} (x{{ ing.cantidad }})</div>
                             <div class="subprod-grid-head"><span class="sg-cod">CÓD.</span><span class="sg-nom">ARTÍCULO</span><span class="sg-cant">CANT.</span><span class="sg-und">UND.</span><span class="sg-vunit">VR. UNIT.</span><span class="sg-sub">SUBTOTAL</span></div>
                             <div v-for="sub in subprodIngredientes[idx]" :key="sub.articulo" class="subprod-grid-row">
-                              <span class="sg-cod"><v-icon size="10" :color="sub.tipo==='RECETA'?'#8b5cf6':'#14b8a6'">{{ sub.tipo==='RECETA'?'mdi-link-variant':'mdi-food-apple-outline' }}</v-icon>{{ sub.articulo }}</span>
+                              <span class="sg-cod"><v-icon size="10" :color="sub.tipo==='RECETA'?'#C88A00':'#C88A00'">{{ sub.tipo==='RECETA'?'mdi-link-variant':'mdi-food-apple-outline' }}</v-icon>{{ sub.articulo }}</span>
                               <span class="sg-nom">{{ sub.nombre_item || sub.articulo }}</span>
                               <span class="sg-cant">{{ Number((parseFloat(sub.cantidad)*parseFloat(ing.cantidad)).toFixed(4)) }}</span>
                               <span class="sg-und">{{ sub.und || '—' }}</span>
@@ -332,7 +332,7 @@
     </div>
 
     <!-- DIALOG: NUEVA / EDITAR RECETA -->
-    <v-dialog v-model="dlgReceta" max-width="500">
+    <v-dialog transition="rm-dialog" v-model="dlgReceta" max-width="500">
       <v-card rounded="xl" style="overflow:hidden">
 
         <!-- Header -->
@@ -433,7 +433,7 @@
     </v-dialog>
 
     <!-- DIALOG RECALCULAR COSTOS -->
-    <v-dialog v-model="dlgRecalcular" max-width="420" persistent>
+    <v-dialog transition="rm-dialog" v-model="dlgRecalcular" max-width="420" persistent>
       <v-card rounded="xl">
         <v-card-text class="pa-6">
           <div class="d-flex align-center mb-4" style="gap:12px">
@@ -456,7 +456,7 @@
           </div>
           <div v-if="recalcDone" class="d-flex align-center justify-center mt-4" style="gap:8px">
             <v-icon color="teal">mdi-check-circle-outline</v-icon>
-            <span class="text-body-2 font-weight-medium" style="color:#0d9488">¡Costos actualizados!</span>
+            <span class="text-body-2 font-weight-medium" style="color:#C88A00">¡Costos actualizados!</span>
           </div>
         </v-card-text>
         <v-card-actions v-if="recalcDone" class="pa-4 justify-end">
@@ -468,7 +468,7 @@
     </v-dialog>
 
     <!-- DIALOG ELIMINAR -->
-    <v-dialog v-model="dlgEliminar" max-width="400">
+    <v-dialog transition="rm-dialog" v-model="dlgEliminar" max-width="400">
       <v-card rounded="xl">
         <v-card-text class="pa-6 text-center">
           <v-icon size="48" color="error" class="mb-3">mdi-alert-circle-outline</v-icon>
@@ -1236,8 +1236,8 @@ function fechaHoraGen() {
 }
 .ing-tbl-row:hover { background: rgba(var(--v-theme-on-surface), .04); }
 .ing-tbl-row--alt { background: rgba(var(--v-theme-on-surface), .02); }
-.ing-tbl-row--sub { background: rgba(139,92,246,.04); }
-.ing-tbl-row--sub:hover { background: rgba(139,92,246,.08); }
+.ing-tbl-row--sub { background: rgba(255,184,0,.04); }
+.ing-tbl-row--sub:hover { background: rgba(255,184,0,.08); }
 
 /* Botón expandir dentro del nombre, flotante a la derecha */
 .ing-item-nombre { position: relative; }
@@ -1246,15 +1246,15 @@ function fechaHoraGen() {
 
 /* Panel de ingredientes del subproducto */
 .subprod-expand {
-  background: rgba(139,92,246,.05);
-  border-left: 3px solid #8b5cf6;
+  background: rgba(255,184,0,.05);
+  border-left: 3px solid #C88A00;
   margin: 0 0 1px 0;
   padding: 6px 12px 8px 16px;
 }
 .subprod-header-title {
   font-size: 9px;
   font-weight: 700;
-  color: #8b5cf6;
+  color: #C88A00;
   text-transform: uppercase;
   letter-spacing: .6px;
   margin-bottom: 5px;
@@ -1269,7 +1269,7 @@ function fechaHoraGen() {
   grid-template-columns: 70px 1fr 60px 45px 80px 80px;
   gap: 4px;
   padding: 3px 4px;
-  background: rgba(139,92,246,.12);
+  background: rgba(255,184,0,.12);
   border-radius: 4px 4px 0 0;
   margin-bottom: 0;
 }
@@ -1278,7 +1278,7 @@ function fechaHoraGen() {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .4px;
-  color: #8b5cf6;
+  color: #C88A00;
 }
 
 /* Mini-grid filas */
@@ -1288,7 +1288,7 @@ function fechaHoraGen() {
   gap: 4px;
   padding: 3.5px 4px;
   font-size: 11px;
-  border-bottom: 1px solid rgba(139,92,246,.08);
+  border-bottom: 1px solid rgba(255,184,0,.08);
   align-items: center;
 }
 .subprod-grid-row:last-child { border-bottom: none; }
@@ -1338,11 +1338,11 @@ function fechaHoraGen() {
 
 .badge-sub {
   font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
-  background: rgba(139,92,246,.15); color: #8b5cf6; letter-spacing: .4px;
+  background: rgba(255,184,0,.15); color: #C88A00; letter-spacing: .4px;
 }
 .badge-art {
   font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
-  background: rgba(20,184,166,.12); color: #14b8a6; letter-spacing: .4px;
+  background: rgba(20,184,166,.12); color: #C88A00; letter-spacing: .4px;
 }
 
 .cant-field { max-width: 90px; }

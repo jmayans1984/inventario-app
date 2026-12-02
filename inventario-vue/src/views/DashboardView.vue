@@ -525,8 +525,8 @@ watch([ccostoSel, mesesSel], () => { cargarPanel() }, { deep: true })
 //
 // El gris que se usaba antes para el mes anterior daba 2.73:1 en claro — por
 // debajo del minimo, y por eso la serie se perdia contra el fondo blanco.
-const SERIES_CLARO  = ['#ea580c', '#4f46e5', '#0e7490', '#db2777', '#15803d', '#7c3aed']
-const SERIES_OSCURO = ['#fb923c', '#818cf8', '#22d3ee', '#f472b6', '#4ade80', '#c084fc']
+const SERIES_CLARO  = ['#ea580c', '#C88A00', '#3F3F46', '#db2777', '#15803d', '#C88A00']
+const SERIES_OSCURO = ['#fb923c', '#C88A00', '#3F3F46', '#f472b6', '#4ade80', '#c084fc']
 
 function colorSerie(i) {
   const p = esOscuro() ? SERIES_OSCURO : SERIES_CLARO
@@ -798,18 +798,18 @@ const mostrarActualizaciones = ref(false)
 const alertasVisibles = computed(() => alertas.value.slice(0, limiteAlertas.value))
 
 const TIPO_META = {
-  'DESPACHO_BODEGA': { color: '#8b5cf6', icono: 'mdi-truck-outline' },
+  'DESPACHO_BODEGA': { color: '#C88A00', icono: 'mdi-truck-outline' },
   'ORDEN_COMPRA':    { color: '#3b82f6', icono: 'mdi-clipboard-list-outline' },
   'stock_bajo':      { color: '#f59e0b', icono: 'mdi-package-down' },
   'stock_fuera':     { color: '#ef4444', icono: 'mdi-package-variant-remove' },
-  'alerta_general':  { color: '#a855f7', icono: 'mdi-alert-outline' },
+  'alerta_general':  { color: '#C88A00', icono: 'mdi-alert-outline' },
   'reportes':        { color: '#22c55e', icono: 'mdi-chart-bar' },
   'actualizaciones': { color: '#0ea5e9', icono: 'mdi-lightning-bolt-outline' },
   'CRÍTICO':         { color: '#ef4444', icono: 'mdi-alert-circle-outline' },
   'ADVERTENCIA':     { color: '#f59e0b', icono: 'mdi-alert-outline' },
-  'INFO':            { color: '#06b6d4', icono: 'mdi-information-outline' },
+  'INFO':            { color: '#C88A00', icono: 'mdi-information-outline' },
 }
-const colorTipo = (t) => TIPO_META[t]?.color || '#06b6d4'
+const colorTipo = (t) => TIPO_META[t]?.color || '#C88A00'
 const iconoTipo = (t) => TIPO_META[t]?.icono || 'mdi-information-outline'
 
 // Chips de acción rápida basados en los tipos presentes

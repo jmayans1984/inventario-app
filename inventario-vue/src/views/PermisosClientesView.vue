@@ -89,7 +89,7 @@
             <!-- Lista de precios asignada -->
             <div class="pc-lista-precios-row">
               <div class="pc-lp-label">
-                <v-icon size="15" color="#06b6d4" class="mr-1">mdi-tag-multiple-outline</v-icon>
+                <v-icon size="15" color="#C88A00" class="mr-1">mdi-tag-multiple-outline</v-icon>
                 Lista de precios asignada
               </div>
               <v-select
@@ -102,7 +102,7 @@
                 hide-details
                 clearable
                 placeholder="Sin lista asignada"
-                color="#06b6d4"
+                color="#C88A00"
                 style="max-width:280px"
                 @update:model-value="guardarListaPrecio"
               />
@@ -705,7 +705,7 @@ onMounted(() => {
 /* Chip lista en tarjeta de cliente */
 .pc-cliente-lista {
   font-size: 10px;
-  color: #0891b2;
+  color: #C88A00;
   background: rgba(6, 182, 212, 0.1);
   padding: 1px 6px;
   border-radius: 4px;

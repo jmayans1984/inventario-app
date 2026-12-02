@@ -31,7 +31,7 @@
       </div>
     </div>
 
-    <v-dialog v-model="dlg" max-width="400">
+    <v-dialog transition="rm-dialog" v-model="dlg" max-width="400">
       <v-card rounded="lg">
         <v-card-title class="pa-4" style="font-size:15px;font-weight:700">Nuevo Cargo</v-card-title>
         <v-card-text>

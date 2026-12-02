@@ -22,13 +22,13 @@
             <p class="page-sub">Métricas globales del negocio — datos históricos completos</p>
           </div>
         </div>
-        <v-btn color="#06b6d4" variant="flat" prepend-icon="mdi-refresh" :loading="loading" @click="cargar">
+        <v-btn color="#C88A00" variant="flat" prepend-icon="mdi-refresh" :loading="loading" @click="cargar">
           Actualizar
         </v-btn>
       </div>
 
       <div v-if="loading" class="loading-full">
-        <v-progress-circular indeterminate color="#06b6d4" size="48" />
+        <v-progress-circular indeterminate color="#C88A00" size="48" />
         <p>Calculando indicadores...</p>
       </div>
 
@@ -59,16 +59,16 @@
 
           <!-- Tasa de Facturación -->
           <div class="kpi-big-card">
-            <div class="kpi-big-header" style="border-color:#06b6d4">
-              <v-icon size="28" color="#06b6d4">mdi-receipt-text-check-outline</v-icon>
+            <div class="kpi-big-header" style="border-color:#C88A00">
+              <v-icon size="28" color="#C88A00">mdi-receipt-text-check-outline</v-icon>
               <span class="kpi-big-title">Órdenes Facturadas</span>
             </div>
-            <div class="kpi-big-num" :style="{ color: data.kpis.tasa_facturacion >= 70 ? '#06b6d4' : data.kpis.tasa_facturacion >= 40 ? '#f59e0b' : '#ef4444' }">
+            <div class="kpi-big-num" :style="{ color: data.kpis.tasa_facturacion >= 70 ? '#C88A00' : data.kpis.tasa_facturacion >= 40 ? '#f59e0b' : '#ef4444' }">
               {{ data.kpis.tasa_facturacion }}%
             </div>
             <div class="gauge-wrap">
               <div class="gauge-bar">
-                <div class="gauge-fill" :style="{ width: data.kpis.tasa_facturacion + '%', background: '#06b6d4' }"></div>
+                <div class="gauge-fill" :style="{ width: data.kpis.tasa_facturacion + '%', background: '#C88A00' }"></div>
               </div>
             </div>
             <div class="kpi-big-detail">
@@ -79,11 +79,11 @@
 
           <!-- Ticket Promedio -->
           <div class="kpi-big-card">
-            <div class="kpi-big-header" style="border-color:#8b5cf6">
-              <v-icon size="28" color="#8b5cf6">mdi-tag-outline</v-icon>
+            <div class="kpi-big-header" style="border-color:#C88A00">
+              <v-icon size="28" color="#C88A00">mdi-tag-outline</v-icon>
               <span class="kpi-big-title">Ticket Promedio</span>
             </div>
-            <div class="kpi-big-num" style="color:#8b5cf6; font-size: 20px;">
+            <div class="kpi-big-num" style="color:#C88A00; font-size: 20px;">
               {{ fmtMonto(data.kpis.ticket_promedio) }}
             </div>
             <div class="kpi-big-detail mt-top">
@@ -128,7 +128,7 @@
           <!-- Top Productos -->
           <div class="panel">
             <div class="panel-title">
-              <v-icon size="16" color="#06b6d4" class="mr-1">mdi-package-variant-closed</v-icon>
+              <v-icon size="16" color="#C88A00" class="mr-1">mdi-package-variant-closed</v-icon>
               Top 10 Productos más Pedidos
             </div>
             <div v-if="data.top_productos.length === 0" class="empty-panel">Sin datos de productos</div>
@@ -153,7 +153,7 @@
           <!-- Clientes por Volumen -->
           <div class="panel">
             <div class="panel-title">
-              <v-icon size="16" color="#06b6d4" class="mr-1">mdi-domain</v-icon>
+              <v-icon size="16" color="#C88A00" class="mr-1">mdi-domain</v-icon>
               Clientes por Volumen de Negocio
             </div>
             <div v-if="data.clientes_volumen.length === 0" class="empty-panel">Sin datos de clientes</div>
@@ -168,7 +168,7 @@
                     <span class="rank-cant">{{ c.total_ordenes }} órdenes</span>
                   </div>
                   <div class="rank-bar-wrap">
-                    <div class="rank-bar" style="background:#8b5cf6"
+                    <div class="rank-bar" style="background:#C88A00"
                       :style="{ width: pct(c.valor_total, data.clientes_volumen[0].valor_total) + '%' }"></div>
                   </div>
                 </div>
@@ -230,11 +230,11 @@ const ordenesStats = computed(() => {
   if (!data.value) return []
   const k = data.value.kpis
   return [
-    { label: 'Total Órdenes',    val: k.total_ordenes,      icon: 'mdi-clipboard-list-outline',    color: '#06b6d4', bg: 'rgba(6,182,212,.12)' },
+    { label: 'Total Órdenes',    val: k.total_ordenes,      icon: 'mdi-clipboard-list-outline',    color: '#C88A00', bg: 'rgba(6,182,212,.12)' },
     { label: 'Pendientes',        val: k.ordenes_pendientes,  icon: 'mdi-clock-outline',              color: '#f59e0b', bg: 'rgba(245,158,11,.12)' },
     { label: 'Entregadas',        val: k.ordenes_entregadas,  icon: 'mdi-truck-check-outline',        color: '#3b82f6', bg: 'rgba(59,130,246,.12)' },
     { label: 'Facturadas',        val: k.ordenes_facturadas,  icon: 'mdi-receipt-text-check-outline', color: '#22c55e', bg: 'rgba(34,197,94,.12)' },
-    { label: 'Valor Total Órdenes', val: fmtMontoK(k.valor_ordenes), icon: 'mdi-cash-multiple', color: '#8b5cf6', bg: 'rgba(139,92,246,.12)' },
+    { label: 'Valor Total Órdenes', val: fmtMontoK(k.valor_ordenes), icon: 'mdi-cash-multiple', color: '#C88A00', bg: 'rgba(255,184,0,.12)' },
   ]
 })
 
@@ -268,14 +268,14 @@ onMounted(cargar)
 
 /* Breadcrumb */
 .breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.45); }
-.bc-root { color: #06b6d4; }
+.bc-root { color: #C88A00; }
 .bc-sep  { color: rgba(var(--v-theme-on-surface),.25) !important; }
 .bc-current { color: rgba(var(--v-theme-on-surface),.7); }
 
 /* Header */
 .page-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 .header-left { display: flex; align-items: center; gap: 14px; }
-.header-icon { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg,#06b6d4,#0891b2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.header-icon { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg,#C88A00,#C88A00); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .page-title { font-size: 17px; font-weight: 800; letter-spacing: .5px; margin: 0; }
 .page-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 
@@ -314,14 +314,14 @@ onMounted(cargar)
 .rank-list { display: flex; flex-direction: column; gap: 10px; }
 .rank-row { display: flex; align-items: center; gap: 10px; }
 .rank-num { width: 24px; height: 24px; border-radius: 6px; background: rgba(var(--v-theme-on-surface),.06); color: rgba(var(--v-theme-on-surface),.5); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.rank-top { background: rgba(6,182,212,.15); color: #0891b2; }
+.rank-top { background: rgba(6,182,212,.15); color: #C88A00; }
 .rank-info { flex: 1; min-width: 0; }
 .rank-name { font-size: 12px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; }
 .rank-meta { display: flex; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
 .rank-grupo { font-size: 10px; color: rgba(var(--v-theme-on-surface),.4); }
 .rank-cant { font-size: 10px; color: rgba(var(--v-theme-on-surface),.5); font-weight: 600; }
 .rank-bar-wrap { height: 4px; background: rgba(var(--v-theme-on-surface),.07); border-radius: 2px; overflow: hidden; }
-.rank-bar { height: 100%; background: linear-gradient(90deg,#06b6d4,#0891b2); border-radius: 2px; transition: width .4s; }
+.rank-bar { height: 100%; background: linear-gradient(90deg,#C88A00,#C88A00); border-radius: 2px; transition: width .4s; }
 .rank-valor { font-size: 12px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); text-align: right; flex-shrink: 0; min-width: 90px; }
 .chip-fact { font-size: 10px; background: rgba(34,197,94,.12); color: #16a34a; padding: 1px 6px; border-radius: 8px; font-weight: 600; }
 .chip-pend { font-size: 10px; background: rgba(245,158,11,.12); color: #b45309; padding: 1px 6px; border-radius: 8px; font-weight: 600; }
@@ -330,7 +330,7 @@ onMounted(cargar)
 .gasto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
 .gasto-item { background: rgba(var(--v-theme-on-surface),.03); border: 1px solid rgba(var(--v-theme-on-surface),.07); border-radius: 10px; padding: 12px 14px; }
 .gasto-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-.gasto-cuenta { font-size: 10px; font-weight: 700; font-family: monospace; color: #06b6d4; background: rgba(6,182,212,.1); padding: 1px 6px; border-radius: 4px; }
+.gasto-cuenta { font-size: 10px; font-weight: 700; font-family: monospace; color: #C88A00; background: rgba(6,182,212,.1); padding: 1px 6px; border-radius: 4px; }
 .gasto-count { font-size: 10px; color: rgba(var(--v-theme-on-surface),.4); }
 .gasto-nombre { font-size: 12px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gasto-bar-wrap { height: 6px; background: rgba(var(--v-theme-on-surface),.08); border-radius: 3px; overflow: hidden; margin-bottom: 6px; }

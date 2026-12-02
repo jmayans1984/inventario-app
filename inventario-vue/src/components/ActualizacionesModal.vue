@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="mostrar" max-width="650px">
+  <v-dialog transition="rm-dialog" v-model="mostrar" max-width="650px">
     <v-card class="rounded-lg">
       <!-- Header Moderno -->
       <div class="header-gradient pa-6 text-white">
@@ -152,7 +152,7 @@ const limpio = (html) => sanitizarHtml(html)
 
 <style scoped>
 .header-gradient {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  background: linear-gradient(135deg, #C88A00 0%, #C88A00 50%, #f093fb 100%);
   border-radius: 8px 8px 0 0;
 }
 
@@ -205,9 +205,9 @@ const limpio = (html) => sanitizarHtml(html)
 }
 
 .update-card:hover {
-  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.12);
+  box-shadow: 0 8px 24px rgba(255,184,0, 0.12);
   transform: translateY(-2px);
-  border-color: #667eea;
+  border-color: #C88A00;
 }
 
 .update-card-inner {
@@ -219,7 +219,7 @@ const limpio = (html) => sanitizarHtml(html)
 .update-badge {
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #C88A00, #C88A00);
   border-radius: 10px;
   display: flex;
   align-items: center;

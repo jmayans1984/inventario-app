@@ -15,7 +15,7 @@ export const MODULES = [
     id: 'inicio',
     name: 'INICIO',
     icon: 'mdi-view-dashboard-outline',
-    color: '#64748b',
+    color: '#171717',
     path: '/',
     children: [],
   },
@@ -23,7 +23,7 @@ export const MODULES = [
     id: 'oficina',
     name: 'OFICINA VIRTUAL',
     icon: 'mdi-office-building-outline',
-    color: '#c4552b',
+    color: '#C88A00',
     path: '/oficina',
     children: [],
   },
@@ -31,7 +31,7 @@ export const MODULES = [
     id: 'contabilidad',
     name: 'CONTABILIDAD',
     icon: 'mdi-calculator-variant-outline',
-    color: '#6d28d9',
+    color: '#52525B',
     path: '/contabilidad',
     children: [
       {
@@ -65,7 +65,7 @@ export const MODULES = [
     id: 'tesoreria',
     name: 'TESORERÍA',
     icon: 'mdi-bank-outline',
-    color: '#0369a1',
+    color: '#171717',
     path: '/tesoreria',
     children: [
       {
@@ -108,7 +108,7 @@ export const MODULES = [
     id: 'almacen',
     name: 'ALMACÉN',
     icon: 'mdi-warehouse',
-    color: '#047857',
+    color: '#C88A00',
     path: '/almacen',
     children: [
       { name: 'Configuración', icon: 'mdi-cog-outline', items: [
@@ -152,7 +152,7 @@ export const MODULES = [
     id: 'produccion',
     name: 'PROVEEDURÍA',
     icon: 'mdi-store',
-    color: '#b45309',
+    color: '#52525B',
     path: '/produccion',
     requiredTipo: 'PROVEEDOR',
     children: [
@@ -174,7 +174,7 @@ export const MODULES = [
     id: 'recetas',
     name: 'RECETAS',
     icon: 'mdi-chef-hat',
-    color: '#d97706',
+    color: '#171717',
     path: '/recetas',
     children: [
       { name: 'Configuración', icon: 'mdi-cog-outline', items: [
@@ -198,7 +198,7 @@ export const MODULES = [
     id: 'nomina',
     name: 'NÓMINA',
     icon: 'mdi-account-group-outline',
-    color: '#be185d',
+    color: '#C88A00',
     path: '/nomina',
     children: [
       { name: 'Configuración', icon: 'mdi-cog-outline', items: [
@@ -226,7 +226,7 @@ export const MODULES = [
     id: 'gerencia',
     name: 'GERENCIA',
     icon: 'mdi-chart-line',
-    color: '#06b6d4',
+    color: '#52525B',
     path: '/gerencia',
     children: [
       { name: 'Reportes', icon: 'mdi-chart-bar', items: [
@@ -248,7 +248,7 @@ export const MODULES = [
     id: 'formatos',
     name: 'FORMATOS / DOCS',
     icon: 'mdi-file-document-multiple-outline',
-    color: '#8b5cf6',
+    color: '#171717',
     path: '/formatos',
     children: [
       { name: 'Inventario', icon: 'mdi-warehouse', items: [
@@ -260,7 +260,7 @@ export const MODULES = [
     id: 'configuracion',
     name: 'CONFIGURACIÓN',
     icon: 'mdi-tune',
-    color: '#8b5cf6',
+    color: '#C88A00',
     path: '/configuracion',
     children: [
       { name: 'Configuración', icon: 'mdi-cog-outline', items: [

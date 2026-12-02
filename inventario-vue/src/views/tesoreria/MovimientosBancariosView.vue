@@ -235,7 +235,7 @@
     </div>
 
     <!-- MODAL NUEVO MOVIMIENTO -->
-    <v-dialog v-model="dialogOpen" max-width="580">
+    <v-dialog transition="rm-dialog" v-model="dialogOpen" max-width="580">
       <v-card class="form-card">
         <div class="form-header">
           <div class="form-header-left">
@@ -381,7 +381,7 @@
     </v-dialog>
 
     <!-- MODAL EDITAR MOVIMIENTO -->
-    <v-dialog v-model="dialogEditOpen" max-width="580">
+    <v-dialog transition="rm-dialog" v-model="dialogEditOpen" max-width="580">
       <v-card class="form-card">
         <div class="form-header">
           <div class="form-header-left">
@@ -494,7 +494,7 @@
     </v-dialog>
 
     <!-- MODAL CONFIRMAR ELIMINACIÓN -->
-    <v-dialog v-model="dialogEliminarOpen" max-width="460">
+    <v-dialog transition="rm-dialog" v-model="dialogEliminarOpen" max-width="460">
       <v-card class="form-card">
         <div class="form-header form-header-danger">
           <div class="form-header-left">

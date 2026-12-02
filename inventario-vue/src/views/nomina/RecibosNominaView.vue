@@ -258,7 +258,7 @@ function imprimirRecibo(linea) {
     .rec-emp-nombre { font-size: 13px; font-weight: 700; }
     .rec-emp-tipo   { font-size: 10px; color: #888; margin-top: 2px; }
     .rec-badge { font-size: 8px; font-weight: 800; padding: 1px 5px; border-radius: 3px; margin-right: 4px; }
-    .badge-w2   { background: #ede9fe; color: #7c3aed; }
+    .badge-w2   { background: #FFF4D6; color: #C88A00; }
     .badge-1099 { background: #fef3c7; color: #b45309; }
     .rec-neto-big { text-align: right; font-size: 20px; font-weight: 800; color: #059669; }
     .rec-neto-big .label { font-size: 9px; color: #888; }
@@ -362,7 +362,7 @@ function imprimirTodos() {
     .rec-emp-nombre { font-size: 13px; font-weight: 700; }
     .rec-emp-tipo   { font-size: 10px; color: #888; margin-top: 2px; }
     .rec-badge { font-size: 8px; font-weight: 800; padding: 1px 5px; border-radius: 3px; margin-right: 4px; }
-    .badge-w2   { background: #ede9fe; color: #7c3aed; }
+    .badge-w2   { background: #FFF4D6; color: #C88A00; }
     .badge-1099 { background: #fef3c7; color: #b45309; }
     .rec-neto-big { text-align: right; font-size: 20px; font-weight: 800; color: #059669; }
     .rec-neto-big .label { font-size: 9px; color: #888; }

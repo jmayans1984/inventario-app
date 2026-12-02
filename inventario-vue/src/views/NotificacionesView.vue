@@ -5,7 +5,7 @@
       <!-- BREADCRUMB -->
       <div class="breadcrumb">
         <span class="bc-root">CONFIGURACIÓN</span>
-        <v-icon size="13" color="#06b6d4">mdi-chevron-right</v-icon>
+        <v-icon size="13" color="#C88A00">mdi-chevron-right</v-icon>
         <span class="bc-cur">Preferencias de Notificaciones</span>
       </div>
 
@@ -22,7 +22,7 @@
 
       <!-- LOADING -->
       <div v-if="loading" class="notif-loading">
-        <v-progress-circular indeterminate color="#06b6d4" size="32" />
+        <v-progress-circular indeterminate color="#C88A00" size="32" />
         <span>Cargando preferencias...</span>
       </div>
 
@@ -31,7 +31,7 @@
         <div class="notif-card">
           <div class="notif-section-hdr">
             <div class="notif-section-icon" style="background:rgba(6,182,212,0.12)">
-              <v-icon size="16" color="#06b6d4">mdi-cog-outline</v-icon>
+              <v-icon size="16" color="#C88A00">mdi-cog-outline</v-icon>
             </div>
             <span class="notif-section-title">TIPOS DE NOTIFICACIONES</span>
           </div>
@@ -45,7 +45,7 @@
               <!-- Encabezado del tipo -->
               <div class="notif-tipo-header">
                 <div class="notif-tipo-left">
-                  <v-icon size="20" :color="tipo.activa === 'SI' ? '#06b6d4' : '#94a3b8'">
+                  <v-icon size="20" :color="tipo.activa === 'SI' ? '#C88A00' : '#94a3b8'">
                     {{ tipo.icon }}
                   </v-icon>
                   <div class="notif-tipo-info">
@@ -57,7 +57,7 @@
                   v-model="tipoActivo[tipo.valor]"
                   true-value="SI"
                   false-value="NO"
-                  color="#06b6d4"
+                  color="#C88A00"
                   hide-details
                   @update:model-value="onTipoActivoChange(tipo.valor)"
                 />
@@ -80,7 +80,7 @@
                     <v-checkbox
                       :model-value="tipoUsuarios[tipo.valor]?.includes(usuario.codigo)"
                       :label="`${usuario.nombre} (${usuario.usuario})`"
-                      color="#06b6d4"
+                      color="#C88A00"
                       hide-details
                       @update:model-value="onUsuarioChange(tipo.valor, usuario.codigo, $event)"
                     />
@@ -91,7 +91,7 @@
                   <v-btn
                     size="small"
                     variant="text"
-                    color="#06b6d4"
+                    color="#C88A00"
                     @click="selectAllUsuarios(tipo.valor)"
                   >
                     Seleccionar todos
@@ -121,7 +121,7 @@
             </span>
             <span v-if="saveErr" class="notif-err-msg">{{ saveErr }}</span>
             <v-btn
-              color="#06b6d4"
+              color="#C88A00"
               variant="flat"
               size="small"
               :loading="saving"
@@ -248,7 +248,7 @@ onMounted(() => {
 .notif-header { display: flex; align-items: center; gap: 16px; }
 .notif-header-icon {
   width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
-  background: linear-gradient(135deg,#06b6d4,#0891b2);
+  background: linear-gradient(135deg,#C88A00,#C88A00);
   display: flex; align-items: center; justify-content: center;
 }
 .notif-title { font-size: 22px; font-weight: 800; color: rgb(var(--v-theme-on-surface)); margin: 0; letter-spacing: 0.3px; }

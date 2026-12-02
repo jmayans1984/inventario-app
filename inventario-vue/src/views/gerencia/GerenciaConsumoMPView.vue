@@ -155,7 +155,7 @@
         <div class="fc-row2">
           <div class="fc-card">
             <div class="fc-card-header">
-              <v-icon size="18" color="#8b5cf6">mdi-chart-line</v-icon>
+              <v-icon size="18" color="#C88A00">mdi-chart-line</v-icon>
               <span class="fc-card-title">Food % por Local en el Tiempo</span>
             </div>
             <div ref="chartCcLineRef" class="chart-area chart-area--sm"></div>
@@ -191,7 +191,7 @@
         <!-- FILA 4: Tabla por local -->
         <div class="fc-card fc-card-full">
           <div class="fc-card-header">
-            <v-icon size="18" color="#8b5cf6">mdi-store-outline</v-icon>
+            <v-icon size="18" color="#C88A00">mdi-store-outline</v-icon>
             <span class="fc-card-title">Detalle por Local — Período Analizado</span>
           </div>
           <div class="fc-table-wrap">
@@ -523,7 +523,7 @@ function renderCcLines() {
       name: String(c.nombre),
       data: c.seriePct.map(v => v === null ? null : parseFloat(v.toFixed(1))),
     })),
-    colors: ['#10b981','#0ea5e9','#8b5cf6','#f59e0b','#ef4444','#06b6d4','#a855f7','#ec4899'],
+    colors: ['#10b981','#0ea5e9','#C88A00','#f59e0b','#ef4444','#3F3F46','#C88A00','#ec4899'],
     stroke: { width: 2.5, curve: 'smooth' },
     markers: { size: 3, strokeColors: '#fff', strokeWidth: 1.5 },
     dataLabels: { enabled: false },
@@ -586,7 +586,7 @@ function renderGrupos() {
     theme: { mode: isDark() ? 'dark' : 'light' },
     series: grupos.map(g => Math.round(parseFloat(g.consumo))),
     labels: grupos.map(g => String(g.grupo)),
-    colors: ['#10b981','#0ea5e9','#f59e0b','#8b5cf6','#ef4444','#06b6d4','#a855f7','#ec4899','#f97316','#22c55e'],
+    colors: ['#10b981','#0ea5e9','#f59e0b','#C88A00','#ef4444','#3F3F46','#C88A00','#ec4899','#f97316','#22c55e'],
     legend: { position: 'bottom', labels: { colors: fg }, fontSize: '12px', offsetY: 4 },
     dataLabels: { enabled: true, formatter: v => v.toFixed(1) + '%' },
     stroke: { show: false },

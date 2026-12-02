@@ -69,7 +69,7 @@
       </div>
 
       <!-- MODAL -->
-      <v-dialog v-model="modal" max-width="700" scrollable>
+      <v-dialog transition="rm-dialog" v-model="modal" max-width="700" scrollable>
         <v-card class="modal-card">
           <div class="modal-header">
             <v-icon color="var(--success)" class="mr-2">mdi-label-outline</v-icon>

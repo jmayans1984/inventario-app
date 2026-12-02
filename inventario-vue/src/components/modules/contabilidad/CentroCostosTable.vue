@@ -349,7 +349,7 @@ function toggleSeleccion(id, val) {
 .cc-data-table { background: transparent !important; width: 100%; }
 
 .table-header {
-  background: linear-gradient(135deg, rgba(79, 70, 229, 0.05) 0%, rgba(99, 102, 241, 0.02) 100%) !important;
+  background: linear-gradient(135deg, rgba(255,184,0, 0.05) 0%, rgba(255,184,0, 0.02) 100%) !important;
   border-bottom: 1.5px solid rgba(var(--v-theme-on-surface), 0.1) !important;
 }
 
@@ -406,7 +406,7 @@ function toggleSeleccion(id, val) {
 
 .codigo-badge {
   display: inline-block;
-  background: rgba(79, 70, 229, 0.15);
+  background: rgba(255,184,0, 0.15);
   color: var(--indigo);
   padding: 4px 10px;
   border-radius: 7px;
@@ -423,7 +423,7 @@ function toggleSeleccion(id, val) {
 }
 
 .cc-icon {
-  color: rgba(79, 70, 229, 0.7);
+  color: rgba(255,184,0, 0.7);
   flex-shrink: 0;
 }
 

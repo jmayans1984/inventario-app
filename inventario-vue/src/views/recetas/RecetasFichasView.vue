@@ -125,7 +125,7 @@
             </div>
             <div v-for="ing in detalles[receta.codigo]" :key="ing.articulo" class="ing-panel-row">
               <span class="iph-ing">
-                <v-icon size="11" :color="ing.es_subreceta ? '#8b5cf6' : '#14b8a6'">
+                <v-icon size="11" :color="ing.es_subreceta ? '#C88A00' : '#C88A00'">
                   {{ ing.es_subreceta ? 'mdi-link-variant' : 'mdi-food-apple-outline' }}
                 </v-icon>
                 {{ ing.articulo_nombre || ing.nombre_item || ing.articulo }}
@@ -462,7 +462,7 @@ function fechaHoraGen() {
 .rf-row:hover { background: rgba(var(--v-theme-on-surface),.03); }
 .rf-row--sel { background: rgba(245,158,11,.06) !important; }
 .rf-row--sel:hover { background: rgba(245,158,11,.09) !important; }
-.rf-row--sub { border-left: 3px solid rgba(139,92,246,.3); }
+.rf-row--sub { border-left: 3px solid rgba(255,184,0,.3); }
 .rf-row:last-child { border-bottom: none; }
 
 .mono-cod { font-family: monospace; font-size: 11px; color: rgba(var(--v-theme-on-surface),.6); }
@@ -472,8 +472,8 @@ function fechaHoraGen() {
 .text-amber { color: #f59e0b; }
 .font-mono { font-family: monospace; }
 
-.badge-rec  { background: rgba(6,182,212,.12); color: #06b6d4; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
-.badge-sub  { background: rgba(139,92,246,.12); color: #8b5cf6; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+.badge-rec  { background: rgba(6,182,212,.12); color: #C88A00; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+.badge-sub  { background: rgba(255,184,0,.12); color: #C88A00; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
 .ings-count { background: rgba(var(--v-theme-on-surface),.08); font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 12px; }
 .pct-badge  { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 12px; }
 
@@ -520,6 +520,6 @@ function fechaHoraGen() {
 
 .mono { font-family: monospace; }
 
-.badge-sub-sm { font-size: 9px; color: #8b5cf6; background: rgba(139,92,246,.1); padding: 1px 5px; border-radius: 3px; }
-.badge-art-sm { font-size: 9px; color: #14b8a6; background: rgba(20,184,166,.1); padding: 1px 5px; border-radius: 3px; }
+.badge-sub-sm { font-size: 9px; color: #C88A00; background: rgba(255,184,0,.1); padding: 1px 5px; border-radius: 3px; }
+.badge-art-sm { font-size: 9px; color: #C88A00; background: rgba(20,184,166,.1); padding: 1px 5px; border-radius: 3px; }
 </style>

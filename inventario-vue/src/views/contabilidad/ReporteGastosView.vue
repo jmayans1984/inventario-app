@@ -1001,7 +1001,7 @@ async function generarPDF() {
 .date-input-modern:focus {
   background: rgba(var(--v-theme-on-surface), 0.06);
   border-color: var(--indigo);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+  box-shadow: 0 0 0 3px rgba(255,184,0, 0.1);
 }
 
 .date-input-modern:hover:not(:focus) {
@@ -1051,7 +1051,7 @@ async function generarPDF() {
 .filter-select-modern:focus {
   background: rgba(var(--v-theme-on-surface), 0.06);
   border-color: var(--indigo);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+  box-shadow: 0 0 0 3px rgba(255,184,0, 0.1);
 }
 
 .filter-select-modern option {
@@ -1143,13 +1143,13 @@ async function generarPDF() {
   font-weight: 700;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+  box-shadow: 0 4px 12px rgba(255,184,0, 0.25);
   letter-spacing: 0.3px;
 }
 
 .btn-consultar-modern:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+  box-shadow: 0 8px 20px rgba(255,184,0, 0.35);
 }
 
 .btn-consultar-modern:active:not(:disabled) {
@@ -1247,7 +1247,7 @@ async function generarPDF() {
   align-items: center;
   justify-content: space-between;
   padding: 18px 20px;
-  background: linear-gradient(135deg, rgba(79, 70, 229, 0.08) 0%, rgba(99, 102, 241, 0.04) 100%);
+  background: linear-gradient(135deg, rgba(255,184,0, 0.08) 0%, rgba(255,184,0, 0.04) 100%);
   border-bottom: 1.5px solid rgba(var(--v-theme-on-surface), 0.08);
   gap: 16px;
 }
@@ -1303,7 +1303,7 @@ async function generarPDF() {
   border-radius: 20px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+  box-shadow: 0 4px 12px rgba(255,184,0, 0.25);
   flex-shrink: 0;
 }
 
@@ -1388,7 +1388,7 @@ async function generarPDF() {
 }
 
 .badge-codigo-moderno {
-  background: rgba(79, 70, 229, 0.15);
+  background: rgba(255,184,0, 0.15);
   color: var(--indigo);
   font-size: 11px;
   font-weight: 700;
@@ -1447,9 +1447,9 @@ async function generarPDF() {
 }
 
 .subtotal-row-modern {
-  background: linear-gradient(135deg, rgba(79, 70, 229, 0.12) 0%, rgba(99, 102, 241, 0.06) 100%);
-  border-top: 2px solid rgba(79, 70, 229, 0.2);
-  border-bottom: 1.5px solid rgba(79, 70, 229, 0.15);
+  background: linear-gradient(135deg, rgba(255,184,0, 0.12) 0%, rgba(255,184,0, 0.06) 100%);
+  border-top: 2px solid rgba(255,184,0, 0.2);
+  border-bottom: 1.5px solid rgba(255,184,0, 0.15);
 }
 
 .subtotal-label-modern {
@@ -1473,7 +1473,7 @@ async function generarPDF() {
   background: linear-gradient(135deg, var(--indigo) 0%, #C88A00 100%);
   border-radius: 14px;
   padding: 24px 28px;
-  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.3);
+  box-shadow: 0 8px 24px rgba(255,184,0, 0.3);
   animation: totalAppear 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 

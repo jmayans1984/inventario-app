@@ -64,7 +64,7 @@
       </div>
 
       <!-- ══════════ DIALOG NUEVA ORDEN ══════════ -->
-      <v-dialog v-model="dlgNueva" max-width="980" persistent>
+      <v-dialog transition="rm-dialog" v-model="dlgNueva" max-width="980" persistent>
         <v-card class="modal-card">
           <div class="modal-header">
             <v-icon color="var(--success)" class="mr-2">mdi-factory</v-icon>
@@ -194,7 +194,7 @@
       </v-dialog>
 
       <!-- ══════════ DIALOG VER ORDEN ══════════ -->
-      <v-dialog v-model="dlgVer" max-width="900">
+      <v-dialog transition="rm-dialog" v-model="dlgVer" max-width="900">
         <v-card class="modal-card">
           <div class="modal-header">
             <v-icon color="var(--indigo)" class="mr-2">mdi-clipboard-text-outline</v-icon>
@@ -526,7 +526,7 @@ onMounted(() => {
   font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 10px; letter-spacing: 0.4px;
 }
 .chip-sub {
-  background: rgba(139,92,246,0.12); color: var(--indigo);
+  background: rgba(255,184,0,0.12); color: var(--indigo);
   font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 8px; margin-left: 6px; letter-spacing: 0.3px;
 }
 

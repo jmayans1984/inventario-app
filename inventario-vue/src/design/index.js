@@ -24,15 +24,27 @@ import './motion.css'
 import './components.css'
 import './patterns.css'
 import './modules/contabilidad.css'
+import './modules/portadas.css'
+import './modules/dialogos.css'
 import { vRmCount } from './directives/count.js'
 import { vRmFlip } from './directives/flip.js'
 
 export const PREMIUM_SCOPES = [
   { prefix: '/contabilidad', module: 'contabilidad' },
+  { prefix: '/tesoreria', module: 'tesoreria' },
+  { prefix: '/almacen', module: 'almacen' },
+  { prefix: '/recetas', module: 'recetas' },
+  { prefix: '/produccion', module: 'produccion' },
+  { prefix: '/nomina', module: 'nomina' },
+  { prefix: '/gerencia', module: 'gerencia' },
+  { prefix: '/formatos', module: 'formatos' },
+  { prefix: '/configuracion', module: 'configuracion' },
+  { prefix: '/oficina', module: 'oficina' },
+  { prefix: '/', module: 'inicio', exacto: true },
 ]
 
 function scopeDe(path) {
-  return PREMIUM_SCOPES.find((s) => path === s.prefix || path.startsWith(s.prefix + '/')) || null
+  return PREMIUM_SCOPES.find((s) => path === s.prefix || (!s.exacto && path.startsWith(s.prefix + '/'))) || null
 }
 
 export function aplicarScope(path) {

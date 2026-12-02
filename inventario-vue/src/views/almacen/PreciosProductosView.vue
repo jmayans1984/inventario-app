@@ -54,7 +54,7 @@
           <template v-for="grupo in productosAgrupados" :key="grupo.key">
             <!-- HEADER DE GRUPO -->
             <div class="grupo-header">
-              <v-icon size="15" style="color:#8b5cf6">mdi-folder-outline</v-icon>
+              <v-icon size="15" style="color:#C88A00">mdi-folder-outline</v-icon>
               <span class="grupo-nombre">{{ grupo.nombre }}</span>
               <span class="grupo-count">{{ grupo.items.length }} producto{{ grupo.items.length !== 1 ? 's' : '' }}</span>
             </div>
@@ -327,7 +327,7 @@ onMounted(cargar)
 .grupo-header {
   display: flex; align-items: center; gap: 8px;
   padding: 12px 16px;
-  background: rgba(139,92,246,.08);
+  background: rgba(255,184,0,.08);
   border-left: 3px solid var(--indigo);
   border-radius: 8px;
   margin: 20px 0 12px 0;

@@ -3,7 +3,7 @@
     <div class="mod-container">
 
       <!-- HERO -->
-      <div class="mod-hero" style="background: linear-gradient(135deg,#8b5cf6,#6d28d9)">
+      <div class="mod-hero" style="background: linear-gradient(135deg,#C88A00,#C88A00)">
         <div class="mod-hero-left">
           <div class="mod-hero-icon"><v-icon size="28" color="white">mdi-tune</v-icon></div>
           <div>
@@ -25,14 +25,14 @@
         <div class="mod-section-label">{{ sec.label }}</div>
         <div class="mod-grid">
           <div v-for="item in sec.items" :key="item.path" class="mod-card" @click="go(item.path)">
-            <div class="mod-card-icon" style="background:rgba(139,92,246,.12)">
-              <v-icon size="22" color="#8b5cf6">{{ item.icon }}</v-icon>
+            <div class="mod-card-icon" style="background:rgba(255,184,0,.12)">
+              <v-icon size="22" color="#C88A00">{{ item.icon }}</v-icon>
             </div>
             <div class="mod-card-body">
               <div class="mod-card-title">{{ item.title }}</div>
               <div class="mod-card-desc">{{ item.desc }}</div>
             </div>
-            <v-icon size="16" color="#8b5cf6" class="mod-card-arrow">mdi-arrow-right</v-icon>
+            <v-icon size="16" color="#C88A00" class="mod-card-arrow">mdi-arrow-right</v-icon>
           </div>
         </div>
       </template>
@@ -83,7 +83,7 @@ const { secciones, seccionesTodas, dialogAbierto, guardar, restablecer } =
 .mod-section-label { font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface),.35); margin: 20px 0 10px; }
 .mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 4px; }
 .mod-card { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.07); cursor: pointer; transition: all .15s; }
-.mod-card:hover { border-color: #8b5cf6; background: rgba(139,92,246,.03); transform: translateX(3px); }
+.mod-card:hover { border-color: #C88A00; background: rgba(255,184,0,.03); transform: translateX(3px); }
 .mod-card-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .mod-card-body { flex: 1; min-width: 0; }
 .mod-card-title { font-size: 13px; font-weight: 700; margin-bottom: 2px; }

@@ -114,7 +114,7 @@
         </div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-icon" style="background:rgba(139,92,246,0.13)">
+        <div class="kpi-icon" style="background:rgba(255,184,0,0.13)">
           <v-icon size="20" color="primary">mdi-counter</v-icon>
         </div>
         <div class="kpi-info">

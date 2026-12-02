@@ -595,7 +595,7 @@
       </template>
 
       <!-- ═══════════ PROGRESO DE LA IMPORTACIÓN ═══════════ -->
-      <v-dialog v-model="dlgProgreso" max-width="620" persistent :scrim="'rgba(10,10,15,.6)'">
+      <v-dialog transition="rm-dialog" v-model="dlgProgreso" max-width="620" persistent :scrim="'rgba(10,10,15,.6)'">
         <div class="prg-card">
           <div class="prg-hdr">
             <div class="prg-hdr-icon" :class="terminado && (fallaron ? 'prg-icon-err' : 'prg-icon-ok')">

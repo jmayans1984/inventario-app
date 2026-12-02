@@ -220,7 +220,7 @@
     </div>
 
     <!-- ══════════ DIALOG VER RECETAS ══════════ -->
-    <v-dialog v-model="dlgRecetas" max-width="540">
+    <v-dialog transition="rm-dialog" v-model="dlgRecetas" max-width="540">
       <v-card rounded="xl" style="overflow:hidden">
         <!-- Header morado -->
         <div class="dlg-rec-header">
@@ -249,7 +249,7 @@
           </span>
           <span class="dlg-rec-total">
             {{ recetasDelArticulo.length }}
-            <span class="text-caption font-weight-medium ml-1" style="color:#7c3aed">
+            <span class="text-caption font-weight-medium ml-1" style="color:#C88A00">
               {{ recetasDelArticulo.length === 1 ? 'RECETA' : 'RECETAS' }}
             </span>
           </span>
@@ -284,7 +284,7 @@
                 </v-chip>
               </td>
               <td style="text-align:right">
-                <span class="font-mono font-weight-bold" style="color:#7c3aed">
+                <span class="font-mono font-weight-bold" style="color:#C88A00">
                   {{ r.cantidad }}
                 </span>
                 <span class="text-caption ml-1" style="color:rgba(var(--v-theme-on-surface),.5)">
@@ -326,7 +326,7 @@
     </v-dialog>
 
     <!-- ══════════ DIALOG NUEVO / EDITAR ══════════ -->
-    <v-dialog v-model="dlg" max-width="480">
+    <v-dialog transition="rm-dialog" v-model="dlg" max-width="480">
       <v-card rounded="xl">
         <v-card-title class="d-flex align-center gap-3 pa-5 pb-3">
           <div class="dlg-icon-wrap"><v-icon size="18" color="white">mdi-food-apple-outline</v-icon></div>
@@ -379,7 +379,7 @@
     </v-dialog>
 
     <!-- ══════════ DIALOG PRECIO RÁPIDO ══════════ -->
-    <v-dialog v-model="dlgPrecio" max-width="360">
+    <v-dialog transition="rm-dialog" v-model="dlgPrecio" max-width="360">
       <v-card rounded="xl">
         <v-card-title class="d-flex align-center gap-3 pa-5 pb-3">
           <div class="dlg-icon-wrap"><v-icon size="18" color="white">mdi-cash-edit</v-icon></div>
@@ -408,7 +408,7 @@
     </v-dialog>
 
     <!-- ══════════ DIALOG ELIMINAR ══════════ -->
-    <v-dialog v-model="dlgEliminar" max-width="400">
+    <v-dialog transition="rm-dialog" v-model="dlgEliminar" max-width="400">
       <v-card rounded="xl">
         <v-card-text class="pa-6 text-center">
           <v-icon size="48" color="error" class="mb-3">mdi-alert-circle-outline</v-icon>
@@ -843,7 +843,7 @@ kbd { background: rgba(var(--v-theme-on-surface),.1); border-radius: 4px; paddin
 
 /* ── Dialog Ver Recetas ── */
 .dlg-rec-header {
-  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  background: linear-gradient(135deg, #C88A00, #C88A00);
   padding: 18px 20px;
   display: flex;
   align-items: center;
@@ -869,7 +869,7 @@ kbd { background: rgba(var(--v-theme-on-surface),.1); border-radius: 4px; paddin
 .dlg-rec-total {
   font-size: 22px;
   font-weight: 800;
-  color: #7c3aed;
+  color: #C88A00;
   display: flex;
   align-items: baseline;
   gap: 4px;
@@ -889,5 +889,5 @@ kbd { background: rgba(var(--v-theme-on-surface),.1); border-radius: 4px; paddin
   border-bottom: 1px solid rgba(var(--v-theme-on-surface),.05) !important;
 }
 .rec-list-row:last-child td { border-bottom: none !important; }
-.rec-list-row:hover td { background: rgba(124,58,237,.04) !important; }
+.rec-list-row:hover td { background: rgba(255,184,0,.04) !important; }
 </style>

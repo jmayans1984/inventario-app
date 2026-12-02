@@ -1,5 +1,5 @@
 <template>
-  <v-dialog v-model="mostrar" max-width="620px">
+  <v-dialog transition="rm-dialog" v-model="mostrar" max-width="620px">
     <template #activator="{ props }">
       <v-btn v-bind="props" color="primary" size="small">
         <v-icon>mdi-bell-plus</v-icon>
@@ -91,6 +91,6 @@ function cerrar() {
 
 <style scoped>
 .bg-primary {
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: linear-gradient(135deg, #C88A00, #C88A00);
 }
 </style>

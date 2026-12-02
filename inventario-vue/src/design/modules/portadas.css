@@ -1,0 +1,120 @@
+/* ══════════════════════════════════════════════════════════════════════
+   PORTADAS DE MÓDULO (Tesorería, Almacén, Nómina, Recetas, Producción,
+   Gerencia, Configuración): mismo héroe claro de Contabilidad.
+   Reinterpreta, sin tocar cada vista, las clases `*-hero*` y `*-kpi*`.
+   ══════════════════════════════════════════════════════════════════════ */
+html.rm-premium :is(.tes-hero, .alm-hero, .nom-hero, .mod-hero) {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: #FFFFFF !important;
+  color: var(--rm-ink) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--rm-e2), var(--rm-inner-hi) !important;
+  animation: rm-card-in 640ms var(--rm-ease-emph) both;
+}
+html.rm-premium :is(.tes-hero, .alm-hero, .nom-hero, .mod-hero)::before {
+  content: ''; position: absolute; inset: -40% -8% auto auto; width: 52%; height: 170%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side at 70% 35%, rgba(255, 184, 0, 0.16), transparent 72%);
+}
+html.rm-premium :is(.tes-hero, .alm-hero, .nom-hero) [class*="-hero-glow"] { display: none !important; }
+
+html.rm-premium :is(.tes-hero, .alm-hero, .nom-hero, .mod-hero) [class*="-hero-icon"] {
+  background: linear-gradient(180deg, #FFCB3D, #FFB800 60%, #F2AE00) !important;
+  border: 0 !important; backdrop-filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(140, 90, 0, 0.25), 0 10px 22px -10px rgba(200, 138, 0, 0.8);
+  animation: rm-pop 620ms var(--rm-spring) 160ms both;
+}
+html.rm-premium :is(.tes-hero, .alm-hero, .nom-hero, .mod-hero) [class*="-hero-icon"] .v-icon { color: #171717 !important; }
+html.rm-premium :is(.tes-hero, .alm-hero, .nom-hero, .mod-hero) [class*="-hero-title"] {
+  color: var(--rm-ink) !important; font-weight: 800 !important; letter-spacing: -0.035em !important; font-size: 28px !important;
+  animation: rm-rise 560ms var(--rm-ease-emph) 140ms both;
+}
+html.rm-premium :is(.tes-hero, .alm-hero, .nom-hero, .mod-hero) [class*="-hero-sub"] { color: var(--rm-ink-3) !important; animation: rm-rise-sm 560ms var(--rm-ease-out) 200ms both; }
+html.rm-premium :is(.tes-hero, .alm-hero, .nom-hero, .mod-hero) [class*="-hero-fecha"] {
+  background: var(--rm-surface-sunken) !important; color: var(--rm-ink-3) !important;
+  box-shadow: inset 0 0 0 1px var(--rm-hairline);
+}
+html.rm-premium :is(.tes-hero, .alm-hero, .nom-hero, .mod-hero) [class*="-hero-fecha"] .v-icon { color: var(--rm-ink-3) !important; }
+
+/* KPI dentro del héroe: tarjetas blancas elevadas */
+html.rm-premium :is(.tes-kpi, .alm-kpi, .nom-kpi) {
+  background: linear-gradient(180deg, #FFFFFF, #FCFCFD) !important;
+  border: 0 !important; backdrop-filter: none !important;
+  border-radius: 14px !important;
+  box-shadow: var(--rm-e1), var(--rm-inner-hi) !important;
+  animation: rm-card-in var(--rm-d-card) var(--rm-ease-out) both;
+  transition: transform 380ms var(--rm-spring-soft), box-shadow var(--rm-d-tab) var(--rm-ease-out) !important;
+}
+html.rm-premium :is(.tes-kpi, .alm-kpi, .nom-kpi):nth-child(2) { animation-delay: 60ms; }
+html.rm-premium :is(.tes-kpi, .alm-kpi, .nom-kpi):nth-child(3) { animation-delay: 120ms; }
+html.rm-premium :is(.tes-kpi, .alm-kpi, .nom-kpi):nth-child(4) { animation-delay: 180ms; }
+html.rm-premium :is(.tes-kpi, .alm-kpi, .nom-kpi):hover { background: #fff !important; transform: translate3d(0, -3px, 0) !important; box-shadow: var(--rm-e3), var(--rm-inner-hi) !important; }
+html.rm-premium :is(.tes-kpi, .alm-kpi, .nom-kpi):active { transform: translate3d(0, -1px, 0) scale(0.985) !important; transition-duration: var(--rm-d-instant) !important; }
+html.rm-premium :is(.tes-kpi-icon, .alm-kpi-icon, .nom-kpi-icon) { background: var(--rm-accent-wash) !important; box-shadow: inset 0 0 0 1px rgba(200, 138, 0, 0.2); }
+html.rm-premium :is(.tes-kpi-icon, .alm-kpi-icon, .nom-kpi-icon) .v-icon { color: #C88A00 !important; }
+html.rm-premium :is(.tes-kpi-val, .alm-kpi-val, .nom-kpi-val) { color: var(--rm-ink) !important; font-weight: 800 !important; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+html.rm-premium :is(.tes-kpi-lbl, .alm-kpi-lbl, .nom-kpi-lbl) { color: var(--rm-ink-3) !important; letter-spacing: 0.08em; }
+html.rm-premium :is(.tes-kpi-skel, .alm-kpi-skel, .nom-kpi-skel) {
+  background: linear-gradient(90deg, var(--rm-skel-a) 0%, var(--rm-skel-a) 35%, var(--rm-skel-b) 50%, var(--rm-skel-a) 65%, var(--rm-skel-a) 100%) !important;
+  background-size: 300% 100% !important; animation: rm-shimmer 1.5s var(--rm-ease-inout) infinite !important;
+}
+html.rm-premium :is(.tes-kpi-val, .alm-kpi-val, .nom-kpi-val) > span:first-child { display: inline-block; }
+
+/* Rejilla de accesos y paneles laterales de las portadas */
+html.rm-premium :is(.tes-card, .alm-card, .nom-card, .mod-card) {
+  background: var(--rm-surface) !important; border: 0 !important; border-radius: 15px !important;
+  box-shadow: var(--rm-e1), var(--rm-inner-hi) !important;
+  transition: transform 380ms var(--rm-spring-soft), box-shadow var(--rm-d-tab) var(--rm-ease-out) !important;
+}
+html.rm-premium :is(.tes-card, .alm-card, .nom-card, .mod-card):hover { transform: translate3d(0, -3px, 0) !important; box-shadow: var(--rm-e3), var(--rm-inner-hi) !important; }
+html.rm-premium :is(.tes-card, .alm-card, .nom-card, .mod-card):active { transform: translate3d(0, -1px, 0) scale(0.99) !important; transition-duration: var(--rm-d-instant) !important; }
+html.rm-premium :is(.tes-panel, .alm-panel, .nom-panel) {
+  background: var(--rm-surface) !important; border: 0 !important; border-radius: 16px !important;
+  box-shadow: var(--rm-e2), var(--rm-inner-hi) !important;
+  animation: rm-slide-left 560ms var(--rm-ease-out) both;
+}
+html.rm-premium :is(.tes-panel, .alm-panel, .nom-panel):nth-child(2) { animation-delay: 70ms; }
+html.rm-premium :is(.tes-panel, .alm-panel, .nom-panel):nth-child(3) { animation-delay: 140ms; }
+html.rm-premium :is(.tes-panel, .alm-panel, .nom-panel):nth-child(4) { animation-delay: 210ms; }
+
+/* Cuadrículas de los demás módulos: acento neutro en vez del beige dorado */
+html.rm-premium .treasury-module { --tes-grid-accent: #71717A; }
+html.rm-premium .warehouse-module { --alm-grid-accent: #71717A; }
+html.rm-premium :is(.production-module, .recipes-module, .payroll-module) { --ops-grid-accent: #71717A; }
+html.rm-premium .accounting-module { --acc-grid-accent: #71717A; }
+
+/* ── Inicio (DashboardView): héroe claro, KPIs con relieve ── */
+html.rm-premium .dx-hero {
+  background: #FFFFFF !important; color: var(--rm-ink);
+  border-radius: 20px !important;
+  box-shadow: var(--rm-e2), var(--rm-inner-hi) !important;
+  isolation: isolate;
+  animation: rm-card-in 640ms var(--rm-ease-emph) both;
+}
+html.rm-premium .dx-hero-glow { background: radial-gradient(closest-side, rgba(255, 184, 0, 0.18), transparent 72%) !important; }
+html.rm-premium .dx-hero-grid {
+  background-image: linear-gradient(rgba(23, 23, 23, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(23, 23, 23, 0.035) 1px, transparent 1px) !important;
+}
+html.rm-premium .dx-greet-lbl { color: var(--rm-ink-3) !important; }
+html.rm-premium .dx-greet-name { color: var(--rm-ink) !important; letter-spacing: -0.03em !important; }
+html.rm-premium .dx-greet-empresa { color: var(--rm-accent-strong) !important; }
+html.rm-premium .dx-greet-emoji { filter: none !important; }
+html.rm-premium .dx-clock-time { color: var(--rm-ink) !important; }
+html.rm-premium .dx-clock-date { color: var(--rm-ink-3) !important; }
+html.rm-premium .dx-weather {
+  background: var(--rm-surface-sunken) !important; backdrop-filter: none !important; border: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--rm-hairline) !important;
+}
+html.rm-premium .dx-weather-temp { color: var(--rm-ink) !important; }
+html.rm-premium .dx-weather-cond { color: var(--rm-ink-2) !important; }
+html.rm-premium .dx-weather-loc { color: var(--rm-ink-3) !important; }
+html.rm-premium .dx-weather-skel { background: var(--rm-skel-b) !important; }
+html.rm-premium .dx-kpi {
+  border: 0 !important; border-radius: 15px !important;
+  box-shadow: var(--rm-e2), var(--rm-inner-hi) !important;
+  animation: rm-card-in var(--rm-d-card) var(--rm-ease-out) both;
+  transition: transform 380ms var(--rm-spring-soft), box-shadow var(--rm-d-tab) var(--rm-ease-out) !important;
+}
+html.rm-premium .dx-kpi:hover { transform: translate3d(0, -3px, 0) !important; box-shadow: var(--rm-e3), var(--rm-inner-hi) !important; }
+html.rm-premium .dx-kpi:nth-child(2) { animation-delay: 70ms; }
+html.rm-premium .dx-kpi:nth-child(3) { animation-delay: 140ms; }
+html.rm-premium .dx-kpi-val { font-variant-numeric: tabular-nums; }

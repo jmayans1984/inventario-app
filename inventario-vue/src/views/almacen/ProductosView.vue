@@ -98,7 +98,7 @@
               <!-- FILA DE GRUPO -->
               <tr class="grupo-header-row">
                 <td colspan="8" class="grupo-header-cell">
-                  <v-icon size="15" class="mr-1" style="color:#8b5cf6">mdi-folder-outline</v-icon>
+                  <v-icon size="15" class="mr-1" style="color:#C88A00">mdi-folder-outline</v-icon>
                   <span class="grupo-header-name">{{ grupo.nombre }}</span>
                   <span class="grupo-header-count">{{ grupo.items.length }} producto{{ grupo.items.length !== 1 ? 's' : '' }}</span>
                 </td>
@@ -173,7 +173,7 @@
                       icon
                       size="x-small"
                       variant="text"
-                      :color="p.para_venta === 'SI' ? '#06b6d4' : '#9ca3af'"
+                      :color="p.para_venta === 'SI' ? '#C88A00' : '#9ca3af'"
                       :title="p.para_venta === 'SI' ? 'Quitar de Franquicia' : 'Activar en Franquicia'"
                       :loading="toggling === `${p.codigo}-venta`"
                       @click="toggleParaVenta(p)"
@@ -216,7 +216,7 @@
       </div>
 
       <!-- ═══════════════════ DIALOG CREAR / EDITAR ═══════════════════ -->
-      <v-dialog v-model="dlgForm" max-width="700">
+      <v-dialog transition="rm-dialog" v-model="dlgForm" max-width="700">
         <v-card rounded="lg" class="dlg-card">
           <!-- HEADER -->
           <div class="dlg-header">
@@ -415,9 +415,9 @@
       </v-dialog>
 
       <!-- ═══════════════════ DIALOG CÓDIGOS DE BARRA ═══════════════════ -->
-      <v-dialog v-model="dlgBarcodes" max-width="560">
+      <v-dialog transition="rm-dialog" v-model="dlgBarcodes" max-width="560">
         <v-card rounded="lg" class="dlg-card">
-          <div class="dlg-header" style="background: linear-gradient(135deg,#7c3aed,#8b5cf6)">
+          <div class="dlg-header" style="background: linear-gradient(135deg,#C88A00,#C88A00)">
             <div class="dlg-header-left">
               <div class="dlg-header-icon"><v-icon color="white" size="22">mdi-barcode-scan</v-icon></div>
               <div>
@@ -433,7 +433,7 @@
             <div class="bc-list" v-if="barcodes.length">
               <div v-for="bc in barcodes" :key="bc.id" class="bc-item">
                 <div class="bc-item-left">
-                  <v-icon size="16" :color="bc.es_principal ? '#8b5cf6' : 'rgba(var(--v-theme-on-surface),0.3)'">
+                  <v-icon size="16" :color="bc.es_principal ? '#C88A00' : 'rgba(var(--v-theme-on-surface),0.3)'">
                     {{ bc.es_principal ? 'mdi-star' : 'mdi-star-outline' }}
                   </v-icon>
                   <div>
@@ -446,7 +446,7 @@
                 </div>
                 <div class="bc-item-right">
                   <v-btn icon size="x-small" variant="text"
-                    :color="bc.es_principal ? '#8b5cf6' : '#9ca3af'"
+                    :color="bc.es_principal ? '#C88A00' : '#9ca3af'"
                     :title="bc.es_principal ? 'Es el principal' : 'Marcar como principal'"
                     :loading="bcToggling === bc.id"
                     @click="marcarPrincipal(bc)"
@@ -890,7 +890,7 @@ onMounted(() => {
 .prd-table thead th { padding: 12px 14px; text-align: left; font-weight: 700; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface),.6); border-bottom: 1px solid rgba(var(--v-theme-on-surface),.08); }
 
 /* Fila de encabezado de grupo */
-.grupo-header-row  { background: rgba(139,92,246,.06); }
+.grupo-header-row  { background: rgba(255,184,0,.06); }
 .grupo-header-cell { padding: 8px 14px !important; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.06) !important; }
 .grupo-header-name { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--indigo); }
 .grupo-header-count{ font-size: 11px; color: rgba(var(--v-theme-on-surface),.4); margin-left: 10px; }
@@ -914,7 +914,7 @@ onMounted(() => {
 .acc-btns { display: inline-flex; align-items: center; gap: 2px; }
 
 .badge-cod { background: rgba(6,182,212,.15); color: var(--indigo); padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 12px; font-family: monospace; }
-.badge-und { background: rgba(139,92,246,.12); color: var(--indigo); padding: 2px 7px; border-radius: 5px; font-size: 12px; font-weight: 600; }
+.badge-und { background: rgba(255,184,0,.12); color: var(--indigo); padding: 2px 7px; border-radius: 5px; font-size: 12px; font-weight: 600; }
 
 .prd-empty { text-align: center !important; padding: 50px 20px !important; }
 .prd-total { margin-top: 12px; font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); text-align: right; padding-right: 4px; }

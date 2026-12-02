@@ -5,9 +5,9 @@
       <!-- BREADCRUMB -->
       <div class="breadcrumb">
         <span class="bc-root">CONFIGURACIÓN</span>
-        <v-icon size="13" color="#06b6d4">mdi-chevron-right</v-icon>
+        <v-icon size="13" color="#C88A00">mdi-chevron-right</v-icon>
         <span class="bc-cat">Configuración</span>
-        <v-icon size="13" color="#06b6d4">mdi-chevron-right</v-icon>
+        <v-icon size="13" color="#C88A00">mdi-chevron-right</v-icon>
         <span class="bc-cur">Configuración General</span>
       </div>
 
@@ -28,13 +28,13 @@
       <div class="cfg-card">
         <div class="cfg-section-hdr">
           <div class="cfg-section-icon" style="background:rgba(6,182,212,0.12)">
-            <v-icon size="16" color="#06b6d4">mdi-calculator</v-icon>
+            <v-icon size="16" color="#C88A00">mdi-calculator</v-icon>
           </div>
           <span class="cfg-section-title">CONFIGURACIÓN GENERAL DE CONTABILIDAD</span>
         </div>
 
         <div v-if="loadingCfg" class="cfg-loading">
-          <v-progress-circular indeterminate color="#06b6d4" size="28" />
+          <v-progress-circular indeterminate color="#C88A00" size="28" />
           <span>Cargando configuración...</span>
         </div>
 
@@ -80,7 +80,7 @@
               </v-autocomplete>
               <v-progress-circular
                 v-if="rowLoading[row.key]"
-                size="14" width="2" indeterminate color="#06b6d4"
+                size="14" width="2" indeterminate color="#C88A00"
                 class="cfg-sel-spin"
               />
             </div>
@@ -93,7 +93,7 @@
           </span>
           <span v-if="cfgSaveErr" class="cfg-err-msg">{{ cfgSaveErr }}</span>
           <v-btn
-            color="#06b6d4"
+            color="#C88A00"
             variant="flat"
             size="small"
             :loading="savingCfg"
@@ -463,8 +463,8 @@
       ══════════════════════════════════════════════ -->
       <div class="cfg-card">
         <div class="cfg-section-hdr">
-          <div class="cfg-section-icon" style="background:rgba(139,92,246,0.12)">
-            <v-icon size="16" color="#8b5cf6">mdi-account-cog-outline</v-icon>
+          <div class="cfg-section-icon" style="background:rgba(255,184,0,0.12)">
+            <v-icon size="16" color="#C88A00">mdi-account-cog-outline</v-icon>
           </div>
           <span class="cfg-section-title">GESTIÓN DE USUARIOS</span>
         </div>
@@ -498,7 +498,7 @@
 
             <div class="cfg-usr-btns">
               <v-btn
-                color="#8b5cf6"
+                color="#C88A00"
                 variant="flat"
                 size="small"
                 :loading="savingUsr"
@@ -532,7 +532,7 @@
           <!-- Grid derecha -->
           <div class="cfg-usr-grid-wrap">
             <div v-if="loadingUsrs" class="cfg-loading">
-              <v-progress-circular indeterminate color="#8b5cf6" size="22" />
+              <v-progress-circular indeterminate color="#C88A00" size="22" />
             </div>
             <table v-else class="cfg-usr-table">
               <thead>
@@ -663,8 +663,8 @@
       ══════════════════════════════════════════════ -->
       <div class="cfg-card">
         <div class="cfg-section-hdr">
-          <div class="cfg-section-icon" style="background:rgba(102,126,234,0.12)">
-            <v-icon size="16" color="#667eea">mdi-autorenew</v-icon>
+          <div class="cfg-section-icon" style="background:rgba(255,184,0,0.12)">
+            <v-icon size="16" color="#C88A00">mdi-autorenew</v-icon>
           </div>
           <span class="cfg-section-title">RECÁLCULO DE COSTOS DE RECETAS</span>
         </div>
@@ -676,7 +676,7 @@
           </p>
 
           <div v-if="loadingRecalculoRecetas" class="cfg-loading">
-            <v-progress-circular indeterminate color="#667eea" size="24" />
+            <v-progress-circular indeterminate color="#C88A00" size="24" />
           </div>
           <div v-else class="cfg-etiqueta-opts">
             <label
@@ -692,7 +692,7 @@
           </div>
 
           <span v-if="guardandoRecalculoRecetas" class="cfg-ok-msg" style="margin-top:10px">
-            <v-progress-circular indeterminate size="13" width="2" color="#667eea" /> Guardando...
+            <v-progress-circular indeterminate size="13" width="2" color="#C88A00" /> Guardando...
           </span>
           <span v-else-if="recalculoRecetasSaveOk" class="cfg-ok-msg" style="margin-top:10px">
             <v-icon size="13" color="#10b981">mdi-check-circle</v-icon> Guardado
@@ -1339,7 +1339,7 @@ onMounted(() => {
 .cfg-header { display: flex; align-items: center; gap: 16px; }
 .cfg-header-icon {
   width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
-  background: linear-gradient(135deg,#8b5cf6,#7c3aed);
+  background: linear-gradient(135deg,#C88A00,#C88A00);
   display: flex; align-items: center; justify-content: center;
 }
 .cfg-title { font-size: 22px; font-weight: 800; color: rgb(var(--v-theme-on-surface)); margin: 0; letter-spacing: 0.3px; }
@@ -1401,7 +1401,7 @@ onMounted(() => {
   appearance: auto;
   transition: border-color 0.15s;
 }
-.cfg-native-sel:focus { border-color: #06b6d4; }
+.cfg-native-sel:focus { border-color: #C88A00; }
 .cfg-native-sel:disabled { opacity: 0.4; cursor: not-allowed; }
 .cfg-native-sel option { background: rgb(var(--v-theme-surface)); color: rgb(var(--v-theme-on-surface)); }
 
@@ -1445,7 +1445,7 @@ onMounted(() => {
   font-size: 13px; font-weight: 500;
   outline: none; transition: border-color 0.15s;
 }
-.cfg-input:focus { border-color: #8b5cf6; }
+.cfg-input:focus { border-color: #C88A00; }
 .cfg-input--disabled { opacity: 0.45; cursor: not-allowed; }
 
 .cfg-usr-btns { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
@@ -1466,9 +1466,9 @@ onMounted(() => {
 }
 .cfg-usr-row td { padding: 11px 14px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.05); }
 .cfg-usr-row:last-child td { border-bottom: none; }
-.cfg-usr-row:hover td { background: rgba(139,92,246,0.04); }
-.cfg-usr-row--selected td { background: rgba(139,92,246,0.08); }
-.cfg-nivel { text-align: center; font-weight: 700; color: #8b5cf6; }
+.cfg-usr-row:hover td { background: rgba(255,184,0,0.04); }
+.cfg-usr-row--selected td { background: rgba(255,184,0,0.08); }
+.cfg-nivel { text-align: center; font-weight: 700; color: #C88A00; }
 .cfg-empty { padding: 24px; text-align: center; color: rgba(var(--v-theme-on-surface),0.3); font-size: 13px; }
 
 /* ═══ LOGO ═══ */

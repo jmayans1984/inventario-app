@@ -70,7 +70,7 @@
           <!-- CTA. SQUARE -->
           <div class="imp-cfg-field">
             <label class="imp-cfg-label">
-              <v-icon size="12" color="#7c3aed" class="mr-1">mdi-credit-card-outline</v-icon>
+              <v-icon size="12" color="#C88A00" class="mr-1">mdi-credit-card-outline</v-icon>
               CTA. SQUARE
             </label>
             <v-select
@@ -403,7 +403,7 @@
             <template v-if="articulos">
 
               <div class="iv-section-header">
-                <div class="iv-section-icon" style="background:rgba(139,92,246,0.1)">
+                <div class="iv-section-icon" style="background:rgba(255,184,0,0.1)">
                   <v-icon size="16" color="primary">mdi-package-variant-closed</v-icon>
                 </div>
                 <div>
@@ -737,11 +737,11 @@
     <!-- ═══════════════════════════════════════════════
          DIALOG: CONFIRMAR REGISTRO EN CONTABILIDAD
     ═══════════════════════════════════════════════ -->
-    <v-dialog v-model="showSaveResumenDlg" max-width="680" scrollable>
+    <v-dialog transition="rm-dialog" v-model="showSaveResumenDlg" max-width="680" scrollable>
       <v-card class="rcpopup">
 
         <!-- Header -->
-        <div class="rcpopup-header" style="background: linear-gradient(135deg,#0891b2,#0e7490)">
+        <div class="rcpopup-header" style="background: linear-gradient(135deg,#C88A00,#C88A00)">
           <div class="rcpopup-icon">
             <v-icon size="18" color="white">mdi-database-import-outline</v-icon>
           </div>
@@ -834,7 +834,7 @@
             <!-- Botón normal -->
             <v-btn
               v-else
-              color="#0891b2"
+              color="#C88A00"
               variant="flat"
               :loading="savingResumen"
               :disabled="previewResumen.filter(r => r.cuenta).length === 0"
@@ -858,7 +858,7 @@
     <!-- ═══════════════════════════════════════════════
          DIALOG: CONFIGURAR CUENTAS CONFIG_GENERAL
     ═══════════════════════════════════════════════ -->
-    <v-dialog v-model="showCfgEditor" max-width="560" scrollable>
+    <v-dialog transition="rm-dialog" v-model="showCfgEditor" max-width="560" scrollable>
       <v-card class="rcpopup">
 
         <!-- Header -->
@@ -907,7 +907,7 @@
                 <template #item="{ item, props }">
                   <v-list-item v-bind="props">
                     <template #prepend>
-                      <span style="font-family:monospace;font-size:11px;font-weight:700;color:#06b6d4;margin-right:8px">{{ item.raw.codigo }}</span>
+                      <span style="font-family:monospace;font-size:11px;font-weight:700;color:#C88A00;margin-right:8px">{{ item.raw.codigo }}</span>
                     </template>
                   </v-list-item>
                 </template>
@@ -943,7 +943,7 @@
     <!-- ═══════════════════════════════════════════════
          POPUP: RECETAS QUE USAN EL PRODUCTO
     ═══════════════════════════════════════════════ -->
-    <v-dialog v-model="showRecetasDialog" max-width="620" scrollable>
+    <v-dialog transition="rm-dialog" v-model="showRecetasDialog" max-width="620" scrollable>
       <v-card v-if="recetasDialogItem" class="rcpopup">
         <!-- Header -->
         <div class="rcpopup-header">
@@ -997,7 +997,7 @@
     <!-- ═══════════════════════════════════════════════
          POPUP: CONFIGURAR MODIFICADOR → INVENTARIO
     ═══════════════════════════════════════════════ -->
-    <v-dialog v-model="showConfigDialog" max-width="660" scrollable>
+    <v-dialog transition="rm-dialog" v-model="showConfigDialog" max-width="660" scrollable>
       <v-card v-if="configDialogMod" class="rcpopup">
 
         <!-- Header -->
@@ -1125,7 +1125,7 @@
     </v-dialog>
 
     <!-- ⚠️ POPUP: Ubicaciones distintas entre archivos -->
-    <v-dialog v-model="dlgUbicDiferente" max-width="420">
+    <v-dialog transition="rm-dialog" v-model="dlgUbicDiferente" max-width="420">
       <v-card rounded="lg">
         <v-card-text class="pa-6">
           <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px">
@@ -1565,8 +1565,8 @@ const pagoItems = computed(() => {
   return [
     { label: 'Total Recibido',    valor: p.totalRecibido,  color: '#1d4ed8' },
     { label: 'Efectivo',          valor: p.efectivo,       color: '#059669' },
-    { label: 'Tarjeta',           valor: p.tarjeta,        color: '#7c3aed' },
-    { label: 'Otro',              valor: p.otro,           color: '#0891b2' },
+    { label: 'Tarjeta',           valor: p.tarjeta,        color: '#C88A00' },
+    { label: 'Otro',              valor: p.otro,           color: '#C88A00' },
     { label: 'Tarjeta de Regalo', valor: p.tarjetaRegalo,  color: '#db2777' },
     { label: 'Comisiones',        valor: p.comisiones,     color: '#dc2626' },
     { label: 'Total Neto',        valor: p.totalNeto,      color: '#15803d' },
@@ -2305,7 +2305,7 @@ function limpiarFormularioImportacion() {
   font-size: 9px; font-weight: 800;
   padding: 1px 6px; border-radius: 20px;
 }
-.sheet-badge-purple { background: rgba(139,92,246,0.13); color: var(--indigo); }
+.sheet-badge-purple { background: rgba(255,184,0,0.13); color: var(--indigo); }
 .sheet-badge-orange { background: rgba(245,158,11,0.13); color: var(--gold); }
 .sheet-badge-red    { background: rgba(239,68,68,0.13);  color: var(--error); }
 
@@ -2443,7 +2443,7 @@ function limpiarFormularioImportacion() {
   transition: all 0.15s; white-space: nowrap;
 }
 .cat-chip:hover { border-color: var(--indigo); color: var(--indigo); }
-.cat-chip--active { background: rgba(139,92,246,0.12); border-color: var(--indigo); color: var(--indigo); }
+.cat-chip--active { background: rgba(255,184,0,0.12); border-color: var(--indigo); color: var(--indigo); }
 
 /* ── Artículos tabla ───────────────────────────────── */
 .art-tabla-wrap { overflow-x: auto; }
@@ -2458,12 +2458,12 @@ function limpiarFormularioImportacion() {
 }
 .art-tabla td { padding: 9px 12px; }
 
-.tr-cat-header { background: rgba(139,92,246,0.04); border-top: 1px solid rgba(139,92,246,0.15); }
+.tr-cat-header { background: rgba(255,184,0,0.04); border-top: 1px solid rgba(255,184,0,0.15); }
 .tr-cat-header td { padding: 7px 12px; }
 .cat-badge {
   font-size: 9.5px; font-weight: 800; text-transform: uppercase;
   letter-spacing: 0.6px; color: var(--indigo);
-  background: rgba(139,92,246,0.1); border: 1px solid rgba(139,92,246,0.2);
+  background: rgba(255,184,0,0.1); border: 1px solid rgba(255,184,0,0.2);
   padding: 2px 10px; border-radius: 20px;
 }
 
@@ -2492,7 +2492,7 @@ function limpiarFormularioImportacion() {
 .td-sku       { font-variant-numeric: tabular-nums; font-size: 11.5px; color: rgba(var(--v-theme-on-surface), 0.5); }
 .td-num       { font-weight: 700; color: rgb(var(--v-theme-on-surface)); }
 .td-monto     { font-variant-numeric: tabular-nums; font-weight: 500; }
-.variante-tag { font-size: 10px; font-weight: 600; color: var(--indigo); background: rgba(139,92,246,0.1); padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+.variante-tag { font-size: 10px; font-weight: 600; color: var(--indigo); background: rgba(255,184,0,0.1); padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
 
 .txt-green  { color: var(--success); }
 .txt-orange { color: var(--gold); }
@@ -2507,7 +2507,7 @@ function limpiarFormularioImportacion() {
 
 .tr-cat-teal { background: rgba(20,184,166,0.04); border-top: 1px solid rgba(20,184,166,0.2); }
 .cat-badge-teal {
-  color: #0d9488;
+  color: #C88A00;
   background: rgba(20,184,166,0.1);
   border: 1px solid rgba(20,184,166,0.25);
 }
@@ -2534,7 +2534,7 @@ function limpiarFormularioImportacion() {
 .recetas-wrap { display: flex; flex-wrap: wrap; gap: 4px; }
 .receta-chip {
   display: inline-flex; align-items: center; gap: 5px;
-  background: rgba(139,92,246,0.07); border: 1px solid rgba(139,92,246,0.15);
+  background: rgba(255,184,0,0.07); border: 1px solid rgba(255,184,0,0.15);
   border-radius: 5px; padding: 2px 7px; font-size: 10.5px; cursor: default;
 }
 .receta-sku { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--indigo); }
@@ -2552,14 +2552,14 @@ function limpiarFormularioImportacion() {
 .btn-ver-recetas {
   display: inline-flex; align-items: center; gap: 5px;
   padding: 4px 10px; border-radius: 20px; cursor: pointer;
-  background: rgba(139,92,246,0.08);
-  border: 1px solid rgba(139,92,246,0.2);
+  background: rgba(255,184,0,0.08);
+  border: 1px solid rgba(255,184,0,0.2);
   color: var(--indigo); font-size: 11px; font-weight: 600;
   transition: all 0.15s; outline: none;
 }
 .btn-ver-recetas:hover {
-  background: rgba(139,92,246,0.16);
-  border-color: rgba(139,92,246,0.4);
+  background: rgba(255,184,0,0.16);
+  border-color: rgba(255,184,0,0.4);
 }
 
 /* ── Popup recetas ─────────────────────────────────── */
@@ -2582,8 +2582,8 @@ function limpiarFormularioImportacion() {
 .rcpopup-total-row {
   display: flex; align-items: center; justify-content: space-between;
   padding: 12px 20px;
-  background: rgba(139,92,246,0.06);
-  border-bottom: 1px solid rgba(139,92,246,0.12);
+  background: rgba(255,184,0,0.06);
+  border-bottom: 1px solid rgba(255,184,0,0.12);
 }
 .rcpopup-total-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface),0.5); }
 .rcpopup-total-val { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--indigo); }

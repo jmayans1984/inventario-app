@@ -155,7 +155,7 @@
         </div>
 
       <!-- ═══════════ DIALOG OCR ═══════════ -->
-      <v-dialog v-model="dlgOcr" max-width="860" scrollable>
+      <v-dialog transition="rm-dialog" v-model="dlgOcr" max-width="860" scrollable>
         <v-card rounded="xl">
           <!-- Header -->
           <div class="ocr-dlg-header">
@@ -328,9 +328,9 @@
       </v-dialog>
 
       <!-- ═══════════ DIALOG PRODUCTOS BODEGA MAESTRA ═══════════ -->
-      <v-dialog v-model="dlgProductosBodega" max-width="620" scrollable>
+      <v-dialog transition="rm-dialog" v-model="dlgProductosBodega" max-width="620" scrollable>
         <v-card rounded="xl">
-          <div class="ocr-dlg-header" style="background:linear-gradient(135deg,#0891b2,#0e7490)">
+          <div class="ocr-dlg-header" style="background:linear-gradient(135deg,#C88A00,#C88A00)">
             <div class="d-flex align-center gap-3">
               <div class="ocr-icon-wrap"><v-icon size="20" color="white">mdi-warehouse</v-icon></div>
               <div>
@@ -421,7 +421,7 @@
               <!-- CABECERA DE GRUPO -->
               <tr class="gi-grupo-row">
                 <td colspan="5" class="gi-grupo-cell">
-                  <v-icon size="14" class="mr-1" style="color:#8b5cf6">mdi-folder-outline</v-icon>
+                  <v-icon size="14" class="mr-1" style="color:#C88A00">mdi-folder-outline</v-icon>
                   <span class="gi-grupo-name">{{ grupo.nombre }}</span>
                   <span class="gi-grupo-count">{{ grupo.items.length }} producto{{ grupo.items.length !== 1 ? 's' : '' }}</span>
                 </td>
@@ -467,14 +467,14 @@
           <span v-if="productosConCantidad === 0" style="color:rgba(var(--v-theme-on-surface),.5)">
             Ingresa cantidades para los productos del movimiento
           </span>
-          <span v-else style="color:#0891b2;font-weight:600">
+          <span v-else style="color:#C88A00;font-weight:600">
             {{ productosConCantidad }} producto{{ productosConCantidad !== 1 ? 's' : '' }} con cantidad ingresada
           </span>
         </div>
         <div class="gi-footer-btns">
           <v-btn variant="text" :disabled="guardando" @click="resetTodo">Limpiar todo</v-btn>
           <v-btn
-            :color="modoEdicion ? '#f59e0b' : '#0891b2'"
+            :color="modoEdicion ? '#f59e0b' : '#C88A00'"
             variant="elevated"
             :prepend-icon="modoEdicion ? 'mdi-content-save-edit' : 'mdi-content-save'"
             :loading="guardando"
@@ -492,7 +492,7 @@
       </v-alert>
 
       <!-- ══════════════ DIALOG DE ÉXITO ══════════════ -->
-      <v-dialog v-model="dlgExito" max-width="420">
+      <v-dialog transition="rm-dialog" v-model="dlgExito" max-width="420">
         <v-card rounded="lg">
           <v-card-text class="pa-6" style="text-align:center">
             <v-icon size="56" color="success" class="mb-3">mdi-check-circle</v-icon>
@@ -511,7 +511,7 @@
       </v-dialog>
 
       <!-- ══════════════ DIALOG DE CONFLICTO ══════════════ -->
-      <v-dialog v-model="dlgConflicto" max-width="480">
+      <v-dialog transition="rm-dialog" v-model="dlgConflicto" max-width="480">
         <v-card rounded="lg">
           <v-card-title class="dlg-title">
             <v-icon size="22" class="mr-2" color="warning">mdi-alert-circle</v-icon>
@@ -558,7 +558,7 @@
       </v-dialog>
 
       <!-- ══════════════ DIALOG HISTORIAL / EDITAR ══════════════ -->
-      <v-dialog v-model="dlgHistorial" max-width="780" scrollable>
+      <v-dialog transition="rm-dialog" v-model="dlgHistorial" max-width="780" scrollable>
         <v-card rounded="xl">
 
           <!-- Header -->
@@ -1444,7 +1444,7 @@ function fmtFecha(f) {
 .gi-table thead { background: rgba(var(--v-theme-on-surface),.04); }
 .gi-table thead th { padding: 10px 14px; text-align: left; font-weight: 700; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface),.6); border-bottom: 1px solid rgba(var(--v-theme-on-surface),.08); }
 
-.gi-grupo-row  { background: rgba(139,92,246,.06); }
+.gi-grupo-row  { background: rgba(255,184,0,.06); }
 .gi-grupo-cell { padding: 7px 14px !important; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.06) !important; }
 .gi-grupo-name { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--indigo); }
 .gi-grupo-count{ font-size: 11px; color: rgba(var(--v-theme-on-surface),.4); margin-left: 8px; }
@@ -1486,7 +1486,7 @@ function fmtFecha(f) {
 
 /* Badges */
 .badge-cod { background: rgba(6,182,212,.15); color: var(--indigo); padding: 2px 7px; border-radius: 6px; font-weight: 700; font-size: 12px; font-family: monospace; }
-.badge-und { background: rgba(139,92,246,.12); color: var(--indigo); padding: 2px 7px; border-radius: 5px; font-size: 12px; font-weight: 600; }
+.badge-und { background: rgba(255,184,0,.12); color: var(--indigo); padding: 2px 7px; border-radius: 5px; font-size: 12px; font-weight: 600; }
 
 /* Popup Productos Bodega Maestra */
 .popup-grupo-header { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--indigo); padding: 8px 4px 4px; }
@@ -1506,14 +1506,14 @@ function fmtFecha(f) {
 .ocr-dlg-header {
   display: flex; align-items: center; justify-content: space-between;
   padding: 16px 20px;
-  background: linear-gradient(135deg, rgba(139,92,246,.12), rgba(139,92,246,.04));
+  background: linear-gradient(135deg, rgba(255,184,0,.12), rgba(255,184,0,.04));
   border-bottom: 1px solid rgba(var(--v-theme-on-surface),.08);
 }
 .ocr-icon-wrap {
   width: 38px; height: 38px; border-radius: 10px;
   background: linear-gradient(135deg, var(--indigo), var(--indigo));
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 12px rgba(139,92,246,.4);
+  box-shadow: 0 4px 12px rgba(255,184,0,.4);
   flex-shrink: 0;
 }
 .ocr-dlg-title { font-size: 15px; font-weight: 800; letter-spacing: .4px; }
@@ -1537,15 +1537,15 @@ function fmtFecha(f) {
 
 /* Dropzone */
 .ocr-dropzone {
-  border: 2px dashed rgba(139,92,246,.4);
+  border: 2px dashed rgba(255,184,0,.4);
   border-radius: 12px;
   min-height: 200px;
   display: flex; align-items: center; justify-content: center;
   cursor: pointer;
   transition: border-color .2s, background .2s;
-  background: rgba(139,92,246,.03);
+  background: rgba(255,184,0,.03);
 }
-.ocr-dropzone:hover { border-color: var(--indigo); background: rgba(139,92,246,.06); }
+.ocr-dropzone:hover { border-color: var(--indigo); background: rgba(255,184,0,.06); }
 .ocr-dropzone--preview { border-style: solid; border-color: var(--indigo); padding: 8px; }
 .ocr-dropzone-inner { text-align: center; padding: 20px; }
 .ocr-drop-txt { font-size: 15px; font-weight: 600; margin: 0; }
@@ -1589,5 +1589,5 @@ function fmtFecha(f) {
   font-size: 13px; font-weight: 600;
   outline: none;
 }
-.ocr-cant-input:focus { border-color: var(--indigo); background: rgba(139,92,246,.06); }
+.ocr-cant-input:focus { border-color: var(--indigo); background: rgba(255,184,0,.06); }
 </style>
