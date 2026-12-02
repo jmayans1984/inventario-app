@@ -6,6 +6,7 @@ import { useAuthStore } from './stores/auth'
 import { useAppStore } from './stores/app'
 import MiniCalculadora from './components/MiniCalculadora.vue'
 import CommandPalette from './components/common/CommandPalette.vue'
+import RmToaster from './design/components/RmToaster.vue'
 import { useCalculadora } from './composables/useCalculadora'
 import { useCommandPalette } from './composables/useCommandPalette'
 
@@ -90,6 +91,7 @@ onUnmounted(() => {
     <router-view />
     <MiniCalculadora />
     <CommandPalette v-model="commandPaletteOpen" />
+    <RmToaster />
   </v-app>
 </template>
 

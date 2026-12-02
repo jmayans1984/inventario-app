@@ -1,5 +1,5 @@
 <template>
-  <div class="kpi-card stagger-in" :style="{ '--stagger-index': index }">
+  <div class="kpi-card stagger-in" :style="{ '--stagger-index': index, '--kpi-c': color }">
     <div class="kpi-top">
       <div class="kpi-icon-wrap" :style="{ background: `color-mix(in srgb, ${color} 14%, transparent)`, color }">
         <v-icon size="20">{{ icon }}</v-icon>
@@ -10,7 +10,7 @@
       </span>
     </div>
     <p class="kpi-label">{{ label }}</p>
-    <p class="kpi-value num-mono" :style="valueColor ? { color: valueColor } : null">{{ value }}</p>
+    <p v-rm-count class="kpi-value num-mono" :style="valueColor ? { color: valueColor } : null">{{ value }}</p>
     <p v-if="hint" class="kpi-hint">{{ hint }}</p>
   </div>
 </template>

@@ -37,7 +37,7 @@
             <th style="width: 20%">ACCIONES</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody v-rm-flip>
           <tr v-if="filteredCuentas.length === 0">
             <td colspan="5" class="table-empty">
               <v-icon size="32" class="empty-icon">mdi-inbox-outline</v-icon>

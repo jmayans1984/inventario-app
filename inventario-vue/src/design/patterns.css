@@ -1,0 +1,289 @@
+/* ══════════════════════════════════════════════════════════════════════
+   RESTMANAGER · SISTEMA "PREMIUM" — PATRONES DE LA APP
+   Lo que se repite entre pantallas: entrada de página, encabezado,
+   tarjetas KPI, grillas tipo libro mayor, barras de herramientas,
+   estados vacíos, formularios en modal y el "spotlight" del cursor.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Entrada de pantalla ───────────────────────────────────────────── */
+/* Cada pantalla se monta de nuevo al navegar: sus bloques entran en
+   cascada (encabezado → KPIs → contenido) en vez de aparecer de golpe. */
+html.rm-premium .page-body > * {
+  animation: rm-rise var(--rm-d-page) var(--rm-ease-emph) both;
+  animation-delay: calc(var(--rm-page-i, 0) * 70ms);
+}
+html.rm-premium .page-body > :nth-child(2) { --rm-page-i: 1; }
+html.rm-premium .page-body > :nth-child(3) { --rm-page-i: 2; }
+html.rm-premium .page-body > :nth-child(4) { --rm-page-i: 3; }
+html.rm-premium .page-body > :nth-child(n+5) { --rm-page-i: 4; }
+
+/* ── Encabezado de página (PageHeader) ─────────────────────────────── */
+html.rm-premium .page-header { margin-bottom: 26px; }
+html.rm-premium .page-crumbs { gap: 4px; margin-bottom: 10px; }
+html.rm-premium .page-crumbs .crumb {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: var(--rm-track-label);
+  color: var(--rm-ink-4);
+  animation: rm-fade 400ms var(--rm-ease-out) both;
+}
+html.rm-premium .page-crumbs .crumb--last {
+  color: var(--rm-accent-strong);
+  padding: 2px 8px;
+  border-radius: var(--rm-r-pill);
+  background: var(--rm-accent-wash);
+}
+html.rm-premium .page-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.028em;
+  color: var(--rm-ink);
+  line-height: 1.15;
+  animation: rm-rise 520ms var(--rm-ease-emph) 40ms both;
+}
+html.rm-premium .page-description {
+  font-size: 14px;
+  color: var(--rm-ink-3);
+  margin-top: 6px;
+  animation: rm-rise-sm 520ms var(--rm-ease-out) 110ms both;
+}
+html.rm-premium .page-header-actions { animation: rm-slide-left 520ms var(--rm-ease-out) 140ms both; }
+
+/* ── Tarjetas KPI (KpiCard) ────────────────────────────────────────── */
+html.rm-premium .kpi-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--rm-surface);
+  border: 0;
+  border-radius: var(--rm-r-lg);
+  padding: 18px 18px 16px;
+  box-shadow: var(--rm-e2), var(--rm-inner-hi);
+  animation: rm-card-in var(--rm-d-card) var(--rm-ease-out) both;
+  animation-delay: calc(var(--stagger-index, 0) * 60ms + 80ms);
+  transition:
+    transform 380ms var(--rm-spring-soft),
+    box-shadow var(--rm-d-tab) var(--rm-ease-out);
+}
+html.rm-premium .kpi-card::before {          /* filo de color superior */
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--kpi-c, var(--gold)), color-mix(in srgb, var(--kpi-c, var(--gold)) 0%, transparent));
+  opacity: 0.85;
+  transform-origin: left;
+  animation: rm-grow-x 900ms var(--rm-ease-out) both;
+  animation-delay: calc(var(--stagger-index, 0) * 60ms + 260ms);
+}
+html.rm-premium .kpi-card:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: var(--rm-e3), var(--rm-inner-hi);
+  border: 0;
+}
+html.rm-premium .kpi-card .kpi-top { margin-bottom: 14px; }
+html.rm-premium .kpi-card .kpi-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kpi-c, var(--gold)) 18%, transparent), 0 6px 14px -8px var(--kpi-c, var(--gold));
+  transition: transform 420ms var(--rm-spring);
+}
+html.rm-premium .kpi-card:hover .kpi-icon-wrap { transform: scale(1.07) rotate(-4deg); }
+html.rm-premium .kpi-card .kpi-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: var(--rm-track-label);
+  color: var(--rm-ink-3);
+}
+html.rm-premium .kpi-card .kpi-value {
+  font-family: var(--rm-font);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  margin-top: 6px;
+  line-height: 1.1;
+  border-radius: 6px;
+}
+html.rm-premium .kpi-card .kpi-hint { color: var(--rm-ink-4); }
+html.rm-premium .kpi-card .kpi-trend {
+  padding: 3px 7px;
+  border-radius: var(--rm-r-pill);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  animation: rm-pop 420ms var(--rm-spring) 420ms both;
+}
+
+/* ── Spotlight: luz suave que sigue al cursor (la posición la pone index.js) */
+html.rm-premium .kpi-card::after,
+html.rm-premium [data-rm-spot]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(240px circle at var(--rm-mx, 50%) var(--rm-my, -40%), var(--rm-spot), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--rm-d-tab) var(--rm-ease-out);
+}
+html.rm-premium .kpi-card:hover::after,
+html.rm-premium [data-rm-spot]:hover::after { opacity: 1; }
+html.rm-premium [data-rm-spot] { position: relative; isolation: isolate; }
+
+/* ── Grillas tipo libro mayor (todas las tablas del módulo) ─────────── */
+html.rm-premium :is(.table-container, .prov-table-wrapper, .cc-table-wrapper, .cb-table-wrapper) {
+  background: var(--rm-surface) !important;
+  border: 0 !important;
+  border-radius: var(--rm-r-lg) !important;
+  box-shadow: var(--rm-e2) !important;
+  overflow: hidden !important;
+}
+
+html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .er-table, .dlg-table, .lineas-tabla, .detalle-table, .cxp-incluir-tabla) {
+  font-size: 13px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .dlg-table, .lineas-tabla) thead :is(tr, th) {
+  background: color-mix(in srgb, var(--rm-surface) 82%, var(--rm-surface-sunken)) !important;
+}
+html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .dlg-table, .lineas-tabla) thead th {
+  padding: 11px 14px !important;
+  border-bottom: 1px solid var(--rm-hairline) !important;
+  color: var(--rm-ink-3) !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: var(--rm-track-label) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: color var(--rm-d-hover) var(--rm-ease-out), background-color var(--rm-d-hover) var(--rm-ease-out) !important;
+}
+html.rm-premium :is(th.sortable, .sortable-header, .data-table th[class*="col-"]):hover {
+  color: var(--rm-ink) !important;
+  background: color-mix(in srgb, var(--rm-surface) 70%, var(--rm-accent-wash)) !important;
+}
+html.rm-premium :is(.sort-icon) { transition: transform var(--rm-d-tab) var(--rm-spring), opacity var(--rm-d-hover); }
+
+html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .dlg-table, .lineas-tabla) tbody td {
+  padding: 11px 14px !important;
+  border-bottom: 1px solid var(--rm-grid-line) !important;
+  color: var(--rm-ink-2) !important;
+  transition: background-color var(--rm-d-hover) var(--rm-ease-out), box-shadow var(--rm-d-hover) var(--rm-ease-out);
+}
+html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .er-table, .dlg-table, .lineas-tabla) tbody tr {
+  transform: none !important;
+  box-shadow: none !important;
+  animation: rm-rise-sm 380ms var(--rm-ease-out) both;
+  animation-delay: calc(min(var(--row-index, 0), 12) * 18ms);
+}
+html.rm-premium table tbody tr:nth-child(5)  { --row-index: 5; }
+html.rm-premium table tbody tr:nth-child(6)  { --row-index: 6; }
+html.rm-premium table tbody tr:nth-child(7)  { --row-index: 7; }
+html.rm-premium table tbody tr:nth-child(8)  { --row-index: 8; }
+html.rm-premium table tbody tr:nth-child(9)  { --row-index: 9; }
+html.rm-premium table tbody tr:nth-child(10) { --row-index: 10; }
+html.rm-premium table tbody tr:nth-child(11) { --row-index: 11; }
+html.rm-premium table tbody tr:nth-child(n+12) { --row-index: 12; }
+
+html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .dlg-table, .lineas-tabla) tbody tr:hover {
+  background: var(--rm-surface-hover) !important;
+}
+html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .dlg-table, .lineas-tabla) tbody tr:hover > td:first-child {
+  box-shadow: inset 2px 0 0 var(--rm-accent);
+}
+
+/* Acciones de fila: discretas hasta que el cursor llega a la fila */
+html.rm-premium :is(.action-buttons) { transition: opacity var(--rm-d-hover) var(--rm-ease-out); }
+@media (hover: hover) {
+  html.rm-premium tbody tr:not(:hover) .action-buttons { opacity: 0.55; }
+}
+
+/* Insignias de código y montos */
+html.rm-premium :is(.codigo-badge, .badge-codigo, .badge-codigo-moderno, .cuenta-badge-modern) {
+  font-family: var(--rm-mono) !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  padding: 3px 8px !important;
+  border-radius: var(--rm-r-xs) !important;
+  background: var(--rm-surface-sunken) !important;
+  color: var(--rm-ink-2) !important;
+  box-shadow: inset 0 0 0 1px var(--rm-hairline) !important;
+}
+html.rm-premium :is(.td-total, .total-bold, .amount-value, .subtotal-value-modern, .tg-value-modern, .er-table .tr, .dlg-table .tr, .dt-r) {
+  font-family: var(--rm-font) !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Barras de herramientas sobre las grillas */
+html.rm-premium :is(.prov-toolbar, .cc-toolbar, .cb-toolbar, .table-container > .table-header) {
+  padding: 14px 16px !important;
+  border-bottom: 1px solid var(--rm-hairline) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--rm-surface-sunken) 55%, transparent), transparent) !important;
+}
+html.rm-premium :is(.search-field) .v-field { border-radius: var(--rm-r-pill); }
+html.rm-premium :is(.search-field) .v-field--focused { background: var(--rm-surface); }
+
+/* Pie de grilla y paginación */
+html.rm-premium :is(.table-footer, .pagination-wrapper) {
+  border-top: 1px solid var(--rm-hairline) !important;
+  background: color-mix(in srgb, var(--rm-surface-sunken) 40%, transparent) !important;
+}
+
+/* ── Estados vacíos ────────────────────────────────────────────────── */
+html.rm-premium :is(.empty-state, .table-empty, .er-empty, .initial-card) {
+  background: radial-gradient(420px 180px at 50% 0%, var(--rm-accent-wash), transparent 70%), var(--rm-surface) !important;
+}
+html.rm-premium :is(.empty-state, .table-empty, .er-empty, .initial-card) > .v-icon,
+html.rm-premium :is(.empty-state, .table-empty) .empty-icon {
+  animation: rm-pop 560ms var(--rm-spring) 120ms both;
+}
+
+/* ── Formularios en modal (encabezado con icono) ────────────────────── */
+html.rm-premium .form-card { border: 0 !important; overflow: hidden; }
+html.rm-premium .form-header {
+  position: relative;
+  padding: 22px 24px 18px !important;
+  border-bottom: 1px solid var(--rm-hairline);
+  background:
+    radial-gradient(380px 140px at 0% 0%, color-mix(in srgb, var(--gold) 13%, transparent), transparent 70%),
+    radial-gradient(320px 140px at 100% 0%, color-mix(in srgb, var(--indigo) 9%, transparent), transparent 70%);
+}
+html.rm-premium .form-header-icon {
+  border-radius: 13px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 20px -8px color-mix(in srgb, var(--gold) 80%, transparent);
+  animation: rm-pop 520ms var(--rm-spring) 120ms both;
+}
+html.rm-premium .form-header-title { font-size: 17px !important; font-weight: 800 !important; letter-spacing: var(--rm-track-tight); }
+html.rm-premium .form-header-sub { color: var(--rm-ink-3) !important; }
+html.rm-premium .v-dialog .v-card-text > *,
+html.rm-premium .v-dialog .v-form > .v-card-text > * {
+  animation: rm-rise-sm 420ms var(--rm-ease-out) both;
+}
+html.rm-premium .v-dialog .v-card-text > :nth-child(2) { animation-delay: 40ms; }
+html.rm-premium .v-dialog .v-card-text > :nth-child(3) { animation-delay: 80ms; }
+html.rm-premium .v-dialog .v-card-text > :nth-child(4) { animation-delay: 120ms; }
+html.rm-premium .v-dialog .v-card-text > :nth-child(n+5) { animation-delay: 160ms; }
+html.rm-premium .v-dialog .v-card-actions { border-top: 1px solid var(--rm-hairline); padding: 14px 20px !important; }
+
+/* Botones de acción de fila compactos: la fila no crece por un icono */
+html.rm-premium tbody .action-buttons .v-btn--icon { width: 30px !important; height: 30px !important; }
+html.rm-premium tbody .action-buttons { gap: 2px; }
+
+/* Buscadores nativos dentro de las grillas (input + icono en una cápsula) */
+html.rm-premium .table-container .table-header .search-bar {
+  border: 0;
+  border-radius: var(--rm-r-pill);
+  background: var(--rm-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--rm-hairline);
+  transition: box-shadow var(--rm-d-field) var(--rm-ease-out), background-color var(--rm-d-field) var(--rm-ease-out);
+}
+html.rm-premium .table-container .table-header .search-bar:hover { box-shadow: inset 0 0 0 1px var(--rm-hairline-strong); }
+html.rm-premium .table-container .table-header .search-bar:focus-within {
+  background: var(--rm-surface);
+  box-shadow: inset 0 0 0 1.5px var(--rm-accent), var(--rm-focus);
+}
+html.rm-premium .table-container .table-header .search-bar .search-icon { transition: color var(--rm-d-field), transform var(--rm-d-tab) var(--rm-spring); }
+html.rm-premium .table-container .table-header .search-bar:focus-within .search-icon { color: var(--rm-accent); transform: scale(1.1); }

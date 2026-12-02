@@ -1,0 +1,160 @@
+/* ══════════════════════════════════════════════════════════════════════
+   RESTMANAGER · SISTEMA "PREMIUM" — MOVIMIENTO
+   Keyframes, transiciones de Vue y utilidades. Todo con transform y
+   opacity (lo único que el navegador anima en la GPU sin recalcular
+   el diseño), salvo los anchos de barras de gráficos (scaleX).
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Keyframes ─────────────────────────────────────────────────────── */
+@keyframes rm-rise {            /* aparición estándar: sube 10px y aparece */
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes rm-rise-sm {
+  from { opacity: 0; transform: translate3d(0, 5px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes rm-card-in {         /* tarjetas: sube, crece un poco y aparece */
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.975); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes rm-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes rm-slide-left {      /* contenido que entra desde la derecha (pasos, paneles) */
+  from { opacity: 0; transform: translate3d(14px, 0, 0); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes rm-pop {             /* insignias, contadores, check de completado */
+  0%   { opacity: 0; transform: scale(0.6); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes rm-grow-x {          /* barras de gráficos */
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes rm-grow-y {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+@keyframes rm-shimmer {         /* skeleton */
+  from { background-position: 150% 0; }
+  to   { background-position: -50% 0; }
+}
+@keyframes rm-flash {           /* un valor cambió: destello suave, sin mover nada */
+  0%   { background-color: color-mix(in srgb, var(--rm-accent) 22%, transparent); }
+  100% { background-color: transparent; }
+}
+@keyframes rm-flash-text {
+  0%   { color: var(--rm-accent); text-shadow: 0 0 18px color-mix(in srgb, var(--rm-accent) 45%, transparent); }
+  100% { text-shadow: none; }
+}
+@keyframes rm-shake {           /* error de validación */
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+@keyframes rm-pulse-dot {       /* indicador "en vivo" / pendiente */
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent); }
+  70%  { box-shadow: 0 0 0 7px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes rm-spin { to { transform: rotate(360deg); } }
+@keyframes rm-draw { to { stroke-dashoffset: 0; } }
+
+/* ── Transiciones de Vue reutilizables ─────────────────────────────── */
+
+/* Modales: <v-dialog transition="rm-dialog"> */
+.rm-dialog-enter-active {
+  transition:
+    opacity calc(var(--rm-d-modal, 360ms) * 0.7) var(--rm-ease-out, ease-out),
+    transform var(--rm-d-modal, 360ms) var(--rm-spring-soft, ease-out) !important;
+}
+.rm-dialog-leave-active {
+  transition:
+    opacity var(--rm-d-modal-out, 200ms) var(--rm-ease-in, ease-in),
+    transform var(--rm-d-modal-out, 200ms) var(--rm-ease-in, ease-in) !important;
+}
+.rm-dialog-enter-from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.955); }
+.rm-dialog-leave-to   { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.975); }
+
+/* Aparecer / desaparecer genérico */
+.rm-fade-enter-active, .rm-fade-leave-active { transition: opacity var(--rm-d-hover, 150ms) var(--rm-ease-out, ease-out); }
+.rm-fade-enter-from, .rm-fade-leave-to { opacity: 0; }
+
+/* Contenido que cambia en el mismo lugar (estados vacío → datos) */
+.rm-swap-enter-active { transition: opacity 260ms var(--rm-ease-out), transform 360ms var(--rm-ease-out); }
+.rm-swap-leave-active { transition: opacity 140ms var(--rm-ease-in); position: absolute; }
+.rm-swap-enter-from { opacity: 0; transform: translate3d(0, 8px, 0); }
+.rm-swap-leave-to { opacity: 0; }
+
+/* Listas animadas: <TransitionGroup name="rm-list"> */
+.rm-list-move { transition: transform 380ms var(--rm-ease-out); }
+.rm-list-enter-active { transition: opacity 300ms var(--rm-ease-out), transform 380ms var(--rm-spring-soft); }
+.rm-list-leave-active { transition: opacity 160ms var(--rm-ease-in), transform 160ms var(--rm-ease-in); }
+.rm-list-enter-from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.98); }
+.rm-list-leave-to { opacity: 0; transform: scale(0.98); }
+
+/* Notificaciones */
+.rm-toast-move { transition: transform 360ms var(--rm-spring-soft); }
+.rm-toast-enter-active { transition: opacity 260ms var(--rm-ease-out), transform 420ms var(--rm-spring); }
+.rm-toast-leave-active { transition: opacity 180ms var(--rm-ease-in), transform 220ms var(--rm-ease-in); position: absolute; right: 0; width: 100%; }
+.rm-toast-enter-from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.94); }
+.rm-toast-leave-to { opacity: 0; transform: translate3d(24px, 0, 0) scale(0.96); }
+
+/* ── Utilidades ─────────────────────────────────────────────────────── */
+
+/* Skeleton: <div class="rm-skel" style="height:14px;width:60%"></div> */
+.rm-skel {
+  display: block;
+  border-radius: var(--rm-r-xs, 6px);
+  background: linear-gradient(90deg, var(--rm-skel-a) 0%, var(--rm-skel-a) 35%, var(--rm-skel-b) 50%, var(--rm-skel-a) 65%, var(--rm-skel-a) 100%);
+  background-size: 300% 100%;
+  animation: rm-shimmer 1.5s var(--rm-ease-inout, ease-in-out) infinite;
+}
+.rm-skel--text { height: 11px; margin: 6px 0; }
+.rm-skel--title { height: 16px; margin: 4px 0 10px; }
+.rm-skel--num { height: 26px; width: 62%; border-radius: var(--rm-r-sm, 8px); }
+.rm-skel--circle { border-radius: 50%; }
+
+/* Escalonado: el padre lleva .rm-stagger y cada hijo --i (o nth-child) */
+.rm-stagger > * {
+  animation: rm-rise var(--rm-d-card, 540ms) var(--rm-ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--rm-stagger, 42ms));
+}
+.rm-stagger > :nth-child(1) { --i: 0; }
+.rm-stagger > :nth-child(2) { --i: 1; }
+.rm-stagger > :nth-child(3) { --i: 2; }
+.rm-stagger > :nth-child(4) { --i: 3; }
+.rm-stagger > :nth-child(5) { --i: 4; }
+.rm-stagger > :nth-child(6) { --i: 5; }
+.rm-stagger > :nth-child(7) { --i: 6; }
+.rm-stagger > :nth-child(n+8) { --i: 7; }
+
+/* Un valor recién actualizado (lo pone v-rm-count) */
+.rm-changed { animation: rm-flash-text 1.1s var(--rm-ease-out); }
+
+/* Punto "en vivo" */
+.rm-live-dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: currentColor; color: var(--success);
+  animation: rm-pulse-dot 2s var(--rm-ease-out) infinite;
+}
+
+/* ── Accesibilidad: movimiento reducido ─────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html.rm-premium *:not(.rm-toast__tiempo),
+  html.rm-premium *::before,
+  html.rm-premium *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  html.rm-premium .rm-skel { animation: none; background: var(--rm-skel-b); }
+}

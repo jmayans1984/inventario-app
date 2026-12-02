@@ -66,7 +66,7 @@
         </tr>
       </thead>
 
-      <tbody>
+      <tbody v-rm-flip>
         <tr v-for="cc in store.centrosCostos" :key="cc.codigo" class="data-row">
           <!-- CÓDIGO -->
           <td class="td">
@@ -148,7 +148,7 @@
     </div>
 
     <!-- DIALOG: ELIMINAR UNO -->
-    <v-dialog v-model="dialogConfirmacion" max-width="400">
+    <v-dialog transition="rm-dialog" v-model="dialogConfirmacion" max-width="400">
       <v-card>
         <v-card-text class="pa-6">
           <div class="confirm-icon"><v-icon size="48" color="error">mdi-alert-circle-outline</v-icon></div>
@@ -166,7 +166,7 @@
     </v-dialog>
 
     <!-- DIALOG: ELIMINAR MÚLTIPLES -->
-    <v-dialog v-model="dialogBatch" max-width="400">
+    <v-dialog transition="rm-dialog" v-model="dialogBatch" max-width="400">
       <v-card>
         <v-card-text class="pa-6">
           <div class="confirm-icon"><v-icon size="48" color="error">mdi-alert-circle-outline</v-icon></div>
@@ -186,6 +186,7 @@
 </template>
 
 <script setup>
+import { toast } from '../../../design/toast'
 import { ref, computed } from 'vue'
 import { useCentroCostosStore } from '../../../stores/centrocostos'
 
@@ -271,21 +272,26 @@ async function handleEliminar() {
   if (!codigoAEliminar.value) return
   try {
     await store.eliminarCentroCostos(codigoAEliminar.value)
+    toast.success('Centro de costos eliminado', nombreAEliminar.value)
     dialogConfirmacion.value = false
     codigoAEliminar.value = null
     nombreAEliminar.value = ''
   } catch (err) {
     console.error('Error eliminando:', err)
+    toast.error('No se pudo eliminar el centro de costos', err.response?.data?.message || err.message)
   }
 }
 
 async function handleEliminarMultiples() {
   try {
+    const n = selectedIds.value.length
     await store.eliminarMultiples(selectedIds.value)
+    toast.success(`${n} centro${n !== 1 ? 's' : ''} de costos eliminado${n !== 1 ? 's' : ''}`)
     dialogBatch.value = false
     selectedIds.value = []
   } catch (err) {
     console.error('Error eliminando múltiples:', err)
+    toast.error('No se pudieron eliminar los seleccionados', err.response?.data?.message || err.message)
   }
 }
 

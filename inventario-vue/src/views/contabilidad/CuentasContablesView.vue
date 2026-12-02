@@ -37,6 +37,7 @@
 </template>
 
 <script setup>
+import { toast } from '../../design/toast'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import { useCuentasContablesStore } from '../../stores/cuentascontables'
@@ -72,6 +73,7 @@ function abrirFormulario(cuenta = null) {
 }
 
 function handleGuardar(resultado) {
+  toast.success(cuentaEditando.value ? 'Cuenta contable actualizada' : 'Cuenta contable creada', resultado?.nombre || resultado?.data?.nombre || '')
   // El store ya actualiza automáticamente
   // Aquí podría ir lógica adicional si es necesaria
 }

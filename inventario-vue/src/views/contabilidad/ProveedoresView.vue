@@ -48,6 +48,7 @@
 </template>
 
 <script setup>
+import { toast } from '../../design/toast'
 import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import MainLayout from '../../components/layouts/MainLayout.vue'
@@ -106,6 +107,7 @@ function handleEditar(proveedor) {
 }
 
 async function handleGuardarProveedor() {
+  toast.success(proveedorEditando.value ? 'Proveedor actualizado' : 'Proveedor creado', proveedorEditando.value?.nombre || '')
   try {
     // Recargar lista para reflejar cambios
     await store.fetchProveedores()

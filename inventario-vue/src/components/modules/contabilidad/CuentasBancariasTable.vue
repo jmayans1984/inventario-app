@@ -61,7 +61,7 @@
         </tr>
       </thead>
 
-      <tbody>
+      <tbody v-rm-flip>
         <tr
           v-for="cuenta in cuentasFiltradas"
           :key="cuenta.codigo"

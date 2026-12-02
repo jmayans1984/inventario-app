@@ -70,7 +70,7 @@
             </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody v-rm-flip>
           <tr v-if="paginatedGastos.length === 0">
             <td colspan="10" class="table-empty">
               <v-icon size="32" class="empty-icon">mdi-inbox-outline</v-icon>
@@ -178,7 +178,7 @@
   </div>
 
   <!-- POPUP ENTRADAS DE ALMACÉN -->
-  <v-dialog v-model="dlgEntradas" max-width="780" scrollable>
+  <v-dialog transition="rm-dialog" v-model="dlgEntradas" max-width="780" scrollable>
     <v-card class="dlg-card">
       <div class="dlg-header">
         <div class="dlg-header-icon">
@@ -260,15 +260,10 @@
   <!-- Antes, un error al eliminar (p.ej. una cuenta por pagar con abonos)
        solo se mandaba a console.error: el usuario apretaba el botón, no
        pasaba nada visible y no había forma de saber por qué. -->
-  <v-snackbar v-model="errorSnack" color="error" :timeout="6000" location="bottom">
-    {{ errorSnackMsg }}
-    <template #actions>
-      <v-btn variant="text" size="small" @click="errorSnack = false">Cerrar</v-btn>
-    </template>
-  </v-snackbar>
 </template>
 
 <script setup>
+import { toast } from '../../../design/toast'
 import { ref, computed, onMounted, watch } from 'vue'
 import { useGestionGastosStore } from '../../../stores/gestiongastos'
 import { useAuthStore } from '../../../stores/auth'
@@ -285,8 +280,6 @@ const gastosConEntradas = ref(new Set())
 
 // ── Error al eliminar: antes se perdía en la consola sin que el usuario
 //    se enterara de nada ──
-const errorSnack    = ref(false)
-const errorSnackMsg = ref('')
 
 async function cargarGastosConEntradas() {
   try {
@@ -336,7 +329,7 @@ function imprimirEntradas() {
   // impresión metido en un popup. Una pestaña de verdad, sin auto-imprimir,
   // deja al usuario revisar el documento y usar Ctrl+P cuando quiera.
   const win = window.open('', '_blank')
-  if (!win) { alert('Activa los pop-ups para ver el reporte imprimible') ; return }
+  if (!win) { toast.warning('Activa los pop-ups', 'El navegador bloqueó la pestaña del reporte imprimible.'); return }
 
   const gasto = gastoDlg.value || {}
   const empresaNombre = (auth.empresaNombre || auth.empresa || 'EMPRESA').toUpperCase()
@@ -619,16 +612,17 @@ async function eliminar(gasto) {
   try {
     if (grupo) {
       await store.eliminarGastosGrupo(grupo.codigos)
+      toast.success(`Factura eliminada · ${grupo.count} líneas`, `Códigos ${grupo.codigos.join(', ')}`)
     } else {
       await store.eliminarGasto(gasto.codigo)
+      toast.success('Gasto eliminado', `Comprobante #${gasto.codigo}`)
     }
   } catch (err) {
     // Antes esto se perdía en la consola: el usuario no se enteraba de
     // que el borrado había fallado (p.ej. una cuenta por pagar con
     // abonos, o cualquier otro rechazo del backend).
     console.error('Error al eliminar:', err)
-    errorSnackMsg.value = err.response?.data?.error || err.message || 'No se pudo eliminar el gasto.'
-    errorSnack.value = true
+    toast.error('No se pudo eliminar el gasto', err.response?.data?.error || err.message || 'Intenta de nuevo.')
   }
 }
 
@@ -1245,4 +1239,44 @@ async function exportarExcel() {
 .dlg-print-head {
   display: none;
 }
+
+/* ═══════════ Rediseño premium (tokens en src/design) ═══════════ */
+/* El buscador usa el patrón común (src/design/patterns.css) */
+.search-input { color: var(--rm-ink); }
+.toggle-proveedor-label {
+  border: 0 !important; border-radius: 999px !important;
+  background: var(--rm-surface-sunken) !important; box-shadow: inset 0 0 0 1px var(--rm-hairline);
+  transition: background-color var(--rm-d-hover), box-shadow var(--rm-d-hover), color var(--rm-d-hover) !important;
+}
+.toggle-proveedor:hover .toggle-proveedor-label { box-shadow: inset 0 0 0 1px var(--rm-hairline-strong); }
+.toggle-proveedor input:checked + .toggle-proveedor-label,
+.toggle-proveedor input:not(:checked) + .toggle-proveedor-label { color: var(--rm-ink-2) !important; }
+.toggle-proveedor input:focus-visible + .toggle-proveedor-label { outline: 2px solid var(--rm-focus-ring); outline-offset: 2px; }
+
+.badge-centro, .badge-forma-pago, .badge-por-pagar, .badge-ingreso, .badge-grupo {
+  border-radius: 999px !important; font-family: var(--rm-font) !important; font-weight: 700 !important;
+  letter-spacing: 0.02em !important; font-size: 10.5px !important; padding: 3px 9px !important; border: 0 !important;
+}
+.badge-centro { background: var(--rm-accent-wash) !important; color: var(--rm-accent-strong) !important; }
+.badge-forma-pago { background: var(--success-wash) !important; color: var(--success) !important; }
+.badge-por-pagar { background: var(--warning-wash) !important; color: var(--warning) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warning) 30%, transparent); }
+.total-bold { color: var(--rm-ink) !important; font-weight: 700 !important; }
+.total-ingreso { color: var(--success) !important; }
+.td-fecha, .td-factura { color: var(--rm-ink-3) !important; font-variant-numeric: tabular-nums; }
+.td-proveedor { color: var(--rm-ink) !important; font-weight: 600; }
+
+.page-size-options {
+  display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px;
+  background: var(--rm-surface-sunken); box-shadow: inset 0 0 0 1px var(--rm-hairline);
+}
+.page-size-btn {
+  border: 0 !important; border-radius: 8px !important; background: transparent !important; color: var(--rm-ink-3) !important;
+  transition: background-color var(--rm-d-tab) var(--rm-ease-out), color var(--rm-d-tab), box-shadow var(--rm-d-tab), transform var(--rm-d-instant) !important;
+}
+.page-size-btn:hover { color: var(--rm-ink) !important; }
+.page-size-btn:active { transform: scale(0.94); }
+.page-size-btn--active { background: var(--rm-surface) !important; color: var(--rm-ink) !important; box-shadow: var(--rm-e2) !important; }
+.page-info { color: var(--rm-ink-2); font-variant-numeric: tabular-nums; }
+.dlg-card { border-radius: var(--rm-r-xl) !important; }
+.dlg-header-icon { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 18px -8px var(--indigo); animation: rm-pop 520ms var(--rm-spring) 120ms both; }
 </style>

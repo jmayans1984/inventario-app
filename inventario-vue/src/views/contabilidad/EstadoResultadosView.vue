@@ -10,9 +10,10 @@
 
       <!-- FILTROS -->
       <div class="er-filtros">
-        <div class="modo-toggle">
-          <button :class="['modo-btn', { active: modo === 'mensual' }]" @click="modo = 'mensual'">Mensual</button>
-          <button :class="['modo-btn', { active: modo === 'anual' }]"   @click="modo = 'anual'">Anual (por mes)</button>
+        <div class="modo-toggle" :data-modo="modo" role="tablist" aria-label="Período">
+          <span class="modo-ind" aria-hidden="true"></span>
+          <button role="tab" :aria-selected="modo === 'mensual'" :class="['modo-btn', { active: modo === 'mensual' }]" @click="modo = 'mensual'">Mensual</button>
+          <button role="tab" :aria-selected="modo === 'anual'" :class="['modo-btn', { active: modo === 'anual' }]"   @click="modo = 'anual'">Anual (por mes)</button>
         </div>
         <input v-if="modo === 'mensual'" type="month" v-model="mesSel" class="fx-input" />
         <select v-else v-model.number="anioSel" class="fx-input fx-anio">
@@ -40,9 +41,22 @@
       </div>
 
       <!-- LOADING -->
-      <div v-if="loading" class="er-loading">
-        <v-progress-circular indeterminate color="var(--indigo)" size="48" />
-        <p>Calculando estado de resultados...</p>
+      <div v-if="loading" class="er-loading" aria-busy="true" aria-label="Calculando estado de resultados">
+        <div class="er-skel-kpis">
+          <div v-for="n in 4" :key="n" class="er-skel-kpi">
+            <span class="rm-skel" style="width:38px;height:38px;border-radius:11px"></span>
+            <span class="rm-skel rm-skel--text" style="width:50%;margin-top:16px"></span>
+            <span class="rm-skel rm-skel--num" style="margin-top:8px"></span>
+          </div>
+        </div>
+        <div class="er-skel-card">
+          <span class="rm-skel rm-skel--title" style="width:34%"></span>
+          <div v-for="n in 9" :key="n" class="er-skel-line">
+            <span class="rm-skel rm-skel--text" :style="{ width: (n % 3 === 1 ? 22 : 46) + '%' }"></span>
+            <span class="rm-skel rm-skel--text" style="width:90px"></span>
+          </div>
+        </div>
+        <p class="er-loading-txt">Calculando estado de resultados...</p>
       </div>
 
       <template v-else-if="data">
@@ -81,6 +95,24 @@
             :color="data.kpis.utilidadNeta >= 0 ? 'var(--success)' : 'var(--error)'"
             :value-color="data.kpis.utilidadNeta >= 0 ? 'var(--success)' : 'var(--error)'"
           />
+        </div>
+
+        <!-- GRÁFICOS: de los ingresos al resultado, y (anual) resultado por mes -->
+        <div v-if="pasosResultado.length > 2 || (modo === 'anual' && data.utilidadPorPeriodo?.length)" class="er-charts" :class="{ 'er-charts--dos': modo === 'anual' && pasosResultado.length > 2 }">
+          <div v-if="pasosResultado.length > 2" class="er-card er-chart-card">
+            <div class="er-card-header">
+              <v-icon size="18" color="var(--gold)">mdi-chart-waterfall</v-icon>
+              <span class="er-card-title">De los ingresos a la utilidad</span>
+            </div>
+            <RmWaterfall :pasos="pasosResultado" :format="fmt" />
+          </div>
+          <div v-if="modo === 'anual' && data.utilidadPorPeriodo?.length" class="er-card er-chart-card">
+            <div class="er-card-header">
+              <v-icon size="18" color="var(--indigo)">mdi-chart-bar</v-icon>
+              <span class="er-card-title">Utilidad neta por mes — {{ anioSel }}</span>
+            </div>
+            <RmColumnChart :labels="data.periodos.map(p => p.label)" :values="data.utilidadPorPeriodo" :format="fmt" />
+          </div>
         </div>
 
         <!-- ESTADO DE RESULTADOS -->
@@ -228,11 +260,14 @@
 </template>
 
 <script setup>
+import { toast } from '../../design/toast'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import KpiCard from '../../components/common/KpiCard.vue'
 import PageHeader from '../../components/common/PageHeader.vue'
 import GestionGastosForm from '../../components/modules/contabilidad/GestionGastosForm.vue'
+import RmWaterfall from '../../design/components/RmWaterfall.vue'
+import RmColumnChart from '../../design/components/RmColumnChart.vue'
 import { API_BASE } from '../../utils/constants.js'
 import { useAuthStore } from '../../stores/auth'
 import jsPDF from 'jspdf'
@@ -375,10 +410,29 @@ function handleGuardadoGasto(gastoActualizado) {
   // renglón dentro del detalle ya abierto (sin tocar los totales de
   // arriba), así que había que F5 para ver el cambio reflejado de verdad
   // — es lo mismo que hace cargar().
+  toast.success('Gasto actualizado', 'Recalculando el estado de resultados…')
   cargar()
 }
 
 // ── Carga ───────────────────────────────────────────────────────────────────
+// Cascada del resultado con los mismos números del informe: ingresos, cada grupo de
+// egresos (signo negativo) y la utilidad neta. Solo se dibuja si cuadra exacto
+// (ingresos − egresos = utilidad), así el gráfico nunca contradice a la tabla.
+const pasosResultado = computed(() => {
+  const d = data.value
+  if (!d?.grupos?.length || !d.kpis) return []
+  const egresos = d.grupos.filter(g => g.signo < 0 && Math.abs(Number(g.total) || 0) > 0.004)
+  const suma = egresos.reduce((s, g) => s + (Number(g.total) || 0), 0)
+  const ing = Number(d.kpis.totalIngresos) || 0
+  const util = Number(d.kpis.utilidadNeta) || 0
+  if (Math.abs(ing - suma - util) > 0.05) return []
+  return [
+    { label: 'Ingresos', value: ing, tipo: 'total' },
+    ...egresos.map(g => ({ label: g.nombre, value: Number(g.total) || 0, tipo: 'resta' })),
+    { label: 'Utilidad', value: util, tipo: 'resultado' },
+  ]
+})
+
 async function cargar() {
   if (!empresa.value) return
   // Cerrar todos los detalles abiertos al recargar
@@ -787,4 +841,74 @@ async function generarPDF() {
   font-weight: 800; color: var(--indigo); font-size: 11.5px;
   font-variant-numeric: tabular-nums;
 }
+
+/* ═══════════ Rediseño premium (tokens en src/design) ═══════════ */
+.er-filtros { gap: 10px; margin-bottom: 22px; padding: 10px; border-radius: 16px; background: var(--rm-surface); box-shadow: var(--rm-e1); }
+.modo-toggle {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr;
+  padding: 3px; border: 0; border-radius: 11px; overflow: visible;
+  background: var(--rm-surface-sunken); box-shadow: inset 0 0 0 1px var(--rm-hairline);
+}
+.modo-ind {
+  position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
+  border-radius: 9px; background: var(--rm-surface);
+  box-shadow: var(--rm-e2);
+  transition: transform var(--rm-d-tab) var(--rm-spring-soft);
+}
+.modo-toggle[data-modo="anual"] .modo-ind { transform: translateX(100%); }
+.modo-btn { position: relative; z-index: 1; padding: 7px 13px; border-radius: 9px; color: var(--rm-ink-3); transition: color var(--rm-d-tab) var(--rm-ease-out); }
+.modo-btn + .modo-btn { border-left: 0; }
+.modo-btn.active { background: transparent; color: var(--rm-ink); }
+.modo-btn:focus-visible { outline: 2px solid var(--rm-focus-ring); outline-offset: 1px; }
+.fx-select { min-width: 150px; }
+.fx-input, .fx-check {
+  border: 0; border-radius: 11px; background: var(--rm-surface-sunken); color: var(--rm-ink);
+  box-shadow: inset 0 0 0 1px var(--rm-hairline);
+  transition: box-shadow var(--rm-d-field) var(--rm-ease-out), background-color var(--rm-d-field) var(--rm-ease-out);
+}
+.fx-input:hover, .fx-check:hover { box-shadow: inset 0 0 0 1px var(--rm-hairline-strong); }
+.fx-input:focus { outline: none; background: var(--rm-surface); box-shadow: inset 0 0 0 1.5px var(--rm-accent), var(--rm-focus); }
+.fx-check input[type="checkbox"] { accent-color: var(--gold); }
+.er-warning {
+  border: 0; border-radius: 13px; padding: 12px 16px;
+  background: color-mix(in srgb, var(--warning) 7%, var(--rm-surface));
+  box-shadow: inset 3px 0 0 var(--warning), var(--rm-e1);
+  animation: rm-rise 420ms var(--rm-ease-out) both;
+}
+.er-loading { display: block; padding: 0; }
+.er-skel-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.er-skel-kpi, .er-skel-card { background: var(--rm-surface); border-radius: var(--rm-r-lg); padding: 18px; box-shadow: var(--rm-e1); }
+.er-skel-line { display: flex; justify-content: space-between; gap: 20px; padding: 6px 0; }
+.er-loading-txt { text-align: center; margin-top: 14px; font-size: 12.5px; color: var(--rm-ink-4); }
+
+.er-charts { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 18px; }
+.er-charts--dos { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+@media (max-width: 1100px) { .er-charts--dos { grid-template-columns: 1fr; } }
+.er-chart-card { margin-bottom: 0 !important; }
+.er-chart-card .er-card-header { margin-bottom: 30px; }
+
+.er-card { border: 0; border-radius: var(--rm-r-lg); box-shadow: var(--rm-e2), var(--rm-inner-hi); padding: 18px 20px; background: var(--rm-surface); }
+.er-card-title { font-size: 12.5px; letter-spacing: 0.06em; color: var(--rm-ink); }
+.er-card-badge { background: var(--rm-accent-wash); color: var(--rm-accent-strong); }
+
+/* Hoja contable: compacta a propósito (densidad), con jerarquía más clara */
+.er-table { font-size: 12px; font-variant-numeric: tabular-nums; }
+.er-table thead th { color: var(--rm-ink-3); border-bottom: 1px solid var(--rm-hairline-strong); padding: 8px 10px; letter-spacing: 0.08em; }
+.er-table td { padding: 5px 10px; }
+.er-row-grupo-header td { color: var(--rm-accent-strong); padding: 18px 10px 6px; border-bottom: 1px solid var(--rm-hairline); background: transparent !important; letter-spacing: 0.1em; }
+.er-row-cuenta td { border-bottom: 1px solid var(--rm-grid-line); transition: background-color var(--rm-d-hover) var(--rm-ease-out); }
+.er-row-expandible:hover td { background: var(--rm-surface-hover); }
+.er-row-expanded td { background: var(--rm-accent-wash) !important; }
+.er-row-subtotal td { background: color-mix(in srgb, var(--rm-surface-sunken) 70%, transparent) !important; border-top: 1px solid var(--rm-hairline-strong); color: var(--rm-ink); }
+.er-row-subtotal .td-pct { color: var(--rm-accent-strong); }
+.er-row-total td {
+  background: linear-gradient(90deg, #1f1a13, #2a2116) !important; color: #fff; font-size: 14px; font-weight: 800; padding: 14px 12px;
+  letter-spacing: -0.01em;
+}
+.er-row-total td:first-child { border-radius: 12px 0 0 12px; }
+.er-row-total td:last-child { border-radius: 0 12px 12px 0; }
+.expand-icon { transition: transform var(--rm-d-tab) var(--rm-spring) !important; }
+.detalle-wrap { animation: rm-rise-sm 360ms var(--rm-ease-out) both; }
+.dt-edit-btn { transition: transform var(--rm-d-tab) var(--rm-spring), background-color var(--rm-d-hover) !important; }
+.dt-edit-btn:hover { transform: scale(1.12); }
 </style>

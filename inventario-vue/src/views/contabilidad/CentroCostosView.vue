@@ -54,6 +54,7 @@
 </template>
 
 <script setup>
+import { toast } from '../../design/toast'
 import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import MainLayout from '../../components/layouts/MainLayout.vue'
@@ -106,6 +107,7 @@ function handleEditar(cc) {
 
 function handleGuardar(cc) {
   console.log('Centro de costos guardado:', cc)
+  toast.success(ccEditando.value ? 'Centro de costos actualizado' : 'Centro de costos creado', cc?.nombre || cc?.data?.nombre || '')
 }
 
 // ─── LIFECYCLE ───────────────────────────────────────

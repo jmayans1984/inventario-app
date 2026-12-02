@@ -1,5 +1,5 @@
 <template>
-  <v-dialog
+  <v-dialog transition="rm-dialog"
     :model-value="open"
     max-width="1180"
     scrollable
@@ -586,7 +586,7 @@
     <!-- ═══════════════════════════════════════════════════════════════════
          SUB-DIALOG: FACTURA DUPLICADA
     ═══════════════════════════════════════════════════════════════════ -->
-    <v-dialog v-model="dlgFacturaDuplicada" max-width="480" persistent>
+    <v-dialog transition="rm-dialog" v-model="dlgFacturaDuplicada" max-width="480" persistent>
       <v-card rounded="lg">
         <div class="dlg-dup-header">
           <v-icon size="22" color="var(--gold)" class="mr-2">mdi-alert-circle-outline</v-icon>
@@ -623,7 +623,7 @@
     <!-- ═══════════════════════════════════════════════════════════════════
          SUB-DIALOG: ENTRADA DE ALMACÉN — MATERIA PRIMA
     ═══════════════════════════════════════════════════════════════════ -->
-    <v-dialog v-model="mpDialogOpen" max-width="1100" scrollable persistent>
+    <v-dialog transition="rm-dialog" v-model="mpDialogOpen" max-width="1100" scrollable persistent>
       <v-card rounded="xl" class="wiz-card" @keydown.esc.stop="pedirConfirmarCierreMp">
         <div class="wiz-header" style="background: linear-gradient(135deg,var(--gold),var(--gold-strong))">
           <div class="wiz-header-icon">
@@ -861,7 +861,7 @@
     </v-dialog>
 
     <!-- ═══ COMPRAR POR PRESENTACIÓN (calcula la cantidad automáticamente) ═══ -->
-    <v-dialog v-model="dlgPresentacion" max-width="360" persistent>
+    <v-dialog transition="rm-dialog" v-model="dlgPresentacion" max-width="360" persistent>
       <v-card rounded="lg">
         <v-card-title class="d-flex align-center pa-4 pb-2">
           <v-icon color="var(--gold)" class="mr-2">mdi-package-variant-closed</v-icon>
@@ -898,7 +898,7 @@
     </v-dialog>
 
     <!-- ═══ NUEVO PROVEEDOR (sin salir del gasto) ═══ -->
-    <v-dialog v-model="provDialogOpen" max-width="480" persistent>
+    <v-dialog transition="rm-dialog" v-model="provDialogOpen" max-width="480" persistent>
       <v-card rounded="lg">
         <v-card-title class="prov-dlg-header">
           <v-icon size="18" class="mr-2">mdi-account-plus-outline</v-icon>
@@ -964,7 +964,7 @@
     </v-dialog>
 
     <!-- ═══ NUEVO PRODUCTO / ARTÍCULO (sin salir de la entrada de almacén) ═══ -->
-    <v-dialog v-model="dlgNuevoItemOpen" max-width="480" persistent>
+    <v-dialog transition="rm-dialog" v-model="dlgNuevoItemOpen" max-width="480" persistent>
       <v-card rounded="lg">
         <v-card-title class="d-flex align-center pa-4 pb-2">
           <v-icon size="18" class="mr-2" color="var(--gold)">mdi-plus-box-outline</v-icon>
@@ -1064,7 +1064,7 @@
     </v-dialog>
 
     <!-- ═══ CONFIRMAR CIERRE (ESC en el gasto) — persistent: ESC no la cierra ═══ -->
-    <v-dialog v-model="dlgConfirmCerrar" max-width="420" persistent>
+    <v-dialog transition="rm-dialog" v-model="dlgConfirmCerrar" max-width="420" persistent>
       <v-card rounded="lg">
         <v-card-title class="d-flex align-center pa-4 pb-2">
           <v-icon color="warning" class="mr-2">mdi-alert-circle-outline</v-icon>
@@ -1084,7 +1084,7 @@
     </v-dialog>
 
     <!-- ═══ CONFIRMAR CIERRE (ESC en Entrada de Almacén) ═══ -->
-    <v-dialog v-model="dlgConfirmCerrarMp" max-width="420" persistent>
+    <v-dialog transition="rm-dialog" v-model="dlgConfirmCerrarMp" max-width="420" persistent>
       <v-card rounded="lg">
         <v-card-title class="d-flex align-center pa-4 pb-2">
           <v-icon color="warning" class="mr-2">mdi-alert-circle-outline</v-icon>
@@ -2700,4 +2700,58 @@ function fmtFecha(f) {
   .wiz-sidebar { width: 100%; flex-direction: row; overflow-x: auto; }
   .wiz-step-sub { display: none; }
 }
+
+/* ═══════════ Rediseño premium (tokens en src/design) ═══════════ */
+.wiz-card { border: 0 !important; }
+.wiz-header {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #17130e 0%, #251d13 60%, #1b150e 100%);
+  box-shadow: inset 0 -1px 0 rgba(245, 241, 232, 0.06);
+}
+.wiz-header::before {
+  content: ''; position: absolute; inset: -60% -10% auto auto; width: 55%; height: 220%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(240, 168, 60, 0.22), transparent 70%);
+}
+.wiz-header-icon {
+  background: linear-gradient(145deg, #f5b85c, #d9880f) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 24px -10px rgba(240, 168, 60, 0.8);
+  animation: rm-pop 560ms var(--rm-spring) 120ms both;
+}
+.wiz-header-icon :deep(.v-icon) { color: #1b1508 !important; }
+.wiz-header-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; animation: rm-rise-sm 420ms var(--rm-ease-out) 80ms both; }
+.wiz-header-sub { color: rgba(245, 241, 232, 0.6); animation: rm-rise-sm 420ms var(--rm-ease-out) 140ms both; }
+.codigo-badge { font-family: var(--rm-mono); background: rgba(245, 241, 232, 0.08); border-color: rgba(245, 241, 232, 0.16); }
+
+.wiz-sidebar { background: var(--rm-surface-sunken); border-right: 1px solid var(--rm-hairline); padding: 18px 12px; gap: 2px; }
+.wiz-step { position: relative; padding: 11px 10px; border-radius: 12px; transition: background-color var(--rm-d-hover) var(--rm-ease-out), transform var(--rm-d-tab) var(--rm-spring-soft); }
+.wiz-step:not(:last-child)::after {
+  content: ''; position: absolute; left: 22px; top: 40px; bottom: -8px; width: 2px; border-radius: 2px;
+  background: var(--rm-hairline-strong);
+  transform-origin: top; transition: background-color var(--rm-d-tab) var(--rm-ease-out);
+}
+.wiz-step-done:not(:last-child)::after { background: var(--success); animation: rm-grow-y 420ms var(--rm-ease-out) both; }
+.wiz-step:hover { background: color-mix(in srgb, var(--rm-surface) 70%, transparent); }
+.wiz-step:active { transform: scale(0.98); }
+.wiz-step:focus-visible { outline: 2px solid var(--rm-focus-ring); outline-offset: 1px; }
+.wiz-step-active { background: var(--rm-surface) !important; box-shadow: var(--rm-e2); }
+.wiz-step-num {
+  position: relative; z-index: 1;
+  background: var(--rm-surface); color: var(--rm-ink-3);
+  box-shadow: inset 0 0 0 1.5px var(--rm-hairline-strong);
+  transition: background-color var(--rm-d-tab) var(--rm-ease-out), color var(--rm-d-tab), box-shadow var(--rm-d-tab), transform var(--rm-d-tab) var(--rm-spring);
+}
+.wiz-step-active .wiz-step-num { background: var(--rm-accent); color: var(--on-gold); box-shadow: 0 0 0 4px var(--rm-accent-wash); transform: scale(1.06); }
+.wiz-step-done .wiz-step-num { background: var(--success); color: #fff; box-shadow: none; }
+.wiz-step-done .wiz-step-num :deep(.v-icon) { animation: rm-pop 420ms var(--rm-spring) both; }
+.wiz-step-title { color: var(--rm-ink); }
+.wiz-step-active .wiz-step-title { color: var(--rm-ink); }
+.wiz-step-sub { color: var(--rm-ink-4); }
+
+/* Cada paso entra deslizándose (v-show reinicia la animación al mostrarse) */
+.wiz-pane { animation: rm-slide-left 380ms var(--rm-ease-out) both; }
+.wiz-pane-title { font-size: 16px; letter-spacing: -0.02em; color: var(--rm-ink); }
+.wiz-pane-hint { color: var(--rm-ink-4); }
+.wiz-footer { border-top: 1px solid var(--rm-hairline) !important; background: color-mix(in srgb, var(--rm-surface-sunken) 50%, var(--rm-surface)) !important; }
 </style>

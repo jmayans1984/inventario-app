@@ -2,117 +2,107 @@
   <MainLayout>
     <div class="mod-container">
 
-      <!-- ═══════════ HERO CON KPIs EN VIVO ═══════════ -->
-      <div class="cbl-hero">
-        <div class="cbl-hero-glow"></div>
+      <!-- ═══════════ HERO: CENTRO DE MANDO DEL MES ═══════════ -->
+      <section class="cbl-hero" data-rm-spot>
+        <div class="cbl-hero-mesh" aria-hidden="true"></div>
+        <div class="cbl-hero-grid" aria-hidden="true"></div>
+
         <div class="cbl-hero-top">
           <div class="cbl-hero-left">
-            <div class="cbl-hero-icon"><v-icon size="30" color="white">mdi-calculator-variant-outline</v-icon></div>
+            <div class="cbl-hero-icon"><v-icon size="26" color="#1b1508">mdi-calculator-variant-outline</v-icon></div>
             <div>
-              <div class="cbl-hero-title">CONTABILIDAD</div>
-              <div class="cbl-hero-sub">Gestión de gastos, cuentas contables, centros de costo y reportes financieros</div>
+              <div class="cbl-hero-eyebrow"><span class="rm-live-dot"></span> Mes en curso · {{ mesActual }}</div>
+              <h1 class="cbl-hero-title">Contabilidad</h1>
+              <p class="cbl-hero-sub">Gastos, cuentas contables, centros de costo y reportes financieros</p>
             </div>
           </div>
-          <div class="cbl-hero-fecha">
-            <v-icon size="13" color="rgba(255,255,255,.55)">mdi-calendar-outline</v-icon>
-            {{ fechaHoy }}
+          <div class="cbl-hero-right">
+            <div class="cbl-hero-fecha">
+              <v-icon size="13">mdi-calendar-outline</v-icon>
+              {{ fechaHoy }}
+            </div>
+            <div v-if="utilidadMes" class="cbl-hero-result" :class="utilidadMes.total >= 0 ? 'is-pos' : 'is-neg'">
+              <span class="cbl-hero-result-lbl">{{ utilidadMes.grupo }}</span>
+              <span v-rm-count class="cbl-hero-result-val">{{ fmt(utilidadMes.total) }}</span>
+            </div>
           </div>
         </div>
 
         <!-- KPIs -->
         <div class="cbl-kpi-row">
-          <div class="cbl-kpi" @click="go('/contabilidad/reportes/gastos')">
-            <div class="cbl-kpi-icon"><v-icon size="18" color="#4ade80">mdi-cash-plus</v-icon></div>
-            <div>
-              <div class="cbl-kpi-val">
-                <span v-if="!dashLoading">{{ fmt(kpis.ingresos.total) }}</span>
-                <span v-else class="cbl-kpi-skel"></span>
-              </div>
-              <div class="cbl-kpi-lbl">Ingresos</div>
-            </div>
-          </div>
-          <div class="cbl-kpi" @click="go('/contabilidad/procesos/gastos')">
-            <div class="cbl-kpi-icon"><v-icon size="18" color="#f0a83c">mdi-factory</v-icon></div>
-            <div>
-              <div class="cbl-kpi-val">
-                <span v-if="!dashLoading">{{ fmt(kpis.comprasMP.total) }}</span>
-                <span v-else class="cbl-kpi-skel"></span>
-              </div>
-              <div class="cbl-kpi-lbl">Compras M.P.</div>
-            </div>
-          </div>
-          <div class="cbl-kpi" @click="go('/contabilidad/reportes/gastos')">
-            <div class="cbl-kpi-icon"><v-icon size="18" color="#f87171">mdi-account-tie-outline</v-icon></div>
-            <div>
-              <div class="cbl-kpi-val">
-                <span v-if="!dashLoading">{{ fmt(kpis.nomina.total) }}</span>
-                <span v-else class="cbl-kpi-skel"></span>
-              </div>
-              <div class="cbl-kpi-lbl">Nómina</div>
-            </div>
-          </div>
-          <div class="cbl-kpi" @click="go('/contabilidad/reportes/gastos')">
-            <div class="cbl-kpi-icon"><v-icon size="18" color="#818cf8">mdi-chart-line</v-icon></div>
-            <div>
-              <div class="cbl-kpi-val">
-                <span v-if="!dashLoading">{{ fmt(kpis.gastosGenerales.total) }}</span>
-                <span v-else class="cbl-kpi-skel"></span>
-              </div>
-              <div class="cbl-kpi-lbl">Gastos Generales</div>
-            </div>
-          </div>
-          <div class="cbl-kpi" @click="go('/contabilidad/reportes/gastos')">
-            <div class="cbl-kpi-icon"><v-icon size="18" color="#f5b85c">mdi-calculator-variant</v-icon></div>
-            <div>
-              <div class="cbl-kpi-val">
-                <span v-if="!dashLoading">{{ fmt(kpis.impuestos.total) }}</span>
-                <span v-else class="cbl-kpi-skel"></span>
-              </div>
-              <div class="cbl-kpi-lbl">Impuestos</div>
-            </div>
-          </div>
+          <button
+            v-for="(k, i) in kpiTiles"
+            :key="k.key"
+            type="button"
+            class="cbl-kpi"
+            :style="{ '--kc': k.color, '--i': i }"
+            @click="go(k.path)"
+          >
+            <span class="cbl-kpi-head">
+              <span class="cbl-kpi-icon"><v-icon size="16">{{ k.icon }}</v-icon></span>
+              <span class="cbl-kpi-lbl">{{ k.label }}</span>
+            </span>
+            <span class="cbl-kpi-val">
+              <span v-if="!dashLoading" v-rm-count>{{ fmt(k.total) }}</span>
+              <span v-else class="cbl-kpi-skel rm-skel"></span>
+            </span>
+            <span class="cbl-kpi-foot">
+              <template v-if="!dashLoading && k.share !== null">
+                <span class="cbl-kpi-track"><span class="cbl-kpi-fill" :style="{ width: Math.min(100, k.share) + '%' }"></span></span>
+                <span class="cbl-kpi-share">{{ k.share.toFixed(1) }}% de ingresos</span>
+              </template>
+              <span v-else-if="!dashLoading" class="cbl-kpi-share">{{ k.cantidad }} registro{{ k.cantidad !== 1 ? 's' : '' }} este mes</span>
+            </span>
+          </button>
         </div>
-      </div>
+      </section>
 
       <!-- ═══════════ CUERPO: NAVEGACIÓN + PANELES ═══════════ -->
       <div class="cbl-body">
 
         <!-- ── Columna izquierda: navegación ── -->
-        <div class="cbl-nav">
+        <nav class="cbl-nav" aria-label="Secciones de Contabilidad">
           <div class="mod-nav-top">
+            <span class="cbl-nav-title">Accesos</span>
             <button class="mod-personalizar" @click="dialogAbierto = true">
               <v-icon size="14">mdi-tune-variant</v-icon>
               Personalizar accesos
             </button>
           </div>
-          <div v-for="sec in secciones" :key="sec.label" class="cbl-sec">
-            <div class="cbl-sec-label">
-              <v-icon size="13" :color="sec.color">{{ sec.icon }}</v-icon>
+          <div v-for="(sec, si) in secciones" :key="sec.label" class="cbl-sec">
+            <div class="cbl-sec-label" :style="{ '--ac': sec.color }">
+              <span class="cbl-sec-dot"></span>
               {{ sec.label }}
+              <span class="cbl-sec-count">{{ sec.items.length }}</span>
             </div>
             <div class="cbl-grid">
               <div
-                v-for="item in sec.items"
+                v-for="(item, ii) in sec.items"
                 :key="item.path"
                 class="cbl-card"
-                :style="{ '--ac': sec.color }"
+                role="link"
+                tabindex="0"
+                data-rm-spot
+                :style="{ '--ac': sec.color, '--i': si * 2 + ii }"
                 @click="go(item.path)"
+                @keydown.enter.prevent="go(item.path)"
+                @keydown.space.prevent="go(item.path)"
               >
-                <div class="cbl-card-icon" :style="{ background: sec.iconBg }">
-                  <v-icon size="20" color="white">{{ item.icon }}</v-icon>
+                <div class="cbl-card-icon">
+                  <v-icon size="20">{{ item.icon }}</v-icon>
                 </div>
                 <div class="cbl-card-body">
                   <div class="cbl-card-title">{{ item.title }}</div>
                   <div class="cbl-card-desc">{{ item.desc }}</div>
                 </div>
-                <v-icon size="15" :color="sec.color" class="cbl-card-arrow">mdi-arrow-right</v-icon>
+                <span class="cbl-card-arrow"><v-icon size="16">mdi-arrow-right</v-icon></span>
               </div>
             </div>
           </div>
-        </div>
+        </nav>
 
         <!-- ── Columna derecha: paneles en vivo ── -->
-        <div class="cbl-side">
+        <aside class="cbl-side">
 
           <!-- Checklist de cierre de mes -->
           <div class="cbl-panel cbl-cierre-panel">
@@ -123,23 +113,34 @@
               </div>
               <span class="cbl-cierre-mes-lbl">{{ mesActual }}</span>
             </div>
-            <div v-if="cierreLoading" class="cbl-panel-loading">
-              <v-progress-circular indeterminate size="20" width="2" color="var(--gold)" />
+            <div v-if="cierreLoading" class="cbl-skel-list">
+              <div v-for="n in 3" :key="n" class="cbl-skel-row">
+                <span class="rm-skel rm-skel--circle" style="width:18px;height:18px"></span>
+                <span style="flex:1"><span class="rm-skel rm-skel--text" style="width:60%"></span><span class="rm-skel rm-skel--text" style="width:85%"></span></span>
+              </div>
             </div>
             <template v-else-if="cierre">
-              <div v-if="cierrePendientesTotal === 0" class="cbl-cierre-ok">
-                <v-icon size="26" color="var(--success)">mdi-check-decagram</v-icon>
-                <span>Todo listo para cerrar el mes</span>
+              <div class="cbl-cierre-progreso">
+                <svg class="cbl-ring" viewBox="0 0 44 44" aria-hidden="true">
+                  <circle class="cbl-ring-bg" cx="22" cy="22" r="18" />
+                  <circle class="cbl-ring-fg" cx="22" cy="22" r="18" :style="{ strokeDashoffset: 113.1 * (1 - cierreListos / 3) }" />
+                </svg>
+                <div>
+                  <div class="cbl-cierre-cuenta"><b>{{ cierreListos }}</b> de 3 listos</div>
+                  <div class="cbl-cierre-estado">{{ cierrePendientesTotal === 0 ? 'Todo listo para cerrar el mes' : 'Hay pendientes antes de cerrar' }}</div>
+                </div>
               </div>
-              <template v-else>
+              <template v-if="cierrePendientesTotal > 0">
                 <div
                   class="cbl-cierre-item"
                   :class="cierre.conciliacionPendiente.length ? 'cbl-cierre-warn' : 'cbl-cierre-done'"
+                  role="link" tabindex="0"
                   @click="go('/tesoreria/procesos/conciliacion-cuentas')"
+                  @keydown.enter.prevent="go('/tesoreria/procesos/conciliacion-cuentas')"
                 >
-                  <v-icon size="16" :color="cierre.conciliacionPendiente.length ? 'var(--warning)' : 'var(--success)'">
-                    {{ cierre.conciliacionPendiente.length ? 'mdi-alert-circle-outline' : 'mdi-check-circle-outline' }}
-                  </v-icon>
+                  <span class="cbl-cierre-ic">
+                    <v-icon size="15">{{ cierre.conciliacionPendiente.length ? 'mdi-alert-circle-outline' : 'mdi-check' }}</v-icon>
+                  </span>
                   <div class="cbl-cierre-txt">
                     <div class="cbl-cierre-lbl">Conciliación bancaria</div>
                     <div class="cbl-cierre-sub">
@@ -149,16 +150,19 @@
                       <template v-else>Todas las cuentas conciliadas</template>
                     </div>
                   </div>
+                  <v-icon size="14" class="cbl-cierre-go">mdi-chevron-right</v-icon>
                 </div>
 
                 <div
                   class="cbl-cierre-item"
                   :class="cierre.gastosSinCentroCosto.cantidad ? 'cbl-cierre-warn' : 'cbl-cierre-done'"
+                  role="link" tabindex="0"
                   @click="go('/contabilidad/procesos/gastos')"
+                  @keydown.enter.prevent="go('/contabilidad/procesos/gastos')"
                 >
-                  <v-icon size="16" :color="cierre.gastosSinCentroCosto.cantidad ? 'var(--warning)' : 'var(--success)'">
-                    {{ cierre.gastosSinCentroCosto.cantidad ? 'mdi-alert-circle-outline' : 'mdi-check-circle-outline' }}
-                  </v-icon>
+                  <span class="cbl-cierre-ic">
+                    <v-icon size="15">{{ cierre.gastosSinCentroCosto.cantidad ? 'mdi-alert-circle-outline' : 'mdi-check' }}</v-icon>
+                  </span>
                   <div class="cbl-cierre-txt">
                     <div class="cbl-cierre-lbl">Gastos sin centro de costo</div>
                     <div class="cbl-cierre-sub">
@@ -168,16 +172,19 @@
                       <template v-else>Todos los gastos tienen centro de costo</template>
                     </div>
                   </div>
+                  <v-icon size="14" class="cbl-cierre-go">mdi-chevron-right</v-icon>
                 </div>
 
                 <div
                   class="cbl-cierre-item"
                   :class="cierre.ccostosSinTomaFisica.length ? 'cbl-cierre-warn' : 'cbl-cierre-done'"
+                  role="link" tabindex="0"
                   @click="go('/almacen/procesos/toma-fisica')"
+                  @keydown.enter.prevent="go('/almacen/procesos/toma-fisica')"
                 >
-                  <v-icon size="16" :color="cierre.ccostosSinTomaFisica.length ? 'var(--warning)' : 'var(--success)'">
-                    {{ cierre.ccostosSinTomaFisica.length ? 'mdi-alert-circle-outline' : 'mdi-check-circle-outline' }}
-                  </v-icon>
+                  <span class="cbl-cierre-ic">
+                    <v-icon size="15">{{ cierre.ccostosSinTomaFisica.length ? 'mdi-alert-circle-outline' : 'mdi-check' }}</v-icon>
+                  </span>
                   <div class="cbl-cierre-txt">
                     <div class="cbl-cierre-lbl">Toma física de inventario</div>
                     <div class="cbl-cierre-sub">
@@ -187,6 +194,7 @@
                       <template v-else>Toma física al día en todos los centros</template>
                     </div>
                   </div>
+                  <v-icon size="14" class="cbl-cierre-go">mdi-chevron-right</v-icon>
                 </div>
               </template>
             </template>
@@ -196,35 +204,47 @@
           <div class="cbl-panel">
             <div class="cbl-panel-header">
               <div class="cbl-panel-title">
-                <v-icon size="14" color="var(--indigo)">mdi-chart-pie</v-icon>
+                <v-icon size="14" color="var(--indigo)">mdi-chart-bar</v-icon>
                 MOVIMIENTOS DEL MES
               </div>
-              <button class="cbl-panel-link" @click="go('/contabilidad/reportes/gastos')">Ver reporte</button>
+              <button class="cbl-panel-link" @click="go('/contabilidad/reportes/gastos')">Ver reporte <v-icon size="12">mdi-arrow-right</v-icon></button>
             </div>
-            <select
-              v-if="ccostosDisponibles.length"
-              v-model="ccostoPanelSel"
-              class="cbl-panel-select"
-              @change="cargarDashboard"
-            >
-              <option value="">Toda la empresa</option>
-              <option v-for="cc in ccostosDisponibles" :key="cc.codigo" :value="cc.codigo">{{ cc.nombre }}</option>
-            </select>
-            <div v-if="dashLoading || panelLoading" class="cbl-panel-loading">
-              <v-progress-circular indeterminate size="20" width="2" color="var(--indigo)" />
+            <div v-if="ccostosDisponibles.length" class="cbl-select-wrap">
+              <v-icon size="14" class="cbl-select-ic">mdi-office-building-outline</v-icon>
+              <select
+                v-model="ccostoPanelSel"
+                class="cbl-panel-select"
+                aria-label="Centro de costo"
+                @change="cargarDashboard"
+              >
+                <option value="">Toda la empresa</option>
+                <option v-for="cc in ccostosDisponibles" :key="cc.codigo" :value="cc.codigo">{{ cc.nombre }}</option>
+              </select>
+              <v-icon size="14" class="cbl-select-chev">mdi-chevron-down</v-icon>
+            </div>
+            <div v-if="dashLoading || panelLoading" class="cbl-skel-list">
+              <div v-for="n in 5" :key="n" class="cbl-skel-bar">
+                <span class="rm-skel rm-skel--text" :style="{ width: (40 + n * 9) + '%' }"></span>
+                <span class="rm-skel" style="height:6px;border-radius:99px"></span>
+              </div>
             </div>
             <template v-else>
               <div v-if="pyg.length === 0" class="cbl-panel-empty">
-                <v-icon size="22" color="rgba(var(--v-theme-on-surface),.3)">mdi-file-remove-outline</v-icon>
+                <v-icon size="22">mdi-file-remove-outline</v-icon>
                 <span>Sin movimientos este mes</span>
               </div>
-              <div v-for="g in pyg" :key="g.grupo" :class="['cbl-pyg-row', g.bold && 'cbl-pyg-bold', g.tipo === 'subtotal-ingreso' && 'cbl-pyg-subtotal-ingreso', g.tipo === 'subtotal-gasto' && 'cbl-pyg-subtotal-gasto', g.tipo === 'utilidad' && (g.total >= 0 ? 'cbl-pyg-utilidad-pos' : 'cbl-pyg-utilidad-neg')]">
+              <div
+                v-for="(g, gi) in pyg"
+                :key="g.grupo"
+                :style="{ '--i': gi }"
+                :class="['cbl-pyg-row', g.bold && 'cbl-pyg-bold', g.tipo === 'subtotal-ingreso' && 'cbl-pyg-subtotal-ingreso', g.tipo === 'subtotal-gasto' && 'cbl-pyg-subtotal-gasto', g.tipo === 'utilidad' && (g.total >= 0 ? 'cbl-pyg-utilidad-pos' : 'cbl-pyg-utilidad-neg')]"
+              >
                 <div class="cbl-pyg-top">
                   <span class="cbl-pyg-grupo">{{ g.grupo }}</span>
-                  <span class="cbl-pyg-val" :class="g.bold && 'cbl-pyg-val-bold'">{{ fmt(g.total) }}</span>
+                  <span v-rm-count class="cbl-pyg-val" :class="g.bold && 'cbl-pyg-val-bold'">{{ fmt(g.total) }}</span>
                 </div>
                 <div v-if="!g.bold && g.tipo !== 'utilidad'" class="cbl-pyg-bar-track">
-                  <div class="cbl-pyg-bar-fill" :style="{ width: barW(g.total) + '%', background: g.tipo === 'ingreso' ? 'var(--success)' : 'var(--gold)' }"></div>
+                  <div class="cbl-pyg-bar-fill" :class="g.tipo === 'ingreso' ? 'is-ingreso' : 'is-gasto'" :style="{ width: barW(g.total) + '%' }"></div>
                 </div>
                 <div v-if="g.cantidad > 0" class="cbl-pyg-meta">{{ g.cantidad }} registro{{ g.cantidad !== 1 ? 's' : '' }}</div>
               </div>
@@ -238,17 +258,22 @@
                 <v-icon size="14" color="var(--gold)">mdi-history</v-icon>
                 ÚLTIMOS GASTOS
               </div>
-              <button class="cbl-panel-link" @click="go('/contabilidad/procesos/gastos')">Ver todos</button>
+              <button class="cbl-panel-link" @click="go('/contabilidad/procesos/gastos')">Ver todos <v-icon size="12">mdi-arrow-right</v-icon></button>
             </div>
-            <div v-if="dashLoading" class="cbl-panel-loading">
-              <v-progress-circular indeterminate size="20" width="2" color="var(--gold)" />
+            <div v-if="dashLoading" class="cbl-skel-list">
+              <div v-for="n in 4" :key="n" class="cbl-skel-row">
+                <span class="rm-skel" style="width:30px;height:30px;border-radius:9px"></span>
+                <span style="flex:1"><span class="rm-skel rm-skel--text" style="width:55%"></span><span class="rm-skel rm-skel--text" style="width:35%"></span></span>
+                <span class="rm-skel rm-skel--text" style="width:58px"></span>
+              </div>
             </div>
             <template v-else>
               <div v-if="ultimosGastos.length === 0" class="cbl-panel-empty">
-                <v-icon size="22" color="rgba(var(--v-theme-on-surface),.3)">mdi-receipt-text-remove-outline</v-icon>
+                <v-icon size="22">mdi-receipt-text-remove-outline</v-icon>
                 <span>Sin gastos registrados</span>
               </div>
-              <div v-for="g in ultimosGastos" :key="g.codigo" class="cbl-gasto-row">
+              <div v-for="(g, gi) in ultimosGastos" :key="g.codigo" class="cbl-gasto-row" :style="{ '--i': gi }">
+                <span class="cbl-gasto-av">{{ inicial(g.proveedor_nombre) }}</span>
                 <div class="cbl-gasto-info">
                   <div class="cbl-gasto-prov">{{ g.proveedor_nombre }}</div>
                   <div class="cbl-gasto-meta">{{ fmtFecha(g.fecha) }}<template v-if="g.concepto"> · {{ g.concepto }}</template></div>
@@ -271,19 +296,19 @@
               <div class="cbl-preliq-content">
                 <div class="cbl-preliq-row">
                   <span class="cbl-preliq-lbl">Bruto Proyectado</span>
-                  <span class="cbl-preliq-val">{{ fmt(preliquidacion.total_bruto) }}</span>
+                  <span v-rm-count class="cbl-preliq-val">{{ fmt(preliquidacion.total_bruto) }}</span>
                 </div>
                 <div class="cbl-preliq-row">
                   <span class="cbl-preliq-lbl">Deducciones</span>
-                  <span class="cbl-preliq-val cbl-preliq-neg">{{ fmt(preliquidacion.total_deducciones) }}</span>
+                  <span v-rm-count class="cbl-preliq-val cbl-preliq-neg">{{ fmt(preliquidacion.total_deducciones) }}</span>
                 </div>
                 <div class="cbl-preliq-row cbl-preliq-row-bold">
                   <span class="cbl-preliq-lbl">Neto a Pagar</span>
-                  <span class="cbl-preliq-val cbl-preliq-pos">{{ fmt(preliquidacion.total_neto) }}</span>
+                  <span v-rm-count class="cbl-preliq-val cbl-preliq-pos">{{ fmt(preliquidacion.total_neto) }}</span>
                 </div>
-                <div class="cbl-preliq-row" style="border-top: 1px solid var(--divider); padding-top: 8px; margin-top: 8px;">
+                <div class="cbl-preliq-row cbl-preliq-row-sep">
                   <span class="cbl-preliq-lbl">Aportes Empresa</span>
-                  <span class="cbl-preliq-val">{{ fmt(preliquidacion.total_aportes_er) }}</span>
+                  <span v-rm-count class="cbl-preliq-val">{{ fmt(preliquidacion.total_aportes_er) }}</span>
                 </div>
               </div>
               <div class="cbl-preliq-footer">
@@ -295,7 +320,7 @@
             </div>
           </div>
 
-        </div>
+        </aside>
       </div>
 
       <PersonalizarAtajosDialog
@@ -443,6 +468,29 @@ function pct(total) {
   return ((total / totalMes.value) * 100).toFixed(1)
 }
 
+// ─── Tarjetas KPI del encabezado (mismos datos y rutas de siempre) ─────
+const kpiTiles = computed(() => {
+  const k = kpis.value
+  const ing = Number(k.ingresos?.total) || 0
+  // Cada egreso se muestra también como % de los ingresos del mes (si los hay).
+  const share = (v) => (ing > 0 ? (Number(v) || 0) / ing * 100 : null)
+  return [
+    { key: 'ingresos', label: 'Ingresos', icon: 'mdi-cash-plus', color: '#4ade80', path: '/contabilidad/reportes/gastos', total: k.ingresos?.total, cantidad: k.ingresos?.cantidad || 0, share: null },
+    { key: 'comprasMP', label: 'Compras M.P.', icon: 'mdi-factory', color: '#f0a83c', path: '/contabilidad/procesos/gastos', total: k.comprasMP?.total, cantidad: k.comprasMP?.cantidad || 0, share: share(k.comprasMP?.total) },
+    { key: 'nomina', label: 'Nómina', icon: 'mdi-account-tie-outline', color: '#f87171', path: '/contabilidad/reportes/gastos', total: k.nomina?.total, cantidad: k.nomina?.cantidad || 0, share: share(k.nomina?.total) },
+    { key: 'gastosGenerales', label: 'Gastos Generales', icon: 'mdi-chart-line', color: '#818cf8', path: '/contabilidad/reportes/gastos', total: k.gastosGenerales?.total, cantidad: k.gastosGenerales?.cantidad || 0, share: share(k.gastosGenerales?.total) },
+    { key: 'impuestos', label: 'Impuestos', icon: 'mdi-calculator-variant', color: '#f5b85c', path: '/contabilidad/reportes/gastos', total: k.impuestos?.total, cantidad: k.impuestos?.cantidad || 0, share: share(k.impuestos?.total) },
+  ]
+})
+
+// Resultado del mes tal como lo calcula el servidor (fila "utilidad" del P&G).
+const utilidadMes = computed(() => (dashLoading.value ? null : pyg.value.find(g => g.tipo === 'utilidad') || null))
+
+function inicial(nombre) {
+  const t = String(nombre || '').trim()
+  return t ? t[0].toUpperCase() : '·'
+}
+
 // ─── Checklist de cierre de mes ──────────────────────────────
 const cierre = ref(null)
 const cierreLoading = ref(true)
@@ -455,6 +503,16 @@ const cierrePendientesTotal = computed(() => {
   return cierre.value.conciliacionPendiente.length +
     cierre.value.gastosSinCentroCosto.cantidad +
     cierre.value.ccostosSinTomaFisica.length
+})
+
+// Cuántos de los 3 pasos del cierre ya no tienen pendientes (para el anillo de progreso).
+const cierreListos = computed(() => {
+  if (!cierre.value) return 0
+  return [
+    cierre.value.conciliacionPendiente.length === 0,
+    cierre.value.gastosSinCentroCosto.cantidad === 0,
+    cierre.value.ccostosSinTomaFisica.length === 0,
+  ].filter(Boolean).length
 })
 
 async function cargarCierreMes() {
@@ -483,219 +541,338 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.mod-container { padding: 24px; max-width: 1280px; margin: 0 auto; }
+/* Portada de Contabilidad — usa los tokens del sistema premium (src/design). */
+.mod-container { padding: 28px 28px 40px; max-width: 1320px; margin: 0 auto; }
 
 /* ═══ HERO ═══ */
 .cbl-hero {
-  position: relative; overflow: hidden;
-  border-radius: 18px; padding: 26px 28px 22px;
-  background: linear-gradient(130deg, var(--sidebar-bg) 0%, #241d13 55%, #1c1710 100%);
-  margin-bottom: 24px;
-  box-shadow: var(--shadow-lg);
+  --rm-spot: rgba(240, 168, 60, 0.16);
+  position: relative; overflow: hidden; isolation: isolate;
+  border-radius: 22px; padding: 28px 28px 24px;
+  background: linear-gradient(135deg, #17130e 0%, #221b12 52%, #19140d 100%);
+  margin-bottom: 28px;
+  box-shadow: 0 0 0 1px rgba(245, 241, 232, 0.06), 0 30px 60px -28px rgba(23, 19, 14, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: #f5f1e8;
+  animation: rm-card-in 640ms var(--rm-ease-emph) both;
 }
-.cbl-hero-glow {
-  position: absolute; top: -60px; right: -40px;
-  width: 260px; height: 260px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(240,168,60,.18), transparent 70%);
+.cbl-hero-mesh {
+  position: absolute; inset: -30% -10% auto auto; width: 70%; height: 160%; z-index: -1;
+  background:
+    radial-gradient(closest-side at 70% 30%, rgba(240, 168, 60, 0.22), transparent 70%),
+    radial-gradient(closest-side at 30% 70%, rgba(129, 140, 248, 0.14), transparent 70%);
+  filter: blur(8px);
   pointer-events: none;
 }
-.cbl-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
-.cbl-hero-left { display: flex; align-items: center; gap: 16px; }
+.cbl-hero-grid {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(245, 241, 232, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245, 241, 232, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at 80% 0%, #000 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 80% 0%, #000 0%, transparent 70%);
+}
+.cbl-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 24px; }
+.cbl-hero-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
 .cbl-hero-icon {
-  width: 56px; height: 56px; border-radius: 15px;
-  background: rgba(255,255,255,.14); backdrop-filter: blur(4px);
-  border: 1px solid rgba(255,255,255,.18);
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 54px; height: 54px; border-radius: 16px; flex-shrink: 0;
+  display: grid; place-items: center;
+  background: linear-gradient(145deg, #f5b85c, #d9880f);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 12px 28px -10px rgba(240, 168, 60, 0.75);
+  animation: rm-pop 620ms var(--rm-spring) 160ms both;
 }
-.cbl-hero-title { font-size: 24px; font-weight: 900; color: white; letter-spacing: 1px; }
-.cbl-hero-sub { font-size: 13px; color: rgba(255,255,255,.65); margin-top: 3px; }
+.cbl-hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(245, 241, 232, 0.55);
+  animation: rm-fade 500ms var(--rm-ease-out) 120ms both;
+}
+.cbl-hero-eyebrow .rm-live-dot { color: #4ade80; }
+.cbl-hero-title {
+  margin: 4px 0 0; font-size: 34px; line-height: 1.05; font-weight: 800; letter-spacing: -0.035em; color: #fff;
+  animation: rm-rise 560ms var(--rm-ease-emph) 140ms both;
+}
+.cbl-hero-sub { margin: 6px 0 0; font-size: 13.5px; color: rgba(245, 241, 232, 0.6); animation: rm-rise-sm 560ms var(--rm-ease-out) 200ms both; }
+.cbl-hero-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; animation: rm-slide-left 560ms var(--rm-ease-out) 220ms both; }
 .cbl-hero-fecha {
-  display: flex; align-items: center; gap: 6px;
-  font-size: 12px; color: rgba(255,255,255,.6); font-weight: 500;
-  background: rgba(255,255,255,.08); padding: 6px 12px; border-radius: 20px;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 500; color: rgba(245, 241, 232, 0.62);
+  background: rgba(245, 241, 232, 0.06); padding: 6px 12px; border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(245, 241, 232, 0.08);
 }
+.cbl-hero-result { text-align: right; }
+.cbl-hero-result-lbl { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245, 241, 232, 0.5); }
+.cbl-hero-result-val { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.cbl-hero-result.is-pos .cbl-hero-result-val { color: #6ee7a0; }
+.cbl-hero-result.is-neg .cbl-hero-result-val { color: #fca5a5; }
 
 /* KPIs dentro del hero */
-.cbl-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; position: relative; }
+.cbl-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; position: relative; }
 .cbl-kpi {
-  display: flex; align-items: center; gap: 12px;
-  background: rgba(255,255,255,.09); backdrop-filter: blur(4px);
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 12px; padding: 12px 14px;
-  cursor: pointer; transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 10px; text-align: left;
+  font: inherit; color: inherit; cursor: pointer;
+  background: linear-gradient(180deg, rgba(245, 241, 232, 0.075), rgba(245, 241, 232, 0.035));
+  border: 0; border-radius: 15px; padding: 14px 15px 13px;
+  box-shadow: inset 0 0 0 1px rgba(245, 241, 232, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  animation: rm-card-in var(--rm-d-card) var(--rm-ease-out) both;
+  animation-delay: calc(var(--i) * 55ms + 240ms);
+  transition: transform 380ms var(--rm-spring-soft), box-shadow var(--rm-d-hover) var(--rm-ease-out), background-color var(--rm-d-hover);
 }
-.cbl-kpi:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
-.cbl-kpi-warn { border-color: rgba(252,211,77,.3); }
+.cbl-kpi::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(160px circle at 0% 0%, color-mix(in srgb, var(--kc) 22%, transparent), transparent 70%);
+  opacity: 0.6; transition: opacity var(--rm-d-tab) var(--rm-ease-out);
+}
+.cbl-kpi:hover { transform: translate3d(0, -3px, 0); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kc) 40%, transparent), 0 14px 30px -16px color-mix(in srgb, var(--kc) 70%, transparent); }
+.cbl-kpi:hover::after { opacity: 1; }
+.cbl-kpi:active { transform: translate3d(0, -1px, 0) scale(0.985); transition-duration: var(--rm-d-instant); }
+.cbl-kpi:focus-visible { outline: 2px solid var(--kc); outline-offset: 2px; }
+.cbl-kpi-head { display: flex; align-items: center; gap: 8px; position: relative; }
 .cbl-kpi-icon {
-  width: 36px; height: 36px; border-radius: 10px;
-  background: rgba(255,255,255,.1);
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0;
+  display: grid; place-items: center; color: var(--kc);
+  background: color-mix(in srgb, var(--kc) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kc) 26%, transparent);
+  transition: transform 420ms var(--rm-spring);
 }
-.cbl-kpi-val { font-size: 17px; font-weight: 800; color: white; line-height: 1.1; white-space: nowrap; }
-.cbl-kpi-val-txt { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
-.cbl-kpi-lbl { font-size: 10px; font-weight: 600; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .4px; margin-top: 1px; }
-.cbl-kpi-skel { display: inline-block; width: 60px; height: 16px; border-radius: 4px; background: rgba(255,255,255,.2); animation: cblPulse 1.2s ease-in-out infinite; }
-@keyframes cblPulse { 0%,100% { opacity: .4 } 50% { opacity: .9 } }
+.cbl-kpi:hover .cbl-kpi-icon { transform: scale(1.08) rotate(-5deg); }
+.cbl-kpi-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245, 241, 232, 0.62); }
+.cbl-kpi-val { position: relative; font-size: 21px; font-weight: 800; letter-spacing: -0.03em; color: #fff; line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; min-height: 23px; }
+.cbl-kpi-skel { display: inline-block; width: 110px; height: 20px; border-radius: 6px; --rm-skel-a: rgba(245, 241, 232, 0.07); --rm-skel-b: rgba(245, 241, 232, 0.16); }
+.cbl-kpi-foot { position: relative; display: flex; align-items: center; gap: 8px; min-height: 14px; }
+.cbl-kpi-track { flex: 1; height: 4px; border-radius: 99px; background: rgba(245, 241, 232, 0.08); overflow: hidden; }
+.cbl-kpi-fill { display: block; height: 100%; border-radius: inherit; background: var(--kc); transform-origin: left; animation: rm-grow-x var(--rm-d-chart) var(--rm-ease-out) both; animation-delay: calc(var(--i) * 70ms + 520ms); box-shadow: 0 0 10px var(--kc); }
+.cbl-kpi-share { font-size: 10.5px; font-weight: 600; color: rgba(245, 241, 232, 0.5); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* ═══ CUERPO ═══ */
-.cbl-body { display: grid; grid-template-columns: 1fr 320px; gap: 20px; align-items: start; }
-@media (max-width: 1000px) { .cbl-body { grid-template-columns: 1fr; } }
+.cbl-body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+@media (max-width: 1080px) { .cbl-body { grid-template-columns: 1fr; } }
 
 /* Navegación */
-.cbl-sec { margin-bottom: 22px; }
+.mod-nav-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.cbl-nav-title { font-size: 15px; font-weight: 800; letter-spacing: -0.015em; color: var(--rm-ink); }
+.mod-personalizar {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: inherit; font-size: 12px; font-weight: 600; color: var(--rm-ink-2);
+  padding: 7px 12px; border-radius: 10px; border: 0; cursor: pointer;
+  background: var(--rm-surface); box-shadow: var(--rm-e1);
+  transition: transform var(--rm-d-hover) var(--rm-ease-out), box-shadow var(--rm-d-hover) var(--rm-ease-out), color var(--rm-d-hover);
+}
+.mod-personalizar:hover { color: var(--rm-ink); box-shadow: var(--rm-e2); transform: translate3d(0, -1px, 0); }
+.mod-personalizar:hover .v-icon { transform: rotate(90deg); }
+.mod-personalizar .v-icon { transition: transform 420ms var(--rm-spring); }
+.mod-personalizar:focus-visible { outline: 2px solid var(--rm-focus-ring); outline-offset: 2px; }
+.cbl-sec { margin-bottom: 24px; }
 .cbl-sec-label {
-  display: flex; align-items: center; gap: 6px;
-  font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
-  color: rgba(var(--v-theme-on-surface), .45);
-  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--rm-ink-3); margin-bottom: 10px;
 }
-.cbl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.cbl-sec-dot { width: 6px; height: 6px; border-radius: 2px; background: var(--ac); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 18%, transparent); }
+.cbl-sec-count { margin-left: auto; font-size: 10px; color: var(--rm-ink-4); font-variant-numeric: tabular-nums; }
+.cbl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .cbl-card {
-  display: flex; align-items: center; gap: 13px;
-  padding: 14px 15px; border-radius: 13px;
-  background: rgb(var(--v-theme-surface));
-  border: 1px solid rgba(var(--v-theme-on-surface), .07);
-  cursor: pointer; transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), transform 180ms var(--ease-out);
+  display: flex; align-items: center; gap: 14px;
+  padding: 15px 16px; border-radius: 15px;
+  background: var(--rm-surface);
+  box-shadow: var(--rm-e1), var(--rm-inner-hi);
+  cursor: pointer; overflow: hidden;
+  animation: rm-card-in var(--rm-d-card) var(--rm-ease-out) both;
+  animation-delay: calc(var(--i) * 45ms + 300ms);
+  transition: transform 380ms var(--rm-spring-soft), box-shadow var(--rm-d-tab) var(--rm-ease-out);
+  --rm-spot: color-mix(in srgb, var(--ac) 12%, transparent);
 }
-.cbl-card:hover {
-  border-color: var(--ac);
-  box-shadow: 0 6px 18px rgba(0,0,0,.07);
-  transform: translateY(-2px);
-}
+.cbl-card:hover { transform: translate3d(0, -3px, 0); box-shadow: var(--rm-e3), inset 0 0 0 1px color-mix(in srgb, var(--ac) 30%, transparent); }
+.cbl-card:active { transform: translate3d(0, -1px, 0) scale(0.99); transition-duration: var(--rm-d-instant); }
+.cbl-card:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
 .cbl-card-icon {
-  width: 40px; height: 40px; border-radius: 11px;
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  box-shadow: 0 3px 8px rgba(0,0,0,.15);
+  width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+  display: grid; place-items: center; color: #fff;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--ac) 78%, #fff), var(--ac));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 18px -10px var(--ac);
+  transition: transform 420ms var(--rm-spring);
 }
+.cbl-card:hover .cbl-card-icon { transform: scale(1.06) rotate(-4deg); }
 .cbl-card-body { flex: 1; min-width: 0; }
-.cbl-card-title { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
-.cbl-card-desc { font-size: 11px; color: rgba(var(--v-theme-on-surface), .5); line-height: 1.35; }
-.cbl-card-arrow { flex-shrink: 0; opacity: 0; transform: translateX(-4px); transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out); }
-.cbl-card:hover .cbl-card-arrow { opacity: 1; transform: translateX(0); }
+.cbl-card-title { font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--rm-ink); margin-bottom: 2px; }
+.cbl-card-desc { font-size: 11.5px; color: var(--rm-ink-3); line-height: 1.4; }
+.cbl-card-arrow {
+  width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0;
+  display: grid; place-items: center; color: var(--ac);
+  background: color-mix(in srgb, var(--ac) 10%, transparent);
+  opacity: 0; transform: translate3d(-6px, 0, 0);
+  transition: opacity var(--rm-d-hover) var(--rm-ease-out), transform var(--rm-d-tab) var(--rm-spring);
+}
+.cbl-card:hover .cbl-card-arrow, .cbl-card:focus-visible .cbl-card-arrow { opacity: 1; transform: none; }
 
 /* ═══ Paneles laterales ═══ */
 .cbl-side { display: flex; flex-direction: column; gap: 16px; }
 .cbl-panel {
-  background: rgb(var(--v-theme-surface));
-  border: 1px solid rgba(var(--v-theme-on-surface), .07);
-  border-radius: 14px; padding: 16px;
+  background: var(--rm-surface);
+  border-radius: 16px; padding: 16px 16px 14px;
+  box-shadow: var(--rm-e2), var(--rm-inner-hi);
+  animation: rm-slide-left 560ms var(--rm-ease-out) both;
 }
+.cbl-side > .cbl-panel:nth-child(2) { animation-delay: 70ms; }
+.cbl-side > .cbl-panel:nth-child(3) { animation-delay: 140ms; }
+.cbl-side > .cbl-panel:nth-child(4) { animation-delay: 210ms; }
 .cbl-panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.cbl-panel-title { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .8px; color: rgba(var(--v-theme-on-surface), .6); }
+.cbl-panel-title { display: flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--rm-ink-3); }
 .cbl-panel-link {
-  border: none; background: transparent; cursor: pointer;
-  font-size: 11px; font-weight: 700; color: var(--indigo);
-  padding: 2px 6px; border-radius: 6px; transition: background-color 150ms var(--ease-out);
+  display: inline-flex; align-items: center; gap: 3px;
+  border: none; background: transparent; cursor: pointer; font: inherit;
+  font-size: 11.5px; font-weight: 700; color: var(--indigo);
+  padding: 4px 8px; border-radius: 8px;
+  transition: background-color var(--rm-d-hover) var(--rm-ease-out);
 }
+.cbl-panel-link .v-icon { transition: transform var(--rm-d-tab) var(--rm-spring); }
 .cbl-panel-link:hover { background: var(--indigo-wash); }
+.cbl-panel-link:hover .v-icon { transform: translate3d(2px, 0, 0); }
+.cbl-panel-link:focus-visible { outline: 2px solid var(--indigo); outline-offset: 1px; }
+
+.cbl-select-wrap { position: relative; margin-bottom: 12px; }
+.cbl-select-ic, .cbl-select-chev { position: absolute; top: 50%; transform: translateY(-50%); color: var(--rm-ink-3); pointer-events: none; }
+.cbl-select-ic { left: 11px; }
+.cbl-select-chev { right: 10px; transition: transform var(--rm-d-tab) var(--rm-spring); }
+.cbl-select-wrap:focus-within .cbl-select-chev { transform: translateY(-50%) rotate(180deg); color: var(--rm-accent); }
 .cbl-panel-select {
-  width: 100%; margin-bottom: 10px; padding: 7px 10px;
-  border-radius: 8px; border: 1px solid rgba(var(--v-theme-on-surface), .12);
-  background: rgb(var(--v-theme-surface)); color: rgb(var(--v-theme-on-surface));
-  font-size: 12px; font-weight: 600; cursor: pointer;
+  width: 100%; appearance: none; -webkit-appearance: none;
+  padding: 9px 30px 9px 32px;
+  border-radius: 10px; border: 0;
+  background: var(--rm-surface-sunken); color: var(--rm-ink);
+  box-shadow: inset 0 0 0 1px var(--rm-hairline);
+  font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  transition: box-shadow var(--rm-d-field) var(--rm-ease-out), background-color var(--rm-d-field);
 }
-.cbl-panel-select:focus { outline: 2px solid var(--indigo); outline-offset: 1px; }
-.cbl-panel-loading { display: flex; justify-content: center; padding: 20px; }
+.cbl-panel-select:hover { box-shadow: inset 0 0 0 1px var(--rm-hairline-strong); }
+.cbl-panel-select:focus { outline: none; background: var(--rm-surface); box-shadow: inset 0 0 0 1.5px var(--rm-accent), var(--rm-focus); }
+
+.cbl-skel-list { display: flex; flex-direction: column; gap: 12px; padding: 4px 2px; }
+.cbl-skel-row { display: flex; align-items: center; gap: 10px; }
+.cbl-skel-bar { display: flex; flex-direction: column; gap: 6px; }
 .cbl-panel-empty {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
-  padding: 18px 0; font-size: 12px; color: rgba(var(--v-theme-on-surface), .45);
+  padding: 18px 0; font-size: 12px; color: var(--rm-ink-4);
 }
 
 /* P&G: barras por grupo */
-.cbl-pyg-row { padding: 6px 4px 8px; }
-.cbl-pyg-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 8px; }
-.cbl-pyg-grupo { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cbl-pyg-val { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--indigo); flex-shrink: 0; }
-.cbl-pyg-bar-track { height: 6px; border-radius: 3px; background: rgba(var(--v-theme-on-surface), .06); overflow: hidden; }
-.cbl-pyg-bar-fill { height: 100%; border-radius: 3px; background: var(--indigo); transition: width 300ms var(--ease-out); }
-.cbl-pyg-meta { font-size: 10px; color: rgba(var(--v-theme-on-surface), .4); margin-top: 3px; }
-.cbl-pyg-bold {
-  padding: 10px 8px 8px !important;
-  margin-top: 12px;
-  border-radius: 8px;
-  border: 1px solid;
+.cbl-pyg-row { padding: 7px 6px 8px; border-radius: 10px; animation: rm-rise-sm 420ms var(--rm-ease-out) both; animation-delay: calc(var(--i) * 40ms); transition: background-color var(--rm-d-hover); }
+.cbl-pyg-row:not(.cbl-pyg-bold):hover { background: var(--rm-surface-hover); }
+.cbl-pyg-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; gap: 8px; }
+.cbl-pyg-grupo { font-size: 12px; font-weight: 600; color: var(--rm-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cbl-pyg-val { font-size: 12.5px; font-weight: 700; color: var(--rm-ink); flex-shrink: 0; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.cbl-pyg-bar-track { height: 6px; border-radius: 99px; background: var(--rm-skel-a); overflow: hidden; }
+.cbl-pyg-bar-fill {
+  height: 100%; border-radius: inherit;
+  transform-origin: left; animation: rm-grow-x var(--rm-d-chart) var(--rm-ease-out) both; animation-delay: calc(var(--i) * 60ms + 120ms);
+  transition: width 500ms var(--rm-ease-out);
 }
-.cbl-pyg-bold .cbl-pyg-grupo { font-weight: 800; font-size: 11px; text-transform: uppercase; letter-spacing: .3px; }
-.cbl-pyg-val-bold { font-size: 13px !important; font-weight: 900 !important; }
-.cbl-pyg-subtotal-ingreso {
-  background: rgba(16,185,129,.12) !important;
-  border-color: rgba(16,185,129,.25) !important;
-}
-.cbl-pyg-subtotal-ingreso .cbl-pyg-val-bold { color: var(--success) !important; }
-.cbl-pyg-subtotal-gasto {
-  background: rgba(239,68,68,.12) !important;
-  border-color: rgba(239,68,68,.25) !important;
-  margin-top: 16px !important;
-}
-.cbl-pyg-subtotal-gasto .cbl-pyg-val-bold { color: var(--error) !important; }
-.cbl-pyg-utilidad-pos { background: rgba(16,185,129,.12) !important; border-color: rgba(16,185,129,.25) !important; margin-top: 12px !important; }
-.cbl-pyg-utilidad-pos .cbl-pyg-val-bold { color: var(--success) !important; }
-.cbl-pyg-utilidad-neg { background: rgba(239,68,68,.12) !important; border-color: rgba(239,68,68,.25) !important; margin-top: 12px !important; }
-.cbl-pyg-utilidad-neg .cbl-pyg-val-bold { color: var(--error) !important; }
-.cbl-pyg-total {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-top: 8px; padding: 10px 4px 2px;
-  border-top: 2px solid rgba(var(--v-theme-on-surface), .08);
-  font-size: 11px; font-weight: 800; letter-spacing: .4px;
-}
-.cbl-pyg-total span:last-child { font-family: var(--font-mono); font-size: 13px; color: var(--indigo); }
+.cbl-pyg-bar-fill.is-ingreso { background: linear-gradient(90deg, color-mix(in srgb, var(--success) 60%, transparent), var(--success)); }
+.cbl-pyg-bar-fill.is-gasto { background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 60%, transparent), var(--gold)); }
+.cbl-pyg-meta { font-size: 10.5px; color: var(--rm-ink-4); margin-top: 4px; }
+.cbl-pyg-bold { padding: 10px 10px 9px !important; margin-top: 10px; border-radius: 11px; }
+.cbl-pyg-bold .cbl-pyg-top { margin-bottom: 0; }
+.cbl-pyg-bold .cbl-pyg-grupo { font-weight: 800; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; }
+.cbl-pyg-val-bold { font-size: 14px !important; font-weight: 800 !important; }
+.cbl-pyg-subtotal-ingreso { background: color-mix(in srgb, var(--success) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--success) 18%, transparent); }
+.cbl-pyg-subtotal-ingreso .cbl-pyg-val-bold, .cbl-pyg-subtotal-ingreso .cbl-pyg-grupo { color: var(--success) !important; }
+.cbl-pyg-subtotal-gasto { background: color-mix(in srgb, var(--error) 8%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--error) 16%, transparent); margin-top: 14px !important; }
+.cbl-pyg-subtotal-gasto .cbl-pyg-val-bold, .cbl-pyg-subtotal-gasto .cbl-pyg-grupo { color: var(--error) !important; }
+.cbl-pyg-utilidad-pos { background: linear-gradient(135deg, color-mix(in srgb, var(--success) 14%, transparent), color-mix(in srgb, var(--success) 5%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--success) 26%, transparent); }
+.cbl-pyg-utilidad-pos .cbl-pyg-val-bold, .cbl-pyg-utilidad-pos .cbl-pyg-grupo { color: var(--success) !important; }
+.cbl-pyg-utilidad-neg { background: linear-gradient(135deg, color-mix(in srgb, var(--error) 14%, transparent), color-mix(in srgb, var(--error) 5%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--error) 26%, transparent); }
+.cbl-pyg-utilidad-neg .cbl-pyg-val-bold, .cbl-pyg-utilidad-neg .cbl-pyg-grupo { color: var(--error) !important; }
 
 /* Checklist de cierre de mes */
-.cbl-cierre-panel { border-left: 3px solid var(--gold); }
 .cbl-cierre-mes-lbl {
-  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
-  color: rgba(var(--v-theme-on-surface), .45);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--rm-accent-strong); background: var(--rm-accent-wash); padding: 3px 8px; border-radius: 99px;
 }
-.cbl-cierre-ok {
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  padding: 22px 0 8px; font-size: 12.5px; font-weight: 600;
-  color: rgba(var(--v-theme-on-surface), .65); text-align: center;
+.cbl-cierre-progreso { display: flex; align-items: center; gap: 12px; padding: 4px 4px 12px; margin-bottom: 6px; border-bottom: 1px solid var(--rm-hairline); }
+.cbl-ring { width: 44px; height: 44px; transform: rotate(-90deg); flex-shrink: 0; }
+.cbl-ring circle { fill: none; stroke-width: 4; }
+.cbl-ring-bg { stroke: var(--rm-skel-a); }
+.cbl-ring-fg {
+  stroke: var(--success); stroke-linecap: round; stroke-dasharray: 113.1;
+  transition: stroke-dashoffset 1s var(--rm-ease-out);
+  animation: cbl-ring-in 1.1s var(--rm-ease-out) 200ms both;
 }
+@keyframes cbl-ring-in { from { stroke-dashoffset: 113.1; } }
+.cbl-cierre-cuenta { font-size: 13px; font-weight: 700; color: var(--rm-ink); }
+.cbl-cierre-cuenta b { font-size: 16px; font-weight: 800; }
+.cbl-cierre-estado { font-size: 11.5px; color: var(--rm-ink-3); margin-top: 1px; }
 .cbl-cierre-item {
-  display: flex; align-items: flex-start; gap: 10px;
-  padding: 9px 8px; border-radius: 10px; cursor: pointer;
-  transition: background-color 150ms var(--ease-out);
+  display: flex; align-items: center; gap: 11px;
+  padding: 9px 8px; border-radius: 11px; cursor: pointer;
+  animation: rm-rise-sm 420ms var(--rm-ease-out) both;
+  transition: background-color var(--rm-d-hover) var(--rm-ease-out), transform var(--rm-d-tab) var(--rm-spring-soft);
 }
-.cbl-cierre-item:hover { background: rgba(var(--v-theme-on-surface), .04); }
-.cbl-cierre-item .v-icon { margin-top: 1px; flex-shrink: 0; }
-.cbl-cierre-txt { min-width: 0; }
-.cbl-cierre-lbl { font-size: 12.5px; font-weight: 700; }
-.cbl-cierre-sub { font-size: 11px; color: rgba(var(--v-theme-on-surface), .5); margin-top: 1px; line-height: 1.4; }
+.cbl-cierre-item:nth-of-type(2) { animation-delay: 50ms; }
+.cbl-cierre-item:nth-of-type(3) { animation-delay: 100ms; }
+.cbl-cierre-item:hover { background: var(--rm-surface-hover); transform: translate3d(2px, 0, 0); }
+.cbl-cierre-item:focus-visible { outline: 2px solid var(--rm-focus-ring); outline-offset: 1px; }
+.cbl-cierre-ic { width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0; display: grid; place-items: center; }
+.cbl-cierre-warn .cbl-cierre-ic { color: var(--warning); background: var(--warning-wash); }
+.cbl-cierre-done .cbl-cierre-ic { color: var(--success); background: var(--success-wash); }
+.cbl-cierre-txt { min-width: 0; flex: 1; }
+.cbl-cierre-lbl { font-size: 12.5px; font-weight: 700; color: var(--rm-ink); }
+.cbl-cierre-sub { font-size: 11px; color: var(--rm-ink-3); margin-top: 1px; line-height: 1.4; }
 .cbl-cierre-warn .cbl-cierre-lbl { color: var(--warning); }
-.cbl-cierre-done { opacity: .7; }
+.cbl-cierre-done { opacity: 0.75; }
+.cbl-cierre-go { color: var(--rm-ink-4); opacity: 0; transition: opacity var(--rm-d-hover), transform var(--rm-d-tab) var(--rm-spring); }
+.cbl-cierre-item:hover .cbl-cierre-go { opacity: 1; transform: translate3d(2px, 0, 0); }
 
 /* Últimos gastos */
 .cbl-gasto-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 7px 8px; border-radius: 9px; transition: background .15s;
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 6px; border-radius: 10px;
+  animation: rm-rise-sm 420ms var(--rm-ease-out) both; animation-delay: calc(var(--i) * 40ms + 60ms);
+  transition: background-color var(--rm-d-hover);
 }
-.cbl-gasto-row:hover { background: rgba(var(--v-theme-on-surface), .035); }
-.cbl-gasto-info { min-width: 0; }
-.cbl-gasto-prov { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cbl-gasto-meta { font-size: 10px; color: rgba(var(--v-theme-on-surface), .45); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
-.cbl-gasto-val { flex-shrink: 0; font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--gold); }
+.cbl-gasto-row:hover { background: var(--rm-surface-hover); }
+.cbl-gasto-av {
+  width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+  display: grid; place-items: center;
+  font-size: 12px; font-weight: 800; color: var(--rm-accent-strong);
+  background: var(--rm-accent-wash);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 18%, transparent);
+}
+.cbl-gasto-info { min-width: 0; flex: 1; }
+.cbl-gasto-prov { font-size: 12.5px; font-weight: 600; color: var(--rm-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cbl-gasto-meta { font-size: 10.5px; color: var(--rm-ink-4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.cbl-gasto-val { flex-shrink: 0; font-size: 12.5px; font-weight: 700; color: var(--rm-ink); font-variant-numeric: tabular-nums; }
 
 /* Preliquidación de Nómina */
-.cbl-preliq-panel {
-  border-left: 3px solid var(--warning) !important;
-  background: linear-gradient(135deg, rgba(245,158,11,.04), transparent);
-}
+.cbl-preliq-panel { background: radial-gradient(260px 120px at 100% 0%, color-mix(in srgb, var(--warning) 10%, transparent), transparent 70%), var(--rm-surface); }
 .cbl-preliq-badge {
-  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
-  background: rgba(245,158,11,.15); color: var(--warning);
-  padding: 3px 7px; border-radius: 4px;
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  background: var(--warning-wash); color: var(--warning);
+  padding: 3px 8px; border-radius: 99px;
 }
-.cbl-preliq-content { display: flex; flex-direction: column; gap: 6px; }
-.cbl-preliq-row {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 6px 0; font-size: 12px;
-}
-.cbl-preliq-row-bold { padding: 10px 0; border-top: 1px solid rgba(var(--v-theme-on-surface), .1); border-bottom: 1px solid rgba(var(--v-theme-on-surface), .1); }
-.cbl-preliq-lbl { color: rgba(var(--v-theme-on-surface), .65); font-weight: 500; }
-.cbl-preliq-val { font-family: var(--font-mono); font-weight: 700; color: var(--indigo); }
+.cbl-preliq-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: rm-pulse-dot 2s infinite; }
+.cbl-preliq-content { display: flex; flex-direction: column; gap: 2px; }
+.cbl-preliq-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 2px; font-size: 12.5px; }
+.cbl-preliq-row-bold { padding: 10px 2px; border-top: 1px solid var(--rm-hairline); border-bottom: 1px solid var(--rm-hairline); }
+.cbl-preliq-row-sep { margin-top: 4px; }
+.cbl-preliq-lbl { color: var(--rm-ink-3); font-weight: 500; }
+.cbl-preliq-val { font-weight: 700; color: var(--rm-ink); font-variant-numeric: tabular-nums; }
 .cbl-preliq-neg { color: var(--error); }
-.cbl-preliq-pos { color: var(--success); font-size: 13px; }
-.cbl-preliq-footer { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(var(--v-theme-on-surface), .05); }
-.cbl-preliq-note { font-size: 10px; color: rgba(var(--v-theme-on-surface), .45); }
-.cbl-preliq-empty { padding: 16px 0 4px; font-size: 12px; line-height: 1.5; color: rgba(var(--v-theme-on-surface), .5); }
+.cbl-preliq-pos { color: var(--success); font-size: 14px; font-weight: 800; }
+.cbl-preliq-footer { margin-top: 8px; padding-top: 8px; }
+.cbl-preliq-note { font-size: 10.5px; color: var(--rm-ink-4); }
+.cbl-preliq-empty { padding: 12px 0 4px; font-size: 12px; line-height: 1.5; color: var(--rm-ink-3); }
+
+@media (max-width: 640px) {
+  .mod-container { padding: 16px 16px 32px; }
+  .cbl-hero { padding: 20px 18px; border-radius: 18px; }
+  .cbl-hero-title { font-size: 28px; }
+  .cbl-hero-right { align-items: flex-start; }
+  .cbl-hero-result { text-align: left; }
+  .cbl-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cbl-kpi-val { font-size: 18px; }
+  .cbl-kpi-foot { flex-direction: column; align-items: stretch; gap: 5px; }
+}
 </style>

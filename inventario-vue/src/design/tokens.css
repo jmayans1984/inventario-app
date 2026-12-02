@@ -1,0 +1,130 @@
+/* ══════════════════════════════════════════════════════════════════════
+   RESTMANAGER · SISTEMA "PREMIUM" — TOKENS
+   ──────────────────────────────────────────────────────────────────────
+   Todo el sistema vive bajo `html.rm-premium`: la clase la pone
+   `src/design/index.js` solo en las rutas que ya adoptaron el nuevo
+   lenguaje (hoy: /contabilidad). Para llevarlo a otro módulo basta con
+   agregar su prefijo en PREMIUM_SCOPES; ningún otro módulo cambia.
+
+   Los tokens derivados (los que usan --gold, --surface…) se declaran
+   también en cada raíz de tema (.v-theme--light / .v-theme--dark): las
+   variables CSS se resuelven donde se declaran, y los diálogos de
+   Vuetify viven fuera de la app (en <body>) con su propia clase de tema.
+   ══════════════════════════════════════════════════════════════════════ */
+
+html.rm-premium {
+  /* ── Movimiento: duraciones ── */
+  --rm-d-instant: 90ms;     /* presionar */
+  --rm-d-hover: 150ms;      /* hover de botones, filas, iconos */
+  --rm-d-field: 200ms;      /* foco y validación de campos */
+  --rm-d-tab: 300ms;        /* pestañas, segmentados, pasos */
+  --rm-d-page: 420ms;       /* entrada de pantalla */
+  --rm-d-modal: 360ms;      /* apertura de modal */
+  --rm-d-modal-out: 200ms;  /* cierre de modal (siempre más rápido) */
+  --rm-d-card: 540ms;       /* aparición de tarjetas */
+  --rm-d-count: 1000ms;     /* contadores KPI (JS) */
+  --rm-d-chart: 1000ms;     /* gráficos */
+  --rm-stagger: 42ms;       /* escalonado entre elementos hermanos */
+
+  /* ── Movimiento: curvas ── */
+  --rm-ease-out: cubic-bezier(0.22, 1, 0.36, 1);       /* salida natural: casi todo */
+  --rm-ease-emph: cubic-bezier(0.2, 0, 0, 1);          /* énfasis: modales, páginas */
+  --rm-ease-in: cubic-bezier(0.4, 0, 1, 1);            /* solo para salir */
+  --rm-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);     /* desplazamientos de ida y vuelta */
+  --rm-spring: cubic-bezier(0.34, 1.36, 0.64, 1);      /* respaldo si no hay linear() */
+  --rm-spring-soft: cubic-bezier(0.3, 1.18, 0.6, 1);
+
+  /* ── Forma ── */
+  --rm-r-xs: 6px;
+  --rm-r-sm: 8px;
+  --rm-r-md: 11px;
+  --rm-r-lg: 15px;
+  --rm-r-xl: 20px;
+  --rm-r-pill: 999px;
+
+  /* ── Tipografía ── */
+  --rm-font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --rm-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --rm-track-tight: -0.022em;
+  --rm-track-label: 0.08em;
+}
+
+/* Resortes reales donde el navegador los soporta (Chrome 113+, Safari 17.2+, Firefox 112+) */
+@supports (animation-timing-function: linear(0, 1)) {
+  html.rm-premium {
+    --rm-spring: linear(0, 0.0081, 0.0313, 0.0681 3.1%, 0.1714 5.1%, 0.3087 7.4%, 0.6085 12%,
+      0.7316 14.3%, 0.8352 16.6%, 0.9178 18.9%, 0.9822 21.3%, 1.0296 23.8%, 1.0618 26.4%,
+      1.0794 29.3%, 1.0838 32.6%, 1.0716 37.4%, 1.0182 49.8%, 1.0027 56.5%, 0.9963 64.6%, 1);
+    --rm-spring-soft: linear(0, 0.0118, 0.0459 3%, 0.1797 6.4%, 0.4001 10.4%, 0.6205 15%,
+      0.7799 19.6%, 0.8899 24.4%, 0.9573 29.3%, 0.9946 34.6%, 1.0118 40.4%, 1.0153 47.2%,
+      1.0062 59.5%, 1);
+  }
+}
+
+/* ── Superficies, profundidad y foco (dependen del tema) ── */
+html.rm-premium,
+html.rm-premium .v-theme--light {
+  --rm-canvas: #f7f5f0;
+  --rm-surface: #ffffff;
+  --rm-surface-raised: #ffffff;
+  --rm-surface-sunken: #f3f0e8;
+  --rm-surface-hover: color-mix(in srgb, var(--gold) 5%, #fbfaf6);
+  --rm-ink: #1b1815;
+  --rm-ink-2: #4a443b;
+  --rm-ink-3: #7a7266;
+  --rm-ink-4: #a7a092;
+  --rm-hairline: rgba(27, 24, 21, 0.08);
+  --rm-hairline-strong: rgba(27, 24, 21, 0.14);
+  --rm-ring: 0 0 0 1px rgba(27, 24, 21, 0.06);
+
+  --rm-e1: 0 0 0 1px rgba(27, 24, 21, 0.055), 0 1px 2px rgba(27, 24, 21, 0.05);
+  --rm-e2: 0 0 0 1px rgba(27, 24, 21, 0.05), 0 1px 2px rgba(27, 24, 21, 0.04), 0 6px 16px -4px rgba(27, 24, 21, 0.08);
+  --rm-e3: 0 0 0 1px rgba(27, 24, 21, 0.05), 0 2px 4px rgba(27, 24, 21, 0.04), 0 14px 32px -8px rgba(27, 24, 21, 0.14);
+  --rm-e4: 0 0 0 1px rgba(27, 24, 21, 0.06), 0 4px 10px rgba(27, 24, 21, 0.06), 0 28px 64px -12px rgba(27, 24, 21, 0.26);
+  --rm-inner-hi: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+  --rm-accent: var(--gold);
+  --rm-accent-strong: var(--gold-strong);
+  --rm-accent-wash: color-mix(in srgb, var(--gold) 10%, transparent);
+  --rm-focus: 0 0 0 4px color-mix(in srgb, var(--gold) 22%, transparent);
+  --rm-focus-ring: color-mix(in srgb, var(--gold) 70%, #fff);
+  --rm-glass: color-mix(in srgb, #ffffff 74%, transparent);
+  --rm-scrim: rgba(24, 19, 12, 0.34);
+  --rm-skel-a: rgba(27, 24, 21, 0.055);
+  --rm-skel-b: rgba(27, 24, 21, 0.11);
+  --rm-grid-line: rgba(27, 24, 21, 0.07);
+  --rm-spot: color-mix(in srgb, var(--gold) 13%, transparent);
+}
+
+html.rm-premium .v-theme--dark {
+  --rm-canvas: #12100d;
+  --rm-surface: #1b1814;
+  --rm-surface-raised: #221e18;
+  --rm-surface-sunken: #0f0d0a;
+  --rm-surface-hover: color-mix(in srgb, var(--gold) 7%, #201c16);
+  --rm-ink: #f5f1e8;
+  --rm-ink-2: #d6cfbf;
+  --rm-ink-3: #a59c8b;
+  --rm-ink-4: #6f6656;
+  --rm-hairline: rgba(245, 241, 232, 0.08);
+  --rm-hairline-strong: rgba(245, 241, 232, 0.15);
+  --rm-ring: 0 0 0 1px rgba(245, 241, 232, 0.07);
+
+  --rm-e1: 0 0 0 1px rgba(245, 241, 232, 0.06), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --rm-e2: 0 0 0 1px rgba(245, 241, 232, 0.065), 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px -6px rgba(0, 0, 0, 0.45);
+  --rm-e3: 0 0 0 1px rgba(245, 241, 232, 0.07), 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 40px -10px rgba(0, 0, 0, 0.55);
+  --rm-e4: 0 0 0 1px rgba(245, 241, 232, 0.08), 0 6px 14px rgba(0, 0, 0, 0.35), 0 32px 72px -12px rgba(0, 0, 0, 0.7);
+  --rm-inner-hi: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  --rm-accent: var(--gold);
+  --rm-accent-strong: var(--gold-strong);
+  --rm-accent-wash: color-mix(in srgb, var(--gold) 14%, transparent);
+  --rm-focus: 0 0 0 4px color-mix(in srgb, var(--gold) 26%, transparent);
+  --rm-focus-ring: var(--gold);
+  --rm-glass: color-mix(in srgb, #1b1814 72%, transparent);
+  --rm-scrim: rgba(0, 0, 0, 0.5);
+  --rm-skel-a: rgba(245, 241, 232, 0.05);
+  --rm-skel-b: rgba(245, 241, 232, 0.1);
+  --rm-grid-line: rgba(245, 241, 232, 0.07);
+  --rm-spot: color-mix(in srgb, var(--gold) 16%, transparent);
+}
