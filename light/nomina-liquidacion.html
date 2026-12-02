@@ -37,7 +37,7 @@
 <body>
     <header class="header"></header>
 
-    <div class="mod-hero" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed)">
+    <div class="mod-hero">
         <span class="mod-hero-icon">💼</span>
         <div class="mod-hero-title">Liquidación de Nómina</div>
         <div class="mod-hero-sub">Nóminas semanales del personal</div>
@@ -68,7 +68,7 @@
             </div>
             <div style="display:flex;gap:8px">
                 <button class="btn btn-secondary" style="flex:1" onclick="document.getElementById('lqModalNueva').classList.remove('open')">Cancelar</button>
-                <button class="btn btn-primary" style="flex:1;background:#8b5cf6" onclick="crearLiq()">Crear Nómina</button>
+                <button class="btn btn-primary" style="flex:1;" onclick="crearLiq()">Crear Nómina</button>
             </div>
         </div>
     </div>
@@ -78,7 +78,7 @@
         <div class="lq-modal-card">
             <div style="font-weight:800;font-size:15px;margin-bottom:14px">✅ Aprobar Nómina</div>
             <div id="lqAprobarResumen" style="background:var(--bg-secondary);border-radius:12px;padding:12px 14px;margin-bottom:12px"></div>
-            <div id="lqProrateInfo" style="display:none;font-size:11px;color:#f59e0b;background:rgba(245,158,11,.08);padding:8px 12px;border-radius:10px;margin-bottom:12px">
+            <div id="lqProrateInfo" style="display:none;font-size:11px;color:#FFB800;background:rgba(245,158,11,.08);padding:8px 12px;border-radius:10px;margin-bottom:12px">
                 ℹ️ Esta semana cruza dos meses. El gasto se prorrateará en dos asientos contables.
             </div>
             <div style="margin-bottom:12px">
@@ -96,13 +96,14 @@
             </div>
             <div style="display:flex;gap:8px">
                 <button class="btn btn-secondary" style="flex:1" onclick="document.getElementById('lqModalAprobar').classList.remove('open')">Cancelar</button>
-                <button class="btn btn-primary" style="flex:1;background:#10b981" onclick="confirmarAprobar()">✓ Aprobar</button>
+                <button class="btn btn-primary" style="flex:1;" onclick="confirmarAprobar()">✓ Aprobar</button>
             </div>
         </div>
     </div>
 
     <script src="theme.js"></script>
     <script src="campo-fecha.js"></script>
+    <script src="rm-movil.js"></script>
     <script src="header.js"></script>
     <script src="permisos.js"></script>
     <script src="nomina-liquidacion.js"></script>

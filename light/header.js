@@ -44,114 +44,41 @@
         return location.pathname.split('/').pop() || 'principal.html';
     }
 
-    const MODULE_COLORS = {
-        almacen:      { color: '#F5A623', bg: 'rgba(245,166,35,0.12)' },
-        tesoreria:    { color: '#d97706', bg: 'rgba(217,119,6,0.12)'  },
-        contabilidad: { color: '#16a34a', bg: 'rgba(22,163,74,0.12)'  },
-        nomina:       { color: '#7c3aed', bg: 'rgba(124,58,237,0.12)' },
-        inventario:   { color: '#e11d48', bg: 'rgba(225,29,72,0.12)'  },
-        facturacion:  { color: '#0891b2', bg: 'rgba(8,145,178,0.12)'  },
+    // Etiqueta del módulo en la barra superior (texto legible, sin colores propios)
+    const MODULE_LABEL = {
+        almacen: 'Almacén', tesoreria: 'Tesorería', contabilidad: 'Contabilidad',
+        nomina: 'Nómina', inventario: 'Inventario', facturacion: 'Facturación',
     };
 
-    // ── Inject top bar (back button + title) for internal pages ───
+    const SVG_SOL  = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    const SVG_LUNA = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+
+    // ── Barra superior (volver + logo 3D + título) para pantallas internas ──
     function renderTopBar() {
         const page = getCurrentPage();
         const info = PAGE_MAP[page] || { title: 'Menú', back: 'principal.html' };
 
-        if (!info.back) return; // principal.html has no top bar
+        if (!info.back) return; // principal.html no lleva barra superior
 
-        // Remove existing header if legacy markup present
         const legacyHeader = document.querySelector('header.header');
         if (legacyHeader) legacyHeader.style.display = 'none';
 
-        const mod    = info.module ? MODULE_COLORS[info.module] : null;
-        const accent = mod ? mod.color : '#F5A623';
-        const accentBg = mod ? mod.bg : 'rgba(245,166,35,0.12)';
-
+        const marca = typeof window.rmBrand === 'function' ? window.rmBrand(34) : '';
         const topBar = document.createElement('header');
-        topBar.className = 'top-bar';
-        topBar.style.cssText = `
-            background: #111111;
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            padding-top: env(safe-area-inset-top, 0px);
-        `;
+        topBar.className = 'rm-top';
         topBar.innerHTML = `
-            <div style="
-                display: flex;
-                align-items: center;
-                height: 54px;
-                padding: 0 14px;
-                gap: 10px;
-            ">
-                <a href="${info.back}" style="
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    width: 32px;
-                    height: 32px;
-                    border-radius: 50%;
-                    background: rgba(255,255,255,0.07);
-                    border: none;
-                    text-decoration: none;
-                    flex-shrink: 0;
-                    color: #ffffff;
-                " aria-label="Volver">
-                    <svg width="9" height="15" viewBox="0 0 9 15" fill="none">
-                        <path d="M7.5 1L1.5 7.5L7.5 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+            <div class="rm-top__in">
+                <a class="rm-top__back" href="${info.back}" aria-label="Volver">
+                    <svg width="9" height="15" viewBox="0 0 9 15" fill="none" aria-hidden="true"><path d="M7.5 1L1.5 7.5L7.5 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
-
-                <img src="../assets/logo.png" style="
-                    width: 30px;
-                    height: 30px;
-                    border-radius: 7px;
-                    object-fit: contain;
-                    flex-shrink: 0;
-                " alt="Logo">
-
-                <div style="flex: 1; min-width: 0;">
-                    <div style="
-                        font-size: 13px;
-                        font-weight: 700;
-                        color: #ffffff;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                        letter-spacing: -0.2px;
-                    ">${info.title}</div>
-                    ${info.module ? `<div style="
-                        display: inline-block;
-                        font-size: 10px;
-                        font-weight: 600;
-                        color: ${accent};
-                        background: ${accentBg};
-                        border-radius: 4px;
-                        padding: 1px 6px;
-                        margin-top: 2px;
-                        text-transform: uppercase;
-                        letter-spacing: 0.4px;
-                    ">${info.module}</div>` : ''}
+                ${marca}
+                <div class="rm-top__ttl">
+                    <div class="rm-top__name">${info.title}</div>
+                    ${info.module ? `<span class="rm-top__chip">${MODULE_LABEL[info.module] || info.module}</span>` : ''}
                 </div>
-
-                <button onclick="cambiarTema()" aria-label="Cambiar tema" style="
-                    width: 32px;
-                    height: 32px;
-                    border: none;
-                    background: rgba(255,255,255,0.07);
-                    border-radius: 50%;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    font-size: 14px;
-                    cursor: pointer;
-                    flex-shrink: 0;
-                    -webkit-tap-highlight-color: transparent;
-                ">
-                    <span class="theme-icon-light">☀️</span>
-                    <span class="theme-icon-dark">🌙</span>
+                <button class="rm-top__btn" onclick="cambiarTema()" aria-label="Cambiar tema">
+                    <span class="theme-icon-light">${SVG_SOL}</span>
+                    <span class="theme-icon-dark">${SVG_LUNA}</span>
                 </button>
             </div>
         `;
@@ -188,7 +115,7 @@
         modal.innerHTML = `
             <div style="width: 100%; max-width: 100%; background: var(--bg-primary); border-radius: 0 0 16px 16px; padding: 16px; margin-bottom: 0;">
                 <div style="display: flex; gap: 8px; margin-bottom: 12px;">
-                    <input type="text" id="searchInput" placeholder="🔍 Busca módulos, reportes..." style="flex: 1; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; background: var(--bg-card);" />
+                    <input type="text" id="searchInput" placeholder="Busca módulos, reportes..." style="flex: 1; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; background: var(--bg-card);" />
                     <button onclick="cerrarBusqueda()" style="width: 36px; height: 36px; border: none; background: var(--bg-card); border-radius: 8px; cursor: pointer; font-size: 18px;">✕</button>
                 </div>
                 <div id="searchResults" style="max-height: 60vh; overflow-y: auto;"></div>

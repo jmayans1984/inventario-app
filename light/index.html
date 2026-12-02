@@ -9,206 +9,67 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #09090b;
+            font-family: var(--font-ui);
+            background: var(--bg);
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: flex; align-items: center; justify-content: center;
             padding: 20px;
             padding-top: calc(20px + env(safe-area-inset-top, 0px));
             padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+            position: relative; overflow-x: hidden;
         }
+        /* Resplandor dorado tras la tarjeta */
+        body::before { content: ''; position: fixed; inset: -20% -30% auto auto; width: 90vw; height: 90vw; background: radial-gradient(closest-side, rgba(255,184,0,.16), transparent 72%); pointer-events: none; }
 
-        .login-container {
-            width: 100%;
-            max-width: 400px;
-            animation: fadeUp 0.5s ease both;
-        }
+        .login-container { width: 100%; max-width: 400px; position: relative; }
 
         .login-card {
-            background: #111111;
-            border-radius: 20px;
-            padding: 40px 28px 32px;
-            border: 1px solid rgba(255,255,255,0.07);
-            box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+            background: var(--surface);
+            border-radius: 26px;
+            padding: 36px 26px 28px;
+            box-shadow: var(--shadow-xl), inset 0 1px 0 rgba(255,255,255,.7);
+            animation: rm-sheet 560ms var(--ease-out) both;
         }
 
-        /* Logo */
-        .login-logo-wrap {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-bottom: 28px;
-        }
+        .login-logo-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 26px; }
+        .login-title { font-size: 20px; font-weight: 600; color: var(--text-primary); letter-spacing: -0.4px; margin-bottom: 2px; animation: rm-rise-sm 480ms var(--ease-out) 160ms both; }
+        .login-subtitle { font-size: 12px; color: var(--text-tertiary); font-weight: 400; animation: rm-rise-sm 480ms var(--ease-out) 220ms both; }
 
-        .login-logo-img {
-            width: 80px;
-            height: 80px;
-            object-fit: contain;
-            border-radius: 18px;
-            margin-bottom: 14px;
-            filter: drop-shadow(0 8px 20px rgba(245,166,35,0.3));
-        }
+        .login-form { display: flex; flex-direction: column; gap: 16px; }
+        .login-form > * { animation: rm-rise-sm 480ms var(--ease-out) both; }
+        .login-form > :nth-child(2) { animation-delay: 80ms; } .login-form > :nth-child(3) { animation-delay: 140ms; } .login-form > :nth-child(4) { animation-delay: 200ms; }
 
-        .login-title {
-            font-size: 22px;
-            font-weight: 800;
-            color: #ffffff;
-            letter-spacing: -0.3px;
-            margin-bottom: 4px;
-        }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-label { font-size: 11px; font-weight: 500; color: var(--text-secondary); }
+        .form-input { height: 48px; font-size: 16px; }
 
-        .login-subtitle {
-            font-size: 13px;
-            color: #F5A623;
-            font-weight: 500;
-        }
-
-        /* Form */
-        .login-form {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .form-label {
-            font-size: 11px;
-            font-weight: 700;
-            color: rgba(255,255,255,0.45);
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-        }
-
-        .form-input {
-            height: 48px;
-            padding: 0 14px;
-            border: 1.5px solid rgba(255,255,255,0.08);
-            background: #1a1a1a;
-            color: #ffffff;
-            border-radius: 12px;
-            font-size: 15px;
-            font-family: inherit;
-            transition: border-color 0.2s, box-shadow 0.2s;
-            -webkit-appearance: none;
-        }
-
-        .form-input::placeholder { color: rgba(255,255,255,0.2); }
-
-        .form-input:focus {
-            outline: none;
-            border-color: #F5A623;
-            box-shadow: 0 0 0 3px rgba(245,166,35,0.12);
-        }
-
-        /* Empresa selector */
-        #empresaSelector {
-            display: none;
-        }
-
-        .empresa-selector-label {
-            font-size: 11px;
-            font-weight: 700;
-            color: rgba(255,255,255,0.45);
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            display: block;
-        }
-
+        #empresaSelector { display: none; }
+        .empresa-selector-label { font-size: 11px; font-weight: 500; color: var(--text-secondary); margin-bottom: 10px; display: block; }
         .empresa-option {
-            display: flex;
-            flex-direction: column;
-            padding: 14px 16px;
-            border: 1.5px solid rgba(255,255,255,0.08);
-            background: #1a1a1a;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            margin-bottom: 8px;
-            -webkit-tap-highlight-color: transparent;
+            display: flex; flex-direction: column; padding: 14px 16px; margin-bottom: 8px; border-radius: 14px; cursor: pointer;
+            background: var(--surface); box-shadow: var(--shadow-md);
+            transition: transform 120ms var(--ease-out), box-shadow 200ms; -webkit-tap-highlight-color: transparent;
+            animation: rm-rise-sm 380ms var(--ease-out) both;
         }
+        .empresa-option:active { transform: scale(.98); box-shadow: var(--shadow-sm), 0 0 0 2px var(--accent); }
+        .empresa-option-name { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+        .empresa-option-nit { font-family: var(--font-numeric); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--text-tertiary); margin-top: 3px; }
 
-        .empresa-option:active {
-            background: rgba(245,166,35,0.12);
-            border-color: #F5A623;
-        }
+        .login-error { display: none; padding: 12px 14px; background: var(--danger-light); color: var(--danger); border-radius: 12px; font-size: 12.5px; font-weight: 500; box-shadow: inset 3px 0 0 var(--danger); }
 
-        .empresa-option-name {
-            font-size: 14px;
-            font-weight: 600;
-            color: #ffffff;
-        }
-
-        .empresa-option-nit {
-            font-size: 12px;
-            color: rgba(255,255,255,0.4);
-            margin-top: 3px;
-        }
-
-        /* Error */
-        .login-error {
-            display: none;
-            padding: 12px 14px;
-            background: rgba(239,68,68,0.12);
-            color: #f87171;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 500;
-            border: 1px solid rgba(239,68,68,0.2);
-        }
-
-        /* Botón */
         .btn-login {
-            height: 50px;
-            background: #F5A623;
-            color: #111111;
-            border: none;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 800;
-            cursor: pointer;
-            font-family: inherit;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            transition: all 0.2s ease;
-            -webkit-appearance: none;
-            box-shadow: 0 6px 24px rgba(245,166,35,0.3);
-            margin-top: 4px;
+            height: 50px; border: 0; border-radius: 13px; cursor: pointer; margin-top: 4px;
+            font-family: var(--font-ui); font-size: 14px; font-weight: 600; letter-spacing: 0.2px; color: var(--on-accent);
+            background: linear-gradient(180deg, #FFCB3D 0%, #FFB800 55%, #F2AE00 100%);
+            box-shadow: var(--shadow-btn);
+            transition: transform 90ms var(--ease-out), box-shadow 150ms; -webkit-appearance: none;
         }
+        .btn-login:active { transform: scale(.98); background: linear-gradient(180deg, #F2AE00, #FFB800); box-shadow: inset 0 2px 4px rgba(120,80,0,.3), 0 0 0 1px rgba(200,138,0,.4); }
+        .btn-login:disabled { opacity: .6; }
 
-        .btn-login:active {
-            background: #E09217;
-            transform: scale(0.98);
-            box-shadow: 0 3px 12px rgba(245,166,35,0.2);
-        }
+        .login-footer { text-align: center; font-family: var(--font-numeric); font-size: 10px; color: var(--text-faint); margin-top: 22px; }
 
-        .btn-login:disabled {
-            opacity: 0.6;
-        }
-
-        /* Footer */
-        .login-footer {
-            text-align: center;
-            font-size: 11px;
-            color: rgba(255,255,255,0.2);
-            margin-top: 24px;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(16px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 480px) {
-            .login-card { padding: 32px 20px 28px; }
-        }
+        @media (max-width: 480px) { .login-card { padding: 32px 20px 26px; } }
     </style>
 </head>
 <body>
@@ -216,8 +77,8 @@
         <div class="login-card">
             <div class="login-logo-wrap">
                 <img src="../assets/logo.png" class="login-logo-img" alt="Logo">
-                <div class="login-title">Inventario App</div>
-                <div class="login-subtitle">Sistema de Gestión</div>
+                <div class="login-title">RestManager Pro</div>
+                <div class="login-subtitle">Sistema de gestión</div>
             </div>
 
             <form class="login-form" onsubmit="iniciarSesion(event)">
@@ -360,5 +221,6 @@
             window.location.href = 'principal.html';
         }
     </script>
+    <script src="rm-movil.js"></script>
 </body>
 </html>
