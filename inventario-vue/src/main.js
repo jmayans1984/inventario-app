@@ -7,6 +7,7 @@ import './style.css'
 import App from './App.vue'
 import router from './router'
 import CampoFecha from './components/common/CampoFecha.vue'
+import { installPremium } from './design'
 
 const vuetify = createVuetify({
   theme: {
@@ -72,5 +73,9 @@ app.use(vuetify)
 // Se registra global porque sustituye a <input type="date"> en 35 vistas:
 // importarlo una por una solo agregaria ruido a cada archivo.
 app.component('CampoFecha', CampoFecha)
+
+// Sistema de diseño premium (tokens, movimiento, directivas v-rm-*). Solo se
+// activa en las rutas de PREMIUM_SCOPES (hoy: Contabilidad).
+installPremium(app, router)
 
 app.mount('#app')

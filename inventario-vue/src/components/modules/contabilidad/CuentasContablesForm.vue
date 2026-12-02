@@ -1,5 +1,5 @@
 ﻿<template>
-  <v-dialog
+  <v-dialog transition="rm-dialog"
     :model-value="open"
     max-width="520"
     @update:model-value="$emit('update:open', $event)"

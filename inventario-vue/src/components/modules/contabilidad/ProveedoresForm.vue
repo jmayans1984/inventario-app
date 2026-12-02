@@ -1,5 +1,5 @@
 ﻿<template>
-  <v-dialog :model-value="open" max-width="650" @update:model-value="$emit('update:open', $event)">
+  <v-dialog transition="rm-dialog" :model-value="open" max-width="650" @update:model-value="$emit('update:open', $event)">
     <v-card class="form-card">
       <!-- HEADER -->
       <div class="form-header">
@@ -417,4 +417,17 @@ function cerrar() {
   border-top: 1px solid rgba(var(--v-theme-on-surface), 0.08);
   gap: 12px;
 }
+
+/* ═══════════ Rediseño premium: mismo encabezado que los demás formularios ═══════════ */
+.form-header { color: var(--rm-ink); padding: 20px 20px 18px 24px; }
+.header-content > .v-icon {
+  width: 44px; height: 44px; border-radius: 13px; font-size: 24px !important; color: #fff !important;
+  background: linear-gradient(135deg, var(--indigo), var(--gold));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 20px -8px color-mix(in srgb, var(--gold) 80%, transparent);
+  animation: rm-pop 520ms var(--rm-spring) 120ms both;
+}
+.header-title { color: var(--rm-ink); font-size: 17px; letter-spacing: -0.01em; }
+.header-sub { color: var(--rm-ink-3); opacity: 1; }
+.form-header :deep(.v-btn) { color: var(--rm-ink-3) !important; }
+.field-label { color: var(--rm-ink-3); letter-spacing: 0.1em; }
 </style>

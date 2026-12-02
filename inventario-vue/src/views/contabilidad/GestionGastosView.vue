@@ -14,7 +14,7 @@
 
     <!-- GASTOS POR CENTRO DE COSTO CON COMPARACIÓN -->
     <div class="kpi-grid">
-      <div v-for="(item, idx) in store.gastosPorCCostoConComparacion" :key="idx" class="ccosto-card">
+      <div v-for="(item, idx) in store.gastosPorCCostoConComparacion" :key="idx" class="ccosto-card" data-rm-spot :style="{ '--i': idx, '--cc': getColorByCCosto(idx) }">
         <div class="ccosto-header">
           <h3 class="ccosto-name">{{ item.ccostoNombre }}</h3>
           <div class="ccosto-comparison" :class="`trend-${item.indicador}`">
@@ -24,7 +24,7 @@
             <span class="trend-text">{{ Math.abs(item.porcentaje) }}%</span>
           </div>
         </div>
-        <div class="ccosto-amount">{{ formatMoneda(item.totalActual) }}</div>
+        <div v-rm-count class="ccosto-amount">{{ formatMoneda(item.totalActual) }}</div>
         <div class="ccosto-subtitle">
           vs {{ formatMoneda(item.totalPasado) }} mes pasado
         </div>
@@ -51,6 +51,7 @@
 </template>
 
 <script setup>
+import { toast } from '../../design/toast'
 import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import MainLayout from '../../components/layouts/MainLayout.vue'
@@ -79,6 +80,7 @@ function abrirFormulario(gasto = null) {
 
 function handleGuardar(resultado) {
   // El store ya actualiza automáticamente
+  toast.success(gastoEditando.value ? 'Gasto actualizado' : 'Gasto registrado', gastoEditando.value ? `Comprobante #${gastoEditando.value.codigo}` : 'La factura quedó guardada')
 }
 
 function getColorByCCosto(index) {
@@ -88,125 +90,55 @@ function getColorByCCosto(index) {
 </script>
 
 <style scoped>
-/* ════════════════════════════════════════════════════════════════ */
-/* KPI CARDS - MODERN ANIMATION                                    */
-/* ════════════════════════════════════════════════════════════════ */
-
+/* Tarjetas por centro de costo — sistema premium (src/design) */
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
-  margin-bottom: 32px;
-  animation: gridStagger 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
 }
-
-@keyframes gridStagger {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* CENTRO DE COSTO CARDS */
 .ccosto-card {
-  padding: 20px;
-  background: var(--surface-secondary);
-  border-radius: 12px;
-  border-left: 4px solid var(--indigo);
-  transition: all 200ms ease;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 18px 18px 16px;
+  border-radius: var(--rm-r-lg);
+  background: var(--rm-surface);
+  box-shadow: var(--rm-e2), var(--rm-inner-hi);
+  --rm-spot: color-mix(in srgb, var(--cc) 12%, transparent);
+  animation: rm-card-in var(--rm-d-card) var(--rm-ease-out) both;
+  animation-delay: calc(var(--i) * 60ms + 120ms);
+  transition: transform 380ms var(--rm-spring-soft), box-shadow var(--rm-d-tab) var(--rm-ease-out);
 }
-
-.ccosto-card:hover {
-  background: var(--surface-tertiary);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+.ccosto-card::before {
+  content: ''; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0;
+  background: var(--cc);
+  transform-origin: top; animation: rm-grow-y 700ms var(--rm-ease-out) both; animation-delay: calc(var(--i) * 60ms + 320ms);
 }
-
-.ccosto-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.ccosto-name {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin: 0;
-  flex: 1;
-}
-
+.ccosto-card:hover { transform: translate3d(0, -3px, 0); box-shadow: var(--rm-e3), var(--rm-inner-hi); }
+.ccosto-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ccosto-name { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rm-ink-3); margin: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ccosto-comparison {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums;
+  animation: rm-pop 460ms var(--rm-spring) both; animation-delay: calc(var(--i) * 60ms + 480ms);
 }
-
-.ccosto-comparison.trend-up {
-  background: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
-}
-
-.ccosto-comparison.trend-down {
-  background: rgba(34, 197, 94, 0.1);
-  color: #22c55e;
-}
-
-.ccosto-comparison.trend-equal {
-  background: rgba(156, 163, 175, 0.1);
-  color: #6b7280;
-}
-
-.trend-icon {
-  font-size: 14px;
-}
-
-.ccosto-amount {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.2;
-}
-
-.ccosto-subtitle {
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-
-.table-section {
-  margin-top: 28px;
-  animation: fadeInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
+/* Más gasto que el mes pasado = alerta; menos = bien */
+.ccosto-comparison.trend-up { background: var(--error-wash); color: var(--error); }
+.ccosto-comparison.trend-down { background: var(--success-wash); color: var(--success); }
+.ccosto-comparison.trend-equal { background: var(--rm-surface-sunken); color: var(--rm-ink-3); }
+.trend-icon { font-size: 13px; }
+.ccosto-amount { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--rm-ink); line-height: 1.15; font-variant-numeric: tabular-nums; margin-top: 4px; border-radius: 6px; }
+.ccosto-subtitle { font-size: 11.5px; color: var(--rm-ink-4); font-variant-numeric: tabular-nums; }
+.table-section { margin-top: 4px; }
 .empty-state-grid {
   grid-column: 1 / -1;
-  padding: 40px 24px;
+  padding: 36px 24px;
   text-align: center;
-  color: var(--text-secondary);
+  color: var(--rm-ink-3);
   font-size: 13px;
+  border-radius: var(--rm-r-lg);
+  background: var(--rm-surface);
+  box-shadow: var(--rm-e1);
 }
 </style>

@@ -47,6 +47,7 @@
 </template>
 
 <script setup>
+import { toast } from '../../design/toast'
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import MainLayout from '../../components/layouts/MainLayout.vue'
@@ -74,6 +75,7 @@ function handleEditar(cuenta) {
 
 function handleGuardar(cuenta) {
   console.log('Cuenta guardada:', cuenta)
+  toast.success(cuentaEditando.value ? 'Cuenta bancaria actualizada' : 'Cuenta bancaria creada', cuenta?.nombre_cta || cuenta?.data?.nombre_cta || '')
 }
 
 onMounted(async () => {

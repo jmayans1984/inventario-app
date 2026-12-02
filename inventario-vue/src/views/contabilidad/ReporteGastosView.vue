@@ -168,7 +168,44 @@
     </div>
 
     <!-- ── DATOS: TABLAS MODERNAS ───────────────────────────────────── -->
-    <div v-if="gastos.length > 0" class="data-section-modern">
+    <!-- Consultando por primera vez: esqueleto en vez de espera en blanco -->
+    <div v-if="loading && gastos.length === 0" class="rg-skel" aria-busy="true" aria-label="Consultando gastos">
+      <div class="rg-skel-card">
+        <span class="rm-skel rm-skel--title" style="width:28%"></span>
+        <div v-for="n in 4" :key="n" class="rg-skel-bar">
+          <span class="rm-skel rm-skel--text" :style="{ width: (30 + n * 12) + '%' }"></span>
+          <span class="rm-skel" style="height:6px;border-radius:99px"></span>
+        </div>
+      </div>
+      <div v-for="n in 2" :key="'g' + n" class="rg-skel-card">
+        <span class="rm-skel rm-skel--title" style="width:40%"></span>
+        <div v-for="m in 4" :key="m" class="rg-skel-line">
+          <span class="rm-skel rm-skel--text" style="width:12%"></span>
+          <span class="rm-skel rm-skel--text" style="width:38%"></span>
+          <span class="rm-skel rm-skel--text" style="width:14%"></span>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="gastos.length > 0" class="data-section-modern" :class="{ 'is-loading': loading }">
+      <!-- Distribución: cuánto pesa cada cuenta contable en el período -->
+      <div v-if="grupos.length > 1" class="rg-dist-card">
+        <div class="rg-dist-head">
+          <div>
+            <p class="rg-dist-eyebrow">Distribución del período</p>
+            <h3 class="rg-dist-title">Gasto por cuenta contable</h3>
+          </div>
+          <div class="rg-dist-total">
+            <span>Total</span>
+            <b v-rm-count>{{ formatMoneda(totalGeneral) }}</b>
+          </div>
+        </div>
+        <RmBarList
+          :items="grupos.map((g, i) => ({ key: g.cuenta, label: g.cuenta_nombre, value: g.subtotal, meta: `${g.items.length} gasto${g.items.length !== 1 ? 's' : ''}`, color: COLORES_DIST[i % COLORES_DIST.length] }))"
+          :format="formatMoneda"
+          show-share
+        />
+      </div>
 
       <div v-for="(grupo, idx) in grupos" :key="grupo.cuenta" class="grupo-block-modern" :style="{ '--stagger': idx * 50 + 'ms' }">
 
@@ -181,7 +218,7 @@
               <span class="grupo-count-modern">{{ grupo.items.length }} gasto{{ grupo.items.length !== 1 ? 's' : '' }}</span>
             </div>
           </div>
-          <div class="grupo-subtotal-pill">{{ formatMoneda(grupo.subtotal) }}</div>
+          <div v-rm-count class="grupo-subtotal-pill">{{ formatMoneda(grupo.subtotal) }}</div>
         </div>
 
         <!-- Tabla moderna -->
@@ -247,7 +284,7 @@
       <div class="total-general-modern">
         <div class="tg-content">
           <span class="tg-label-modern">TOTAL GENERAL</span>
-          <span class="tg-value-modern">{{ formatMoneda(totalGeneral) }}</span>
+          <span v-rm-count class="tg-value-modern">{{ formatMoneda(totalGeneral) }}</span>
         </div>
         <div v-if="comparar && comparacionLista" class="delta-badge delta-badge-footer" :class="deltaClase">
           <v-icon size="13">{{ deltaIcono }}</v-icon>
@@ -288,6 +325,10 @@ import { cuentasBancariasService } from '../../services/cuentasbancarias.service
 import { cuentasContablesService } from '../../services/cuentascontables.service'
 import { gestionGastosService } from '../../services/gestiongastos.service'
 import { formatMoneda, formatFecha } from '../../utils/formatters'
+import RmBarList from '../../design/components/RmBarList.vue'
+
+// Paleta de la distribución por cuenta (colores del sistema, en orden).
+const COLORES_DIST = ['var(--gold)', 'var(--indigo)', 'var(--success)', 'var(--info)', 'var(--warning)', '#c4552b', '#8b5cf6', '#0d9488']
 import jsPDF from 'jspdf'
 import autoTable from 'jspdf-autotable'
 
@@ -1589,4 +1630,82 @@ async function generarPDF() {
   }
 }
 
+
+/* ═══════════ Rediseño premium (tokens en src/design) ═══════════ */
+.filters-panel-modern {
+  border: 0 !important; border-radius: var(--rm-r-xl) !important;
+  background: var(--rm-surface) !important;
+  box-shadow: var(--rm-e2), var(--rm-inner-hi) !important;
+  position: relative; overflow: hidden;
+}
+.filters-panel-modern::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 120px; pointer-events: none;
+  background: radial-gradient(420px 120px at 0% 0%, color-mix(in srgb, var(--indigo) 8%, transparent), transparent 70%);
+}
+.filters-title { letter-spacing: -0.015em; color: var(--rm-ink); }
+.filters-subtitle { color: var(--rm-ink-3); }
+.filter-label-modern { font-size: 10.5px !important; letter-spacing: 0.1em !important; color: var(--rm-ink-3) !important; }
+.date-input-modern, .filter-select-modern, .compare-select {
+  border: 0 !important; border-radius: 11px !important;
+  background: var(--rm-surface-sunken) !important; color: var(--rm-ink) !important;
+  box-shadow: inset 0 0 0 1px var(--rm-hairline) !important;
+  transition: box-shadow var(--rm-d-field) var(--rm-ease-out), background-color var(--rm-d-field) var(--rm-ease-out) !important;
+}
+.date-input-modern:hover, .filter-select-modern:hover, .compare-select:hover { box-shadow: inset 0 0 0 1px var(--rm-hairline-strong) !important; }
+.filter-select-modern:focus, .compare-select:focus, .date-input-modern:focus-within {
+  outline: none !important; background: var(--rm-surface) !important;
+  box-shadow: inset 0 0 0 1.5px var(--rm-accent), var(--rm-focus) !important;
+}
+.select-icon { transition: transform var(--rm-d-tab) var(--rm-spring); }
+.select-wrapper:focus-within .select-icon { transform: translateY(-50%) rotate(180deg) !important; }
+.btn-consultar-modern {
+  border-radius: 12px !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--indigo) 88%, #fff), var(--indigo)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.06), 0 8px 20px -10px var(--indigo) !important;
+  transition: transform var(--rm-d-hover) var(--rm-ease-out), box-shadow var(--rm-d-hover) var(--rm-ease-out) !important;
+}
+.btn-consultar-modern:hover:not(:disabled) { transform: translate3d(0, -1px, 0); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.05), 0 14px 28px -12px var(--indigo) !important; }
+.btn-consultar-modern:active:not(:disabled) { transform: scale(0.97); transition-duration: var(--rm-d-instant) !important; }
+.btn-consultar-modern:focus-visible { outline: 2px solid var(--rm-focus-ring); outline-offset: 2px; }
+.btn-consultar-modern .btn-icon .v-icon { transition: transform var(--rm-d-tab) var(--rm-spring); }
+.btn-consultar-modern:hover .btn-icon .v-icon { transform: scale(1.12) rotate(-8deg); }
+.compare-toggle input { accent-color: var(--gold); }
+
+.rg-skel { display: grid; gap: 16px; margin-bottom: 20px; }
+.rg-skel-card { background: var(--rm-surface); border-radius: var(--rm-r-lg); padding: 18px 20px; box-shadow: var(--rm-e1); }
+.rg-skel-bar { display: grid; gap: 6px; padding: 7px 0; }
+.rg-skel-line { display: flex; gap: 18px; padding: 7px 0; }
+
+.data-section-modern { transition: opacity var(--rm-d-tab) var(--rm-ease-out), filter var(--rm-d-tab); }
+.data-section-modern.is-loading { opacity: 0.55; filter: saturate(0.6); pointer-events: none; }
+.rg-dist-card {
+  background: var(--rm-surface); border-radius: var(--rm-r-lg); padding: 18px 18px 12px; margin-bottom: 18px;
+  box-shadow: var(--rm-e2), var(--rm-inner-hi);
+  animation: rm-card-in var(--rm-d-card) var(--rm-ease-out) both;
+}
+.rg-dist-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 0 10px 12px; }
+.rg-dist-eyebrow { margin: 0; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rm-ink-4); }
+.rg-dist-title { margin: 2px 0 0; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--rm-ink); }
+.rg-dist-total { text-align: right; }
+.rg-dist-total span { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rm-ink-4); }
+.rg-dist-total b { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; color: var(--rm-ink); font-variant-numeric: tabular-nums; }
+
+.grupo-block-modern { animation: rm-card-in var(--rm-d-card) var(--rm-ease-out) both !important; animation-delay: var(--stagger, 0ms) !important; }
+.grupo-header-modern { border-bottom: 1px solid var(--rm-hairline) !important; background: transparent !important; }
+.cuenta-nombre-modern { color: var(--rm-ink) !important; letter-spacing: -0.01em; }
+.grupo-count-modern { color: var(--rm-ink-4) !important; }
+.grupo-subtotal-pill {
+  background: var(--rm-accent-wash) !important; color: var(--rm-accent-strong) !important; border: 0 !important;
+  font-family: var(--rm-font) !important; font-variant-numeric: tabular-nums; font-weight: 800 !important;
+  border-radius: 999px !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 22%, transparent);
+}
+.badge-pill, .badge-pill-secondary { border-radius: 999px !important; font-weight: 700 !important; }
+.total-general-modern {
+  border: 0 !important; border-radius: var(--rm-r-lg) !important;
+  background: linear-gradient(110deg, #17130e, #2a2116) !important;
+  box-shadow: 0 24px 50px -28px rgba(23, 19, 14, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  animation: rm-rise 520ms var(--rm-ease-out) both;
+}
+.tg-label-modern { color: rgba(245, 241, 232, 0.6) !important; letter-spacing: 0.12em !important; }
+.tg-value-modern { color: #f5b85c !important; font-weight: 800 !important; letter-spacing: -0.03em !important; }
 </style>

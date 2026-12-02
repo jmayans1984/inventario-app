@@ -83,7 +83,7 @@
         </tr>
       </thead>
 
-      <tbody>
+      <tbody v-rm-flip>
         <tr v-for="prov in store.proveedores" :key="prov.codigo" class="data-row">
           <td class="td-checkbox">
             <v-checkbox
@@ -159,7 +159,7 @@
     </div>
 
     <!-- DIÁLOGO DE CONFIRMACIÓN (Eliminar uno) -->
-    <v-dialog v-model="dialogConfirmacion" max-width="400">
+    <v-dialog transition="rm-dialog" v-model="dialogConfirmacion" max-width="400">
       <v-card>
         <v-card-text class="pa-6">
           <div class="confirm-icon">
@@ -188,7 +188,7 @@
     </v-dialog>
 
     <!-- DIÁLOGO DE CONFIRMACIÓN (Eliminar múltiples) -->
-    <v-dialog v-model="dialogConfirmacionBatch" max-width="400">
+    <v-dialog transition="rm-dialog" v-model="dialogConfirmacionBatch" max-width="400">
       <v-card>
         <v-card-text class="pa-6">
           <div class="confirm-icon">
@@ -219,6 +219,7 @@
 </template>
 
 <script setup>
+import { toast } from '../../../design/toast'
 import { ref, computed } from 'vue'
 import { useProveedoresStore } from '../../../stores/proveedores'
 
@@ -297,21 +298,26 @@ async function handleEliminar() {
   if (!idAEliminar.value) return
   try {
     await store.eliminarProveedor(idAEliminar.value)
+    toast.success('Proveedor eliminado', proveedorAEliminar.value)
     dialogConfirmacion.value = false
     idAEliminar.value = null
     proveedorAEliminar.value = ''
   } catch (error) {
     console.error('Error eliminando:', error)
+    toast.error('No se pudo eliminar el proveedor', error.response?.data?.message || error.message)
   }
 }
 
 async function handleEliminarMultiples() {
   try {
+    const n = selectedIds.value.length
     await store.eliminarMultiples(selectedIds.value)
+    toast.success(`${n} proveedor${n !== 1 ? 'es' : ''} eliminado${n !== 1 ? 's' : ''}`)
     dialogConfirmacionBatch.value = false
     selectedIds.value = []
   } catch (error) {
     console.error('Error eliminando múltiples:', error)
+    toast.error('No se pudieron eliminar los seleccionados', error.response?.data?.message || error.message)
   }
 }
 
