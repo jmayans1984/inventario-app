@@ -258,6 +258,6 @@ function cerrar() {
   flex-shrink: 0;
 }
 
-.form-header-title { font-size: 16px; font-weight: 800; color: rgb(var(--v-theme-on-surface)); margin: 0; }
+.form-header-title { font-size: 16px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); margin: 0; }
 .form-header-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.5); margin: 2px 0 0; }
 </style>

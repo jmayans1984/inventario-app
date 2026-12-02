@@ -511,7 +511,7 @@ function exportarPDF() {
 .mp-kpi  { flex: 1; padding: 12px 20px; border-right: 1px solid rgba(var(--v-theme-on-surface),.07); }
 .mp-kpi:last-child { border-right: none; }
 .mp-kpi-lbl { display: block; font-size: 11px; color: rgba(var(--v-theme-on-surface),.5); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
-.mp-kpi-val { display: block; font-size: 22px; font-weight: 800; color: rgb(var(--v-theme-on-surface)); }
+.mp-kpi-val { display: block; font-size: 22px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 .mp-kpi--entrada { color: var(--success); }
 .mp-kpi--salida  { color: var(--gold); }
 .mp-kpi--venta   { color: var(--error); }
@@ -526,7 +526,7 @@ function exportarPDF() {
   color: rgba(203,213,225,1);
   padding: 9px 10px;
   text-align: left;
-  font-size: 11px; font-weight: 700;
+  font-size: 11px; font-weight: 600;
   text-transform: uppercase; letter-spacing: .5px;
   white-space: nowrap;
 }
@@ -544,7 +544,7 @@ function exportarPDF() {
 /* Filas de grupo */
 .mp-grupo-row td {
   padding: 8px 12px 3px;
-  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px;
   color: rgba(8,100,140,1);
   background: rgba(240,249,255,.7);
   text-align: left;
@@ -566,7 +566,7 @@ function exportarPDF() {
   font-size: 12px;
 }
 .mp-dia-row:hover { background: rgba(var(--v-theme-on-surface),.02); }
-.td-fecha { text-align: center; font-size: 11px; font-family: monospace; color: rgba(var(--v-theme-on-surface),.6); }
+.td-fecha { text-align: center; font-size: 11px; font-family: var(--font-numeric); color: rgba(var(--v-theme-on-surface),.6); }
 .td-tipo  { }
 
 /* Total del producto */
@@ -577,7 +577,7 @@ function exportarPDF() {
   background: rgba(var(--v-theme-on-surface),.025);
   font-size: 12px;
 }
-.prod-total-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.4); }
+.prod-total-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.4); }
 
 /* Número general */
 .td-num { text-align: right !important; white-space: nowrap; }
@@ -597,9 +597,9 @@ function exportarPDF() {
 .td-prod-span { font-size: 11px; }
 
 /* Badges */
-.badge-cod { display:inline-block; padding:1px 6px; border-radius:4px; font-size:11px; font-weight:700; font-family:monospace; background:rgba(var(--v-theme-on-surface),.07); }
+.badge-cod { display:inline-block; padding:1px 6px; border-radius:4px; font-size:11px; font-weight:600; font-family: var(--font-numeric); background:rgba(var(--v-theme-on-surface),.07); }
 .badge-und { display:inline-block; padding:1px 6px; border-radius:4px; font-size:11px; background:rgba(8,145,178,.1); color:var(--indigo); font-weight:600; }
-.badge-tipo { display:inline-block; padding:1px 7px; border-radius:4px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.3px; white-space:nowrap; }
+.badge-tipo { display:inline-block; padding:1px 7px; border-radius:4px; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.3px; white-space:nowrap; }
 .tipo-entrada  { background:rgba(16,185,129,.12);  color:var(--success); }
 .tipo-venta    { background:rgba(239,68,68,.12);   color:var(--error); }
 .tipo-salida   { background:rgba(245,158,11,.12);  color:var(--gold); }

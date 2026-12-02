@@ -259,10 +259,10 @@ onMounted(() => {
 
 /* BREADCRUMB */
 .breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
-.bc-root { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: rgba(var(--v-theme-on-surface), 0.4); text-transform: uppercase; }
+.bc-root { font-size: 11px; font-weight: 600; letter-spacing: 1px; color: rgba(var(--v-theme-on-surface), 0.4); text-transform: uppercase; }
 .bc-sep { color: rgba(var(--v-theme-on-surface), 0.25); }
 .bc-cat { font-size: 11px; font-weight: 600; color: rgba(var(--v-theme-on-surface), 0.5); }
-.bc-current { font-size: 11px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); }
+.bc-current { font-size: 11px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 
 /* HEADER */
 .op-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
@@ -272,7 +272,7 @@ onMounted(() => {
   background: linear-gradient(135deg, var(--success), var(--success));
   display: flex; align-items: center; justify-content: center;
 }
-.op-title { font-size: 22px; font-weight: 800; margin: 0 0 2px; color: rgb(var(--v-theme-on-surface)); }
+.op-title { font-size: 22px; font-weight: 600; margin: 0 0 2px; color: rgb(var(--v-theme-on-surface)); }
 .op-sub { font-size: 13px; color: rgba(var(--v-theme-on-surface), 0.5); margin: 0; }
 
 /* INFO BANNER */
@@ -293,7 +293,7 @@ onMounted(() => {
 .op-table-wrap { overflow-x: auto; }
 .op-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .op-table th {
-  text-align: left; font-size: 10.5px; font-weight: 800; letter-spacing: 0.5px;
+  text-align: left; font-size: 10.5px; font-weight: 600; letter-spacing: 0.5px;
   color: rgba(var(--v-theme-on-surface), 0.45); text-transform: uppercase;
   padding: 12px 14px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.1);
   white-space: nowrap;
@@ -306,7 +306,7 @@ onMounted(() => {
 .fw600 { font-weight: 600; }
 .text-dim { color: rgba(var(--v-theme-on-surface), 0.45); }
 .cod-badge {
-  font-family: monospace; font-size: 12px; font-weight: 700;
+  font-family: var(--font-numeric); font-size: 12px; font-weight: 600;
   background: rgba(var(--v-theme-on-surface), 0.06); padding: 2px 8px; border-radius: 6px;
   margin-right: 6px;
 }
@@ -316,7 +316,7 @@ onMounted(() => {
 .modal-header {
   display: flex; align-items: center; padding: 16px 20px;
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-  font-size: 15px; font-weight: 700;
+  font-size: 15px; font-weight: 600;
 }
 .modal-body { padding: 20px; }
 .modal-footer {
@@ -324,7 +324,7 @@ onMounted(() => {
   border-top: 1px solid rgba(var(--v-theme-on-surface), 0.08);
 }
 .field-group { display: flex; flex-direction: column; gap: 5px; }
-.field-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: rgba(var(--v-theme-on-surface), 0.5); }
+.field-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: rgba(var(--v-theme-on-surface), 0.5); }
 .save-error {
   display: flex; align-items: center; gap: 8px; margin-top: 14px;
   background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2);

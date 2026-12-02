@@ -53,7 +53,7 @@ export function parseCifra(str) {
   return { pre, suf, dec, grupo, agrupa: grupo && ent.includes(grupo), decimales: frac.length, valor }
 }
 
-function formatear(v, p) {
+export function formatear(v, p) {
   const abs = Math.abs(v)
   let [ent, frac] = abs.toFixed(p.decimales).split('.')
   if (p.agrupa) ent = ent.replace(/\B(?=(\d{3})+(?!\d))/g, p.grupo)

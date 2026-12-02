@@ -115,7 +115,7 @@ const resumen = computed(() => barras.value.map((b) => `${b.label}: ${props.form
   transform: translate(-50%, calc(-100% - 6px));
   white-space: nowrap;
   font-size: 11.5px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
   color: var(--rm-ink, inherit);
@@ -141,7 +141,7 @@ const resumen = computed(() => barras.value.map((b) => `${b.label}: ${props.form
   line-height: 1.3;
   text-align: center;
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--rm-ink-3, #777);

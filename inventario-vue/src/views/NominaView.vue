@@ -25,7 +25,7 @@
             <div class="nom-kpi-icon"><v-icon size="18" color="white">mdi-account-check-outline</v-icon></div>
             <div>
               <div class="nom-kpi-val">
-                <span v-if="!empLoading">{{ equipo.total }}</span>
+                <span v-if="!empLoading" v-rm-count>{{ equipo.total }}</span>
                 <span v-else class="nom-kpi-skel"></span>
               </div>
               <div class="nom-kpi-lbl">Empleados activos</div>
@@ -35,7 +35,7 @@
             <div class="nom-kpi-icon"><v-icon size="18" color="white">mdi-badge-account-outline</v-icon></div>
             <div>
               <div class="nom-kpi-val">
-                <span v-if="!empLoading">{{ equipo.w2 }}</span>
+                <span v-if="!empLoading" v-rm-count>{{ equipo.w2 }}</span>
                 <span v-else class="nom-kpi-skel"></span>
               </div>
               <div class="nom-kpi-lbl">Empleados W2</div>
@@ -45,7 +45,7 @@
             <div class="nom-kpi-icon"><v-icon size="18" color="white">mdi-account-hard-hat-outline</v-icon></div>
             <div>
               <div class="nom-kpi-val">
-                <span v-if="!empLoading">{{ equipo.c1099 }}</span>
+                <span v-if="!empLoading" v-rm-count>{{ equipo.c1099 }}</span>
                 <span v-else class="nom-kpi-skel"></span>
               </div>
               <div class="nom-kpi-lbl">Contratistas 1099</div>
@@ -363,7 +363,7 @@ onMounted(() => {
   border: 1px solid rgba(255,255,255,.18);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.nom-hero-title { font-size: 24px; font-weight: 900; color: white; letter-spacing: 1px; }
+.nom-hero-title { font-size: 24px; font-weight: 600; color: white; letter-spacing: 1px; }
 .nom-hero-sub { font-size: 13px; color: rgba(255,255,255,.65); margin-top: 3px; }
 .nom-hero-fecha {
   display: flex; align-items: center; gap: 6px;
@@ -386,7 +386,7 @@ onMounted(() => {
   background: rgba(255,255,255,.1);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.nom-kpi-val { font-size: 20px; font-weight: 800; color: white; line-height: 1.1; }
+.nom-kpi-val { font-size: 20px; font-weight: 600; color: white; line-height: 1.1; }
 .nom-kpi-lbl { font-size: 10px; font-weight: 600; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .4px; margin-top: 1px; }
 .nom-kpi-skel { display: inline-block; width: 28px; height: 18px; border-radius: 4px; background: rgba(255,255,255,.2); animation: nomPulse 1.2s ease-in-out infinite; }
 @keyframes nomPulse { 0%,100% { opacity: .4 } 50% { opacity: .9 } }
@@ -399,7 +399,7 @@ onMounted(() => {
 .nom-sec { margin-bottom: 22px; }
 .nom-sec-label {
   display: flex; align-items: center; gap: 6px;
-  font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+  font-size: 11px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), .45);
   margin-bottom: 10px;
 }
@@ -422,7 +422,7 @@ onMounted(() => {
   box-shadow: 0 3px 8px rgba(0,0,0,.15);
 }
 .nom-card-body { flex: 1; min-width: 0; }
-.nom-card-title { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.nom-card-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
 .nom-card-desc { font-size: 11px; color: rgba(var(--v-theme-on-surface), .5); line-height: 1.35; }
 .nom-card-arrow { flex-shrink: 0; opacity: 0; transform: translateX(-4px); transition: all .18s; }
 .nom-card:hover .nom-card-arrow { opacity: 1; transform: translateX(0); }
@@ -435,10 +435,10 @@ onMounted(() => {
   border-radius: 14px; padding: 16px;
 }
 .nom-panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.nom-panel-title { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .8px; color: rgba(var(--v-theme-on-surface), .6); }
+.nom-panel-title { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .8px; color: rgba(var(--v-theme-on-surface), .6); }
 .nom-panel-link {
   border: none; background: transparent; cursor: pointer;
-  font-size: 11px; font-weight: 700; color: var(--indigo);
+  font-size: 11px; font-weight: 600; color: var(--indigo);
   padding: 2px 6px; border-radius: 6px; transition: background .15s;
 }
 .nom-panel-link:hover { background: color-mix(in srgb, var(--indigo) 8%, transparent); }
@@ -458,14 +458,14 @@ onMounted(() => {
 .nom-eq-1099  { background: var(--indigo-wash);  }
 .nom-eq-horas { background: var(--success-wash);  }
 .nom-eq-fijo  { background: var(--gold-wash);  }
-.nom-eq-chip-val { font-size: 18px; font-weight: 800; line-height: 1; }
+.nom-eq-chip-val { font-size: 18px; font-weight: 600; line-height: 1; }
 .nom-eq-w2 .nom-eq-chip-val    { color: var(--indigo); }
 .nom-eq-1099 .nom-eq-chip-val  { color: var(--indigo); }
 .nom-eq-horas .nom-eq-chip-val { color: var(--success); }
 .nom-eq-fijo .nom-eq-chip-val  { color: var(--gold); }
-.nom-eq-chip-lbl { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: rgba(var(--v-theme-on-surface), .5); }
+.nom-eq-chip-lbl { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; color: rgba(var(--v-theme-on-surface), .5); }
 
-.nom-eq-sub { font-size: 9px; font-weight: 800; letter-spacing: .8px; color: rgba(var(--v-theme-on-surface), .4); margin: 4px 0 6px; }
+.nom-eq-sub { font-size: 9px; font-weight: 600; letter-spacing: .8px; color: rgba(var(--v-theme-on-surface), .4); margin: 4px 0 6px; }
 .nom-eq-row {
   display: flex; align-items: center; justify-content: space-between;
   padding: 6px 10px; border-radius: 8px; transition: background .15s;
@@ -476,19 +476,19 @@ onMounted(() => {
   flex-shrink: 0; min-width: 24px; text-align: center;
   padding: 2px 8px; border-radius: 10px;
   background: var(--indigo-wash); color: var(--indigo);
-  font-size: 11px; font-weight: 800;
+  font-size: 11px; font-weight: 600;
 }
 
 /* Panel horas: barras por ccosto */
 .nom-hr-semana {
-  font-size: 10px; font-weight: 700; color: rgba(var(--v-theme-on-surface), .45);
+  font-size: 10px; font-weight: 600; color: rgba(var(--v-theme-on-surface), .45);
   background: rgba(var(--v-theme-on-surface), .04);
   padding: 4px 10px; border-radius: 12px; display: inline-block; margin-bottom: 10px;
 }
 .nom-hr-row { padding: 6px 4px 8px; }
 .nom-hr-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
 .nom-hr-cc { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.nom-hr-val { font-family: monospace; font-size: 12px; font-weight: 700; color: var(--indigo); flex-shrink: 0; }
+.nom-hr-val { font-family: var(--font-numeric); font-size: 12px; font-weight: 600; color: var(--indigo); flex-shrink: 0; }
 .nom-hr-bar-track { height: 6px; border-radius: 3px; background: rgba(var(--v-theme-on-surface), .06); overflow: hidden; }
 .nom-hr-bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg,var(--indigo),var(--gold)); transition: width .3s; }
 .nom-hr-meta { font-size: 10px; color: rgba(var(--v-theme-on-surface), .4); margin-top: 3px; }
@@ -496,7 +496,7 @@ onMounted(() => {
   display: flex; align-items: center; justify-content: space-between;
   margin-top: 8px; padding: 10px 4px 2px;
   border-top: 2px solid rgba(var(--v-theme-on-surface), .08);
-  font-size: 11px; font-weight: 800; letter-spacing: .4px;
+  font-size: 11px; font-weight: 600; letter-spacing: .4px;
 }
-.nom-hr-total span:last-child { font-family: monospace; font-size: 13px; color: var(--indigo); }
+.nom-hr-total span:last-child { font-family: var(--font-numeric); font-size: 13px; color: var(--indigo); }
 </style>

@@ -5,7 +5,7 @@
    ══════════════════════════════════════════════════════════════════════ */
 html.rm-premium :is(.tes-hero, .alm-hero, .nom-hero, .mod-hero) {
   position: relative; overflow: hidden; isolation: isolate;
-  background: #FFFFFF !important;
+  background: var(--rm-surface, #fff) !important;
   color: var(--rm-ink) !important;
   border-radius: 20px !important;
   box-shadow: var(--rm-e2), var(--rm-inner-hi) !important;
@@ -25,7 +25,7 @@ html.rm-premium :is(.tes-hero, .alm-hero, .nom-hero, .mod-hero) [class*="-hero-i
 }
 html.rm-premium :is(.tes-hero, .alm-hero, .nom-hero, .mod-hero) [class*="-hero-icon"] .v-icon { color: #171717 !important; }
 html.rm-premium :is(.tes-hero, .alm-hero, .nom-hero, .mod-hero) [class*="-hero-title"] {
-  color: var(--rm-ink) !important; font-weight: 800 !important; letter-spacing: -0.035em !important; font-size: 28px !important;
+  color: var(--rm-ink) !important;
   animation: rm-rise 560ms var(--rm-ease-emph) 140ms both;
 }
 html.rm-premium :is(.tes-hero, .alm-hero, .nom-hero, .mod-hero) [class*="-hero-sub"] { color: var(--rm-ink-3) !important; animation: rm-rise-sm 560ms var(--rm-ease-out) 200ms both; }
@@ -37,7 +37,7 @@ html.rm-premium :is(.tes-hero, .alm-hero, .nom-hero, .mod-hero) [class*="-hero-f
 
 /* KPI dentro del héroe: tarjetas blancas elevadas */
 html.rm-premium :is(.tes-kpi, .alm-kpi, .nom-kpi) {
-  background: linear-gradient(180deg, #FFFFFF, #FCFCFD) !important;
+  background: var(--rm-surface, #fff) !important;
   border: 0 !important; backdrop-filter: none !important;
   border-radius: 14px !important;
   box-shadow: var(--rm-e1), var(--rm-inner-hi) !important;
@@ -47,12 +47,12 @@ html.rm-premium :is(.tes-kpi, .alm-kpi, .nom-kpi) {
 html.rm-premium :is(.tes-kpi, .alm-kpi, .nom-kpi):nth-child(2) { animation-delay: 60ms; }
 html.rm-premium :is(.tes-kpi, .alm-kpi, .nom-kpi):nth-child(3) { animation-delay: 120ms; }
 html.rm-premium :is(.tes-kpi, .alm-kpi, .nom-kpi):nth-child(4) { animation-delay: 180ms; }
-html.rm-premium :is(.tes-kpi, .alm-kpi, .nom-kpi):hover { background: #fff !important; transform: translate3d(0, -3px, 0) !important; box-shadow: var(--rm-e3), var(--rm-inner-hi) !important; }
+html.rm-premium :is(.tes-kpi, .alm-kpi, .nom-kpi):hover { background: var(--rm-surface, #fff) !important; transform: translate3d(0, -3px, 0) !important; box-shadow: var(--rm-e3), var(--rm-inner-hi) !important; }
 html.rm-premium :is(.tes-kpi, .alm-kpi, .nom-kpi):active { transform: translate3d(0, -1px, 0) scale(0.985) !important; transition-duration: var(--rm-d-instant) !important; }
 html.rm-premium :is(.tes-kpi-icon, .alm-kpi-icon, .nom-kpi-icon) { background: var(--rm-accent-wash) !important; box-shadow: inset 0 0 0 1px rgba(200, 138, 0, 0.2); }
 html.rm-premium :is(.tes-kpi-icon, .alm-kpi-icon, .nom-kpi-icon) .v-icon { color: #C88A00 !important; }
-html.rm-premium :is(.tes-kpi-val, .alm-kpi-val, .nom-kpi-val) { color: var(--rm-ink) !important; font-weight: 800 !important; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-html.rm-premium :is(.tes-kpi-lbl, .alm-kpi-lbl, .nom-kpi-lbl) { color: var(--rm-ink-3) !important; letter-spacing: 0.08em; }
+html.rm-premium :is(.tes-kpi-val, .alm-kpi-val, .nom-kpi-val) { color: var(--rm-ink) !important; font-variant-numeric: tabular-nums; }
+html.rm-premium :is(.tes-kpi-lbl, .alm-kpi-lbl, .nom-kpi-lbl) { color: var(--rm-ink-3) !important; }
 html.rm-premium :is(.tes-kpi-skel, .alm-kpi-skel, .nom-kpi-skel) {
   background: linear-gradient(90deg, var(--rm-skel-a) 0%, var(--rm-skel-a) 35%, var(--rm-skel-b) 50%, var(--rm-skel-a) 65%, var(--rm-skel-a) 100%) !important;
   background-size: 300% 100% !important; animation: rm-shimmer 1.5s var(--rm-ease-inout) infinite !important;
@@ -84,7 +84,7 @@ html.rm-premium .accounting-module { --acc-grid-accent: #71717A; }
 
 /* ── Inicio (DashboardView): héroe claro, KPIs con relieve ── */
 html.rm-premium .dx-hero {
-  background: #FFFFFF !important; color: var(--rm-ink);
+  background: var(--rm-surface, #fff) !important; color: var(--rm-ink);
   border-radius: 20px !important;
   box-shadow: var(--rm-e2), var(--rm-inner-hi) !important;
   isolation: isolate;
@@ -95,7 +95,7 @@ html.rm-premium .dx-hero-grid {
   background-image: linear-gradient(rgba(23, 23, 23, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(23, 23, 23, 0.035) 1px, transparent 1px) !important;
 }
 html.rm-premium .dx-greet-lbl { color: var(--rm-ink-3) !important; }
-html.rm-premium .dx-greet-name { color: var(--rm-ink) !important; letter-spacing: -0.03em !important; }
+html.rm-premium .dx-greet-name { color: var(--rm-ink) !important; }
 html.rm-premium .dx-greet-empresa { color: var(--rm-accent-strong) !important; }
 html.rm-premium .dx-greet-emoji { filter: none !important; }
 html.rm-premium .dx-clock-time { color: var(--rm-ink) !important; }

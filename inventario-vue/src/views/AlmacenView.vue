@@ -25,7 +25,7 @@
             <div class="alm-kpi-icon"><v-icon size="18" color="var(--success)">mdi-package-variant-closed</v-icon></div>
             <div>
               <div class="alm-kpi-val">
-                <span v-if="!kpisLoading">{{ kpis.conStock }}</span>
+                <span v-if="!kpisLoading" v-rm-count>{{ kpis.conStock }}</span>
                 <span v-else class="alm-kpi-skel"></span>
               </div>
               <div class="alm-kpi-lbl">Productos con stock</div>
@@ -35,7 +35,7 @@
             <div class="alm-kpi-icon"><v-icon size="18" color="var(--error)">mdi-alert-circle-outline</v-icon></div>
             <div>
               <div class="alm-kpi-val">
-                <span v-if="!kpisLoading">{{ kpis.enPeligro }}</span>
+                <span v-if="!kpisLoading" v-rm-count>{{ kpis.enPeligro }}</span>
                 <span v-else class="alm-kpi-skel"></span>
               </div>
               <div class="alm-kpi-lbl">Se agotan en &lt; 7 días</div>
@@ -45,7 +45,7 @@
             <div class="alm-kpi-icon"><v-icon size="18" color="var(--warning)">mdi-alert-outline</v-icon></div>
             <div>
               <div class="alm-kpi-val">
-                <span v-if="!kpisLoading">{{ kpis.enAlerta }}</span>
+                <span v-if="!kpisLoading" v-rm-count>{{ kpis.enAlerta }}</span>
                 <span v-else class="alm-kpi-skel"></span>
               </div>
               <div class="alm-kpi-lbl">En alerta (7-14 días)</div>
@@ -55,7 +55,7 @@
             <div class="alm-kpi-icon"><v-icon size="18" color="var(--indigo)">mdi-truck-outline</v-icon></div>
             <div>
               <div class="alm-kpi-val">
-                <span v-if="!despachosLoading">{{ allDespachos.length }}</span>
+                <span v-if="!despachosLoading" v-rm-count>{{ allDespachos.length }}</span>
                 <span v-else class="alm-kpi-skel"></span>
               </div>
               <div class="alm-kpi-lbl">Despachos totales</div>
@@ -404,7 +404,7 @@ onMounted(() => {
   border: 1px solid rgba(255,255,255,.18);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.alm-hero-title { font-size: 24px; font-weight: 900; color: white; letter-spacing: 1px; }
+.alm-hero-title { font-size: 24px; font-weight: 600; color: white; letter-spacing: 1px; }
 .alm-hero-sub { font-size: 13px; color: rgba(255,255,255,.65); margin-top: 3px; }
 .alm-hero-fecha {
   display: flex; align-items: center; gap: 6px;
@@ -429,7 +429,7 @@ onMounted(() => {
   background: rgba(255,255,255,.1);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.alm-kpi-val { font-size: 20px; font-weight: 800; color: white; line-height: 1.1; }
+.alm-kpi-val { font-size: 20px; font-weight: 600; color: white; line-height: 1.1; }
 .alm-kpi-lbl { font-size: 10px; font-weight: 600; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .4px; margin-top: 1px; }
 .alm-kpi-skel { display: inline-block; width: 28px; height: 18px; border-radius: 4px; background: rgba(255,255,255,.2); animation: almPulse 1.2s ease-in-out infinite; }
 @keyframes almPulse { 0%,100% { opacity: .4 } 50% { opacity: .9 } }
@@ -442,7 +442,7 @@ onMounted(() => {
 .alm-sec { margin-bottom: 22px; }
 .alm-sec-label {
   display: flex; align-items: center; gap: 6px;
-  font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+  font-size: 11px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), .45);
   margin-bottom: 10px;
 }
@@ -465,7 +465,7 @@ onMounted(() => {
   box-shadow: 0 3px 8px rgba(0,0,0,.15);
 }
 .alm-card-body { flex: 1; min-width: 0; }
-.alm-card-title { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.alm-card-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
 .alm-card-desc { font-size: 11px; color: rgba(var(--v-theme-on-surface), .5); line-height: 1.35; }
 .alm-card-arrow { flex-shrink: 0; opacity: 0; transform: translateX(-4px); transition: all .18s; }
 .alm-card:hover .alm-card-arrow { opacity: 1; transform: translateX(0); }
@@ -478,10 +478,10 @@ onMounted(() => {
   border-radius: 14px; padding: 16px;
 }
 .alm-panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.alm-panel-title { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .8px; color: rgba(var(--v-theme-on-surface), .6); }
+.alm-panel-title { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .8px; color: rgba(var(--v-theme-on-surface), .6); }
 .alm-panel-link {
   border: none; background: transparent; cursor: pointer;
-  font-size: 11px; font-weight: 700; color: var(--success);
+  font-size: 11px; font-weight: 600; color: var(--success);
   padding: 2px 6px; border-radius: 6px; transition: background .15s;
 }
 .alm-panel-link:hover { background: rgba(16,185,129,.08); }
@@ -500,7 +500,7 @@ onMounted(() => {
 .alm-crit-info { min-width: 0; }
 .alm-crit-nombre { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .alm-crit-meta { font-size: 10px; color: rgba(var(--v-theme-on-surface), .45); margin-top: 1px; }
-.alm-crit-badge { flex-shrink: 0; padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: 800; }
+.alm-crit-badge { flex-shrink: 0; padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: 600; }
 .alm-crit-peligro { background: rgba(239,68,68,.12); color: var(--error); }
 .alm-crit-alerta { background: rgba(245,158,11,.14); color: var(--gold-strong); }
 .alm-crit-ok { background: rgba(16,185,129,.12); color: var(--success); }
@@ -510,7 +510,7 @@ onMounted(() => {
 .alm-mov-tipo {
   flex-shrink: 0; width: 74px; text-align: center;
   padding: 3px 0; border-radius: 6px;
-  font-size: 9px; font-weight: 800; letter-spacing: .4px;
+  font-size: 9px; font-weight: 600; letter-spacing: .4px;
 }
 .alm-mov-entrada  { background: rgba(16,185,129,.12); color: var(--success); }
 .alm-mov-salida   { background: rgba(239,68,68,.1);  color: var(--error); }
@@ -527,11 +527,11 @@ onMounted(() => {
   background: rgba(var(--v-theme-on-surface), .03);
   border-left-width: 3px; border-left-style: solid;
 }
-.dkpi-val { font-size: 20px; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+.dkpi-val { font-size: 20px; font-weight: 600; line-height: 1; margin-bottom: 4px; }
 .dkpi-lbl { font-size: 10px; color: rgba(var(--v-theme-on-surface), .5); font-weight: 600; text-transform: uppercase; letter-spacing: .3px; }
 
 .alm-proximos { margin-top: 12px; }
-.alm-prox-title { font-size: 10px; font-weight: 800; color: rgba(var(--v-theme-on-surface), .6); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+.alm-prox-title { font-size: 10px; font-weight: 600; color: rgba(var(--v-theme-on-surface), .6); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
 .alm-prox-item {
   display: flex; align-items: center; gap: 8px;
   padding: 8px 10px; border-radius: 9px;
@@ -541,11 +541,11 @@ onMounted(() => {
 .alm-prox-item:hover { background: rgba(var(--v-theme-on-surface), .06); }
 .alm-prox-badge {
   flex-shrink: 0; padding: 3px 8px; border-radius: 6px;
-  font-size: 9px; font-weight: 800; color: white;
+  font-size: 9px; font-weight: 600; color: white;
   text-transform: uppercase; letter-spacing: .3px;
 }
 .alm-prox-info { flex: 1; min-width: 0; }
 .alm-prox-cc { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .alm-prox-fecha { font-size: 10px; color: rgba(var(--v-theme-on-surface), .5); margin-top: 1px; }
-.alm-prox-unidades { flex-shrink: 0; font-size: 11px; font-weight: 700; color: rgba(var(--v-theme-on-surface), .7); }
+.alm-prox-unidades { flex-shrink: 0; font-size: 11px; font-weight: 600; color: rgba(var(--v-theme-on-surface), .7); }
 </style>

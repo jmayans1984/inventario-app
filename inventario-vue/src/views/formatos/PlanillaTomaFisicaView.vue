@@ -265,13 +265,13 @@ onMounted(cargar)
 /* ── CONTROLES (pantalla) ── */
 .ptf-container { padding: 24px; max-width: 1000px; margin: 0 auto; }
 .ptf-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
-.bc-root { font-size: 12px; font-weight: 700; color: #C88A00; text-transform: uppercase; }
+.bc-root { font-size: 12px; font-weight: 600; color: #C88A00; text-transform: uppercase; }
 .bc-sep { color: rgba(var(--v-theme-on-surface),.3); }
 .bc-current { font-size: 12px; color: rgba(var(--v-theme-on-surface),.8); font-weight: 500; }
 .ptf-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
 .ptf-controls-left { display: flex; align-items: center; gap: 16px; }
 .ptf-icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg,#C88A00,#C88A00); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(255,184,0,.35); flex-shrink: 0; }
-.ptf-title { font-size: 20px; font-weight: 800; margin: 0; }
+.ptf-title { font-size: 20px; font-weight: 600; margin: 0; }
 .ptf-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 .ptf-loading { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 80px; font-size: 13px; color: rgba(var(--v-theme-on-surface),.5); }
 .ptf-empty { text-align: center; padding: 80px 20px; color: rgba(var(--v-theme-on-surface),.4); }
@@ -284,7 +284,7 @@ onMounted(cargar)
   padding: 24px;
   border-radius: 8px;
   box-shadow: 0 2px 16px rgba(0,0,0,.1);
-  font-family: Arial, sans-serif;
+  font-family: var(--font-ui);
 }
 
 /* Encabezado */
@@ -294,9 +294,9 @@ onMounted(cargar)
   align-items: flex-end;
   margin-bottom: 4px;
 }
-.doc-empresa-nombre { font-size: 16px; font-weight: 900; text-transform: uppercase; color: #000; }
+.doc-empresa-nombre { font-size: 16px; font-weight: 600; text-transform: uppercase; color: #000; }
 .doc-header-fecha { display: flex; align-items: center; gap: 8px; }
-.doc-fecha-label { font-size: 11px; font-weight: 700; color: #000; white-space: nowrap; }
+.doc-fecha-label { font-size: 11px; font-weight: 600; color: #000; white-space: nowrap; }
 .doc-fecha-linea { width: 140px; border-bottom: 1px solid #000; height: 14px; display: inline-block; }
 .doc-titulo { font-size: 9px; font-weight: 600; color: #555; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 6px; }
 .doc-divider { height: 1.5px; background: #000; margin-bottom: 8px; }
@@ -310,7 +310,7 @@ onMounted(cargar)
   display: flex;
   justify-content: space-between;
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .4px;
 }
@@ -325,7 +325,7 @@ onMounted(cargar)
   padding: 3px 4px;
   text-align: center;
   font-size: 8px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   border: 1px solid #aaa;
   white-space: nowrap;

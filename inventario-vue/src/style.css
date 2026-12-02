@@ -11,8 +11,8 @@
 
 :root {
   /* ── Tipografía ── */
-  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --font-sans: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Inter Variable', 'Inter', 'Segoe UI', system-ui, sans-serif;
 
   --text-xs: 11px;
   --text-sm: 12.5px;
@@ -138,7 +138,7 @@ html, body {
 
 /* ── Números tabulares (ledger) — montos, cantidades, fechas en columnas ── */
 .num-tabular, .num-mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-numeric);
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum';
 }
@@ -299,7 +299,7 @@ textarea::placeholder,
   border-bottom: 1px solid var(--tes-grid-rule) !important;
   color: color-mix(in srgb, rgb(var(--v-theme-on-surface)) 62%, transparent) !important;
   font-size: 10.5px !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   letter-spacing: 0 !important;
   text-transform: uppercase;
   white-space: nowrap;
@@ -413,7 +413,7 @@ textarea::placeholder,
 .treasury-module .badge-ccosto {
   border-radius: var(--radius-sm) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent);
-  font-family: var(--font-mono) !important;
+  font-family: var(--font-numeric) !important;
   font-variant-numeric: tabular-nums;
 }
 
@@ -427,7 +427,7 @@ textarea::placeholder,
 .treasury-module .egreso-text,
 .treasury-module .total-val,
 .treasury-module .tr-total td {
-  font-family: var(--font-mono) !important;
+  font-family: var(--font-numeric) !important;
   font-variant-numeric: tabular-nums;
 }
 
@@ -552,7 +552,7 @@ textarea::placeholder,
   border-bottom: 1px solid var(--acc-grid-rule) !important;
   color: color-mix(in srgb, rgb(var(--v-theme-on-surface)) 62%, transparent) !important;
   font-size: 10.5px !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   letter-spacing: 0 !important;
   text-transform: uppercase;
   white-space: nowrap;
@@ -672,7 +672,7 @@ textarea::placeholder,
 .accounting-module .badge-cc-dlg {
   border-radius: var(--radius-sm) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent);
-  font-family: var(--font-mono) !important;
+  font-family: var(--font-numeric) !important;
   font-variant-numeric: tabular-nums;
 }
 
@@ -683,7 +683,7 @@ textarea::placeholder,
 .accounting-module .tg-value-modern,
 .accounting-module .er-table .tr,
 .accounting-module .dlg-table .tr {
-  font-family: var(--font-mono) !important;
+  font-family: var(--font-numeric) !important;
   font-variant-numeric: tabular-nums;
 }
 
@@ -705,7 +705,7 @@ textarea::placeholder,
 .accounting-module .er-row-grupo-header td {
   background: color-mix(in srgb, var(--acc-grid-head) 84%, var(--gold) 16%) !important;
   color: color-mix(in srgb, rgb(var(--v-theme-on-surface)) 72%, transparent) !important;
-  font-weight: 900 !important;
+  font-weight: 600 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -898,7 +898,7 @@ textarea::placeholder,
   border-bottom: 1px solid var(--alm-grid-rule) !important;
   color: color-mix(in srgb, rgb(var(--v-theme-on-surface)) 62%, transparent) !important;
   font-size: 10.5px !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   letter-spacing: 0 !important;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1047,7 +1047,7 @@ textarea::placeholder,
 .warehouse-module .lote-badge {
   border-radius: var(--radius-sm) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent);
-  font-family: var(--font-mono) !important;
+  font-family: var(--font-numeric) !important;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1061,7 +1061,7 @@ textarea::placeholder,
 .warehouse-module .cost-val,
 .warehouse-module .tr,
 .warehouse-module .ta-r {
-  font-family: var(--font-mono) !important;
+  font-family: var(--font-numeric) !important;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1233,7 +1233,7 @@ textarea::placeholder,
   border-bottom: 1px solid var(--ops-grid-rule) !important;
   color: color-mix(in srgb, rgb(var(--v-theme-on-surface)) 62%, transparent) !important;
   font-size: 10.5px !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   letter-spacing: 0 !important;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1341,7 +1341,7 @@ textarea::placeholder,
 ) {
   border-radius: var(--radius-sm) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent);
-  font-family: var(--font-mono) !important;
+  font-family: var(--font-numeric) !important;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1354,7 +1354,7 @@ textarea::placeholder,
   .ta-r,
   .tr
 ) {
-  font-family: var(--font-mono) !important;
+  font-family: var(--font-numeric) !important;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1394,7 +1394,7 @@ textarea::placeholder,
   border: 1px solid rgba(var(--v-theme-on-surface), .1);
   background: rgb(var(--v-theme-surface));
   color: rgba(var(--v-theme-on-surface), .6);
-  font-size: 11.5px; font-weight: 700;
+  font-size: 11.5px; font-weight: 600;
   padding: 6px 11px; border-radius: 9px; cursor: pointer;
   transition: border-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out);
 }

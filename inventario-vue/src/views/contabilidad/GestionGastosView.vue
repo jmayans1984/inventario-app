@@ -116,11 +116,11 @@ function getColorByCCosto(index) {
 }
 .ccosto-card:hover { transform: translate3d(0, -3px, 0); box-shadow: var(--rm-e3), var(--rm-inner-hi); }
 .ccosto-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.ccosto-name { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rm-ink-3); margin: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ccosto-name { font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rm-ink-3); margin: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ccosto-comparison {
   display: inline-flex; align-items: center; gap: 3px;
   padding: 3px 8px; border-radius: 999px;
-  font-size: 11px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums;
+  font-size: 11px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums;
   animation: rm-pop 460ms var(--rm-spring) both; animation-delay: calc(var(--i) * 60ms + 480ms);
 }
 /* Más gasto que el mes pasado = alerta; menos = bien */
@@ -128,7 +128,7 @@ function getColorByCCosto(index) {
 .ccosto-comparison.trend-down { background: var(--success-wash); color: var(--success); }
 .ccosto-comparison.trend-equal { background: var(--rm-surface-sunken); color: var(--rm-ink-3); }
 .trend-icon { font-size: 13px; }
-.ccosto-amount { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--rm-ink); line-height: 1.15; font-variant-numeric: tabular-nums; margin-top: 4px; border-radius: 6px; }
+.ccosto-amount { font-size: 26px; font-weight: 600; letter-spacing: -0.03em; color: var(--rm-ink); line-height: 1.15; font-variant-numeric: tabular-nums; margin-top: 4px; border-radius: 6px; }
 .ccosto-subtitle { font-size: 11.5px; color: var(--rm-ink-4); font-variant-numeric: tabular-nums; }
 .table-section { margin-top: 4px; }
 .empty-state-grid {

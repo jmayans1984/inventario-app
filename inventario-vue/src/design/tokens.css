@@ -43,8 +43,8 @@ html.rm-premium {
   --rm-r-pill: 999px;
 
   /* ── Tipografía ── */
-  --rm-font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
-  --rm-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --rm-font: var(--font-ui);
+  --rm-mono: var(--font-numeric);
   --rm-track-tight: -0.022em;
   --rm-track-label: 0.08em;
 }

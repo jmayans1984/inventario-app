@@ -319,14 +319,14 @@ onMounted(cargar)
 .bodega-container { padding: 24px; max-width: 900px; margin: 0 auto; }
 
 .bodega-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
-.bc-root { font-size: 12px; font-weight: 700; color: #C88A00; text-transform: uppercase; letter-spacing: .5px; }
+.bc-root { font-size: 12px; font-weight: 600; color: #C88A00; text-transform: uppercase; letter-spacing: .5px; }
 .bc-sep { color: rgba(var(--v-theme-on-surface),.3); }
 .bc-current { font-size: 12px; color: rgba(var(--v-theme-on-surface),.8); font-weight: 500; }
 
 .bodega-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
 .bodega-header-left { display: flex; align-items: center; gap: 16px; }
 .bodega-icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg,#C88A00,#C88A00); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(8,145,178,.35); }
-.bodega-title { font-size: 20px; font-weight: 800; letter-spacing: .5px; margin: 0; }
+.bodega-title { font-size: 20px; font-weight: 600; letter-spacing: .5px; margin: 0; }
 .bodega-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 
 .bodega-content { margin-bottom: 24px; }
@@ -334,14 +334,14 @@ onMounted(cargar)
 .bodega-loading { text-align: center; padding: 40px 20px; }
 
 .info-section { margin-bottom: 32px; }
-.info-title { font-size: 14px; font-weight: 700; color: rgba(var(--v-theme-on-surface),.7); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 12px; }
+.info-title { font-size: 14px; font-weight: 600; color: rgba(var(--v-theme-on-surface),.7); text-transform: uppercase; letter-spacing: .4px; margin-bottom: 12px; }
 .info-box { background: rgba(var(--v-theme-on-surface),.03); padding: 16px; border-radius: 8px; border-left: 3px solid #C88A00; }
 .info-row { display: flex; justify-content: space-between; padding: 8px 0; }
 .info-row .label { font-weight: 600; color: rgba(var(--v-theme-on-surface),.6); }
 .info-row .value { color: rgb(var(--v-theme-on-surface)); font-weight: 500; }
 
 .bodega-section { margin-bottom: 32px; }
-.section-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); margin-bottom: 16px; }
+.section-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); margin-bottom: 16px; }
 
 .bodega-description { margin-bottom: 20px; }
 .bodega-description p { font-size: 13px; color: rgba(var(--v-theme-on-surface),.7); margin-bottom: 8px; }

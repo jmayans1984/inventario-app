@@ -436,7 +436,7 @@ function baseChart(extra = {}) {
   return {
     chart: {
       toolbar: { show: false }, background: 'transparent',
-      fontFamily: "'Plus Jakarta Sans', sans-serif",
+      fontFamily: "'Inter Variable', Inter, sans-serif",
       animations: { enabled: true, speed: 400 },
       ...extra,
     },
@@ -527,7 +527,7 @@ function pintarMix() {
     })),
     plotOptions: { bar: { horizontal: true, barHeight: '62%', borderRadius: 3 } },
     dataLabels: {
-      enabled: true, style: { fontSize: '11px', fontWeight: 700, colors: ['#fff'] },
+      enabled: true, style: { fontSize: '11px', fontWeight: 600, colors: ['#fff'] },
       formatter: (v) => (v >= 7 ? v.toFixed(0) + '%' : ''),
     },
     xaxis: {
@@ -584,7 +584,7 @@ function pintarHeat() {
     },
     dataLabels: {
       enabled: true,
-      style: { fontSize: '11px', fontWeight: 700, colors: ['#1b1815'] },
+      style: { fontSize: '11px', fontWeight: 600, colors: ['#1b1815'] },
       formatter: v => (v > 0 ? v.toFixed(1) + '%' : '—'),
     },
     xaxis: {
@@ -725,7 +725,7 @@ onBeforeUnmount(destruirTodo)
 .cv-presets { display: flex; gap: 4px; }
 .cv-preset {
   padding: 6px 11px; border-radius: var(--radius-sm);
-  font-size: var(--text-xs); font-weight: 700; cursor: pointer;
+  font-size: var(--text-xs); font-weight: 600; cursor: pointer;
   border: 1px solid var(--border); background: transparent; color: var(--ink-600);
   transition: color var(--dur-fast) var(--ease-out),
               border-color var(--dur-fast) var(--ease-out),
@@ -758,7 +758,7 @@ onBeforeUnmount(destruirTodo)
 }
 .cv-seg-btn {
   padding: 5px 14px; border: none; background: transparent; cursor: pointer;
-  border-radius: 4px; font-size: var(--text-sm); font-weight: 700; color: var(--ink-600);
+  border-radius: 4px; font-size: var(--text-sm); font-weight: 600; color: var(--ink-600);
   transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 .cv-seg-btn:hover { color: var(--ink-900); }
@@ -774,11 +774,11 @@ onBeforeUnmount(destruirTodo)
 }
 .cv-kpi--ancla { border-color: var(--indigo); background: var(--indigo-wash); }
 .cv-kpi-lbl {
-  font-size: 10px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase;
   color: var(--ink-600);
 }
 .cv-kpi-val {
-  font-size: var(--text-xl); font-weight: 800; margin-top: 3px;
+  font-size: var(--text-xl); font-weight: 600; margin-top: 3px;
   font-variant-numeric: tabular-nums; color: var(--ink-900);
 }
 .cv-kpi-foot { font-size: var(--text-xs); color: var(--ink-600); margin-top: 2px; font-variant-numeric: tabular-nums; }
@@ -791,7 +791,7 @@ onBeforeUnmount(destruirTodo)
 .cv-card-head {
   display: flex; align-items: center; gap: var(--space-xs); flex-wrap: wrap;
   padding: 12px var(--space-md); border-bottom: 1px solid var(--border);
-  font-size: var(--text-xs); font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+  font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase;
   color: var(--ink-600);
 }
 .cv-card-note {
@@ -809,9 +809,9 @@ onBeforeUnmount(destruirTodo)
 }
 .cv-brecha { display: flex; flex-direction: column; gap: 6px; }
 .cv-brecha-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-xs); }
-.cv-brecha-nom { font-size: var(--text-base); font-weight: 700; color: var(--ink-900); }
+.cv-brecha-nom { font-size: var(--text-base); font-weight: 600; color: var(--ink-900); }
 .cv-brecha-gap {
-  font-size: var(--text-sm); font-weight: 800; color: var(--gold);
+  font-size: var(--text-sm); font-weight: 600; color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
 .cv-brecha-barra {
@@ -834,7 +834,7 @@ onBeforeUnmount(destruirTodo)
 .cv-metric-sel { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
 .cv-chip {
   padding: 4px 10px; border-radius: var(--radius-full);
-  font-size: 10px; font-weight: 700; letter-spacing: 0.3px; cursor: pointer;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.3px; cursor: pointer;
   border: 1px solid var(--border); background: transparent; color: var(--ink-600);
   text-transform: none;
   transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out),
@@ -848,7 +848,7 @@ onBeforeUnmount(destruirTodo)
 .cv-scroll { overflow-x: auto; }
 .cv-table { width: 100%; border-collapse: collapse; font-size: var(--text-base); }
 .cv-table th {
-  padding: 10px 14px; font-size: 10px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+  padding: 10px 14px; font-size: 10px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase;
   color: var(--ink-600); background: var(--surface-sunken);
   border-bottom: 1.5px solid var(--border-strong);
   white-space: nowrap;
@@ -865,15 +865,15 @@ onBeforeUnmount(destruirTodo)
 .td-concepto { font-weight: 600; white-space: nowrap; color: var(--ink-900); }
 .td-indent { padding-left: 26px !important; font-weight: 500; color: var(--ink-700); }
 .td-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.td-pct { display: block; font-weight: 700; color: var(--ink-900); }
+.td-pct { display: block; font-weight: 600; color: var(--ink-900); }
 .td-money { display: block; font-size: var(--text-xs); color: var(--ink-600); margin-top: 1px; }
 .td-total { background: var(--indigo-wash); }
 .td-total .td-pct { color: var(--indigo); }
 
-.fila-base td { background: var(--surface-sunken); font-weight: 700; }
-.fila-base .td-num { font-weight: 800; color: var(--ink-900); }
+.fila-base td { background: var(--surface-sunken); font-weight: 600; }
+.fila-base .td-num { font-weight: 600; color: var(--ink-900); }
 .fila-grupo td {
-  padding: 7px 14px; font-size: 10px; font-weight: 800;
+  padding: 7px 14px; font-size: 10px; font-weight: 600;
   letter-spacing: 0.6px; text-transform: uppercase;
   color: var(--ink-700); background: var(--surface-sunken);
 }

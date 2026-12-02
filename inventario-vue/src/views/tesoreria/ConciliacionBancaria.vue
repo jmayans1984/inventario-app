@@ -249,7 +249,7 @@ onMounted(async () => {
 .tabla-wrapper { overflow-x: auto; }
 .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .data-table thead { background: rgba(var(--v-theme-on-surface), 0.04); }
-.data-table thead th { padding: 12px 10px; text-align: left; font-weight: 700; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.6); border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08); }
+.data-table thead th { padding: 12px 10px; text-align: left; font-weight: 600; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.6); border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08); }
 .data-table tbody tr { border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.05); }
 .data-table tbody tr:hover { background: rgba(var(--v-theme-on-surface), 0.02); }
 .data-table tbody td { padding: 11px 10px; color: rgb(var(--v-theme-on-surface)); }
@@ -264,7 +264,7 @@ onMounted(async () => {
 .col-acciones { width: 80px; text-align: center; }
 
 .badge-referencia { background: var(--indigo-wash); color: var(--indigo); padding: 3px 8px; border-radius: 6px; font-weight: 600; font-size: 12px; }
-.monto-bold { font-weight: 700; color: var(--indigo); font-variant-numeric: tabular-nums; }
+.monto-bold { font-weight: 600; color: var(--indigo); font-variant-numeric: tabular-nums; }
 .action-buttons { display: flex; gap: 2px; justify-content: center; }
 
 .tabla-empty { text-align: center !important; padding: 40px !important; }

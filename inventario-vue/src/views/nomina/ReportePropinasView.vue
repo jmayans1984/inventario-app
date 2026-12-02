@@ -64,7 +64,7 @@
                     {{ expandido.has(emp.empleado_id) ? 'mdi-chevron-up' : 'mdi-chevron-down' }}
                   </v-icon>
                 </td>
-                <td style="font-weight:700;font-size:12px">{{ emp.empleado_nombre }}</td>
+                <td style="font-weight:600;font-size:12px">{{ emp.empleado_nombre }}</td>
                 <td class="ta-r">{{ emp.periodos.length }}</td>
                 <td class="ta-r">{{ fmtNum(emp.total_horas) }}h</td>
                 <td class="ta-r bold" style="color:var(--success)">{{ fmtMoney(emp.total_propinas) }}</td>
@@ -103,7 +103,7 @@
           </tbody>
           <tfoot>
             <tr class="footer-row">
-              <td colspan="3" style="font-weight:800;font-size:12px">TOTAL GENERAL</td>
+              <td colspan="3" style="font-weight:600;font-size:12px">TOTAL GENERAL</td>
               <td class="ta-r bold">{{ fmtNum(totalHorasGeneral) }}h</td>
               <td class="ta-r bold" style="color:var(--success)">{{ fmtMoney(totalGeneral) }}</td>
               <td></td>
@@ -115,14 +115,14 @@
       <!-- ── ESTADO VACÍO ── -->
       <div v-else-if="cargado && !cargando" class="nom-card estado-vacio">
         <v-icon size="48" color="rgba(var(--v-theme-on-surface),0.15)">mdi-cash-fast</v-icon>
-        <div style="margin-top:12px;font-weight:700">Sin resultados</div>
+        <div style="margin-top:12px;font-weight:600">Sin resultados</div>
         <div style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.4);margin-top:4px">
           No hay propinas registradas para el rango y filtro seleccionado.
         </div>
       </div>
       <div v-else-if="!cargado" class="nom-card estado-vacio">
         <v-icon size="48" color="rgba(var(--v-theme-on-surface),0.15)">mdi-filter-outline</v-icon>
-        <div style="margin-top:12px;font-weight:700">Selecciona un rango de fechas</div>
+        <div style="margin-top:12px;font-weight:600">Selecciona un rango de fechas</div>
         <div style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.4);margin-top:4px">
           Elige fecha inicio y fin, y opcionalmente un empleado, luego haz clic en <strong>"Generar Reporte"</strong>.
         </div>
@@ -309,19 +309,19 @@ cargarEmpleados()
 
 .nom-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .nom-table thead { background: rgba(var(--v-theme-on-surface),0.04); }
-.nom-table th { padding: 9px 10px; text-align: left; font-size: 9px; font-weight: 800; letter-spacing: 0.8px; color: rgba(var(--v-theme-on-surface),0.4); text-transform: uppercase; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.08); white-space: nowrap; }
+.nom-table th { padding: 9px 10px; text-align: left; font-size: 9px; font-weight: 600; letter-spacing: 0.8px; color: rgba(var(--v-theme-on-surface),0.4); text-transform: uppercase; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.08); white-space: nowrap; }
 .nom-row td { padding: 10px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.05); transition: background 0.1s; }
 .nom-row:hover td { background: color-mix(in srgb, var(--indigo) 4%, transparent); }
 .ta-r { text-align: right !important; }
 .ta-c { text-align: center !important; }
-.bold { font-weight: 700; }
+.bold { font-weight: 600; }
 .dim  { color: rgba(var(--v-theme-on-surface),0.5); }
-.neto { color: var(--success); font-weight: 800; }
+.neto { color: var(--success); font-weight: 600; }
 .footer-row td { background: rgba(var(--v-theme-on-surface),0.04); border-top: 2px solid rgba(var(--v-theme-on-surface),0.1); padding: 8px 10px; }
 
 .expand-row td { padding: 0; background: rgba(var(--v-theme-on-surface),0.02); border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.06); }
 
-.estado-badge { font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 4px; }
+.estado-badge { font-size: 9px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
 .estado-borrador { background: rgba(148,163,184,0.15); color: #94a3b8; }
 .estado-pagado   { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
 
@@ -329,6 +329,6 @@ cargarEmpleados()
 
 .drw-select { height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid rgba(var(--v-theme-on-surface),0.15); background: rgb(var(--v-theme-surface)); color: rgb(var(--v-theme-on-surface)); font-size: 12px; outline: none; }
 .drw-field { display: flex; flex-direction: column; gap: 4px; }
-.drw-field label { font-size: 10px; font-weight: 700; color: rgba(var(--v-theme-on-surface),0.5); text-transform: uppercase; }
+.drw-field label { font-size: 10px; font-weight: 600; color: rgba(var(--v-theme-on-surface),0.5); text-transform: uppercase; }
 .drw-input { height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid rgba(var(--v-theme-on-surface),0.15); background: rgba(var(--v-theme-on-surface),0.03); color: rgb(var(--v-theme-on-surface)); font-size: 12px; outline: none; width: 100%; box-sizing: border-box; }
 </style>

@@ -402,7 +402,7 @@ function saltarSiguiente(p) {
   display: inline-flex; align-items: center; gap: 6px;
   background: rgba(255,184,0,.1); color: #C88A00;
   border-radius: 8px; padding: 6px 12px;
-  font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  font-size: 11.5px; font-weight: 600; white-space: nowrap;
 }
 
 .cp-hint {
@@ -420,7 +420,7 @@ function saltarSiguiente(p) {
 .cp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .cp-table thead th {
   padding: 10px 12px; text-align: left;
-  font-size: 10.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface),.45);
   background: rgba(var(--v-theme-on-surface),.03);
   border-bottom: 2px solid rgba(var(--v-theme-on-surface),.1);
@@ -457,7 +457,7 @@ function saltarSiguiente(p) {
 }
 .grupo-header:first-child td { border-top: none; }
 .grupo-badge {
-  font-size: 11px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase;
+  font-size: 11px; font-weight: 600; letter-spacing: .7px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface),.6);
 }
 .grupo-count {
@@ -465,10 +465,10 @@ function saltarSiguiente(p) {
   display: inline-flex; align-items: center; justify-content: center;
   background: rgba(var(--v-theme-on-surface),.1);
   color: rgba(var(--v-theme-on-surface),.5);
-  border-radius: 10px; padding: 0 6px; font-size: 10px; font-weight: 700; min-width: 18px; height: 16px;
+  border-radius: 10px; padding: 0 6px; font-size: 10px; font-weight: 600; min-width: 18px; height: 16px;
 }
 
-.badge-cod { display:inline-block; padding:1px 6px; border-radius:4px; font-size:11px; font-weight:700; font-family:monospace; background:rgba(var(--v-theme-on-surface),.07); }
+.badge-cod { display:inline-block; padding:1px 6px; border-radius:4px; font-size:11px; font-weight:600; font-family: var(--font-numeric); background:rgba(var(--v-theme-on-surface),.07); }
 .badge-und { display:inline-block; padding:1px 6px; border-radius:4px; font-size:11px; background:rgba(8,145,178,.1); color:var(--indigo); font-weight:600; }
 
 /* RECETA SELECT */

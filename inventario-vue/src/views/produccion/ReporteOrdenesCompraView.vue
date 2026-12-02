@@ -30,7 +30,7 @@ import PageHeader from '../../components/common/PageHeader.vue'
 
 .info-card { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface), 0.08); border-radius: 12px; padding: 48px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 32px; }
 .card-icon { width: 80px; height: 80px; border-radius: 12px; background: linear-gradient(135deg, var(--indigo), color-mix(in srgb, var(--indigo) 70%, black)); display: flex; align-items: center; justify-content: center; }
-.card-title { font-size: 24px; font-weight: 800; letter-spacing: 0.5px; margin: 0; color: rgb(var(--v-theme-on-surface)); }
+.card-title { font-size: 24px; font-weight: 600; letter-spacing: 0.5px; margin: 0; color: rgb(var(--v-theme-on-surface)); }
 .card-description { font-size: 14px; color: rgba(var(--v-theme-on-surface), 0.6); max-width: 400px; margin: 0; }
 .card-status { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.4); font-style: italic; margin: 8px 0 0; }
 </style>

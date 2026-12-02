@@ -368,7 +368,7 @@ function cerrar() {
 .header-title {
   margin: 0;
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.5px;
 }
 
@@ -386,7 +386,7 @@ function cerrar() {
 .field-label {
   display: block;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 1.2px;
   text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.5);

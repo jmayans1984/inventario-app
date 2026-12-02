@@ -57,10 +57,10 @@ import MainLayout from '../../components/layouts/MainLayout.vue'
 
 /* BREADCRUMB */
 .breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
-.bc-root { font-size: 11px; font-weight: 800; letter-spacing: 1px; color: rgba(var(--v-theme-on-surface), 0.4); text-transform: uppercase; }
+.bc-root { font-size: 11px; font-weight: 600; letter-spacing: 1px; color: rgba(var(--v-theme-on-surface), 0.4); text-transform: uppercase; }
 .bc-sep { color: rgba(var(--v-theme-on-surface), 0.25); }
 .bc-cat { font-size: 11px; font-weight: 600; color: rgba(var(--v-theme-on-surface), 0.5); }
-.bc-current { font-size: 11px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); }
+.bc-current { font-size: 11px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 
 /* HEADER */
 .pr-header { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
@@ -69,7 +69,7 @@ import MainLayout from '../../components/layouts/MainLayout.vue'
   background: linear-gradient(135deg, #fbbf24, #f59e0b);
   display: flex; align-items: center; justify-content: center;
 }
-.pr-title { font-size: 22px; font-weight: 800; margin: 0 0 2px; color: rgb(var(--v-theme-on-surface)); text-transform: uppercase; }
+.pr-title { font-size: 22px; font-weight: 600; margin: 0 0 2px; color: rgb(var(--v-theme-on-surface)); text-transform: uppercase; }
 .pr-subtitle { font-size: 13px; color: rgba(var(--v-theme-on-surface), 0.5); margin: 0; }
 
 /* EMPTY STATE */
@@ -82,7 +82,7 @@ import MainLayout from '../../components/layouts/MainLayout.vue'
   margin-top: 24px;
 }
 .pr-empty-icon { font-size: 64px; margin-bottom: 16px; }
-.pr-empty-state h3 { font-size: 20px; font-weight: 700; margin: 0 0 8px; color: rgb(var(--v-theme-on-surface)); }
+.pr-empty-state h3 { font-size: 20px; font-weight: 600; margin: 0 0 8px; color: rgb(var(--v-theme-on-surface)); }
 .pr-empty-state p { font-size: 14px; color: rgba(var(--v-theme-on-surface), 0.6); margin: 0 0 16px; }
 .pr-features {
   list-style: none;
@@ -103,6 +103,6 @@ import MainLayout from '../../components/layouts/MainLayout.vue'
   position: absolute;
   left: 0;
   color: #fbbf24;
-  font-weight: 700;
+  font-weight: 600;
 }
 </style>

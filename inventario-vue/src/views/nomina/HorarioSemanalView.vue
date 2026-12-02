@@ -91,7 +91,7 @@
               <div class="sg-header-emp">EMPLEADO</div>
               <div v-for="d in DIAS" :key="d.offset" class="sg-header-dia">
                 <div style="display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap">
-                  <div style="font-size:12px;font-weight:700">{{ d.label }} {{ fmtDiaMes(semanaActual.semana_inicio, d.offset).split('-')[0] }}</div>
+                  <div style="font-size:12px;font-weight:600">{{ d.label }} {{ fmtDiaMes(semanaActual.semana_inicio, d.offset).split('-')[0] }}</div>
                   <v-icon size="14" style="cursor:pointer;color:var(--indigo)" @click="abrirEditarDiaMasivo(cc.codigo, d.offset, d.label)">mdi-pencil</v-icon>
                 </div>
               </div>
@@ -211,7 +211,7 @@
     <!-- Dialog nueva semana -->
     <v-dialog transition="rm-dialog" v-model="dlgNuevaSemana" max-width="380">
       <v-card rounded="lg">
-        <v-card-title class="pa-4" style="font-size:15px;font-weight:700">Nueva Semana</v-card-title>
+        <v-card-title class="pa-4" style="font-size:15px;font-weight:600">Nueva Semana</v-card-title>
         <v-card-text>
           <div class="drw-field mb-3">
             <label>Semana que inicia (Lunes)</label>
@@ -232,7 +232,7 @@
     <!-- Dialog AGREGAR EMPLEADO al centro -->
     <v-dialog transition="rm-dialog" v-model="dlgAgregarEmp" max-width="420" scrollable>
       <v-card rounded="lg">
-        <v-card-title class="pa-4 d-flex align-center justify-space-between" style="font-size:14px;font-weight:700">
+        <v-card-title class="pa-4 d-flex align-center justify-space-between" style="font-size:14px;font-weight:600">
           <span>Agregar a {{ ccostoNombreActual }}</span>
           <v-btn icon="mdi-close" size="x-small" variant="text" @click="dlgAgregarEmp=false"/>
         </v-card-title>
@@ -261,7 +261,7 @@
     <!-- Dialog editar/crear turno -->
     <v-dialog transition="rm-dialog" v-model="dlgEditar" max-width="380">
       <v-card rounded="lg" v-if="turnoEdit">
-        <v-card-title class="pa-4 pb-2" style="font-size:14px;font-weight:700">
+        <v-card-title class="pa-4 pb-2" style="font-size:14px;font-weight:600">
           {{ editEmp?.apellido }}, {{ editEmp?.nombre }}
           <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.45);font-weight:400;margin-top:2px">
             {{ fmtFechaLarga(editFecha) }} · {{ editCcostoNombre }}
@@ -320,7 +320,7 @@
     <!-- Dialog editar día masivamente -->
     <v-dialog transition="rm-dialog" v-model="dlgEditarDiaMasivo" max-width="380">
       <v-card rounded="lg">
-        <v-card-title class="pa-4 pb-2" style="font-size:14px;font-weight:700">
+        <v-card-title class="pa-4 pb-2" style="font-size:14px;font-weight:600">
           Editar horario masivamente
         </v-card-title>
         <v-card-text class="pa-4">
@@ -330,11 +330,11 @@
           </div>
           <div style="display:flex;gap:12px;margin-bottom:12px">
             <div style="flex:1">
-              <label style="font-size:11px;font-weight:700;color:#666;text-transform:uppercase;display:block;margin-bottom:4px">Entrada</label>
+              <label style="font-size:11px;font-weight:600;color:#666;text-transform:uppercase;display:block;margin-bottom:4px">Entrada</label>
               <input v-model="horaEntradaEditDia" type="time" class="drw-input" style="width:100%"/>
             </div>
             <div style="flex:1">
-              <label style="font-size:11px;font-weight:700;color:#666;text-transform:uppercase;display:block;margin-bottom:4px">Salida</label>
+              <label style="font-size:11px;font-weight:600;color:#666;text-transform:uppercase;display:block;margin-bottom:4px">Salida</label>
               <input v-model="horaSalidaEditDia" type="time" class="drw-input" style="width:100%"/>
             </div>
           </div>
@@ -353,13 +353,13 @@
     <!-- Dialog IMPRIMIR -->
     <v-dialog transition="rm-dialog" v-model="dlgImprimir" max-width="460">
       <v-card rounded="lg">
-        <v-card-title class="pa-4 d-flex align-center justify-space-between" style="font-size:14px;font-weight:700">
+        <v-card-title class="pa-4 d-flex align-center justify-space-between" style="font-size:14px;font-weight:600">
           <span><v-icon size="16" class="mr-1">mdi-printer-settings</v-icon> Opciones de Impresión</span>
           <v-btn icon="mdi-close" size="x-small" variant="text" @click="dlgImprimir=false"/>
         </v-card-title>
         <v-card-text class="pa-4 pt-0">
           <!-- Centros de costo -->
-          <div style="font-size:11px;font-weight:800;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px">
+          <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px">
             CENTROS DE COSTO A IMPRIMIR
           </div>
           <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px">
@@ -373,14 +373,14 @@
           </div>
 
           <!-- Modo de impresión -->
-          <div style="font-size:11px;font-weight:800;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px">
+          <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px">
             MODO DE IMPRESIÓN
           </div>
           <div style="display:flex;gap:10px;margin-bottom:18px">
             <div @click="imprimirModo='detalle'"
                  :style="imprimirModo==='detalle' ? 'border-color:var(--indigo);background:var(--indigo-wash)' : ''"
                  style="flex:1;border:2px solid rgba(var(--v-theme-on-surface),0.15);border-radius:10px;padding:12px;cursor:pointer;transition:all 0.15s">
-              <div style="font-size:12px;font-weight:700;margin-bottom:4px">
+              <div style="font-size:12px;font-weight:600;margin-bottom:4px">
                 <v-icon size="14" :color="imprimirModo==='detalle'?'secondary':''" class="mr-1">mdi-clock-outline</v-icon>
                 Detalle
               </div>
@@ -389,7 +389,7 @@
             <div @click="imprimirModo='verde'"
                  :style="imprimirModo==='verde' ? 'border-color:var(--success);background:var(--success-wash)' : ''"
                  style="flex:1;border:2px solid rgba(var(--v-theme-on-surface),0.15);border-radius:10px;padding:12px;cursor:pointer;transition:all 0.15s">
-              <div style="font-size:12px;font-weight:700;margin-bottom:4px">
+              <div style="font-size:12px;font-weight:600;margin-bottom:4px">
                 <v-icon size="14" :color="imprimirModo==='verde'?'success':''" class="mr-1">mdi-format-color-fill</v-icon>
                 Solo color
               </div>
@@ -398,14 +398,14 @@
           </div>
 
           <!-- Separación de páginas -->
-          <div style="font-size:11px;font-weight:800;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px">
+          <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px">
             SEPARACIÓN DE PÁGINAS
           </div>
           <div style="display:flex;gap:10px;margin-bottom:18px">
             <div @click="imprimirSeparacion='cc'"
                  :style="imprimirSeparacion==='cc' ? 'border-color:var(--indigo);background:var(--indigo-wash)' : ''"
                  style="flex:1;border:2px solid rgba(var(--v-theme-on-surface),0.15);border-radius:10px;padding:12px;cursor:pointer;transition:all 0.15s">
-              <div style="font-size:12px;font-weight:700;margin-bottom:4px">
+              <div style="font-size:12px;font-weight:600;margin-bottom:4px">
                 <v-icon size="14" :color="imprimirSeparacion==='cc'?'secondary':''" class="mr-1">mdi-file-multiple</v-icon>
                 Por Centro de Costo
               </div>
@@ -414,7 +414,7 @@
             <div @click="imprimirSeparacion='todo'"
                  :style="imprimirSeparacion==='todo' ? 'border-color:var(--indigo);background:var(--indigo-wash)' : ''"
                  style="flex:1;border:2px solid rgba(var(--v-theme-on-surface),0.15);border-radius:10px;padding:12px;cursor:pointer;transition:all 0.15s">
-              <div style="font-size:12px;font-weight:700;margin-bottom:4px">
+              <div style="font-size:12px;font-weight:600;margin-bottom:4px">
                 <v-icon size="14" :color="imprimirSeparacion==='todo'?'secondary':''" class="mr-1">mdi-file-document</v-icon>
                 Todo junto
               </div>
@@ -423,7 +423,7 @@
           </div>
 
           <!-- Grid resumen -->
-          <div style="font-size:11px;font-weight:800;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px">
+          <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px">
             OPCIONES ADICIONALES
           </div>
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px">
@@ -448,7 +448,7 @@
     <!-- Dialog SELECCIONAR PLANTILLA -->
     <v-dialog transition="rm-dialog" v-model="dlgSeleccionarPlantilla" max-width="420">
       <v-card rounded="lg">
-        <v-card-title class="pa-4 d-flex align-center justify-space-between" style="font-size:14px;font-weight:700">
+        <v-card-title class="pa-4 d-flex align-center justify-space-between" style="font-size:14px;font-weight:600">
           <span><v-icon size="16" class="mr-1">mdi-calendar-check</v-icon> Seleccionar Plantilla de Horario</span>
           <v-btn icon="mdi-close" size="x-small" variant="text" @click="dlgSeleccionarPlantilla=false"/>
         </v-card-title>
@@ -459,7 +459,7 @@
                    :style="plantillaSeleccionadaId === cfg.id ? 'border-color:var(--indigo);background:var(--indigo-wash)' : ''">
               <input type="radio" :value="cfg.id" v-model="plantillaSeleccionadaId" style="width:16px;height:16px;cursor:pointer;accent-color:var(--indigo)" />
               <div>
-                <div style="font-size:13px;font-weight:700">{{ cfg.nombre || 'Plantilla ' + cfg.id }}</div>
+                <div style="font-size:13px;font-weight:600">{{ cfg.nombre || 'Plantilla ' + cfg.id }}</div>
                 <div v-if="cfg.descripcion" style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.5)">{{ cfg.descripcion }}</div>
               </div>
             </label>
@@ -478,7 +478,7 @@
     <!-- Dialog PLANTILLAS POR CC -->
     <v-dialog transition="rm-dialog" v-model="dlgPlantillaParaCC" max-width="340">
       <v-card rounded="lg">
-        <v-card-title class="pa-4" style="font-size:14px;font-weight:700">
+        <v-card-title class="pa-4" style="font-size:14px;font-weight:600">
           <v-icon size="16" class="mr-1">mdi-file-document</v-icon> {{ ccActualSeleccionado?.nombre || 'Selecciona Plantilla' }}
         </v-card-title>
         <v-card-text class="pa-4">
@@ -1277,7 +1277,7 @@ onMounted(cargarSemanas)
 .hs-semana-info { font-size: 12px; color: rgba(var(--v-theme-on-surface),0.6); display: flex; align-items: center; gap: 8px; }
 .nom-card { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),0.07); border-radius: 0 0 12px 12px; overflow: hidden; }
 
-.estado-badge { font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 4px; }
+.estado-badge { font-size: 9px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
 .estado-borrador  { background: rgba(var(--v-theme-on-surface),0.12); color: rgba(var(--v-theme-on-surface),0.5); }
 .estado-publicado { background: var(--success-wash); color: var(--success); }
 .estado-cerrado   { background: var(--error-wash); color: var(--error); }
@@ -1293,8 +1293,8 @@ onMounted(cargarSemanas)
   border-radius: 12px 12px 0 0;
 }
 .ccosto-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--indigo); flex-shrink: 0; }
-.ccosto-nombre { font-size: 13px; font-weight: 800; color: rgb(var(--v-theme-on-surface)); }
-.ccosto-codigo { font-size: 10px; font-weight: 700; color: rgba(var(--v-theme-on-surface),0.35); background: rgba(var(--v-theme-on-surface),0.06); padding: 2px 6px; border-radius: 4px; }
+.ccosto-nombre { font-size: 13px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
+.ccosto-codigo { font-size: 10px; font-weight: 600; color: rgba(var(--v-theme-on-surface),0.35); background: rgba(var(--v-theme-on-surface),0.06); padding: 2px 6px; border-radius: 4px; }
 .ccosto-resumen { font-size: 11px; color: rgba(var(--v-theme-on-surface),0.4); margin-left: auto; }
 .ccosto-vacio { padding: 20px; text-align: center; color: rgba(var(--v-theme-on-surface),0.3); font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 
@@ -1302,14 +1302,14 @@ onMounted(cargarSemanas)
 .semana-grid { display: grid; }
 .sg-header-emp, .sg-header-dia {
   padding: 8px; text-align: center;
-  font-size: 10px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface),0.4);
   background: rgba(var(--v-theme-on-surface),0.04);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.08);
   border-right: 1px solid rgba(var(--v-theme-on-surface),0.06);
 }
 .sg-header-emp { text-align: left; padding-left: 14px; }
-.sg-dia-nombre { font-weight: 800; }
+.sg-dia-nombre { font-weight: 600; }
 .sg-dia-fecha  { font-size: 9px; color: rgba(var(--v-theme-on-surface),0.3); margin-top: 1px; }
 .sg-emp-cell {
   display: flex; flex-direction: column; justify-content: center; padding: 8px 12px;
@@ -1319,7 +1319,7 @@ onMounted(cargarSemanas)
   min-width: 0;
 }
 .sg-emp-nombre { font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sg-emp-badge  { font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 3px; margin-top: 2px; align-self: flex-start; }
+.sg-emp-badge  { font-size: 9px; font-weight: 600; padding: 1px 5px; border-radius: 3px; margin-top: 2px; align-self: flex-start; }
 .badge-w2   { background: var(--indigo-wash); color: var(--indigo); }
 .badge-1099 { background: var(--gold-wash); color: var(--gold); }
 .badge-retirado { background: rgba(212, 80, 106, .14); color: #c0392b; margin-left: 4px; }
@@ -1336,7 +1336,7 @@ onMounted(cargarSemanas)
 }
 .sg-turno-cell:hover { background: var(--indigo-wash); }
 .sg-turno-horas { font-size: 9px; font-weight: 600; color: var(--indigo); line-height: 1.3; }
-.sg-turno-total { font-size: 11px; font-weight: 700; margin-top: 1px; }
+.sg-turno-total { font-size: 11px; font-weight: 600; margin-top: 1px; }
 .ajustado { color: var(--warning); }
 .sg-libre     { font-size: 10px; color: rgba(var(--v-theme-on-surface),0.3); }
 .sg-sin-turno { font-size: 20px; color: rgba(var(--v-theme-on-surface),0.12); }
@@ -1356,29 +1356,29 @@ onMounted(cargarSemanas)
 .drw-select { height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid rgba(var(--v-theme-on-surface),0.15); background: rgb(var(--v-theme-surface)); color: rgb(var(--v-theme-on-surface)); font-size: 12px; outline: none; }
 .drw-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .drw-field { display: flex; flex-direction: column; gap: 4px; }
-.drw-field label { font-size: 10px; font-weight: 700; color: rgba(var(--v-theme-on-surface),0.5); text-transform: uppercase; }
+.drw-field label { font-size: 10px; font-weight: 600; color: rgba(var(--v-theme-on-surface),0.5); text-transform: uppercase; }
 .drw-input { height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid rgba(var(--v-theme-on-surface),0.15); background: rgba(var(--v-theme-on-surface),0.03); color: rgb(var(--v-theme-on-surface)); font-size: 12px; outline: none; width: 100%; box-sizing: border-box; }
 .mt-3 { margin-top: 12px; } .mb-3 { margin-bottom: 12px; } .mt-2 { margin-top: 8px; } .pt-2 { padding-top: 8px !important; } .pb-2 { padding-bottom: 8px !important; } .pt-0 { padding-top: 0 !important; }
 .cfg-edit-check { display: flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; }
-.horas-calculadas { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--success); font-weight: 700; padding: 6px 10px; background: var(--success-wash); border-radius: 8px; }
+.horas-calculadas { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--success); font-weight: 600; padding: 6px 10px; background: var(--success-wash); border-radius: 8px; }
 /* Resumen de horas */
 .resumen-card { border-radius: 14px !important; overflow: hidden; }
-.resumen-titulo { padding: 14px 18px; font-size: 11px; font-weight: 800; letter-spacing: 0.8px; color: rgba(var(--v-theme-on-surface),0.5); border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.07); display: flex; align-items: center; }
+.resumen-titulo { padding: 14px 18px; font-size: 11px; font-weight: 600; letter-spacing: 0.8px; color: rgba(var(--v-theme-on-surface),0.5); border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.07); display: flex; align-items: center; }
 .resumen-tabla { width: 100%; border-collapse: collapse; font-size: 12px; }
-.resumen-tabla th { padding: 8px 12px; font-size: 10px; font-weight: 800; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface),0.4); text-transform: uppercase; background: rgba(var(--v-theme-on-surface),0.03); border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.07); }
+.resumen-tabla th { padding: 8px 12px; font-size: 10px; font-weight: 600; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface),0.4); text-transform: uppercase; background: rgba(var(--v-theme-on-surface),0.03); border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.07); }
 .resumen-tabla td { padding: 10px 12px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.05); }
 .resumen-tabla tbody tr:hover { background: rgba(var(--v-theme-on-surface),0.03); }
 .row-ot { background: var(--error-wash) !important; }
 .resumen-nombre { font-weight: 600; }
 .resumen-empresa { font-size: 10px; color: rgba(var(--v-theme-on-surface),0.4); margin-left: 6px; font-weight: 400; }
-.resumen-reg   { color: var(--success); font-weight: 700; }
-.resumen-total { font-weight: 700; }
+.resumen-reg   { color: var(--success); font-weight: 600; }
+.resumen-total { font-weight: 600; }
 .resumen-rate  { color: rgba(var(--v-theme-on-surface),0.6); font-size: 11px; }
-.resumen-fijo  { font-size: 10px; background: var(--indigo-wash); color: var(--indigo); padding: 2px 6px; border-radius: 4px; font-weight: 700; }
-.resumen-pagar { font-weight: 800; color: var(--success); font-size: 13px; }
+.resumen-fijo  { font-size: 10px; background: var(--indigo-wash); color: var(--indigo); padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+.resumen-pagar { font-weight: 600; color: var(--success); font-size: 13px; }
 .ta-c { text-align: center; }
-.ot-badge { background: var(--error-wash); color: var(--error); font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 5px; }
-.ccosto-chip { display: inline-block; font-size: 9px; font-weight: 700; background: rgba(var(--v-theme-on-surface),0.08); color: rgba(var(--v-theme-on-surface),0.5); padding: 1px 5px; border-radius: 3px; margin: 1px 2px; }
+.ot-badge { background: var(--error-wash); color: var(--error); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 5px; }
+.ccosto-chip { display: inline-block; font-size: 9px; font-weight: 600; background: rgba(var(--v-theme-on-surface),0.08); color: rgba(var(--v-theme-on-surface),0.5); padding: 1px 5px; border-radius: 3px; margin: 1px 2px; }
 .resumen-footer td { padding: 10px 12px; font-size: 12px; background: rgba(var(--v-theme-on-surface),0.04); border-top: 2px solid rgba(var(--v-theme-on-surface),0.1); }
 
 .d-flex { display: flex; } .align-center { align-items: center; } .justify-space-between { justify-content: space-between; }

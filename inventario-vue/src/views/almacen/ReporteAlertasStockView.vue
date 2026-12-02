@@ -49,7 +49,7 @@
       <!-- SIN ALERTAS -->
       <div v-else-if="grupos.length === 0" class="as-empty-state as-ok">
         <v-icon size="56" color="var(--success)">mdi-check-circle-outline</v-icon>
-        <p style="color:var(--success);font-weight:700">¡Todo en orden!</p>
+        <p style="color:var(--success);font-weight:600">¡Todo en orden!</p>
         <p>No hay productos por debajo del stock mínimo en la Bodega Maestra<span v-if="bodega"> ({{ bodega }})</span>.</p>
       </div>
 
@@ -268,7 +268,7 @@ function exportarPDF() {
 
 /* Resumen chips */
 .as-resumen { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
-.as-res-chip { display:flex; align-items:center; gap:5px; padding:5px 12px; border-radius:20px; font-size:11px; font-weight:700; }
+.as-res-chip { display:flex; align-items:center; gap:5px; padding:5px 12px; border-radius:20px; font-size:11px; font-weight:600; }
 .as-res-total  { background:var(--error-wash);  color:var(--error); border:1px solid color-mix(in srgb, var(--error) 25%, transparent); }
 .as-res-cero   { background:color-mix(in srgb, var(--error) 6%, transparent); color:var(--error); border:1px solid color-mix(in srgb, var(--error) 15%, transparent); }
 .as-res-bodega { background:rgba(var(--v-theme-on-surface),.06); color:rgba(var(--v-theme-on-surface),.6); border:1px solid rgba(var(--v-theme-on-surface),.12); }
@@ -276,12 +276,12 @@ function exportarPDF() {
 /* Grupo */
 .as-grupo-block  { margin-bottom:24px; border:1px solid rgba(var(--v-theme-on-surface),.08); border-radius:10px; overflow:hidden; }
 .as-grupo-header { display:flex; align-items:center; gap:6px; padding:9px 16px; background:var(--error-wash); border-bottom:1px solid color-mix(in srgb, var(--error) 10%, transparent); }
-.as-grupo-nombre { font-size:12px; font-weight:700; color:rgba(var(--v-theme-on-surface),.8); text-transform:uppercase; letter-spacing:.4px; }
+.as-grupo-nombre { font-size:12px; font-weight:600; color:rgba(var(--v-theme-on-surface),.8); text-transform:uppercase; letter-spacing:.4px; }
 .as-grupo-count  { font-size:11px; color:rgba(var(--v-theme-on-surface),.4); margin-left:6px; }
 
 /* Tabla */
 .as-table { width:100%; border-collapse:collapse; font-size:12.5px; }
-.as-table thead th { padding:8px 12px; text-align:left; font-size:10px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:rgba(var(--v-theme-on-surface),.5); background:rgba(var(--v-theme-on-surface),.03); border-bottom:1px solid rgba(var(--v-theme-on-surface),.07); white-space:nowrap; }
+.as-table thead th { padding:8px 12px; text-align:left; font-size:10px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; color:rgba(var(--v-theme-on-surface),.5); background:rgba(var(--v-theme-on-surface),.03); border-bottom:1px solid rgba(var(--v-theme-on-surface),.07); white-space:nowrap; }
 
 .as-row { border-bottom:1px solid rgba(var(--v-theme-on-surface),.05); }
 .as-row:hover { background:rgba(var(--v-theme-on-surface),.03); }
@@ -300,12 +300,12 @@ function exportarPDF() {
 .td-nom  { font-weight:600; }
 .td-desc { color:rgba(var(--v-theme-on-surface),.5); font-size:12px; }
 .td-num  { text-align:right; font-variant-numeric: tabular-nums; font-size:12px; }
-.td-bajo    { color:var(--gold); font-weight:700; }
-.td-cero    { color:var(--error); font-weight:700; }
-.td-faltante { color:var(--error); font-weight:700; }
+.td-bajo    { color:var(--gold); font-weight:600; }
+.td-cero    { color:var(--error); font-weight:600; }
+.td-faltante { color:var(--error); font-weight:600; }
 
-.badge-cod { background:rgba(var(--v-theme-on-surface),.07); border-radius:4px; padding:2px 7px; font-size:11px; font-weight:700; font-family:var(--font-mono); }
-.badge-und { background:color-mix(in srgb, var(--indigo) 10%, transparent); color:var(--indigo); border-radius:4px; padding:2px 7px; font-size:10px; font-weight:700; }
+.badge-cod { background:rgba(var(--v-theme-on-surface),.07); border-radius:4px; padding:2px 7px; font-size:11px; font-weight:600; font-family: var(--font-numeric); }
+.badge-und { background:color-mix(in srgb, var(--indigo) 10%, transparent); color:var(--indigo); border-radius:4px; padding:2px 7px; font-size:10px; font-weight:600; }
 
 /* Barra nivel */
 .td-barra { vertical-align:middle; }

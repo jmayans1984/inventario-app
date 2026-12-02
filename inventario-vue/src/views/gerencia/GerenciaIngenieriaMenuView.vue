@@ -328,7 +328,7 @@ function pintarScatter() {
   }))
 
   scatter = new ApexCharts(scatterRef.value, {
-    chart: { type: 'scatter', height: 420, toolbar: { show: false }, fontFamily: 'Inter,sans-serif', background: 'transparent', zoom: { enabled: true } },
+    chart: { type: 'scatter', height: 420, toolbar: { show: false }, fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent', zoom: { enabled: true } },
     theme: { mode: isDark() ? 'dark' : 'light' },
     series,
     colors: CUADRANTES.map(c => c.color),
@@ -437,7 +437,7 @@ onMounted(cargar)
   background: linear-gradient(135deg, #d97706, #b45309);
   display: flex; align-items: center; justify-content: center;
 }
-.im-title { font-size: 17px; font-weight: 800; letter-spacing: 0.6px; line-height: 1.2; }
+.im-title { font-size: 17px; font-weight: 600; letter-spacing: 0.6px; line-height: 1.2; }
 .im-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.45); margin-top: 2px; }
 .im-header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
@@ -456,7 +456,7 @@ onMounted(cargar)
   border: 1px solid rgba(var(--v-theme-on-surface), 0.07); border-radius: 12px;
 }
 .im-filtro { display: flex; flex-direction: column; gap: 4px; }
-.im-filtro label { font-size: 10px; font-weight: 800; letter-spacing: 0.6px; color: rgba(var(--v-theme-on-surface), 0.45); }
+.im-filtro label { font-size: 10px; font-weight: 600; letter-spacing: 0.6px; color: rgba(var(--v-theme-on-surface), 0.45); }
 .im-select { min-width: 170px; }
 .im-check { display: flex; align-items: center; gap: 7px; font-size: 12px; cursor: pointer; height: 34px; }
 .im-check input { width: 15px; height: 15px; accent-color: #d97706; cursor: pointer; }
@@ -483,15 +483,15 @@ onMounted(cargar)
   display: flex; flex-direction: column; gap: 7px;
 }
 .im-cuad-head { display: flex; align-items: center; gap: 7px; }
-.im-cuad-nom { font-size: 12px; font-weight: 800; letter-spacing: 0.3px; }
+.im-cuad-nom { font-size: 12px; font-weight: 600; letter-spacing: 0.3px; }
 .im-cuad-num {
-  margin-left: auto; font-size: 17px; font-weight: 800; color: var(--c);
+  margin-left: auto; font-size: 17px; font-weight: 600; color: var(--c);
   font-variant-numeric: tabular-nums;
 }
 .im-cuad-desc { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.5); line-height: 1.45; min-height: 30px; }
 .im-cuad-stats { display: flex; gap: 16px; padding-top: 7px; border-top: 1px solid rgba(var(--v-theme-on-surface), 0.06); }
 .im-cuad-stats > div { display: flex; flex-direction: column; gap: 1px; }
-.im-cuad-stats span { font-size: 9px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.35); }
+.im-cuad-stats span { font-size: 9px; font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.35); }
 .im-cuad-stats strong { font-size: 12px; font-variant-numeric: tabular-nums; }
 
 /* Card */
@@ -503,13 +503,13 @@ onMounted(cargar)
 .im-card-head {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   padding: 13px 18px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.07);
-  font-size: 11px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.6);
 }
 .im-card-note { font-weight: 500; text-transform: none; letter-spacing: 0; color: rgba(var(--v-theme-on-surface), 0.35); }
 .im-card--alerta { border-color: rgba(239,68,68,0.25); }
 .im-card--alerta .im-card-head { background: rgba(239,68,68,0.05); }
-.td-factor { font-weight: 800; color: #ef4444; }
+.td-factor { font-weight: 600; color: #ef4444; }
 .im-nota {
   display: flex; align-items: flex-start; gap: 7px;
   padding: 11px 18px; font-size: 11px; line-height: 1.5;
@@ -520,7 +520,7 @@ onMounted(cargar)
 
 .im-tabs { display: flex; gap: 4px; margin-left: auto; }
 .im-tab {
-  padding: 5px 10px; border-radius: 6px; font-size: 10px; font-weight: 700; cursor: pointer;
+  padding: 5px 10px; border-radius: 6px; font-size: 10px; font-weight: 600; cursor: pointer;
   border: 1px solid rgba(var(--v-theme-on-surface), 0.15);
   background: transparent; color: rgba(var(--v-theme-on-surface), 0.55);
   text-transform: none; letter-spacing: 0; transition: all 0.15s;
@@ -531,7 +531,7 @@ onMounted(cargar)
 .im-table-scroll { overflow-x: auto; }
 .im-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .im-table th {
-  padding: 10px 13px; font-size: 10px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+  padding: 10px 13px; font-size: 10px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.45);
   border-bottom: 1.5px solid rgba(var(--v-theme-on-surface), 0.1);
   background: rgba(var(--v-theme-on-surface), 0.03);
@@ -546,8 +546,8 @@ onMounted(cargar)
 .td-nom { font-weight: 600; }
 .td-grupo { display: block; font-size: 10px; color: rgba(var(--v-theme-on-surface), 0.35); margin-top: 1px; }
 .td-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.td-margen { font-weight: 800; }
+.td-margen { font-weight: 600; }
 .td-acc { font-size: 11.5px; color: rgba(var(--v-theme-on-surface), 0.6); }
 
-.im-chip { font-size: 9px; font-weight: 800; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.3px; white-space: nowrap; }
+.im-chip { font-size: 9px; font-weight: 600; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.3px; white-space: nowrap; }
 </style>

@@ -40,7 +40,7 @@ defineProps({
 }
 .empty-title {
   font-size: var(--text-md);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-700);
 }
 .empty-description {

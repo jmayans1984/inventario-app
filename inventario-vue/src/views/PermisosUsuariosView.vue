@@ -439,7 +439,7 @@ onMounted(() => {
 
 .pc-title {
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 600;
   color: rgb(var(--v-theme-on-surface));
   letter-spacing: 0.8px;
   line-height: 1.2;
@@ -473,7 +473,7 @@ onMounted(() => {
   align-items: center;
   gap: 6px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.8px;
   text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.45);
@@ -491,7 +491,7 @@ onMounted(() => {
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   color: rgb(var(--v-theme-on-surface));
   background: rgba(245,158,11,0.08);
   border: 1px solid rgba(245,158,11,0.25);
@@ -556,7 +556,7 @@ onMounted(() => {
 
 .pc-cliente-nombre {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: rgb(var(--v-theme-on-surface));
   white-space: nowrap;
   overflow: hidden;
@@ -602,7 +602,7 @@ onMounted(() => {
 
 .pc-panel-title {
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 600;
   color: rgb(var(--v-theme-on-surface));
 }
 
@@ -642,7 +642,7 @@ onMounted(() => {
 .pc-modulo-nombre {
   flex: 1;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.6px;
   text-transform: uppercase;
   color: rgb(var(--v-theme-on-surface));

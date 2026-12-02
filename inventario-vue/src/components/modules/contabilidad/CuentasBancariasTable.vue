@@ -277,7 +277,7 @@ async function recargar() {
 
 .th {
   font-size: 10px !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   letter-spacing: 0.8px !important;
   text-transform: uppercase !important;
   color: rgba(var(--v-theme-on-surface), 0.65) !important;
@@ -332,7 +332,7 @@ async function recargar() {
   padding: 4px 10px;
   border-radius: 7px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.3px;
   font-variant-numeric: tabular-nums;
 }
@@ -357,7 +357,7 @@ async function recargar() {
 }
 
 .banco-name {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 13px;
 }
 
@@ -377,7 +377,7 @@ async function recargar() {
 .text-muted { color: rgba(var(--v-theme-on-surface), 0.4); font-size: 13px; }
 
 /* Estado chip */
-.estado-chip { font-size: 10px !important; font-weight: 700 !important; letter-spacing: 0.4px; }
+.estado-chip { font-size: 10px !important; font-weight: 600 !important; letter-spacing: 0.4px; }
 
 /* Acciones */
 .td-acciones { text-align: center !important; width: 90px !important; }
@@ -386,7 +386,7 @@ async function recargar() {
 
 /* Vacío / Loading */
 .empty-state { padding: 80px 24px; text-align: center; }
-.empty-title { font-size: 18px; font-weight: 800; color: rgb(var(--v-theme-on-surface)); margin-top: 16px; }
+.empty-title { font-size: 18px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); margin-top: 16px; }
 .empty-sub { font-size: 14px; color: rgba(var(--v-theme-on-surface), 0.55); margin-top: 8px; }
 .loading-state { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 48px 24px; }
 .loading-text { font-size: 13px; color: rgba(var(--v-theme-on-surface), 0.55); margin: 0; }

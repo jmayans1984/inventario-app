@@ -230,7 +230,7 @@ onMounted(cargarEstado)
   margin-bottom: 4px;
 }
 .mk-loading { padding: 20px 0; }
-.mk-title { font-size: 19px; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
+.mk-title { font-size: 19px; font-weight: 600; color: #fff; letter-spacing: -0.3px; }
 .mk-msg { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.5; margin: 0; }
 .mk-msg-warn { color: #facc15; display: flex; align-items: center; gap: 6px; justify-content: center; }
 .mk-error { font-size: 12px; color: #f87171; font-weight: 600; }
@@ -249,7 +249,7 @@ onMounted(cargarEstado)
 .mk-btn {
   width: 100%; height: 46px; border: none; border-radius: 10px;
   background: linear-gradient(135deg, #4f46e5, #6366f1);
-  color: #fff; font-size: 14px; font-weight: 700;
+  color: #fff; font-size: 14px; font-weight: 600;
   display: flex; align-items: center; justify-content: center; gap: 8px;
   cursor: pointer; transition: transform 0.15s, opacity 0.15s;
 }
@@ -266,7 +266,7 @@ onMounted(cargarEstado)
 }
 
 .mk-estado-pill {
-  padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
+  padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600;
 }
 .pill-dentro { background: rgba(34,197,94,0.15); color: #4ade80; }
 .pill-fuera { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); }

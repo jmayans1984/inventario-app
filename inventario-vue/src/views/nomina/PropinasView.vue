@@ -70,7 +70,7 @@
                     {{ expandido.has(cc.ccosto) ? 'mdi-chevron-up' : 'mdi-chevron-down' }}
                   </v-icon>
                 </td>
-                <td style="font-weight:700;font-size:12px">{{ cc.ccosto_nombre }}</td>
+                <td style="font-weight:600;font-size:12px">{{ cc.ccosto_nombre }}</td>
                 <td class="ta-r bold" style="color:var(--success)">{{ fmtMoney(cc.total_propinas_ccosto) }}</td>
                 <td class="ta-r">{{ fmtNum(cc.total_horas_ccosto) }}h</td>
                 <td class="ta-r dim">{{ cc.total_horas_ccosto > 0 ? fmtMoney(cc.total_propinas_ccosto / cc.total_horas_ccosto) : '—' }}</td>
@@ -108,7 +108,7 @@
           </tbody>
           <tfoot>
             <tr class="footer-row">
-              <td colspan="2" style="font-weight:800;font-size:12px">TOTAL GENERAL</td>
+              <td colspan="2" style="font-weight:600;font-size:12px">TOTAL GENERAL</td>
               <td class="ta-r bold" style="color:var(--success)">{{ fmtMoney(registro.total_propinas) }}</td>
               <td class="ta-r bold">{{ fmtNum(registro.total_horas) }}h</td>
               <td></td>
@@ -120,7 +120,7 @@
       <!-- ── ESTADO VACÍO ── -->
       <div v-else-if="!cargando" class="nom-card estado-vacio">
         <v-icon size="48" color="rgba(var(--v-theme-on-surface),0.15)">mdi-cash-fast</v-icon>
-        <div style="margin-top:12px;font-weight:700">Sin distribución generada</div>
+        <div style="margin-top:12px;font-weight:600">Sin distribución generada</div>
         <div style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.4);margin-top:4px">
           Selecciona el mes y haz clic en <strong>"Generar"</strong> para repartir las propinas de {{ nombreMes(mesSel) }} {{ anioSel }}
           entre los empleados según las horas trabajadas.
@@ -144,7 +144,7 @@
     <!-- ── DIALOG MARCAR PAGADO ── -->
     <v-dialog transition="rm-dialog" v-model="dlgPagar" max-width="440">
       <v-card rounded="lg">
-        <v-card-title class="pa-4 pb-2" style="font-size:15px;font-weight:700">
+        <v-card-title class="pa-4 pb-2" style="font-size:15px;font-weight:600">
           <v-icon size="18" color="success" class="mr-2">mdi-check-circle</v-icon>
           Marcar Propinas como Pagadas
         </v-card-title>
@@ -397,7 +397,7 @@ onMounted(cargar)
 .flex-1 { flex: 1; }
 .nom-card { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),0.07); border-radius: 14px; }
 
-.estado-badge { font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 4px; }
+.estado-badge { font-size: 9px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
 .estado-borrador { background: rgba(148,163,184,0.15); color: #94a3b8; }
 .estado-pagado   { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
 
@@ -405,18 +405,18 @@ onMounted(cargar)
 
 .nom-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .nom-table thead { background: rgba(var(--v-theme-on-surface),0.04); }
-.nom-table th { padding: 9px 10px; text-align: left; font-size: 9px; font-weight: 800; letter-spacing: 0.8px; color: rgba(var(--v-theme-on-surface),0.4); text-transform: uppercase; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.08); white-space: nowrap; }
+.nom-table th { padding: 9px 10px; text-align: left; font-size: 9px; font-weight: 600; letter-spacing: 0.8px; color: rgba(var(--v-theme-on-surface),0.4); text-transform: uppercase; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.08); white-space: nowrap; }
 .nom-row td { padding: 10px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.05); transition: background 0.1s; }
 .nom-row:hover td { background: color-mix(in srgb, var(--indigo) 4%, transparent); }
 .ta-r { text-align: right !important; }
 .ta-c { text-align: center !important; }
-.bold { font-weight: 700; }
+.bold { font-weight: 600; }
 .dim  { color: rgba(var(--v-theme-on-surface),0.5); }
-.neto { color: var(--success); font-weight: 800; }
+.neto { color: var(--success); font-weight: 600; }
 .footer-row td { background: rgba(var(--v-theme-on-surface),0.04); border-top: 2px solid rgba(var(--v-theme-on-surface),0.1); padding: 8px 10px; }
 
 .expand-row td { padding: 0; background: rgba(var(--v-theme-on-surface),0.02); border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.06); }
-.expand-titulo { font-size: 9px; font-weight: 800; letter-spacing: 0.8px; color: rgba(var(--v-theme-on-surface),0.35); text-transform: uppercase; }
+.expand-titulo { font-size: 9px; font-weight: 600; letter-spacing: 0.8px; color: rgba(var(--v-theme-on-surface),0.35); text-transform: uppercase; }
 
 .estado-vacio { padding: 48px; text-align: center; display: flex; flex-direction: column; align-items: center; }
 

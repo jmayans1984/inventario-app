@@ -352,7 +352,7 @@ onMounted(cargar)
   background: linear-gradient(135deg, #b45309, #92400e);
   display: flex; align-items: center; justify-content: center;
 }
-.pv-title { font-size: 17px; font-weight: 800; letter-spacing: 0.6px; line-height: 1.2; }
+.pv-title { font-size: 17px; font-weight: 600; letter-spacing: 0.6px; line-height: 1.2; }
 .pv-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.45); margin-top: 2px; }
 .pv-header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
@@ -378,8 +378,8 @@ onMounted(cargar)
   border-radius: 12px; padding: 16px 18px;
 }
 .pv-kpi-accent { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; }
-.pv-kpi-lbl { font-size: 10px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.45); }
-.pv-kpi-val { font-size: 22px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.pv-kpi-lbl { font-size: 10px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.45); }
+.pv-kpi-val { font-size: 22px; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
 .pv-kpi-foot { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.4); margin-top: 2px; }
 
 .pv-alerta {
@@ -398,7 +398,7 @@ onMounted(cargar)
 .pv-card-head {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   padding: 13px 18px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.07);
-  font-size: 11px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.6);
 }
 .pv-card-note { font-weight: 500; text-transform: none; letter-spacing: 0; color: rgba(var(--v-theme-on-surface), 0.35); }
@@ -406,7 +406,7 @@ onMounted(cargar)
 .pv-table-scroll { overflow-x: auto; }
 .pv-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .pv-table th {
-  padding: 10px 13px; font-size: 10px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+  padding: 10px 13px; font-size: 10px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.45);
   border-bottom: 1.5px solid rgba(var(--v-theme-on-surface), 0.1);
   background: rgba(var(--v-theme-on-surface), 0.03);
@@ -417,10 +417,10 @@ onMounted(cargar)
 .th-num { text-align: right; }
 
 .pv-table td { padding: 9px 13px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.04); }
-.td-rank { text-align: center; font-weight: 700; color: rgba(var(--v-theme-on-surface), 0.35); }
+.td-rank { text-align: center; font-weight: 600; color: rgba(var(--v-theme-on-surface), 0.35); }
 .td-nom { font-weight: 600; }
 .td-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.td-total { font-weight: 800; }
+.td-total { font-weight: 600; }
 .td-acum { color: rgba(var(--v-theme-on-surface), 0.45); font-size: 11px; }
 
 .fila-pareto { background: rgba(180,83,9,0.045); }
@@ -436,7 +436,7 @@ onMounted(cargar)
 .pv-detalle-vacio { padding: 14px 18px 14px 46px; font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.4); }
 .pv-subtable { width: 100%; border-collapse: collapse; font-size: 12px; }
 .pv-subtable th {
-  padding: 7px 13px 7px 46px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+  padding: 7px 13px 7px 46px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.4);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
 }
@@ -451,15 +451,15 @@ onMounted(cargar)
   max-width: 90px;
 }
 .pv-chip-sedes {
-  font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; margin-left: 6px;
+  font-size: 9px; font-weight: 600; padding: 2px 6px; border-radius: 4px; margin-left: 6px;
   background: rgba(14,165,233,0.13); color: #0ea5e9; letter-spacing: 0.3px;
 }
 .pv-chip-inactivo {
-  font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; margin-left: 6px;
+  font-size: 9px; font-weight: 600; padding: 2px 6px; border-radius: 4px; margin-left: 6px;
   background: rgba(245,158,11,0.15); color: #f59e0b;
 }
 .pv-nuevo {
-  font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 4px;
+  font-size: 9px; font-weight: 600; padding: 2px 7px; border-radius: 4px;
   background: rgba(34,197,94,0.13); color: #22c55e; letter-spacing: 0.4px;
 }
 

@@ -449,7 +449,7 @@ function exportarPDF() {
   display: flex; align-items: center; gap: 6px;
   margin-bottom: 20px;
 }
-.bc-root { font-size: 11px; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: 0.5px; }
+.bc-root { font-size: 11px; font-weight: 600; color: var(--indigo); text-transform: uppercase; letter-spacing: 0.5px; }
 .bc-cat  { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.4); }
 .bc-cur  { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.7); font-weight: 600; }
 
@@ -467,7 +467,7 @@ function exportarPDF() {
   flex-shrink: 0;
 }
 .rc-title {
-  font-size: 21px; font-weight: 800;
+  font-size: 21px; font-weight: 600;
   color: rgb(var(--v-theme-on-surface));
   letter-spacing: 0.4px; margin: 0;
 }
@@ -475,7 +475,7 @@ function exportarPDF() {
   font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.45);
   margin: 3px 0 0;
 }
-.btn-pdf { font-weight: 700 !important; }
+.btn-pdf { font-weight: 600 !important; }
 
 /* ── Selector Panel ──────────────────────────────────────────── */
 .rc-selector-panel {
@@ -497,7 +497,7 @@ function exportarPDF() {
 }
 .rc-selector-content { display: flex; flex-direction: column; gap: 3px; flex: 1; }
 .rc-selector-label {
-  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.5);
 }
 .rc-select {
@@ -536,7 +536,7 @@ function exportarPDF() {
   margin: 0 auto 20px;
 }
 .estado-inicial-title {
-  font-size: 18px; font-weight: 700;
+  font-size: 18px; font-weight: 600;
   color: rgb(var(--v-theme-on-surface)); margin: 0 0 8px;
 }
 .estado-inicial-sub {
@@ -550,7 +550,7 @@ function exportarPDF() {
   border: 1px solid rgba(239,68,68,0.2);
   border-radius: 12px; padding: 16px 20px; margin-bottom: 24px;
 }
-.error-title { font-size: 13px; font-weight: 700; color: var(--error); }
+.error-title { font-size: 13px; font-weight: 600; color: var(--error); }
 .error-detail { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.6); margin-top: 2px; }
 
 /* ── Loading ─────────────────────────────────────────────────── */
@@ -609,7 +609,7 @@ function exportarPDF() {
 .kpi-icon-purple { background: linear-gradient(135deg,var(--indigo),var(--indigo)); }
 
 .kpi-trend {
-  font-size: 9.5px; font-weight: 700;
+  font-size: 9.5px; font-weight: 600;
   display: flex; align-items: center; gap: 3px;
   border-radius: 20px; padding: 3px 8px;
   text-transform: uppercase; letter-spacing: 0.3px;
@@ -620,7 +620,7 @@ function exportarPDF() {
 .kpi-trend-purple { background: rgba(255,184,0,0.1);  color: var(--indigo); }
 
 .kpi-value {
-  font-size: 20px; font-weight: 800; line-height: 1;
+  font-size: 20px; font-weight: 600; line-height: 1;
   margin-bottom: 4px; font-variant-numeric: tabular-nums;
 }
 .kpi-val-blue   { color: #3b82f6; }
@@ -663,12 +663,12 @@ function exportarPDF() {
   border-left: 1px solid rgba(255,255,255,0.15);
 }
 .formula-label {
-  font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+  font-size: 9.5px; font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.5px; color: rgba(255,255,255,0.4);
 }
 .formula-label-white { color: rgba(255,255,255,0.7); }
 .formula-value {
-  font-size: 15px; font-weight: 800;
+  font-size: 15px; font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .formula-blue   { color: #60a5fa; }
@@ -705,7 +705,7 @@ function exportarPDF() {
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .rc-table-title {
-  font-size: 13px; font-weight: 700;
+  font-size: 13px; font-weight: 600;
   color: rgb(var(--v-theme-on-surface));
   text-transform: uppercase; letter-spacing: 0.4px;
 }
@@ -715,7 +715,7 @@ function exportarPDF() {
 .rc-table-chips { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
 .chip {
-  font-size: 10px; font-weight: 700;
+  font-size: 10px; font-weight: 600;
   display: flex; align-items: center; gap: 3px;
   border-radius: 20px; padding: 3px 9px;
   text-transform: uppercase; letter-spacing: 0.3px;
@@ -734,7 +734,7 @@ function exportarPDF() {
   display: flex; align-items: center; justify-content: center;
   margin: 0 auto 16px; border: 2px solid rgba(16,185,129,0.2);
 }
-.all-ok-title { font-size: 17px; font-weight: 700; color: var(--success); margin-bottom: 6px; }
+.all-ok-title { font-size: 17px; font-weight: 600; color: var(--success); margin-bottom: 6px; }
 .all-ok-sub   { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.45); }
 
 /* ── Tabla ───────────────────────────────────────────────────── */
@@ -747,7 +747,7 @@ function exportarPDF() {
 }
 .rc-tabla thead th {
   padding: 11px 14px; text-align: left;
-  font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.5px;
   text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.5);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
   white-space: nowrap;
@@ -770,12 +770,12 @@ function exportarPDF() {
 
 .tipo-ing {
   background: rgba(16,185,129,0.12); color: var(--success);
-  padding: 3px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 800;
+  padding: 3px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 600;
   letter-spacing: 0.3px;
 }
 .tipo-egr {
   background: rgba(239,68,68,0.1); color: var(--error);
-  padding: 3px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 800;
+  padding: 3px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 600;
   letter-spacing: 0.3px;
 }
 
@@ -790,8 +790,8 @@ function exportarPDF() {
 }
 .tr-foot td { padding: 11px 14px; }
 .foot-label {
-  font-size: 11px; font-weight: 800; text-transform: uppercase;
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.6);
 }
-.foot-monto { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.foot-monto { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
 </style>

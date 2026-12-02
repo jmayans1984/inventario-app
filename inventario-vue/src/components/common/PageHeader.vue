@@ -56,7 +56,7 @@ defineProps({
 .page-header-left { min-width: 0; }
 .page-title {
   font-size: var(--text-2xl);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.3px;
   color: var(--ink-900);
   line-height: 1.2;

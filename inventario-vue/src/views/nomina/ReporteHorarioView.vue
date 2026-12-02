@@ -512,39 +512,39 @@ onMounted(cargarSemanas)
 }
 
 .rh-encabezado { text-align: center; margin-bottom: 16px; }
-.rh-titulo     { font-size: 22px; font-weight: 900; letter-spacing: 1.5px; color: rgb(var(--v-theme-on-surface)); margin-bottom: 4px; }
-.rh-ccosto-nombre { font-size: 15px; font-weight: 800; color: var(--indigo); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+.rh-titulo     { font-size: 22px; font-weight: 600; letter-spacing: 1.5px; color: rgb(var(--v-theme-on-surface)); margin-bottom: 4px; }
+.rh-ccosto-nombre { font-size: 15px; font-weight: 600; color: var(--indigo); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
 .rh-periodo    { font-size: 12px; color: rgba(var(--v-theme-on-surface),0.5); }
 .rh-sin-emp    { padding: 20px; text-align: center; color: rgba(var(--v-theme-on-surface),0.4); font-size: 12px; }
 
 /* Tabla */
 .rh-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 12px; table-layout: fixed; }
-.rh-table th { background: var(--indigo); color: #fff; padding: 7px 6px; text-align: center; font-size: 10px; font-weight: 700; border: 1px solid rgba(255,255,255,0.15); }
+.rh-table th { background: var(--indigo); color: #fff; padding: 7px 6px; text-align: center; font-size: 10px; font-weight: 600; border: 1px solid rgba(255,255,255,0.15); }
 .th-emp { text-align: left !important; width: 270px; padding-left: 10px !important; }
 .th-total { min-width: 60px; }
 .rh-fecha { font-size: 8px; font-weight: 400; opacity: 0.75; }
 
 .rh-emp { padding: 8px 10px; border: 1px solid rgba(var(--v-theme-on-surface),0.1); vertical-align: middle; }
-.rh-emp-nombre { font-weight: 700; font-size: 11px; }
+.rh-emp-nombre { font-weight: 600; font-size: 11px; }
 .rh-emp-sub { font-size: 9px; color: rgba(var(--v-theme-on-surface),0.4); margin-top: 2px; }
 
 .rh-turno { border: 1px solid rgba(var(--v-theme-on-surface),0.1); text-align: center; padding: 6px 4px; vertical-align: middle; }
 .rh-verde { background: var(--success-wash) !important; }
-.rh-verde-check { font-size: 16px; color: var(--success); font-weight: 900; }
-.rh-horas { font-size: 10px; font-weight: 700; color: var(--indigo); line-height: 1.3; }
+.rh-verde-check { font-size: 16px; color: var(--success); font-weight: 600; }
+.rh-horas { font-size: 10px; font-weight: 600; color: var(--indigo); line-height: 1.3; }
 .rh-h     { font-size: 9px; color: rgba(var(--v-theme-on-surface),0.45); margin-top: 1px; }
 .rh-libre { font-size: 9px; color: rgba(var(--v-theme-on-surface),0.3); text-transform: uppercase; font-style: italic; }
 .rh-vacio { font-size: 11px; color: rgba(var(--v-theme-on-surface),0.15); }
 .rh-otro-cc { font-size: 8px; color: rgba(var(--v-theme-on-surface),0.4); font-weight: 600; line-height: 1.2; display: block; }
 .rh-otro-cc-bg { background: var(--gold-wash) !important; color: #000 !important; }
-.rh-grid-cc { font-size: 8px; font-weight: 700; color: #000; line-height: 1.2; display: block; }
+.rh-grid-cc { font-size: 8px; font-weight: 600; color: #000; line-height: 1.2; display: block; }
 
-.rh-total { border: 1px solid rgba(var(--v-theme-on-surface),0.1); text-align: center; font-weight: 800; font-size: 12px; padding: 6px 4px; white-space: nowrap; }
-.rh-ot    { display: block; font-size: 8px; background: var(--error-wash); color: var(--error); padding: 1px 4px; border-radius: 3px; margin-top: 2px; font-weight: 800; }
+.rh-total { border: 1px solid rgba(var(--v-theme-on-surface),0.1); text-align: center; font-weight: 600; font-size: 12px; padding: 6px 4px; white-space: nowrap; }
+.rh-ot    { display: block; font-size: 8px; background: var(--error-wash); color: var(--error); padding: 1px 4px; border-radius: 3px; margin-top: 2px; font-weight: 600; }
 .ta-c     { text-align: center !important; }
 
 /* Fila de totales del centro */
-.rh-footer-row td { background: rgba(var(--v-theme-on-surface),0.05); font-size: 10px; font-weight: 700; border: 1px solid rgba(var(--v-theme-on-surface),0.15); padding: 5px 6px; color: rgba(var(--v-theme-on-surface),0.6); }
+.rh-footer-row td { background: rgba(var(--v-theme-on-surface),0.05); font-size: 10px; font-weight: 600; border: 1px solid rgba(var(--v-theme-on-surface),0.15); padding: 5px 6px; color: rgba(var(--v-theme-on-surface),0.6); }
 .rh-footer-row td:first-child { text-align: left; padding-left: 10px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 9px; }
 
 .rh-footer { font-size: 9px; color: rgba(var(--v-theme-on-surface),0.3); text-align: center; padding-top: 8px; border-top: 1px solid rgba(var(--v-theme-on-surface),0.06); margin-top: 8px; }

@@ -875,7 +875,7 @@ onMounted(async () => {
 .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .data-table thead { background: rgba(var(--v-theme-on-surface), 0.04); }
 .data-table thead th {
-  padding: 12px 10px; text-align: left; font-weight: 700;
+  padding: 12px 10px; text-align: left; font-weight: 600;
   font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.6);
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
@@ -886,7 +886,7 @@ onMounted(async () => {
 .data-table tbody td { padding: 11px 10px; color: rgb(var(--v-theme-on-surface)); }
 .tabla-footer {
   background: rgba(var(--v-theme-on-surface), 0.06);
-  font-weight: 700; border-top: 2px solid rgba(var(--v-theme-on-surface), 0.1);
+  font-weight: 600; border-top: 2px solid rgba(var(--v-theme-on-surface), 0.1);
   border-bottom: none !important;
 }
 .tabla-footer td { padding: 14px 10px !important; }
@@ -906,12 +906,12 @@ onMounted(async () => {
   padding: 3px 8px; border-radius: 6px; font-weight: 600; font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
-.tipo-chip { text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; font-size: 10px !important; }
+.tipo-chip { text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; font-size: 10px !important; }
 .ingreso-text { color: var(--success); font-weight: 600; font-variant-numeric: tabular-nums; }
 .egreso-text  { color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
-.total-text   { font-variant-numeric: tabular-nums; font-weight: 700; }
+.total-text   { font-variant-numeric: tabular-nums; font-weight: 600; }
 .text-muted   { color: rgba(var(--v-theme-on-surface), 0.3); }
-.footer-label { text-align: right; padding-right: 10px !important; font-weight: 700; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; }
+.footer-label { text-align: right; padding-right: 10px !important; font-weight: 600; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; }
 
 .tabla-empty { text-align: center !important; padding: 48px !important; }
 .empty-icon-sm { color: rgba(var(--v-theme-on-surface), 0.2); display: block; margin: 0 auto 8px; }
@@ -933,7 +933,7 @@ onMounted(async () => {
   background: rgba(255,255,255,0.2);
   display: flex; align-items: center; justify-content: center;
 }
-.form-title { font-size: 14px; font-weight: 700; letter-spacing: 0.5px; color: #fff; }
+.form-title { font-size: 14px; font-weight: 600; letter-spacing: 0.5px; color: #fff; }
 
 .form-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
 .form-row { display: flex; gap: 12px; }
@@ -941,7 +941,7 @@ onMounted(async () => {
 .form-field.full-width { flex: 0 0 100%; }
 
 .field-label {
-  font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.5px;
   text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.6);
 }
 .req { color: var(--error); }
@@ -967,7 +967,7 @@ onMounted(async () => {
 .tipo-selector { display: flex; gap: 8px; }
 .tipo-btn {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 10px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+  padding: 10px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
   cursor: pointer; border: 2px solid rgba(var(--v-theme-on-surface), 0.12);
   background: transparent; color: rgba(var(--v-theme-on-surface), 0.6);
   transition: all 0.15s; letter-spacing: 0.5px;

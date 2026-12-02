@@ -727,7 +727,7 @@ async function exportarExcel() {
   display: flex;
   align-items: center;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: rgba(var(--v-theme-on-surface), 0.6);
   padding: 7px 12px;
   border-radius: 8px;
@@ -783,7 +783,7 @@ async function exportarExcel() {
   justify-content: center;
   gap: 6px;
   padding: 14px 10px;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 10px;
   letter-spacing: 0.8px;
   text-transform: uppercase;
@@ -883,7 +883,7 @@ async function exportarExcel() {
   color: var(--indigo);
   padding: 4px 10px;
   border-radius: 7px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 11px;
   letter-spacing: 0.3px;
   display: inline-block;
@@ -896,7 +896,7 @@ async function exportarExcel() {
   margin-left: 5px;
   padding: 2px 6px 2px 4px;
   border-radius: 6px;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 10px;
   vertical-align: middle;
   cursor: default;
@@ -920,7 +920,7 @@ async function exportarExcel() {
   color: #b8720b;
   padding: 4px 10px;
   border-radius: 7px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 11px;
   letter-spacing: 0.3px;
   display: inline-block;
@@ -933,7 +933,7 @@ async function exportarExcel() {
   color: #10b981;
   padding: 4px 10px;
   border-radius: 7px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 11px;
   letter-spacing: 0.3px;
   display: inline-block;
@@ -944,7 +944,7 @@ async function exportarExcel() {
   color: #d98613;
   padding: 4px 10px;
   border-radius: 7px;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 10.5px;
   letter-spacing: 0.4px;
   display: inline-block;
@@ -964,9 +964,9 @@ async function exportarExcel() {
 .td-total { text-align: right; }
 
 .total-bold {
-  font-weight: 800;
+  font-weight: 600;
   color: var(--indigo);
-  font-family: var(--font-mono);
+  font-family: var(--font-numeric);
   font-variant-numeric: tabular-nums;
   font-size: 13px;
 }
@@ -981,7 +981,7 @@ async function exportarExcel() {
   padding: 1px 5px 1px 3px;
   border-radius: 5px;
   font-size: 9px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.3px;
   background: color-mix(in srgb, var(--success) 15%, transparent);
   color: var(--success);
@@ -1057,7 +1057,7 @@ async function exportarExcel() {
 .page-size-btn {
   padding: 5px 11px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   border-radius: 7px;
   border: 1.5px solid rgba(var(--v-theme-on-surface), 0.18);
   background: transparent;
@@ -1109,7 +1109,7 @@ async function exportarExcel() {
 
 .dlg-title {
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 600;
   color: #fff;
   letter-spacing: -0.3px;
 }
@@ -1158,7 +1158,7 @@ async function exportarExcel() {
 .dlg-table th {
   padding: 12px 10px;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.7px;
   color: rgba(var(--v-theme-on-surface), 0.65);
@@ -1186,7 +1186,7 @@ async function exportarExcel() {
   padding: 3px 9px;
   border-radius: 7px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.3px;
 }
 
@@ -1195,7 +1195,7 @@ async function exportarExcel() {
   padding: 3px 9px;
   border-radius: 7px;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.4px;
   white-space: nowrap;
 }
@@ -1213,7 +1213,7 @@ async function exportarExcel() {
 .dlg-total-row td {
   padding: 12px 10px;
   border-top: 1.5px solid rgba(var(--v-theme-on-surface), 0.18);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 13.5px;
   color: rgb(var(--v-theme-on-surface));
 }
@@ -1227,7 +1227,7 @@ async function exportarExcel() {
 }
 
 .fw {
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1254,13 +1254,13 @@ async function exportarExcel() {
 .toggle-proveedor input:focus-visible + .toggle-proveedor-label { outline: 2px solid var(--rm-focus-ring); outline-offset: 2px; }
 
 .badge-centro, .badge-forma-pago, .badge-por-pagar, .badge-ingreso, .badge-grupo {
-  border-radius: 999px !important; font-family: var(--rm-font) !important; font-weight: 700 !important;
+  border-radius: 999px !important; font-family: var(--font-ui) !important; font-weight: 600 !important;
   letter-spacing: 0.02em !important; font-size: 10.5px !important; padding: 3px 9px !important; border: 0 !important;
 }
 .badge-centro { background: var(--rm-accent-wash) !important; color: var(--rm-accent-strong) !important; }
 .badge-forma-pago { background: var(--success-wash) !important; color: var(--success) !important; }
 .badge-por-pagar { background: var(--warning-wash) !important; color: var(--warning) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warning) 30%, transparent); }
-.total-bold { color: var(--rm-ink) !important; font-weight: 700 !important; }
+.total-bold { color: var(--rm-ink) !important; font-weight: 600 !important; }
 .total-ingreso { color: var(--success) !important; }
 .td-fecha, .td-factura { color: var(--rm-ink-3) !important; font-variant-numeric: tabular-nums; }
 .td-proveedor { color: var(--rm-ink) !important; font-weight: 600; }

@@ -157,9 +157,9 @@ function girar() {
   backface-visibility: hidden;
   outline: 1px solid transparent; /* suaviza el borde al girar en 3D */
 }
-.bm-face { width: 100%; height: 100%; display: block; transform: translateZ(0.5px); font-family: var(--rm-font, 'Plus Jakarta Sans', sans-serif); }
+.bm-face { width: 100%; height: 100%; display: block; transform: translateZ(0.5px); font-family: var(--font-ui); }
 .bm-back { transform: rotateY(180deg) translateZ(5.3px); }
-.bm-back svg { width: 100%; height: 100%; display: block; font-family: var(--rm-font, 'Plus Jakarta Sans', sans-serif); }
+.bm-back svg { width: 100%; height: 100%; display: block; font-family: var(--font-ui); }
 .bm-edge {
   backface-visibility: visible;
   background: radial-gradient(circle at 35% 30%, #E0A100, #8A5C00 70%);

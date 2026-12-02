@@ -39,7 +39,7 @@ const router = useRouter()
 }
 .nf-number {
   font-size: 120px;
-  font-weight: 900;
+  font-weight: 600;
   color: rgba(255,255,255,0.08);
   line-height: 1;
   letter-spacing: -8px;
@@ -51,7 +51,7 @@ const router = useRouter()
 .nf-title {
   color: white;
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 600;
   margin: 0;
   letter-spacing: 0.3px;
 }

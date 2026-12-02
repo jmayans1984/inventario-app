@@ -250,9 +250,9 @@ onMounted(cargar)
 .rcv-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 .rcv-kpi-row { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
 .rcv-kpi { border-radius: 14px; padding: 14px 20px; display: flex; flex-direction: column; align-items: center; min-width: 140px; flex: 1; }
-.kpi-val { font-size: 20px; font-weight: 800; color: #fff; line-height: 1.2; text-align: center; }
+.kpi-val { font-size: 20px; font-weight: 600; color: #fff; line-height: 1.2; text-align: center; }
 .kpi-lbl { font-size: 11px; color: rgba(255,255,255,0.8); text-align: center; }
 .rcv-table-card { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 16px; overflow: hidden; }
-.font-mono { font-family: monospace; }
+.font-mono { font-family: var(--font-numeric); }
 .pct-cell { min-width: 150px; }
 </style>

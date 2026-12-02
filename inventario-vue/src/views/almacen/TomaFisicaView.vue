@@ -61,8 +61,8 @@
               <div class="ayuda-icon"><v-icon color="primary" size="20">mdi-numeric-4-circle</v-icon></div>
               <div>
                 <strong>¿Qué registra en el inventario?</strong><br>
-                • Diferencia <span style="color:#10b981;font-weight:700">positiva</span> (conteo &gt; sistema) → va a <strong>Entrada</strong><br>
-                • Diferencia <span style="color:#ef4444;font-weight:700">negativa</span> (conteo &lt; sistema) → va a <strong>Salida</strong>
+                • Diferencia <span style="color:#10b981;font-weight:600">positiva</span> (conteo &gt; sistema) → va a <strong>Entrada</strong><br>
+                • Diferencia <span style="color:#ef4444;font-weight:600">negativa</span> (conteo &lt; sistema) → va a <strong>Salida</strong>
               </div>
             </div>
 
@@ -684,7 +684,7 @@ function fmtFecha(f) {
 .tf-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 .breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
-.bc-root { font-size: 12px; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: 0.5px; }
+.bc-root { font-size: 12px; font-weight: 600; color: var(--indigo); text-transform: uppercase; letter-spacing: 0.5px; }
 .bc-sep  { color: rgba(var(--v-theme-on-surface), 0.3); }
 .bc-cat  { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.5); }
 .bc-current { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.8); font-weight: 500; }
@@ -693,7 +693,7 @@ function fmtFecha(f) {
 .tf-header-icon { width: 52px; height: 52px; border-radius: 10px; background: linear-gradient(135deg,var(--indigo),var(--indigo)); display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 4px 14px rgba(6,182,212,.3); }
 .tf-header-text { flex: 1; }
 .tf-title-row { display: flex; align-items: center; gap: 4px; }
-.tf-title    { font-size: 20px; font-weight: 800; margin: 0; }
+.tf-title    { font-size: 20px; font-weight: 600; margin: 0; }
 .tf-subtitle { font-size: 13px; color: rgba(var(--v-theme-on-surface),.55); margin: 2px 0 0; }
 
 .ayuda-bloque { display: flex; gap: 12px; margin-bottom: 18px; }
@@ -718,23 +718,23 @@ function fmtFecha(f) {
 .tf-kpis .v-text-field { margin: 0 16px; }
 .tf-kpi  { flex: 1; padding: 12px 16px; text-align: center; border-right: 1px solid rgba(var(--v-theme-on-surface),.07); }
 .tf-kpi:last-child { border-right: none; }
-.tf-kpi-val { display: block; font-size: 22px; font-weight: 800; color: var(--indigo); }
+.tf-kpi-val { display: block; font-size: 22px; font-weight: 600; color: var(--indigo); }
 .tf-kpi-lbl { display: block; font-size: 10px; color: rgba(var(--v-theme-on-surface),.5); text-transform: uppercase; letter-spacing: .5px; margin-top: 2px; }
 .tf-kpi--warn .tf-kpi-val { color: var(--gold); }
 .tf-kpi--ok   .tf-kpi-val { color: var(--success); }
 
 .tf-table-wrap { overflow-x: auto; }
 .tf-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.tf-table thead th { background: rgba(var(--v-theme-surface),1); padding: 10px 12px; text-align: left; font-size: 11px; font-weight: 700; color: rgba(var(--v-theme-on-surface),.5); text-transform: uppercase; letter-spacing: .5px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.08); white-space: nowrap; }
+.tf-table thead th { background: rgba(var(--v-theme-surface),1); padding: 10px 12px; text-align: left; font-size: 11px; font-weight: 600; color: rgba(var(--v-theme-on-surface),.5); text-transform: uppercase; letter-spacing: .5px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.08); white-space: nowrap; }
 .th-nom { width: 100%; }
 .th-num { text-align: right !important; }
 
-.tf-grupo-row td { padding: 8px 12px 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.45); background: rgba(var(--v-theme-on-surface),.02); }
+.tf-grupo-row td { padding: 8px 12px 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.45); background: rgba(var(--v-theme-on-surface),.02); }
 .tf-prod-row td  { padding: 8px 12px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.05); }
 .tf-prod-row:hover { background: rgba(var(--v-theme-on-surface),.02); }
 .tf-row-diff { background: rgba(245,158,11,.04) !important; }
 
-.badge-cod { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 700; font-family: monospace; background: rgba(var(--v-theme-on-surface),.07); }
+.badge-cod { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; font-family: var(--font-numeric); background: rgba(var(--v-theme-on-surface),.07); }
 .badge-und { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px; background: rgba(8,145,178,.1); color: var(--indigo); font-weight: 600; }
 .td-nom { font-weight: 500; }
 .td-num { text-align: right; white-space: nowrap; }
@@ -756,7 +756,7 @@ function fmtFecha(f) {
 .tf-cant-input:focus   { border-color: var(--indigo); background: rgba(8,145,178,.06); }
 .tf-cant-active        { border-color: var(--indigo); background: rgba(8,145,178,.08); font-weight: 600; }
 
-.diff-badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+.diff-badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; }
 .diff-pos  { background: rgba(16,185,129,.12); color: var(--success); }
 .diff-neg  { background: rgba(239,68,68,.12);  color: var(--error); }
 .diff-zero { background: rgba(var(--v-theme-on-surface),.07); color: rgba(var(--v-theme-on-surface),.5); }
@@ -773,7 +773,7 @@ function fmtFecha(f) {
   display: flex; flex-direction: column; align-items: center; text-align: center;
   padding: 32px 28px;
 }
-.tf-popup-title { font-size: 16px; font-weight: 700; color: rgb(var(--v-theme-on-surface)); }
+.tf-popup-title { font-size: 16px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 .tf-popup-sub { font-size: 13px; color: rgba(var(--v-theme-on-surface),.6); margin-top: 6px; line-height: 1.5; }
 .tf-popup--procesando .tf-popup-title { margin-top: 4px; }
 </style>

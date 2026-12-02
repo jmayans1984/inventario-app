@@ -309,31 +309,31 @@ onMounted(cargar)
 .kc-empty p { font-size: 16px; font-weight: 600; margin: 12px 0 6px; }
 
 /* DOCUMENTO */
-.doc-wrapper { background: white; color: #000; padding: 24px; border-radius: 8px; box-shadow: 0 2px 16px rgba(0,0,0,.1); font-family: Arial, sans-serif; overflow-x: auto; }
+.doc-wrapper { background: white; color: #000; padding: 24px; border-radius: 8px; box-shadow: 0 2px 16px rgba(0,0,0,.1); font-family: var(--font-ui); overflow-x: auto; }
 .doc-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4px; }
-.doc-empresa-nombre { font-size: 16px; font-weight: 900; text-transform: uppercase; color: #000; }
+.doc-empresa-nombre { font-size: 16px; font-weight: 600; text-transform: uppercase; color: #000; }
 .doc-header-fecha { display: flex; align-items: center; gap: 8px; }
-.doc-fecha-label { font-size: 11px; font-weight: 700; color: #000; white-space: nowrap; }
+.doc-fecha-label { font-size: 11px; font-weight: 600; color: #000; white-space: nowrap; }
 .doc-fecha-valor { font-size: 11px; font-weight: 600; color: #000; }
 .doc-titulo { font-size: 9px; font-weight: 600; color: #555; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 6px; }
 .doc-divider { height: 1.5px; background: #000; margin-bottom: 8px; }
 .doc-grupo { margin-bottom: 6px; }
-.doc-grupo-header { background: #000; color: #fff; padding: 3px 8px; display: flex; justify-content: space-between; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
+.doc-grupo-header { background: #000; color: #fff; padding: 3px 8px; display: flex; justify-content: space-between; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
 .doc-grupo-count { opacity: .7; font-weight: 400; }
 .doc-tabla-wrap { overflow-x: auto; }
 .doc-tabla { width: 100%; border-collapse: collapse; font-size: 9px; }
-.doc-tabla thead th { background: #f0f0f0; color: #000; padding: 3px 4px; text-align: center; font-size: 8px; font-weight: 700; text-transform: uppercase; border: 1px solid #aaa; white-space: nowrap; }
+.doc-tabla thead th { background: #f0f0f0; color: #000; padding: 3px 4px; text-align: center; font-size: 8px; font-weight: 600; text-transform: uppercase; border: 1px solid #aaa; white-space: nowrap; }
 .doc-tabla tbody td { padding: 3px 4px; border: 1px solid #ccc; color: #000; vertical-align: middle; white-space: nowrap; height: 18px; }
 .col-cod  { width: 40px; text-align: center; }
 .col-nom  { width: 130px; font-weight: 500; }
 .col-desc { width: 110px; font-size: 8px; color: #444; }
 .col-und  { width: 30px; text-align: center; }
-.col-cc-header { text-align: center; border: 1px solid #aaa; background: #e8f5e9; font-size: 7px; font-weight: 700; padding: 2px 4px; }
-.cc-venta-ayer { display: block; font-size: 9px; font-weight: 800; color: #1d4ed8; letter-spacing: 0.5px; margin-top: 1px; }
+.col-cc-header { text-align: center; border: 1px solid #aaa; background: #e8f5e9; font-size: 7px; font-weight: 600; padding: 2px 4px; }
+.cc-venta-ayer { display: block; font-size: 9px; font-weight: 600; color: #1d4ed8; letter-spacing: 0.5px; margin-top: 1px; }
 .col-stock { width: 50px; text-align: center; font-weight: 600; background: #fafafa; }
 .col-blank  { width: 50px; text-align: center; background: #fff; }
 .col-nivel  { width: 28px; text-align: center; background: #fff8f8; white-space: nowrap; }
-.nivel-bajo { color: #dc2626; font-size: 8px; font-weight: 700; line-height: 1; }
+.nivel-bajo { color: #dc2626; font-size: 8px; font-weight: 600; line-height: 1; }
 .stock-pos { color: #047857; }
 .stock-neg { color: #dc2626; }
 </style>

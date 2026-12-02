@@ -406,7 +406,7 @@ function nombreDiaSemana(f) {
 
 /* Breadcrumb */
 .pa-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
-.bc-root { font-size: 12px; font-weight: 700; color: var(--success); text-transform: uppercase; letter-spacing: .5px; }
+.bc-root { font-size: 12px; font-weight: 600; color: var(--success); text-transform: uppercase; letter-spacing: .5px; }
 .bc-sep { color: rgba(var(--v-theme-on-surface),.3); }
 .bc-cat { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); }
 .bc-current { font-size: 12px; color: rgba(var(--v-theme-on-surface),.8); font-weight: 500; }
@@ -415,27 +415,27 @@ function nombreDiaSemana(f) {
 .pa-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
 .pa-header-left { display: flex; align-items: center; gap: 16px; }
 .pa-icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, var(--success), var(--success)); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(4, 120, 87, .35); flex-shrink: 0; }
-.pa-title { font-size: 20px; font-weight: 800; letter-spacing: .5px; margin: 0; }
+.pa-title { font-size: 20px; font-weight: 600; letter-spacing: .5px; margin: 0; }
 .pa-sub { font-size: 13px; color: rgba(var(--v-theme-on-surface), .5); margin: 2px 0 0; }
 
 /* Selector de ventana */
 .pa-header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-.pa-vent-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface), .4); }
+.pa-vent-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface), .4); }
 .pa-vent-group { display: inline-flex; background: rgba(var(--v-theme-on-surface), .05); border-radius: 8px; padding: 3px; gap: 2px; }
 .pa-vent-btn { border: none; background: transparent; padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; color: rgba(var(--v-theme-on-surface), .6); cursor: pointer; transition: all .15s; }
 .pa-vent-btn:hover { color: rgba(var(--v-theme-on-surface), .9); }
 .pa-vent-btn.active { background: linear-gradient(135deg, var(--success), var(--success)); color: white; box-shadow: 0 2px 8px rgba(4, 120, 87, .3); }
 
 /* KPIs */
-.kpi-val { font-size: 22px; font-weight: 800; line-height: 1; }
-.kpi-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface), .5); margin-top: 2px; }
+.kpi-val { font-size: 22px; font-weight: 600; line-height: 1; }
+.kpi-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface), .5); margin-top: 2px; }
 
 /* Tabla */
 .pa-tabla-wrap { background: rgb(var(--v-theme-surface)); border-radius: 12px; border: 1px solid rgba(var(--v-theme-on-surface), .08); overflow: hidden; }
 .pa-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 50px; color: rgba(var(--v-theme-on-surface), .5); }
 .pa-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .pa-table thead { background: rgba(var(--v-theme-on-surface), .04); }
-.pa-table thead th { padding: 12px; text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; border-bottom: 2px solid rgba(var(--v-theme-on-surface), .1); color: rgba(var(--v-theme-on-surface), .6); }
+.pa-table thead th { padding: 12px; text-align: left; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; border-bottom: 2px solid rgba(var(--v-theme-on-surface), .1); color: rgba(var(--v-theme-on-surface), .6); }
 .pa-table tbody td { padding: 10px 12px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), .04); }
 
 .pa-row { transition: background .15s; }
@@ -449,11 +449,11 @@ function nombreDiaSemana(f) {
 .pa-row-ok:hover { background: rgba(16, 185, 129, .05); }
 .pa-row-vacio { background: transparent !important; }
 
-.pa-codigo { font-family: monospace; font-weight: 600; font-size: 11px; }
+.pa-codigo { font-family: var(--font-numeric); font-weight: 600; font-size: 11px; }
 .pa-nombre { font-weight: 600; }
 .pa-und { text-align: center; font-size: 10px; color: rgba(var(--v-theme-on-surface), .5); }
-.pa-stock { text-align: right; font-family: monospace; font-weight: 600; }
-.pa-consumo { text-align: center; font-family: monospace; }
+.pa-stock { text-align: right; font-family: var(--font-numeric); font-weight: 600; }
+.pa-consumo { text-align: center; font-family: var(--font-numeric); }
 .pa-fecha { text-align: center; }
 
 /* Mini-barras consumo por día de semana */
@@ -463,22 +463,22 @@ function nombreDiaSemana(f) {
 .sem-bar-track { height: 26px; width: 100%; display: flex; align-items: flex-end; background: rgba(var(--v-theme-on-surface), .05); border-radius: 2px; overflow: hidden; }
 .sem-bar-fill { width: 100%; background: var(--success); border-radius: 2px 2px 0 0; transition: height .2s; min-height: 0; }
 .sem-bar-fill.sem-fin-semana { background: var(--gold); }
-.sem-lbl { font-size: 8px; font-weight: 700; color: rgba(var(--v-theme-on-surface), .45); }
+.sem-lbl { font-size: 8px; font-weight: 600; color: rgba(var(--v-theme-on-surface), .45); }
 .sem-vacio { color: rgba(var(--v-theme-on-surface), .3); }
 .pa-dias { text-align: center; font-weight: 600; }
 .pa-alerta { text-align: center; }
 
 .fecha-badge { display: inline-block; padding: 3px 8px; background: #fee2e2; color: var(--error); border-radius: 4px; font-weight: 600; font-size: 10px; }
-.fecha-ok { color: var(--success); font-weight: 700; }
+.fecha-ok { color: var(--success); font-weight: 600; }
 
-.dias-badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 11px; }
+.dias-badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-weight: 600; font-size: 11px; }
 .dias-peligro { background: #fecaca; color: var(--error); }
 .dias-alerta { background: #fde047; color: #92400e; }
-.dias-ok { color: var(--success); font-weight: 700; }
+.dias-ok { color: var(--success); font-weight: 600; }
 
-.badge-peligro { display: inline-block; padding: 4px 12px; background: #fecaca; color: var(--error); border-radius: 20px; font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .3px; }
-.badge-alerta { display: inline-block; padding: 4px 12px; background: #fde047; color: #92400e; border-radius: 20px; font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .3px; }
-.badge-ok { display: inline-block; padding: 4px 12px; background: #d1fae5; color: var(--success); border-radius: 20px; font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .3px; }
+.badge-peligro { display: inline-block; padding: 4px 12px; background: #fecaca; color: var(--error); border-radius: 20px; font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: .3px; }
+.badge-alerta { display: inline-block; padding: 4px 12px; background: #fde047; color: #92400e; border-radius: 20px; font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: .3px; }
+.badge-ok { display: inline-block; padding: 4px 12px; background: #d1fae5; color: var(--success); border-radius: 20px; font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: .3px; }
 
 /* ── Popup: detalle de salidas diarias ──────────────────────── */
 .dt-card { border-radius: 14px; overflow: hidden; }
@@ -491,7 +491,7 @@ function nombreDiaSemana(f) {
   background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
 .dt-title-wrap { flex: 1; min-width: 0; }
-.dt-title { font-size: 15px; font-weight: 700; color: white; }
+.dt-title { font-size: 15px; font-weight: 600; color: white; }
 .dt-sub { font-size: 11px; color: rgba(255,255,255,.8); margin-top: 2px; }
 
 .dt-body { padding: 18px; }
@@ -500,7 +500,7 @@ function nombreDiaSemana(f) {
 /* Encabezados de sección dentro del popup de gráficos */
 .dt-section-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 .dt-section-header-2 { margin-top: 8px; }
-.dt-section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: rgba(var(--v-theme-on-surface), .6); }
+.dt-section-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; color: rgba(var(--v-theme-on-surface), .6); }
 
 /* Gráfico de barras: eje Y (cantidad) + eje X (número de día) */
 .dt-chart-wrap { margin-bottom: 20px; }
@@ -522,11 +522,11 @@ function nombreDiaSemana(f) {
 
 /* Tabla detalle */
 .dt-tabla { width: 100%; border-collapse: collapse; font-size: 12px; }
-.dt-tabla thead th { padding: 8px 10px; text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; border-bottom: 2px solid rgba(var(--v-theme-on-surface), .1); color: rgba(var(--v-theme-on-surface), .5); }
+.dt-tabla thead th { padding: 8px 10px; text-align: left; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .3px; border-bottom: 2px solid rgba(var(--v-theme-on-surface), .1); color: rgba(var(--v-theme-on-surface), .5); }
 .dt-tabla tbody td { padding: 7px 10px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), .04); }
 .dt-fila-vacia { color: rgba(var(--v-theme-on-surface), .35); }
-.dt-val { font-family: monospace; font-weight: 600; }
-.dt-tabla tfoot td { padding: 10px; border-top: 2px solid rgba(var(--v-theme-on-surface), .1); font-weight: 700; }
+.dt-val { font-family: var(--font-numeric); font-weight: 600; }
+.dt-tabla tfoot td { padding: 10px; border-top: 2px solid rgba(var(--v-theme-on-surface), .1); font-weight: 600; }
 .dt-total-lbl { text-transform: uppercase; font-size: 11px; letter-spacing: .3px; }
-.dt-total-val { font-family: monospace; color: var(--success); font-size: 13px; }
+.dt-total-val { font-family: var(--font-numeric); color: var(--success); font-size: 13px; }
 </style>

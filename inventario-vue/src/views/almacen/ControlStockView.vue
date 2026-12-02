@@ -384,7 +384,7 @@ onMounted(cargar)
   border-radius: 12px 12px 0 0;
   margin: 20px 0 0 0;
 }
-.grupo-nombre { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--indigo); }
+.grupo-nombre { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; color: var(--indigo); }
 .grupo-count { font-size: 11px; color: rgba(var(--v-theme-on-surface),.4); margin-left: auto; }
 
 .cst-table {
@@ -403,7 +403,7 @@ onMounted(cargar)
 .cst-table th {
   padding: 12px 14px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .5px;
   color: rgba(var(--v-theme-on-surface),.6);
@@ -439,12 +439,12 @@ onMounted(cargar)
   width: 70px;
 }
 
-.badge-cod { background: rgba(6,182,212,.15); color: var(--indigo); padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 12px; font-family: monospace; display: inline-block; }
+.badge-cod { background: rgba(6,182,212,.15); color: var(--indigo); padding: 3px 8px; border-radius: 6px; font-weight: 600; font-size: 12px; font-family: var(--font-numeric); display: inline-block; }
 
 .nombre-cell { font-weight: 500; min-width: 150px; }
 .desc-cell { font-size: 12px; color: rgba(var(--v-theme-on-surface),.55); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: help; }
 .und-cell { width: 60px; text-align: center; font-weight: 500; }
-.stock-cell { width: 100px; text-align: right; font-weight: 700; font-size: 14px; }
+.stock-cell { width: 100px; text-align: right; font-weight: 600; font-size: 14px; }
 .minimo-cell { width: 120px; }
 .estado-cell { width: 100px; text-align: center; }
 .action-cell { width: 50px; text-align: center; }
@@ -481,7 +481,7 @@ onMounted(cargar)
   padding: 4px 8px;
   border-radius: 4px;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .2px;
 }

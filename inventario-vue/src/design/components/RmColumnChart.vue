@@ -96,7 +96,7 @@ const resumen = computed(() => cols.value.map((c) => `${c.label}: ${props.format
   border-radius: 9px;
   white-space: nowrap;
   font-size: 11.5px;
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   background: var(--rm-ink, #1b1815);
   color: var(--rm-surface, #fff);
@@ -105,6 +105,6 @@ const resumen = computed(() => cols.value.map((c) => `${c.label}: ${props.format
 }
 .rm-cols__tip b { font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.65; }
 .rm-cols__ejes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding-top: 8px; }
-.rm-cols__ejes span { text-align: center; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--rm-ink-4, #999); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 150ms; }
+.rm-cols__ejes span { text-align: center; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--rm-ink-4, #999); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 150ms; }
 .rm-cols__ejes .rm-cols__eje--activo { color: var(--rm-ink, inherit); }
 </style>

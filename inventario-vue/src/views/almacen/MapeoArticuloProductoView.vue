@@ -815,7 +815,7 @@ onMounted(cargar)
   background: linear-gradient(135deg, #047857, #065f46);
   display: flex; align-items: center; justify-content: center;
 }
-.ap-title { font-size: 17px; font-weight: 800; letter-spacing: 0.6px; line-height: 1.2; }
+.ap-title { font-size: 17px; font-weight: 600; letter-spacing: 0.6px; line-height: 1.2; }
 .ap-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.45); margin-top: 2px; max-width: 620px; }
 .ap-header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
@@ -841,8 +841,8 @@ onMounted(cargar)
   border-radius: 12px; padding: 16px 18px;
 }
 .ap-kpi-accent { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; }
-.ap-kpi-lbl { font-size: 10px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.45); }
-.ap-kpi-val { font-size: 22px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.ap-kpi-lbl { font-size: 10px; font-weight: 600; letter-spacing: 0.7px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.45); }
+.ap-kpi-val { font-size: 22px; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
 .ap-kpi-foot { font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.4); margin-top: 2px; }
 
 /* TABS */
@@ -850,7 +850,7 @@ onMounted(cargar)
 .ap-tab {
   display: flex; align-items: center; gap: 6px;
   padding: 8px 16px; border-radius: 9px; cursor: pointer;
-  font-size: 12.5px; font-weight: 700;
+  font-size: 12.5px; font-weight: 600;
   border: 1px solid rgba(var(--v-theme-on-surface), 0.12);
   background: transparent; color: rgba(var(--v-theme-on-surface), 0.6);
   transition: background 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
@@ -869,7 +869,7 @@ onMounted(cargar)
 .ap-table-scroll { overflow-x: auto; }
 .ap-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .ap-table th {
-  padding: 11px 13px; font-size: 10px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+  padding: 11px 13px; font-size: 10px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.45);
   border-bottom: 1.5px solid rgba(var(--v-theme-on-surface), 0.1);
   background: rgba(var(--v-theme-on-surface), 0.03);
@@ -885,7 +885,7 @@ onMounted(cargar)
 .td-mini { text-align: center; }
 .ap-cod { display: block; font-size: 10.5px; font-weight: 500; color: rgba(var(--v-theme-on-surface), 0.42); margin-top: 1px; }
 
-.ap-badge { font-size: 9.5px; font-weight: 800; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.4px; }
+.ap-badge { font-size: 9.5px; font-weight: 600; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.4px; }
 .ap-badge--ok   { background: rgba(34,197,94,0.13); color: #16a34a; }
 .ap-badge--warn { background: rgba(239,68,68,0.13); color: #ef4444; }
 
@@ -904,7 +904,7 @@ onMounted(cargar)
 }
 .ap-sug:last-child { border-bottom: none; }
 .ap-sug-art { display: flex; flex-direction: column; }
-.ap-sug-art-nom { font-size: 13px; font-weight: 700; }
+.ap-sug-art-nom { font-size: 13px; font-weight: 600; }
 .ap-sug-cands { display: flex; flex-direction: column; gap: 7px; }
 .ap-cand {
   display: flex; align-items: center; gap: 12px;
@@ -915,7 +915,7 @@ onMounted(cargar)
 .ap-cand-score {
   flex-shrink: 0; width: 46px; height: 26px; border-radius: 6px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 800; color: #047857;
+  font-size: 11px; font-weight: 600; color: #047857;
   background: linear-gradient(90deg, rgba(4,120,87,0.22) var(--sc), rgba(4,120,87,0.06) var(--sc));
 }
 .ap-cand-info { flex: 1; display: flex; flex-direction: column; min-width: 0; }
@@ -926,7 +926,7 @@ onMounted(cargar)
 .ap-dlg-head {
   display: flex; align-items: center; gap: 9px;
   padding: 16px 20px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-  font-size: 14px; font-weight: 800; letter-spacing: 0.3px;
+  font-size: 14px; font-weight: 600; letter-spacing: 0.3px;
 }
 .ap-dlg-body { padding: 18px 20px; }
 .ap-dlg-foot {
@@ -953,7 +953,7 @@ onMounted(cargar)
 .ap-factor {
   display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
   padding: 3px 8px; border-radius: 6px;
-  font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums;
+  font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums;
   background: rgba(240,168,60,0.14); color: #b06f10;
   border: 1px solid rgba(240,168,60,0.3);
   transition: background 150ms ease-out;
@@ -969,7 +969,7 @@ onMounted(cargar)
 
 .ap-cand-und {
   display: inline-flex; align-items: center; gap: 4px; margin-top: 3px;
-  font-size: 10.5px; font-weight: 700; color: #b06f10;
+  font-size: 10.5px; font-weight: 600; color: #b06f10;
 }
 
 .ap-conv {
@@ -980,10 +980,10 @@ onMounted(cargar)
 }
 .ap-conv-lado { display: flex; flex-direction: column; min-width: 0; }
 .ap-conv-rol {
-  font-size: 9px; font-weight: 800; letter-spacing: 0.6px;
+  font-size: 9px; font-weight: 600; letter-spacing: 0.6px;
   color: rgba(var(--v-theme-on-surface), 0.4);
 }
-.ap-conv-nom { font-size: 12.5px; font-weight: 700; margin-top: 2px; }
+.ap-conv-nom { font-size: 12.5px; font-weight: 600; margin-top: 2px; }
 
 .ap-conv-calc {
   display: flex; align-items: flex-start; gap: 7px; margin-top: 14px;
@@ -1004,7 +1004,7 @@ onMounted(cargar)
 .ap-pres { margin-top: 14px; }
 .ap-pres-lbl {
   display: flex; align-items: center; gap: 5px; margin-bottom: 6px;
-  font-size: 10px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), 0.45);
 }
 .ap-pres-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1025,7 +1025,7 @@ onMounted(cargar)
 
 .ap-pres-add {
   margin-left: auto; display: inline-flex; align-items: center; gap: 3px;
-  font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 5px; cursor: pointer;
+  font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 5px; cursor: pointer;
   background: rgba(4,120,87,0.1); border: 1px solid rgba(4,120,87,0.25); color: #047857;
   transition: background 150ms;
 }
@@ -1050,7 +1050,7 @@ onMounted(cargar)
   color: rgba(var(--v-theme-on-surface), 0.6);
 }
 .ap-pres-btn-save {
-  font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 6px; cursor: pointer;
+  font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 6px; cursor: pointer;
   background: #047857; border: 1px solid #047857; color: #fff;
   transition: opacity 150ms;
 }

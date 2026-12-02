@@ -180,21 +180,21 @@ onMounted(cargar)
 .tn-table thead { background: rgba(var(--v-theme-on-surface), 0.04); }
 .tn-table th {
   padding: 10px 14px; text-align: left;
-  font-size: 10px; font-weight: 800; letter-spacing: 0.8px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.8px;
   color: rgba(var(--v-theme-on-surface), 0.4); text-transform: uppercase;
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
 }
 .tn-table td { padding: 12px 14px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.05); }
 .tn-empty { padding: 32px; text-align: center; color: rgba(var(--v-theme-on-surface), 0.3); }
 .tn-etiqueta { font-weight: 600; }
-.tn-uid { font-family: var(--font-mono); font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.6); }
+.tn-uid { font-family: var(--font-numeric); font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.6); }
 .tn-contador { font-variant-numeric: tabular-nums; color: rgba(var(--v-theme-on-surface), 0.5); }
 
 .tn-dialog { padding: 20px; }
-.tn-dialog-title { font-size: 15px; font-weight: 800; margin-bottom: 16px; }
+.tn-dialog-title { font-size: 15px; font-weight: 600; margin-bottom: 16px; }
 .tn-dialog-body { display: flex; flex-direction: column; gap: 12px; }
 .tn-field { display: flex; flex-direction: column; gap: 4px; }
-.tn-field label { font-size: 10px; font-weight: 700; color: rgba(var(--v-theme-on-surface), 0.5); text-transform: uppercase; letter-spacing: 0.4px; }
+.tn-field label { font-size: 10px; font-weight: 600; color: rgba(var(--v-theme-on-surface), 0.5); text-transform: uppercase; letter-spacing: 0.4px; }
 .tn-input {
   height: 38px; padding: 0 12px; border-radius: 8px;
   border: 1px solid rgba(var(--v-theme-on-surface), 0.2);
@@ -204,7 +204,7 @@ onMounted(cargar)
 .tn-input:focus { border-color: var(--indigo); }
 .tn-hint { font-size: 10px; color: rgba(var(--v-theme-on-surface), 0.4); line-height: 1.4; }
 .tn-error { color: var(--error); font-size: 12px; font-weight: 600; }
-.tn-chip { font-size: 9px; font-weight: 800; padding: 3px 7px; border-radius: 5px; letter-spacing: 0.4px; }
+.tn-chip { font-size: 9px; font-weight: 600; padding: 3px 7px; border-radius: 5px; letter-spacing: 0.4px; }
 .chip-ok { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
 .chip-warn { background: color-mix(in srgb, var(--warning) 15%, transparent); color: var(--warning); }
 .tn-dialog-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }

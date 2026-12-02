@@ -33,7 +33,7 @@ const customStyle = computed(() => ({
   padding: 3px 9px;
   border-radius: var(--radius-full);
   font-size: var(--text-xs);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
 }

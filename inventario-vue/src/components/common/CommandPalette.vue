@@ -208,7 +208,7 @@ function elegir(item) {
 }
 .cp-input::placeholder { color: rgba(var(--v-theme-on-surface), .4); }
 .cp-kbd {
-  font-family: var(--font-mono, monospace); font-size: 10.5px; font-weight: 600;
+  font-family: var(--font-numeric); font-size: 10.5px; font-weight: 600;
   color: rgba(var(--v-theme-on-surface), .5);
   background: rgba(var(--v-theme-on-surface), .07);
   border: 1px solid rgba(var(--v-theme-on-surface), .1);
@@ -224,7 +224,7 @@ function elegir(item) {
 
 .cp-grupo { margin-bottom: 6px; }
 .cp-grupo-label {
-  font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+  font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
   color: rgba(var(--v-theme-on-surface), .4);
   padding: 8px 10px 4px;
 }
@@ -248,7 +248,7 @@ function elegir(item) {
   font-size: 11px; color: rgba(var(--v-theme-on-surface), .45);
 }
 .cp-foot span { display: flex; align-items: center; gap: 5px; }
-.cp-foot-brand { margin-left: auto; font-weight: 700; }
+.cp-foot-brand { margin-left: auto; font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {
   .cp-item { transition: none; }

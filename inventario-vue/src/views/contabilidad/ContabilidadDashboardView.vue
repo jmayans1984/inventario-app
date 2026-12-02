@@ -306,7 +306,7 @@ onMounted(() => {
   display: flex; align-items: center; gap: 10px; padding: 15px 18px;
   border-bottom: 1px solid var(--rm-hairline);
 }
-.pyg-card-title, .preq-title, .mov-title { font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--rm-ink); flex: 1; }
+.pyg-card-title, .preq-title, .mov-title { font-size: 12.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--rm-ink); flex: 1; }
 .dash-chart-body { padding: 34px 18px 16px; }
 
 .pyg-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -316,14 +316,14 @@ onMounted(() => {
 .pyg-row-item:hover { background: var(--rm-surface-hover); }
 .pyg-label { padding-left: 30px !important; }
 .pyg-value { color: var(--rm-ink); font-weight: 600; }
-.pyg-row-subtotal td { background: color-mix(in srgb, var(--rm-surface-sunken) 75%, transparent); color: var(--rm-ink); font-weight: 700; }
-.pyg-row-utilidad td { background: #171717; color: #fff; font-size: 15px; font-weight: 800; padding: 15px 18px; border: 0; letter-spacing: -0.01em; }
-.fw-bold { font-weight: 700; }
+.pyg-row-subtotal td { background: color-mix(in srgb, var(--rm-surface-sunken) 75%, transparent); color: var(--rm-ink); font-weight: 600; }
+.pyg-row-utilidad td { background: #171717; color: #fff; font-size: 15px; font-weight: 600; padding: 15px 18px; border: 0; letter-spacing: -0.01em; }
+.fw-bold { font-weight: 600; }
 .text-right { text-align: right; }
 
 .preq-card { background: radial-gradient(300px 140px at 100% 0%, color-mix(in srgb, var(--warning) 10%, transparent), transparent 70%), var(--rm-surface); }
 .preq-badge {
-  display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
   padding: 3px 8px; border-radius: 999px; background: var(--warning-wash); color: var(--warning);
 }
 .preq-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: rm-pulse-dot 2s infinite; }
@@ -331,12 +331,12 @@ onMounted(() => {
 .preq-row { display: flex; justify-content: space-between; padding: 9px 0; font-size: 13px; border-bottom: 1px solid var(--rm-grid-line); }
 .preq-row:last-child { border-bottom: 0; }
 .preq-label { color: var(--rm-ink-3); }
-.preq-value { font-weight: 700; color: var(--rm-ink); font-variant-numeric: tabular-nums; }
+.preq-value { font-weight: 600; color: var(--rm-ink); font-variant-numeric: tabular-nums; }
 .text-error { color: var(--error) !important; }
 .text-success { color: var(--success) !important; }
 .preq-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px; border-top: 1px solid var(--rm-hairline); background: color-mix(in srgb, var(--rm-surface-sunken) 45%, transparent); }
 .preq-note { font-size: 11px; color: var(--rm-ink-4); }
-.preq-link { font-size: 12px; font-weight: 700; color: var(--indigo); text-decoration: none; padding: 4px 8px; border-radius: 8px; transition: background-color var(--rm-d-hover); }
+.preq-link { font-size: 12px; font-weight: 600; color: var(--indigo); text-decoration: none; padding: 4px 8px; border-radius: 8px; transition: background-color var(--rm-d-hover); }
 .preq-link:hover { background: var(--indigo-wash); }
 
 .mov-list { padding: 6px; }
@@ -347,10 +347,10 @@ onMounted(() => {
 }
 .mov-item:hover { background: var(--rm-surface-hover); transform: translate3d(2px, 0, 0); }
 .mov-item-header { display: flex; flex-direction: column; gap: 1px; margin-bottom: 4px; }
-.mov-concepto { font-size: 13px; font-weight: 700; color: var(--rm-ink); }
+.mov-concepto { font-size: 13px; font-weight: 600; color: var(--rm-ink); }
 .mov-proveedor { font-size: 11.5px; color: var(--rm-ink-3); }
 .mov-item-footer { display: flex; justify-content: space-between; align-items: center; }
 .mov-fecha { font-size: 11px; color: var(--rm-ink-4); font-variant-numeric: tabular-nums; }
-.mov-total { font-size: 13px; font-weight: 800; color: var(--rm-ink); font-variant-numeric: tabular-nums; }
+.mov-total { font-size: 13px; font-weight: 600; color: var(--rm-ink); font-variant-numeric: tabular-nums; }
 .mov-empty { padding: 28px 18px; text-align: center; color: var(--rm-ink-4); font-size: 13px; }
 </style>

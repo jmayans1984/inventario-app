@@ -285,7 +285,7 @@ onMounted(cargar)
 .tabla-card { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 12px; overflow: hidden; }
 .loading-wrap { display: flex; justify-content: center; padding: 40px; }
 .crud-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.crud-table thead th { padding: 11px 14px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.45); border-bottom: 1px solid rgba(var(--v-theme-on-surface),.08); text-align: left; }
+.crud-table thead th { padding: 11px 14px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.45); border-bottom: 1px solid rgba(var(--v-theme-on-surface),.08); text-align: left; }
 .col-center { text-align: center !important; }
 .col-r { text-align: right !important; }
 .col-acc { width: 96px; min-width: 96px; text-align: center !important; white-space: nowrap; }
@@ -293,7 +293,7 @@ onMounted(cargar)
 .data-row:last-child td { border-bottom: none; }
 .data-row:hover td { background: rgba(var(--v-theme-on-surface),.02); }
 .label-actions { display: inline-flex; align-items: center; justify-content: center; gap: 2px; flex-wrap: nowrap; white-space: nowrap; min-width: 64px; }
-.cod-badge { background: var(--success-wash); color: var(--success); padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cod-badge { background: var(--success-wash); color: var(--success); padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .fw500 { font-weight: 500; }
 .mono { font-variant-numeric: tabular-nums; }
 .chip-activo { background: var(--success-wash); color: var(--success); padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
@@ -302,20 +302,20 @@ onMounted(cargar)
 .empty-row p { margin: 10px 0 0; font-size: 13px; }
 
 .modal-card { border-radius: 14px !important; overflow: hidden; }
-.modal-header { display: flex; align-items: center; padding: 16px 20px; background: rgba(var(--v-theme-on-surface),.03); border-bottom: 1px solid rgba(var(--v-theme-on-surface),.08); font-weight: 700; font-size: 15px; }
+.modal-header { display: flex; align-items: center; padding: 16px 20px; background: rgba(var(--v-theme-on-surface),.03); border-bottom: 1px solid rgba(var(--v-theme-on-surface),.08); font-weight: 600; font-size: 15px; }
 .modal-body { padding: 20px; }
 .modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid rgba(var(--v-theme-on-surface),.07); }
 
 .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
 .field-group { margin-bottom: 14px; }
-.field-label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.5); margin-bottom: 6px; }
+.field-label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.5); margin-bottom: 6px; }
 .field-input { width: 100%; padding: 9px 12px; border: 1px solid rgba(var(--v-theme-on-surface),.15); border-radius: 8px; font-size: 13px; background: rgba(var(--v-theme-on-surface),.03); color: rgb(var(--v-theme-on-surface)); outline: none; transition: border-color .2s; box-sizing: border-box; }
 .field-input:focus { border-color: var(--success); }
 .field-input.field-error { border-color: var(--error); }
 .field-input:disabled { opacity: .55; cursor: not-allowed; }
 .field-textarea { resize: vertical; min-height: 72px; font-family: inherit; }
-.cod-input { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 2px; font-size: 15px; }
+.cod-input { text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 2px; font-size: 15px; }
 .error-txt { font-size: 11px; color: var(--error); margin-top: 3px; display: block; }
 .api-error { background: var(--error-wash); border: 1px solid var(--error); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: var(--error); margin-top: 8px; }
 .radio-group { display: flex; gap: 20px; }
