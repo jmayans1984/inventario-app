@@ -27,6 +27,11 @@
         <v-btn icon="mdi-close" variant="text" size="small" color="white" @click="cerrar" class="ml-2" />
       </div>
 
+      <!-- Progreso del asistente (avanza con cada paso) -->
+      <div class="wiz-progress" aria-hidden="true">
+        <span class="wiz-progress-fill" :style="{ transform: `scaleX(${(step + 1) / stepsInfo.length})` }"></span>
+      </div>
+
       <!-- ══ BODY: SIDEBAR + CONTENIDO ══════════════════════════════════ -->
       <div class="wiz-body">
 
@@ -51,7 +56,7 @@
         </div>
 
         <!-- ── CONTENIDO DEL PASO ── -->
-        <div class="wiz-content" ref="contentRef" @keydown.enter="onEnterMain">
+        <div class="wiz-content" ref="contentRef" :data-dir="dirPaso" @keydown.enter="onEnterMain">
 
           <!-- ═══ PASO 1: COMPROBANTE ═══ -->
           <div v-show="step === 0" class="wiz-pane">
@@ -612,7 +617,7 @@
         </v-card-text>
         <v-divider />
         <v-card-actions class="pa-4" style="flex-direction:column;gap:8px;align-items:stretch">
-          <v-btn color="var(--gold)" variant="elevated" prepend-icon="mdi-content-save-outline" :loading="guardando" @click="continuarGuardarDeTodosModos">
+          <v-btn color="primary" variant="elevated" prepend-icon="mdi-content-save-outline" :loading="guardando" @click="continuarGuardarDeTodosModos">
             Guardar Igualmente
           </v-btn>
           <v-btn variant="text" :disabled="guardando" @click="dlgFacturaDuplicada = false">Cancelar</v-btn>
@@ -853,7 +858,7 @@
 
         <div class="wiz-footer">
           <v-btn variant="text" @click="mpDialogOpen = false">Cancelar</v-btn>
-          <v-btn color="var(--gold)" variant="elevated" prepend-icon="mdi-check" @click="confirmarMateriaPrima">
+          <v-btn color="primary" variant="elevated" prepend-icon="mdi-check" @click="confirmarMateriaPrima">
             Aceptar
           </v-btn>
         </div>
@@ -892,7 +897,7 @@
         <v-card-actions class="pa-4 pt-0">
           <v-spacer />
           <v-btn variant="text" @click="dlgPresentacion = false">Cancelar</v-btn>
-          <v-btn color="var(--gold)" variant="elevated" @click="confirmarPresentacion">Aplicar</v-btn>
+          <v-btn color="primary" variant="elevated" @click="confirmarPresentacion">Aplicar</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -1055,7 +1060,7 @@
         <v-card-actions class="pa-4 pt-0">
           <v-spacer />
           <v-btn variant="text" :disabled="nuevoItemGuardando" @click="dlgNuevoItemOpen = false">Cancelar</v-btn>
-          <v-btn color="var(--gold)" variant="elevated" prepend-icon="mdi-content-save"
+          <v-btn color="primary" variant="elevated" prepend-icon="mdi-content-save"
             :loading="nuevoItemGuardando" @click="guardarNuevoItem">
             Crear y seleccionar
           </v-btn>
@@ -1300,6 +1305,9 @@ async function guardarNuevoItem() {
 const errorMsg = ref('')
 const guardando = ref(false)
 const step = ref(0)
+// Dirección del último cambio de paso: el contenido entra desde la derecha al avanzar y desde la izquierda al volver.
+const dirPaso = ref('adelante')
+watch(step, (n, o) => { dirPaso.value = n >= o ? 'adelante' : 'atras' })
 
 // ─── ESC no cierra directamente: pide confirmación ───────────
 // v-dialog queda `persistent` (bloquea el cierre automático de Vuetify por ESC
@@ -2078,7 +2086,7 @@ function fmtFecha(f) {
   transition: background .15s;
 }
 .wiz-step:hover { background: rgba(var(--v-theme-on-surface), 0.05); }
-.wiz-step-active { background: rgba(102,126,234,0.1); }
+.wiz-step-active { background: rgba(255,184,0,0.1); }
 .wiz-step-num {
   width: 26px; height: 26px; border-radius: 50%;
   background: rgba(var(--v-theme-on-surface), 0.08);
@@ -2232,8 +2240,8 @@ function fmtFecha(f) {
   gap: 3px;
 }
 .tot-item-final {
-  background: linear-gradient(135deg, rgba(102,126,234,0.1) 0%, rgba(118,75,162,0.1) 100%);
-  border: 1.5px solid rgba(102,126,234,0.5);
+  background: linear-gradient(135deg, rgba(255,184,0,0.1) 0%, rgba(118,75,162,0.1) 100%);
+  border: 1.5px solid rgba(255,184,0,0.5);
 }
 .tot-lbl {
   font-size: 10px;
@@ -2630,7 +2638,7 @@ function fmtFecha(f) {
   border-radius: 6px;
   text-transform: uppercase;
 }
-.mp-origen-tag.tag-prod { background: rgba(102,126,234,0.14); color: var(--indigo); }
+.mp-origen-tag.tag-prod { background: rgba(255,184,0,0.14); color: var(--indigo); }
 .mp-origen-tag.tag-art  { background: rgba(245,158,11,0.16); color: var(--gold-strong); }
 
 .mp-warn {
@@ -2754,4 +2762,26 @@ function fmtFecha(f) {
 .wiz-pane-title { font-size: 16px; letter-spacing: -0.02em; color: var(--rm-ink); }
 .wiz-pane-hint { color: var(--rm-ink-4); }
 .wiz-footer { border-top: 1px solid var(--rm-hairline) !important; background: color-mix(in srgb, var(--rm-surface-sunken) 50%, var(--rm-surface)) !important; }
+
+/* ═══════════ Tema gerencial claro (blanco + dorado) ═══════════ */
+.wiz-header {
+  background: linear-gradient(180deg, #FFFBF0 0%, #FFFFFF 100%) !important;
+  box-shadow: inset 0 -1px 0 rgba(23, 23, 23, 0.07) !important;
+}
+.wiz-header::before { background: radial-gradient(closest-side, rgba(255, 184, 0, 0.18), transparent 72%) !important; }
+.wiz-header-icon { background: linear-gradient(180deg, #FFCB3D, #FFB800 60%, #F2AE00) !important; }
+.wiz-header-title { color: #171717 !important; }
+.wiz-header-sub { color: #71717A !important; }
+.codigo-badge { background: #FFFFFF !important; color: #C88A00 !important; border: 0 !important; box-shadow: inset 0 0 0 1px rgba(200, 138, 0, 0.35), 0 1px 2px rgba(23, 23, 23, 0.06); font-style: normal !important; }
+.wiz-header :deep(.v-btn) { color: #3F3F46 !important; }
+.wiz-progress { height: 3px; background: #F6F7F9; overflow: hidden; }
+.wiz-progress-fill {
+  display: block; height: 100%; width: 100%;
+  background: linear-gradient(90deg, #FFCB3D, #FFB800 60%, #C88A00);
+  transform-origin: left;
+  transition: transform 520ms var(--rm-spring-soft);
+  box-shadow: 0 0 10px rgba(255, 184, 0, 0.6);
+}
+.wiz-content[data-dir="atras"] .wiz-pane { animation-name: rm-slide-right; }
+.wiz-step-active .wiz-step-num { color: #171717 !important; }
 </style>

@@ -485,7 +485,7 @@ function imprimirEntradasLegacy() {
 // todas esas filas comparten `grupo` (el código de la primera), así que ese es
 // el vínculo real. Los gastos anteriores a esa columna no lo tienen: para ellos
 // se cae al criterio viejo (fecha + proveedor + forma de pago + factura).
-const COLORES_GRUPO = ['#6366f1', '#10b981', '#f0a83c', '#ec4899', '#06b6d4', '#8b5cf6', '#f43f5e', '#22c55e']
+const COLORES_GRUPO = ['#C88A00', '#10b981', '#f0a83c', '#ec4899', '#06b6d4', '#FFB800', '#f43f5e', '#22c55e']
 
 const gruposFactura = computed(() => {
   const grupos = new Map()
@@ -1074,7 +1074,7 @@ async function exportarExcel() {
 }
 
 .page-size-btn--active {
-  background: linear-gradient(135deg, var(--indigo), #6366f1);
+  background: linear-gradient(135deg, var(--indigo), #C88A00);
   border-color: var(--indigo);
   color: #fff;
   box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
@@ -1092,7 +1092,7 @@ async function exportarExcel() {
   align-items: center;
   gap: 14px;
   padding: 20px 24px;
-  background: linear-gradient(135deg, var(--indigo) 0%, #6366f1 100%);
+  background: linear-gradient(135deg, var(--indigo) 0%, #C88A00 100%);
 }
 
 .dlg-header-icon {

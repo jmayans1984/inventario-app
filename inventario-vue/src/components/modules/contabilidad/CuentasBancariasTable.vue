@@ -347,7 +347,7 @@ async function recargar() {
 .banco-icon {
   width: 32px;
   height: 32px;
-  background: linear-gradient(135deg, var(--indigo), #6366f1);
+  background: linear-gradient(135deg, var(--indigo), #C88A00);
   border-radius: 9px;
   display: flex;
   align-items: center;

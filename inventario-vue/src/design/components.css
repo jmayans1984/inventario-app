@@ -238,3 +238,87 @@ html.rm-premium .v-overlay--contained > .v-overlay__scrim {
   backdrop-filter: blur(3px);
   background: color-mix(in srgb, var(--rm-surface) 55%, transparent) !important;
 }
+
+/* ══════════ Tema gerencial (blanco + dorado): relieve físico ══════════ */
+
+/* Botón principal dorado: cara con degradé, filo superior brillante y borde inferior más oscuro */
+html.rm-premium .v-theme--light .v-btn.bg-primary {
+  background-image: linear-gradient(180deg, #FFCB3D 0%, #FFB800 55%, #F2AE00 100%) !important;
+  color: #171717 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(140, 90, 0, 0.28),
+    0 0 0 1px rgba(200, 138, 0, 0.35),
+    0 1px 2px rgba(120, 80, 0, 0.18),
+    0 8px 18px -8px rgba(200, 138, 0, 0.65) !important;
+}
+html.rm-premium .v-theme--light .v-btn.bg-primary:not(.v-btn--disabled):hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(140, 90, 0, 0.28),
+    0 0 0 1px rgba(200, 138, 0, 0.4),
+    0 2px 4px rgba(120, 80, 0, 0.16),
+    0 14px 28px -10px rgba(200, 138, 0, 0.7) !important;
+}
+html.rm-premium .v-theme--light .v-btn.bg-primary:not(.v-btn--disabled):active {
+  background-image: linear-gradient(180deg, #F2AE00 0%, #FFB800 100%) !important;
+  box-shadow: inset 0 2px 4px rgba(120, 80, 0, 0.3), 0 0 0 1px rgba(200, 138, 0, 0.4) !important;
+}
+/* Secundario carbón */
+html.rm-premium .v-theme--light .v-btn.bg-secondary {
+  background-image: linear-gradient(180deg, #2E2E2E 0%, #171717 100%) !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.5), 0 8px 18px -8px rgba(23, 23, 23, 0.6) !important;
+}
+/* Contorno: superficie blanca elevada */
+html.rm-premium .v-theme--light .v-btn--variant-outlined {
+  background: linear-gradient(180deg, #FFFFFF, #FAFAFB);
+  border-color: rgba(23, 23, 23, 0.12);
+  color: #171717;
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(23, 23, 23, 0.06);
+}
+html.rm-premium .v-theme--light .v-btn--variant-outlined:not(.v-btn--disabled):active { box-shadow: inset 0 1px 3px rgba(23, 23, 23, 0.12); }
+
+/* Campos: profundidad interior sutil (hundidos), anillo dorado al enfocar */
+html.rm-premium .v-theme--light .v-field--variant-outlined {
+  background: #FFFFFF;
+  box-shadow: inset 0 1px 2px rgba(23, 23, 23, 0.05);
+}
+html.rm-premium .v-theme--light .v-field--variant-outlined.v-field--focused {
+  box-shadow: inset 0 1px 2px rgba(23, 23, 23, 0.04), var(--rm-focus);
+}
+html.rm-premium .v-theme--light .v-field--focused .v-field__outline { color: #E0A200; }
+html.rm-premium .v-theme--light .v-field--focused .v-field-label,
+html.rm-premium .v-theme--light .v-field--focused .v-field__prepend-inner > .v-icon { color: #C88A00; }
+
+/* Casillas y radios dorados con check confirmado */
+html.rm-premium .v-theme--light .v-selection-control--dirty .v-selection-control__input > .v-icon { color: #E0A200; }
+html.rm-premium .v-radio .v-selection-control__input > .v-icon { transition: transform var(--rm-d-tab) var(--rm-spring), color var(--rm-d-hover); }
+
+/* Tooltips */
+html.rm-premium .v-tooltip > .v-overlay__content {
+  background: #171717 !important;
+  color: #fff !important;
+  font-size: 11.5px !important;
+  font-weight: 600;
+  border-radius: 8px !important;
+  padding: 6px 10px !important;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45);
+}
+
+/* Modales: emergen desde el fondo (escala + profundidad + foco que se aclara) */
+html.rm-premium .rm-dialog-enter-active {
+  transition:
+    opacity calc(var(--rm-d-modal) * 0.7) var(--rm-ease-out),
+    transform var(--rm-d-modal) var(--rm-spring-soft),
+    filter var(--rm-d-modal) var(--rm-ease-out) !important;
+}
+html.rm-premium .rm-dialog-enter-from { opacity: 0; transform: translate3d(0, 28px, -40px) scale(0.92); filter: blur(6px); }
+html.rm-premium .rm-dialog-leave-to { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.96); filter: blur(3px); }
+
+/* La página "retrocede" mientras hay un modal abierto */
+html.rm-premium .page-body {
+  transition: transform 400ms var(--rm-ease-out), filter 400ms var(--rm-ease-out);
+  transform-origin: 50% 0;
+}
+html.rm-premium.v-overlay-scroll-blocked .page-body { transform: scale(0.985); filter: saturate(0.85); }

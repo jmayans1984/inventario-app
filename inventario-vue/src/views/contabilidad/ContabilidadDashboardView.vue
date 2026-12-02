@@ -317,7 +317,7 @@ onMounted(() => {
 .pyg-label { padding-left: 30px !important; }
 .pyg-value { color: var(--rm-ink); font-weight: 600; }
 .pyg-row-subtotal td { background: color-mix(in srgb, var(--rm-surface-sunken) 75%, transparent); color: var(--rm-ink); font-weight: 700; }
-.pyg-row-utilidad td { background: linear-gradient(90deg, #1f1a13, #2a2116); color: #fff; font-size: 15px; font-weight: 800; padding: 15px 18px; border: 0; letter-spacing: -0.01em; }
+.pyg-row-utilidad td { background: #171717; color: #fff; font-size: 15px; font-weight: 800; padding: 15px 18px; border: 0; letter-spacing: -0.01em; }
 .fw-bold { font-weight: 700; }
 .text-right { text-align: right; }
 

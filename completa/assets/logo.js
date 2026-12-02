@@ -1,1 +1,0 @@
-var e=`/completa/assets/logo.png`;export{e as t};
