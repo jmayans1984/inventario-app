@@ -1,20 +1,21 @@
 <template>
   <div class="rml" :class="{ 'rml--compacto': compacto }" role="img" aria-label="RestManager Pro" @click="repetir">
-    <img v-if="compacto" class="rml-img" :src="insignia" alt="" draggable="false" />
+    <img v-if="compacto" class="rml-img" :src="brillando ? insigniaAnim : insignia" alt="" draggable="false" />
     <img v-else class="rml-img" :src="fuente" alt="" draggable="false" />
   </div>
 </template>
 
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted, onUnmounted } from 'vue'
 import { useTheme } from 'vuetify'
 import animClaro from '../assets/logo-animado-claro.webp'
 import animOscuro from '../assets/logo-animado-oscuro.webp'
 import fijoClaro from '../assets/logo-claro.png'
 import fijoOscuro from '../assets/logo-oscuro.png'
 import insignia from '../assets/insignia.png'
+import insigniaAnimada from '../assets/insignia-animada.webp'
 
-defineProps({ compacto: { type: Boolean, default: false } })
+const props = defineProps({ compacto: { type: Boolean, default: false } })
 
 const theme = useTheme()
 const oscuro = computed(() => !!theme.global.current.value.dark)
@@ -27,7 +28,23 @@ const fuente = computed(() => {
   const base = oscuro.value ? animOscuro : animClaro
   return rep.value ? `${base}?r=${rep.value}` : base
 })
-function repetir() { if (!reducido) rep.value++ }
+function repetir() { if (!reducido) { rep.value++; if (props.compacto) brillar() } }
+
+// Menú recogido: cada 12 s la insignia se balancea y le pasa un destello (dura ~2 s)
+const INTERVALO_MS = 12000
+const DURACION_MS = 2200
+const brillando = ref(false)
+const insigniaAnim = computed(() => `${insigniaAnimada}?r=${rep.value}`)
+let timerCiclo = null, timerFin = null
+function brillar() {
+  if (reducido) return
+  rep.value++
+  brillando.value = true
+  clearTimeout(timerFin)
+  timerFin = setTimeout(() => { brillando.value = false }, DURACION_MS)
+}
+onMounted(() => { if (props.compacto && !reducido) timerCiclo = setInterval(brillar, INTERVALO_MS) })
+onUnmounted(() => { clearInterval(timerCiclo); clearTimeout(timerFin) })
 </script>
 
 <style>

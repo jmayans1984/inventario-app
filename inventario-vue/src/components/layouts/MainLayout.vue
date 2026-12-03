@@ -7,7 +7,7 @@
       :temporary="isMobile"
       :width="isMobile ? 300 : (collapsed ? 76 : 264)"
       class="sidebar"
-      :class="{ 'sidebar--collapsed': !isMobile && collapsed }"
+      :class="{ 'sidebar--collapsed': !isMobile && compacto }"
     >
       <!-- Mobile: cabecera del drawer con usuario -->
       <div v-if="isMobile" class="drawer-mobile-header">
@@ -27,7 +27,7 @@
 
       <!-- Desktop: logo -->
       <div v-else class="sidebar-logo">
-        <div v-if="!collapsed" class="sidebar-logo-text">
+        <div v-if="!compacto" class="sidebar-logo-text">
           <RmLogo class="sidebar-brand" />
         </div>
         <RmLogo v-else compacto class="sidebar-brand" />
@@ -43,7 +43,7 @@
         <!-- Indicador activo: una sola píldora que se desliza hasta la opción actual -->
         <span class="sb-indicador" :class="{ 'sb-indicador--on': indicador.visible, 'sb-indicador--hoja': indicador.hoja }" :style="{ transform: `translate3d(${indicador.izq}px, ${indicador.top}px, 0)`, height: indicador.alto + 'px', width: indicador.ancho + 'px' }" aria-hidden="true"></span>
         <!-- Favoritos anclados (desplegable, igual que los módulos) -->
-        <div v-if="favoritos.length && !collapsed" class="fav-section" :style="{ '--mod-color': 'var(--sidebar-accent)' }">
+        <div v-if="favoritos.length && !compacto" class="fav-section" :style="{ '--mod-color': 'var(--sidebar-accent)' }">
           <div
             class="menu-item"
             :class="{ 'menu-item-open': favAbierto }"
@@ -107,7 +107,7 @@
         </div>
 
         <!-- Favoritos con el menú recogido: solo la estrella; abre una lista al lado -->
-        <div v-if="favoritos.length && collapsed && !isMobile" class="fav-section" :style="{ '--mod-color': 'var(--sidebar-accent)' }">
+        <div v-if="favoritos.length && compacto && !isMobile" class="fav-section" :style="{ '--mod-color': 'var(--sidebar-accent)' }">
           <v-menu location="end top" :offset="10" transition="fade-transition">
             <template #activator="{ props: menuProps }">
               <div v-bind="menuProps" class="menu-item" title="Favoritos">
@@ -140,11 +140,11 @@
               class="menu-item"
               :class="{ 'menu-item-active': isActive }"
               :style="{ '--mod-color': mod.color }"
-              :title="collapsed ? mod.name : null"
+              :title="compacto ? mod.name : null"
               @click="() => { navigate(); if (isMobile) drawer = false }"
             >
               <v-icon size="17" class="menu-icon">{{ mod.icon }}</v-icon>
-              <span v-if="isMobile || !collapsed" class="menu-label">{{ mod.name }}</span>
+              <span v-if="isMobile || !compacto" class="menu-label">{{ mod.name }}</span>
             </div>
           </router-link>
 
@@ -158,13 +158,13 @@
               <div
                 class="menu-item"
                 :class="{ 'menu-item-active': isActive, 'menu-item-open': openModules[mod.id] }"
-                :title="collapsed ? mod.name : null"
+                :title="compacto ? mod.name : null"
                 @click="onModuleClick(mod, navigate)"
               >
                 <v-icon size="17" class="menu-icon">{{ mod.icon }}</v-icon>
-                <span v-if="!collapsed" class="menu-label">{{ mod.name }}</span>
+                <span v-if="!compacto" class="menu-label">{{ mod.name }}</span>
                 <v-icon
-                  v-if="!collapsed"
+                  v-if="!compacto"
                   size="14"
                   class="menu-chevron"
                   :class="{ rotated: openModules[mod.id] }"
@@ -228,11 +228,11 @@
       <template #append>
         <v-divider color="white" opacity="0.1"></v-divider>
         <!-- Desktop footer con usuario -->
-        <div v-if="!isMobile" class="sidebar-footer" :title="collapsed ? authStore.userName : null">
+        <div v-if="!isMobile" class="sidebar-footer" :title="compacto ? authStore.userName : null">
           <v-avatar color="var(--sidebar-accent)" size="32">
             <span style="font-size:12px;font-weight:600;color:#1b1508">{{ avatarInitials }}</span>
           </v-avatar>
-          <div v-if="!collapsed" class="sidebar-footer-info">
+          <div v-if="!compacto" class="sidebar-footer-info">
             <div class="sidebar-footer-user">{{ authStore.userName }}</div>
             <div class="sidebar-footer-empresa">{{ authStore.empresaNombre }}</div>
           </div>
@@ -544,6 +544,15 @@ const { favoritos, esFavorito, toggleFavorito, moverFavorito } = useFavoritos()
 const isMobile = computed(() => display.mobile.value)
 const drawer = ref(true)
 const collapsed = ref(localStorage.getItem('_sidebarCollapsed') === '1')
+// Presentación del menú recogido (etiquetas, iconos centrados): sigue a `collapsed` con la transición de 1200 ms
+const TRANSICION_MENU_MS = 1200
+const compacto = ref(collapsed.value)
+let timerCompacto = null
+watch(collapsed, (v) => {
+  clearTimeout(timerCompacto)
+  if (v) timerCompacto = setTimeout(() => { compacto.value = true }, TRANSICION_MENU_MS)
+  else compacto.value = false
+})
 function toggleCollapsed() {
   collapsed.value = !collapsed.value
   localStorage.setItem('_sidebarCollapsed', collapsed.value ? '1' : '0')
@@ -898,7 +907,7 @@ const handleLogout = () => {
   background: var(--sb-bg) !important;
   border-right: 1px solid var(--sb-line) !important;
   box-shadow: 1px 0 0 rgba(255, 255, 255, 0.8), 8px 0 30px -18px rgba(23, 23, 23, 0.18) !important;
-  transition: width 320ms var(--sb-ease) !important;
+  transition: width 1200ms cubic-bezier(0.4, 0, 0.2, 1) !important;
   overflow-x: hidden;
   font-family: var(--font-ui);
 }
@@ -1001,6 +1010,9 @@ const handleLogout = () => {
   color: var(--sb-ink-2); margin-bottom: 2px; min-height: 40px; user-select: none;
   transition: background-color 150ms var(--sb-ease), color 150ms var(--sb-ease), transform 150ms var(--sb-ease);
 }
+.sidebar-menu { overflow-x: hidden; }
+.sidebar--collapsed .sidebar-menu { scrollbar-width: none; }
+.sidebar--collapsed .sidebar-menu::-webkit-scrollbar { display: none; }
 .sidebar--collapsed .menu-item { justify-content: center; padding-inline: 0; position: relative; }
 .fav-badge--mini { position: absolute; top: 2px; right: 8px; min-width: 15px; height: 15px; padding: 0 4px; font-size: 9px; line-height: 15px; border-radius: 8px; }
 .fav-flotante { min-width: 230px; max-height: 70vh; overflow-y: auto; }
@@ -1580,5 +1592,13 @@ const handleLogout = () => {
 @media (prefers-reduced-motion: reduce) {
   .cf-btn { transition: none; }
   .cf-btn:active { transform: none; }
+}
+</style>
+
+<style>
+/* El contenido y la barra superior acompañan al menú lateral con la misma transición de 1200 ms */
+.v-main, .v-app-bar, .v-layout-item {
+  transition-duration: 1200ms !important;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 </style>
