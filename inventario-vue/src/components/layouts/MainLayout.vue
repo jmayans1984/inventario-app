@@ -31,9 +31,6 @@
           <RmLogo class="sidebar-brand" />
         </div>
         <RmLogo v-else compacto class="sidebar-brand" />
-        <button class="sidebar-collapse-btn" :class="{ 'sidebar-collapse-btn--collapsed': collapsed }" @click="toggleCollapsed" :title="collapsed ? 'Expandir menú' : 'Colapsar menú'">
-          <v-icon size="16">mdi-chevron-left</v-icon>
-        </button>
       </div>
 
       <v-divider color="white" opacity="0.1" class="mb-1"></v-divider>
@@ -246,6 +243,19 @@
         </div>
       </template>
     </v-navigation-drawer>
+
+    <!-- Pestaña amarilla para recoger/expandir: pegada al borde exterior del panel, centrada en vertical -->
+    <button
+      v-if="!isMobile"
+      class="sb-tirador"
+      :class="{ 'sb-tirador--recogido': collapsed }"
+      :style="{ left: (collapsed ? 76 : 264) + 'px' }"
+      :title="collapsed ? 'Expandir menú' : 'Recoger menú'"
+      :aria-label="collapsed ? 'Expandir menú' : 'Recoger menú'"
+      @click="toggleCollapsed"
+    >
+      <v-icon size="18">mdi-chevron-left</v-icon>
+    </button>
 
     <!-- ═══════════════════════════════════════════ MAIN -->
     <v-main class="main-content">
@@ -931,6 +941,24 @@ const handleLogout = () => {
   background: var(--sb-surface);
 }
 .drawer-close-btn :deep(.v-icon) { color: var(--sb-ink-3) !important; }
+
+/* Pestaña de recoger/expandir */
+.sb-tirador {
+  position: fixed; top: 50%; z-index: 1010;
+  width: 22px; height: 64px; margin-left: -1px;
+  transform: translateY(-50%);
+  display: flex; align-items: center; justify-content: center;
+  border: 0; cursor: pointer; color: #171717;
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(180deg, #FFC933, #FFB800 55%, #F2A900);
+  box-shadow: 0 8px 18px -8px rgba(200, 138, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: left 1200ms cubic-bezier(0.4, 0, 0.2, 1), width 200ms, filter 200ms;
+}
+.sb-tirador:hover { width: 26px; filter: brightness(1.06); }
+.sb-tirador:focus-visible { outline: 2px solid #171717; outline-offset: 2px; }
+.sb-tirador :deep(.v-icon) { transition: transform 1200ms cubic-bezier(0.4, 0, 0.2, 1); }
+.sb-tirador--recogido :deep(.v-icon) { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .sb-tirador, .sb-tirador :deep(.v-icon) { transition-duration: 1ms; } }
 
 /* Desktop: logo */
 .sidebar-logo {
