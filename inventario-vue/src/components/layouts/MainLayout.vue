@@ -1010,7 +1010,7 @@ const handleLogout = () => {
 .v-theme--dark .sidebar-collapse-btn:hover { background: #232323; }
 
 /* ─── MENÚ ─── */
-.sidebar-menu { position: relative; padding: 8px 10px 12px; overflow-y: auto; flex: 1; scrollbar-width: thin; scrollbar-color: rgba(23, 23, 23, 0.15) transparent; }
+.sidebar-menu { position: relative; padding: 4px 10px 10px; overflow-y: auto; flex: 1; scrollbar-width: thin; scrollbar-color: rgba(23, 23, 23, 0.15) transparent; }
 .sidebar-menu > *:not(.sb-indicador) { position: relative; z-index: 1; }
 
 /* Píldora activa que se desliza entre opciones */
@@ -1048,8 +1048,8 @@ const handleLogout = () => {
 /* Nivel 1 */
 .menu-item {
   display: flex; align-items: center; gap: 11px;
-  padding: 8px 10px; border-radius: 11px; cursor: pointer;
-  color: var(--sb-ink-2); margin-bottom: 2px; min-height: 40px; user-select: none;
+  padding: 5px 10px; border-radius: 11px; cursor: pointer;
+  color: var(--sb-ink-2); margin-bottom: 0; min-height: 32px; user-select: none;
   transition: background-color 150ms var(--sb-ease), color 150ms var(--sb-ease), transform 150ms var(--sb-ease);
 }
 .sidebar-menu { overflow-x: hidden; }
@@ -1094,7 +1094,7 @@ const handleLogout = () => {
 /* Nivel 2 — categoría */
 .menu-cat {
   display: flex; align-items: center; gap: 8px;
-  padding: 6px 8px; margin: 4px 0 1px; min-height: 30px; border-radius: 8px;
+  padding: 3px 8px; margin: 2px 0 0; min-height: 24px; border-radius: 8px;
   cursor: pointer; user-select: none; color: var(--sb-ink-3);
   transition: background-color 150ms var(--sb-ease), color 150ms var(--sb-ease);
 }
@@ -1108,7 +1108,7 @@ const handleLogout = () => {
 /* Nivel 3 — hoja */
 .menu-leaf {
   display: flex; align-items: center; gap: 9px;
-  padding: 6px 8px 6px 10px; margin-bottom: 1px; min-height: 32px; border-radius: 9px;
+  padding: 3px 8px 3px 10px; margin-bottom: 0; min-height: 26px; border-radius: 9px;
   cursor: pointer; user-select: none; color: var(--sb-ink-3);
   transition: background-color 150ms var(--sb-ease), color 150ms var(--sb-ease), transform 200ms var(--sb-ease); font-weight: var(--font-regular); }
 .menu-leaf:hover { background: var(--sb-hover); color: var(--sb-ink); transform: translate3d(2px, 0, 0); }
@@ -1132,7 +1132,7 @@ const handleLogout = () => {
 .leaf-pin-activo { opacity: 1; transform: none; color: var(--sb-gold-ink) !important; }
 
 /* Favoritos anclados */
-.fav-section { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--sb-line); }
+.fav-section { margin-bottom: 4px; padding-bottom: 4px; border-bottom: 1px solid var(--sb-line); }
 .fav-badge {
   flex-shrink: 0;   
   color: var(--sb-gold-ink); background: var(--sb-gold-wash);
@@ -1145,7 +1145,7 @@ const handleLogout = () => {
 .fav-editar-btn-on { color: var(--sb-gold-ink); background: var(--sb-gold-wash); }
 .fav-item {
   display: flex; align-items: center; gap: 9px;
-  padding: 6px 8px 6px 10px; border-radius: 9px; cursor: pointer; margin-bottom: 1px; min-height: 32px;
+  padding: 3px 8px 3px 10px; border-radius: 9px; cursor: pointer; margin-bottom: 0; min-height: 26px;
   color: var(--sb-ink-2);
   transition: background-color 150ms var(--sb-ease), color 150ms var(--sb-ease), transform 200ms var(--sb-ease);
 }
