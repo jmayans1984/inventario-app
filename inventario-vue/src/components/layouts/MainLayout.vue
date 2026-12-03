@@ -1144,6 +1144,8 @@ const handleLogout = () => {
   background: linear-gradient(180deg, #2a2a2a, #121212);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 10px -4px rgba(0, 0, 0, 0.5);
 }
+.menu-item-active:hover .menu-icon,
+.menu-item-open:hover .menu-icon { color: #FFB800 !important; }
 /* Submenú abierto: sombreado gris con filo amarillo */
 .menu-cat-open { background: var(--sb-cat-bg); color: var(--sb-cat-ink); box-shadow: inset 2px 0 0 var(--sb-gold); }
 .menu-cat-open:hover { background: var(--sb-cat-bg); color: var(--sb-cat-ink); }
