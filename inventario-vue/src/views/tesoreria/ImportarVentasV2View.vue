@@ -1573,7 +1573,7 @@ async function importarTodas() {
 .ivc-card-hdr { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
 .ivc-card-ttl { font-size: 12px; font-weight: 600; letter-spacing: .5px; }
 .ivc-card-sub { font-size: 11px; color: rgba(var(--v-theme-on-surface), .45); margin-left: auto; }
-.ivc-cfg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+.ivc-cfg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; align-items: start; }
 .ivc-cfg-nota {
   display: flex; align-items: flex-start; gap: 7px;
   margin-top: 12px; padding: 9px 11px; border-radius: 8px;
