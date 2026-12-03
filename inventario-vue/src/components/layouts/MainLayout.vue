@@ -106,6 +106,27 @@
           </div></div>
         </div>
 
+        <!-- Favoritos con el menú recogido: solo la estrella; abre una lista al lado -->
+        <div v-if="favoritos.length && collapsed && !isMobile" class="fav-section" :style="{ '--mod-color': 'var(--sidebar-accent)' }">
+          <v-menu location="end top" :offset="10" transition="fade-transition">
+            <template #activator="{ props: menuProps }">
+              <div v-bind="menuProps" class="menu-item" title="Favoritos">
+                <v-icon size="17" class="menu-icon">mdi-star</v-icon>
+                <span class="fav-badge fav-badge--mini">{{ favoritos.length }}</span>
+              </div>
+            </template>
+            <v-list density="compact" class="fav-flotante">
+              <v-list-item
+                v-for="fav in favoritos"
+                :key="fav.path"
+                :to="fav.path"
+                :title="fav.name"
+                :prepend-icon="fav.icon"
+              />
+            </v-list>
+          </v-menu>
+        </div>
+
         <template v-for="mod in modules" :key="mod.id">
 
           <!-- Sin submenús (INICIO) -->
@@ -956,7 +977,9 @@ const handleLogout = () => {
   color: var(--sb-ink-2); margin-bottom: 2px; min-height: 40px; user-select: none;
   transition: background-color 150ms var(--sb-ease), color 150ms var(--sb-ease), transform 150ms var(--sb-ease);
 }
-.sidebar--collapsed .menu-item { justify-content: center; padding-inline: 0; }
+.sidebar--collapsed .menu-item { justify-content: center; padding-inline: 0; position: relative; }
+.fav-badge--mini { position: absolute; top: 2px; right: 8px; min-width: 15px; height: 15px; padding: 0 4px; font-size: 9px; line-height: 15px; border-radius: 8px; }
+.fav-flotante { min-width: 230px; max-height: 70vh; overflow-y: auto; }
 .menu-item:hover { background: var(--sb-hover); color: var(--sb-ink); }
 .menu-item:active { transform: scale(0.985); }
 .menu-item-active { color: var(--sb-ink); }
