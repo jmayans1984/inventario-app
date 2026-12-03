@@ -699,6 +699,20 @@ function reubicar() {
 }
 watch(() => route.path, reubicar)
 watch(() => [JSON.stringify(openModules), JSON.stringify(openCats), favAbierto.value, collapsed.value, favoritos.value.length], reubicar)
+// Al recoger/expandir el panel el ancho cambia durante 1200 ms: el indicador debe seguirlo hasta el final
+let rafSeguir = null
+function seguirTransicion() {
+  cancelAnimationFrame(rafSeguir)
+  const t0 = performance.now()
+  const paso = (t) => {
+    ubicarIndicador()
+    if (t - t0 < TRANSICION_MENU_MS + 150) rafSeguir = requestAnimationFrame(paso)
+    else setTimeout(ubicarIndicador, 60)
+  }
+  rafSeguir = requestAnimationFrame(paso)
+}
+watch(collapsed, seguirTransicion)
+watch(compacto, () => requestAnimationFrame(ubicarIndicador))
 onMounted(() => { reubicar(); window.addEventListener('resize', reubicar) })
 onUnmounted(() => window.removeEventListener('resize', reubicar))
 
