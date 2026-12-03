@@ -549,6 +549,30 @@ function toggleCollapsed() {
   localStorage.setItem('_sidebarCollapsed', collapsed.value ? '1' : '0')
 }
 
+// Autorrecogida: si pasan 7,5 s sin ningún clic (y el cursor no está sobre el menú), el menú se recoge.
+// No cambia la preferencia guardada: al recargar vuelve a como la dejó el usuario.
+const AUTORRECOGER_MS = 7500
+let timerRecoger = null
+function programarRecogida() {
+  clearTimeout(timerRecoger)
+  if (isMobile.value || collapsed.value) return
+  timerRecoger = setTimeout(() => {
+    if (document.querySelector('.sidebar:hover')) return programarRecogida()
+    if (!isMobile.value) collapsed.value = true
+  }, AUTORRECOGER_MS)
+}
+onMounted(() => {
+  window.addEventListener('pointerdown', programarRecogida, true)
+  window.addEventListener('keydown', programarRecogida, true)
+  programarRecogida()
+})
+onUnmounted(() => {
+  clearTimeout(timerRecoger)
+  window.removeEventListener('pointerdown', programarRecogida, true)
+  window.removeEventListener('keydown', programarRecogida, true)
+})
+watch(collapsed, programarRecogida)
+
 // En mobile el drawer empieza cerrado
 watch(isMobile, (val) => {
   drawer.value = !val
