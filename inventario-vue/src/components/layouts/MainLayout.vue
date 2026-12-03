@@ -145,6 +145,32 @@
             </div>
           </router-link>
 
+          <!-- Con submenús, menú recogido: el icono abre una lista flotante con submenús e ítems -->
+          <div v-else-if="compacto && !isMobile" :style="{ '--mod-color': mod.color }">
+            <v-menu location="end top" :offset="10" transition="fade-transition">
+              <template #activator="{ props: menuProps, isActive: menuAbierto }">
+                <router-link :to="mod.path" custom v-slot="{ isActive }">
+                  <div v-bind="menuProps" class="menu-item" :class="{ 'menu-item-active': isActive || menuAbierto }" :title="mod.name">
+                    <v-icon size="17" class="menu-icon">{{ mod.icon }}</v-icon>
+                  </div>
+                </router-link>
+              </template>
+              <v-list density="compact" class="fav-flotante">
+                <v-list-subheader class="flot-modulo">{{ mod.name }}</v-list-subheader>
+                <template v-for="cat in mod.children" :key="cat.name">
+                  <v-list-subheader class="flot-cat">{{ cat.name }}</v-list-subheader>
+                  <v-list-item
+                    v-for="item in cat.items"
+                    :key="item.path"
+                    :to="item.path"
+                    :title="item.name"
+                    :prepend-icon="item.icon"
+                  />
+                </template>
+              </v-list>
+            </v-menu>
+          </div>
+
           <!-- Con submenús -->
           <div v-else :style="{ '--mod-color': mod.color }">
             <router-link
@@ -568,29 +594,7 @@ function toggleCollapsed() {
   localStorage.setItem('_sidebarCollapsed', collapsed.value ? '1' : '0')
 }
 
-// Autorrecogida: si pasan 7,5 s sin ningún clic (y el cursor no está sobre el menú), el menú se recoge.
-// No cambia la preferencia guardada: al recargar vuelve a como la dejó el usuario.
-const AUTORRECOGER_MS = 7500
-let timerRecoger = null
-function programarRecogida() {
-  clearTimeout(timerRecoger)
-  if (isMobile.value || collapsed.value) return
-  timerRecoger = setTimeout(() => {
-    if (document.querySelector('.sidebar:hover')) return programarRecogida()
-    if (!isMobile.value) collapsed.value = true
-  }, AUTORRECOGER_MS)
-}
-onMounted(() => {
-  window.addEventListener('pointerdown', programarRecogida, true)
-  window.addEventListener('keydown', programarRecogida, true)
-  programarRecogida()
-})
-onUnmounted(() => {
-  clearTimeout(timerRecoger)
-  window.removeEventListener('pointerdown', programarRecogida, true)
-  window.removeEventListener('keydown', programarRecogida, true)
-})
-watch(collapsed, programarRecogida)
+// El menú solo se contrae/expande a mano con la pestaña amarilla (sin autorrecogida).
 
 // En mobile el drawer empieza cerrado
 watch(isMobile, (val) => {
@@ -659,13 +663,6 @@ function confirmarToggleFavorito() {
 }
 
 function onModuleClick(mod, navigate) {
-  if (collapsed.value) {
-    // En modo colapsado, un click expande el sidebar y abre el módulo en vez de navegar de inmediato
-    collapsed.value = false
-    localStorage.setItem('_sidebarCollapsed', '0')
-    openModules[mod.id] = true
-    return
-  }
   navigate()
 }
 
@@ -1153,6 +1150,8 @@ const handleLogout = () => {
 /* Ítems: el punto empieza justo bajo el texto del submenú padre (8 + icono 14 + espacio 8 = 30 px) */
 .sb-collapse .sb-collapse-inner > .menu-leaf, .sb-collapse .sb-collapse-inner > a > .menu-leaf { margin-left: 22px; padding-left: 8px; }
 
+.flot-modulo { font-weight: 700 !important; color: var(--sb-ink) !important; text-transform: uppercase; letter-spacing: .06em; min-height: 30px !important; }
+.flot-cat { font-size: 11px !important; text-transform: uppercase; letter-spacing: .08em; color: #C88A00 !important; min-height: 26px !important; }
 /* Favoritos anclados */
 .fav-section { margin-bottom: 4px; padding-bottom: 4px; border-bottom: 1px solid var(--sb-line); }
 .fav-badge {
