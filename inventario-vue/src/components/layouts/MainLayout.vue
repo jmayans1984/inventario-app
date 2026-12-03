@@ -150,7 +150,7 @@
             <v-menu location="end top" :offset="10" transition="fade-transition">
               <template #activator="{ props: menuProps, isActive: menuAbierto }">
                 <router-link :to="mod.path" custom v-slot="{ isActive }">
-                  <div v-bind="menuProps" class="menu-item" :class="{ 'menu-item-active': isActive || menuAbierto }" :title="mod.name">
+                  <div v-bind="menuProps" class="menu-item" :class="{ 'menu-item-active': isActive || menuAbierto, 'menu-flot-abierto': menuAbierto }" :title="mod.name">
                     <v-icon size="17" class="menu-icon">{{ mod.icon }}</v-icon>
                   </div>
                 </router-link>
@@ -1150,6 +1150,12 @@ const handleLogout = () => {
 /* Ítems: el punto empieza justo bajo el texto del submenú padre (8 + icono 14 + espacio 8 = 30 px) */
 .sb-collapse .sb-collapse-inner > .menu-leaf, .sb-collapse .sb-collapse-inner > a > .menu-leaf { margin-left: 22px; padding-left: 8px; }
 
+/* Con una lista flotante abierta, el resalte pasa al módulo abierto: los demás se ven en reposo */
+.sidebar-menu:has(.menu-flot-abierto) .sb-indicador { opacity: 0; }
+.sidebar-menu:has(.menu-flot-abierto) .menu-item-active:not(.menu-flot-abierto) { background: transparent; color: var(--sb-ink-2); }
+.sidebar-menu:has(.menu-flot-abierto) .menu-item-active:not(.menu-flot-abierto) .menu-icon {
+  color: var(--sb-ink-3) !important; background: none; box-shadow: none;
+}
 .flot-modulo { font-weight: 700 !important; color: var(--sb-ink) !important; text-transform: uppercase; letter-spacing: .06em; min-height: 30px !important; }
 .flot-cat { font-size: 11px !important; text-transform: uppercase; letter-spacing: .08em; color: #C88A00 !important; min-height: 26px !important; }
 /* Favoritos anclados */
