@@ -1131,6 +1131,26 @@ const handleLogout = () => {
 .leaf-pin:hover { color: var(--sb-ink); background: var(--sb-surface); }
 .leaf-pin-activo { opacity: 1; transform: none; color: var(--sb-gold-ink) !important; }
 
+/* Jerarquía visual: módulo (amarillo) > submenú (gris con amarillo) > ítems (sangrados bajo el texto del submenú) */
+.sidebar { --sb-mod-bg: rgba(255, 184, 0, 0.16); --sb-cat-bg: rgba(23, 23, 23, 0.06); --sb-cat-ink: #8a5f00; }
+.v-theme--dark .sidebar { --sb-mod-bg: rgba(255, 184, 0, 0.18); --sb-cat-bg: rgba(255, 255, 255, 0.07); --sb-cat-ink: #FFB800; }
+.menu-item-open, .menu-item-active { background: var(--sb-mod-bg); }
+.menu-item-open:hover, .menu-item-active:hover { background: var(--sb-mod-bg); }
+.menu-item-active .menu-label, .menu-item-open .menu-label { color: var(--sb-ink); }
+/* Icono con los colores invertidos: fondo oscuro, símbolo amarillo */
+.menu-item-active .menu-icon,
+.menu-item-open .menu-icon {
+  color: #FFB800 !important;
+  background: linear-gradient(180deg, #2a2a2a, #121212);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 10px -4px rgba(0, 0, 0, 0.5);
+}
+/* Submenú abierto: sombreado gris con filo amarillo */
+.menu-cat-open { background: var(--sb-cat-bg); color: var(--sb-cat-ink); box-shadow: inset 2px 0 0 var(--sb-gold); }
+.menu-cat-open:hover { background: var(--sb-cat-bg); color: var(--sb-cat-ink); }
+.menu-cat-open .menu-chevron { color: var(--sb-cat-ink) !important; }
+/* Ítems: el punto empieza justo bajo el texto del submenú padre (8 + icono 14 + espacio 8 = 30 px) */
+.sb-collapse .sb-collapse-inner > .menu-leaf, .sb-collapse .sb-collapse-inner > a > .menu-leaf { margin-left: 22px; padding-left: 8px; }
+
 /* Favoritos anclados */
 .fav-section { margin-bottom: 4px; padding-bottom: 4px; border-bottom: 1px solid var(--sb-line); }
 .fav-badge {
