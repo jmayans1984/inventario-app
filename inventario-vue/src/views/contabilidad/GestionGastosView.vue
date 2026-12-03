@@ -6,6 +6,9 @@
       :crumbs="['Contabilidad', 'Procesos', 'Gestión de Gastos']"
     >
       <template #actions>
+        <v-btn variant="tonal" color="primary" size="large" prepend-icon="mdi-line-scan" class="mr-2" @click="escanerAbierto = true">
+          Escanear factura de compra
+        </v-btn>
         <v-btn color="primary" variant="flat" size="large" prepend-icon="mdi-plus" @click="abrirFormulario()">
           Nuevo gasto
         </v-btn>
@@ -39,6 +42,9 @@
       <GestionGastosTable @edit="abrirFormulario" />
     </div>
 
+    <!-- ESCÁNER DE FACTURAS DE COMPRA (el de la Oficina virtual) -->
+    <EscanerFacturaDialog v-model:open="escanerAbierto" @registrada="alRegistrarFactura" />
+
     <!-- MODAL FORMULARIO -->
     <GestionGastosForm
       :open="modalOpen"
@@ -58,6 +64,7 @@ import MainLayout from '../../components/layouts/MainLayout.vue'
 import { useGestionGastosStore } from '../../stores/gestiongastos'
 import GestionGastosTable from '../../components/modules/contabilidad/GestionGastosTable.vue'
 import GestionGastosForm from '../../components/modules/contabilidad/GestionGastosForm.vue'
+import EscanerFacturaDialog from '../../components/modules/contabilidad/EscanerFacturaDialog.vue'
 import KpiCard from '../../components/common/KpiCard.vue'
 import PageHeader from '../../components/common/PageHeader.vue'
 import { formatMoneda } from '../../utils/formatters'
@@ -66,6 +73,7 @@ const store = useGestionGastosStore()
 const route = useRoute()
 const modalOpen = ref(false)
 const gastoEditando = ref(null)
+const escanerAbierto = ref(false)
 
 onMounted(() => {
   const buscar = route.query.buscar
@@ -81,6 +89,12 @@ function abrirFormulario(gasto = null) {
 function handleGuardar(resultado) {
   // El store ya actualiza automáticamente
   toast.success(gastoEditando.value ? 'Gasto actualizado' : 'Gasto registrado', gastoEditando.value ? `Comprobante #${gastoEditando.value.codigo}` : 'La factura quedó guardada')
+}
+
+function alRegistrarFactura() {
+  // La Oficina virtual ya creó el gasto, el movimiento bancario y la entrada de almacén: se vuelve a cargar la lista
+  store.fetchGastos()
+  toast.success('Factura registrada', 'Se creó el gasto desde el escáner')
 }
 
 function getColorByCCosto(index) {
