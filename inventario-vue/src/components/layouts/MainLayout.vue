@@ -119,10 +119,11 @@
               class="menu-item"
               :class="{ 'menu-item-active': isActive }"
               :style="{ '--mod-color': mod.color }"
+              :title="collapsed ? mod.name : null"
               @click="() => { navigate(); if (isMobile) drawer = false }"
             >
               <v-icon size="17" class="menu-icon">{{ mod.icon }}</v-icon>
-              <span class="menu-label">{{ mod.name }}</span>
+              <span v-if="isMobile || !collapsed" class="menu-label">{{ mod.name }}</span>
             </div>
           </router-link>
 
