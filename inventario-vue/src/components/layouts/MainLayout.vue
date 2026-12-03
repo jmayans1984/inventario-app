@@ -29,7 +29,6 @@
       <div v-else class="sidebar-logo">
         <div v-if="!collapsed" class="sidebar-logo-text">
           <RmLogo class="sidebar-brand" />
-          <div class="sidebar-logo-sub">Sistema ERP · v{{ APP_VERSION }}</div>
         </div>
         <RmLogo v-else compacto class="sidebar-brand" />
         <button class="sidebar-collapse-btn" :class="{ 'sidebar-collapse-btn--collapsed': collapsed }" @click="toggleCollapsed" :title="collapsed ? 'Expandir menú' : 'Colapsar menú'">
@@ -503,7 +502,7 @@ import { useRouter, useRoute } from 'vue-router'
 import { useDisplay } from 'vuetify'
 import { useAuthStore } from '../../stores/auth'
 import { useAppStore } from '../../stores/app'
-import { MODULES, APP_VERSION } from '../../utils/constants'
+import { MODULES } from '../../utils/constants'
 import { formatFechaLarga } from '../../utils/formatters'
 import { notificacionesService } from '../../services/notificaciones.service'
 import ActualizacionesModal from '../ActualizacionesModal.vue'
@@ -881,7 +880,7 @@ const handleLogout = () => {
 /* Desktop: logo */
 .sidebar-logo {
   display: flex; align-items: center; gap: 10px;
-  padding: 18px 12px 16px; position: relative;
+  padding: 6px 12px 8px; position: relative;
 }
 .sidebar--collapsed .sidebar-logo { padding-inline: 17px; flex-direction: column; gap: 12px; }
 .sidebar-logo-text { flex: 1; min-width: 0; animation: sb-in 520ms var(--sb-ease) 240ms both; }
