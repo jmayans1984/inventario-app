@@ -27,11 +27,11 @@
 
       <!-- Desktop: logo -->
       <div v-else class="sidebar-logo">
-        <BrandMark3D :size="42" class="sidebar-brand" />
         <div v-if="!collapsed" class="sidebar-logo-text">
-          <div class="sidebar-logo-title">RestManager Pro</div>
+          <RmLogo class="sidebar-brand" />
           <div class="sidebar-logo-sub">Sistema ERP · v{{ APP_VERSION }}</div>
         </div>
+        <RmLogo v-else compacto class="sidebar-brand" />
         <button class="sidebar-collapse-btn" :class="{ 'sidebar-collapse-btn--collapsed': collapsed }" @click="toggleCollapsed" :title="collapsed ? 'Expandir menú' : 'Colapsar menú'">
           <v-icon size="16">mdi-chevron-left</v-icon>
         </button>
@@ -510,7 +510,7 @@ import ActualizacionesModal from '../ActualizacionesModal.vue'
 import { useCalculadora } from '../../composables/useCalculadora'
 import { useCommandPalette } from '../../composables/useCommandPalette'
 import { useFavoritos } from '../../composables/useFavoritos'
-import BrandMark3D from '../../design/components/BrandMark3D.vue'
+import RmLogo from '../../design/components/RmLogo.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -885,6 +885,8 @@ const handleLogout = () => {
 }
 .sidebar--collapsed .sidebar-logo { padding-inline: 17px; flex-direction: column; gap: 12px; }
 .sidebar-logo-text { flex: 1; min-width: 0; animation: sb-in 520ms var(--sb-ease) 240ms both; }
+.sidebar-logo-text .sidebar-brand { width: 100%; max-width: 188px; }
+.sidebar-logo-text .sidebar-logo-sub { margin-top: 4px; padding-left: 4px; }
 .sidebar-logo-title {
   color: var(--sb-ink);    
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: var(--heading-app); font-weight: var(--font-semibold); letter-spacing: var(--tracking-subtitle); line-height: var(--line-height-title); }
