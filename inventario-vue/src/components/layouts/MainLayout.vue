@@ -1002,12 +1002,12 @@ const handleLogout = () => {
 
 /* Modo oscuro del panel lateral */
 .v-theme--dark .sidebar {
-  --sb-bg: #1b1814; --sb-surface: #232019; --sb-hover: #2a261e;
-  --sb-ink: #f5f1e8; --sb-ink-2: #d6cfbf; --sb-ink-3: #a59c8b; --sb-ink-4: #6f6656;
+  --sb-bg: #0f0f0f; --sb-surface: #181818; --sb-hover: #1f1f1f;
+  --sb-ink: #f5f5f5; --sb-ink-2: #d4d4d4; --sb-ink-3: #a3a3a3; --sb-ink-4: #6b6b6b;
   --sb-line: rgba(245, 241, 232, 0.08); --sb-gold-wash: rgba(255, 184, 0, 0.16);
 }
-.v-theme--dark .sb-indicador { background: linear-gradient(180deg, #2c281f, #26221a); box-shadow: 0 0 0 1px rgba(245,241,232,.08), 0 6px 14px -8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.05); }
-.v-theme--dark .sidebar-collapse-btn:hover { background: #2c281f; }
+.v-theme--dark .sb-indicador { background: linear-gradient(180deg, #232323, #1c1c1c); box-shadow: 0 0 0 1px rgba(245,241,232,.08), 0 6px 14px -8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.05); }
+.v-theme--dark .sidebar-collapse-btn:hover { background: #232323; }
 
 /* ─── MENÚ ─── */
 .sidebar-menu { position: relative; padding: 8px 10px 12px; overflow-y: auto; flex: 1; scrollbar-width: thin; scrollbar-color: rgba(23, 23, 23, 0.15) transparent; }

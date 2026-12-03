@@ -12,7 +12,6 @@ import { useCommandPalette } from './composables/useCommandPalette'
 
 const route = useRoute()
 const lastFocused = ref(null)
-const appTheme = ref('light')
 
 // Estos dos composables son refs propios de Vue (singletons), sin ninguna
 // dependencia de Pinia: se inicializan siempre, aquí mismo. Antes se copiaba
@@ -29,8 +28,9 @@ let appStore = null
 if (getActivePinia()) {
   authStore = useAuthStore()
   appStore = useAppStore()
-  appTheme.value = appStore.tema
 }
+// Reactivo: sigue al store (antes era una copia que solo se leía al cargar y el botón no cambiaba nada)
+const appTheme = computed(() => (appStore && appStore.tema) || 'light')
 
 const appClasses = computed(() => ({
   'treasury-module': route.path.startsWith('/tesoreria'),
@@ -68,7 +68,6 @@ onMounted(() => {
     try {
       authStore = useAuthStore()
       appStore = useAppStore()
-      if (appStore) appTheme.value = appStore.tema
     } catch {
       // Si aún no está listo, continúa
     }

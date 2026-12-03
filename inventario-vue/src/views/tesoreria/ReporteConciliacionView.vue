@@ -651,7 +651,7 @@ function exportarPDF() {
 /* ── Fórmula bar ─────────────────────────────────────────────── */
 .rc-formula-bar {
   display: flex; align-items: center; gap: 0; flex-wrap: wrap;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
   border-radius: 14px; padding: 16px 20px;
   box-shadow: 0 4px 20px rgba(0,0,0,0.18);
 }
