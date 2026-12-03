@@ -18,7 +18,7 @@ import insigniaAnimada from '../assets/insignia-animada.webp'
 const props = defineProps({ compacto: { type: Boolean, default: false } })
 
 const theme = useTheme()
-const oscuro = computed(() => !!theme.global.current.value.dark)
+const oscuro = computed(() => !!theme.current.value.dark)
 const reducido = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const rep = ref(0)
 
