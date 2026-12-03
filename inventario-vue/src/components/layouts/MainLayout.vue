@@ -29,7 +29,6 @@
       <div v-else class="sidebar-logo">
         <div v-if="!collapsed" class="sidebar-logo-text">
           <RmLogo class="sidebar-brand" />
-          <div class="sidebar-logo-sub">Sistema ERP · v{{ APP_VERSION }}</div>
         </div>
         <RmLogo v-else compacto class="sidebar-brand" />
         <button class="sidebar-collapse-btn" :class="{ 'sidebar-collapse-btn--collapsed': collapsed }" @click="toggleCollapsed" :title="collapsed ? 'Expandir menú' : 'Colapsar menú'">
@@ -107,6 +106,27 @@
           </div></div>
         </div>
 
+        <!-- Favoritos con el menú recogido: solo la estrella; abre una lista al lado -->
+        <div v-if="favoritos.length && collapsed && !isMobile" class="fav-section" :style="{ '--mod-color': 'var(--sidebar-accent)' }">
+          <v-menu location="end top" :offset="10" transition="fade-transition">
+            <template #activator="{ props: menuProps }">
+              <div v-bind="menuProps" class="menu-item" title="Favoritos">
+                <v-icon size="17" class="menu-icon">mdi-star</v-icon>
+                <span class="fav-badge fav-badge--mini">{{ favoritos.length }}</span>
+              </div>
+            </template>
+            <v-list density="compact" class="fav-flotante">
+              <v-list-item
+                v-for="fav in favoritos"
+                :key="fav.path"
+                :to="fav.path"
+                :title="fav.name"
+                :prepend-icon="fav.icon"
+              />
+            </v-list>
+          </v-menu>
+        </div>
+
         <template v-for="mod in modules" :key="mod.id">
 
           <!-- Sin submenús (INICIO) -->
@@ -120,10 +140,11 @@
               class="menu-item"
               :class="{ 'menu-item-active': isActive }"
               :style="{ '--mod-color': mod.color }"
+              :title="collapsed ? mod.name : null"
               @click="() => { navigate(); if (isMobile) drawer = false }"
             >
               <v-icon size="17" class="menu-icon">{{ mod.icon }}</v-icon>
-              <span class="menu-label">{{ mod.name }}</span>
+              <span v-if="isMobile || !collapsed" class="menu-label">{{ mod.name }}</span>
             </div>
           </router-link>
 
@@ -503,7 +524,7 @@ import { useRouter, useRoute } from 'vue-router'
 import { useDisplay } from 'vuetify'
 import { useAuthStore } from '../../stores/auth'
 import { useAppStore } from '../../stores/app'
-import { MODULES, APP_VERSION } from '../../utils/constants'
+import { MODULES } from '../../utils/constants'
 import { formatFechaLarga } from '../../utils/formatters'
 import { notificacionesService } from '../../services/notificaciones.service'
 import ActualizacionesModal from '../ActualizacionesModal.vue'
@@ -527,6 +548,30 @@ function toggleCollapsed() {
   collapsed.value = !collapsed.value
   localStorage.setItem('_sidebarCollapsed', collapsed.value ? '1' : '0')
 }
+
+// Autorrecogida: si pasan 7,5 s sin ningún clic (y el cursor no está sobre el menú), el menú se recoge.
+// No cambia la preferencia guardada: al recargar vuelve a como la dejó el usuario.
+const AUTORRECOGER_MS = 7500
+let timerRecoger = null
+function programarRecogida() {
+  clearTimeout(timerRecoger)
+  if (isMobile.value || collapsed.value) return
+  timerRecoger = setTimeout(() => {
+    if (document.querySelector('.sidebar:hover')) return programarRecogida()
+    if (!isMobile.value) collapsed.value = true
+  }, AUTORRECOGER_MS)
+}
+onMounted(() => {
+  window.addEventListener('pointerdown', programarRecogida, true)
+  window.addEventListener('keydown', programarRecogida, true)
+  programarRecogida()
+})
+onUnmounted(() => {
+  clearTimeout(timerRecoger)
+  window.removeEventListener('pointerdown', programarRecogida, true)
+  window.removeEventListener('keydown', programarRecogida, true)
+})
+watch(collapsed, programarRecogida)
 
 // En mobile el drawer empieza cerrado
 watch(isMobile, (val) => {
@@ -881,7 +926,7 @@ const handleLogout = () => {
 /* Desktop: logo */
 .sidebar-logo {
   display: flex; align-items: center; gap: 10px;
-  padding: 18px 12px 16px; position: relative;
+  padding: 6px 12px 8px; position: relative;
 }
 .sidebar--collapsed .sidebar-logo { padding-inline: 17px; flex-direction: column; gap: 12px; }
 .sidebar-logo-text { flex: 1; min-width: 0; animation: sb-in 520ms var(--sb-ease) 240ms both; }
@@ -956,7 +1001,9 @@ const handleLogout = () => {
   color: var(--sb-ink-2); margin-bottom: 2px; min-height: 40px; user-select: none;
   transition: background-color 150ms var(--sb-ease), color 150ms var(--sb-ease), transform 150ms var(--sb-ease);
 }
-.sidebar--collapsed .menu-item { justify-content: center; padding-inline: 0; }
+.sidebar--collapsed .menu-item { justify-content: center; padding-inline: 0; position: relative; }
+.fav-badge--mini { position: absolute; top: 2px; right: 8px; min-width: 15px; height: 15px; padding: 0 4px; font-size: 9px; line-height: 15px; border-radius: 8px; }
+.fav-flotante { min-width: 230px; max-height: 70vh; overflow-y: auto; }
 .menu-item:hover { background: var(--sb-hover); color: var(--sb-ink); }
 .menu-item:active { transform: scale(0.985); }
 .menu-item-active { color: var(--sb-ink); }
