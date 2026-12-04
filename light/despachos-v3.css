@@ -1,0 +1,95 @@
+/* ─────────────────────────────────────────────────────────────
+   Despachos de bodega · versión 3 (móvil)
+   Flujo: Lista → Detalle (una acción) → Escaneo (cámara continua) → Confirmar
+   Se carga DESPUÉS del <style> de la página: solo sobrescribe.
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Detalle: cabecera compacta + una acción principal ── */
+.det-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.det-top .btn { margin: 0; padding: 8px 12px; min-height: 0; }
+.det-header-band h2 { margin: 0 0 4px; font-size: 20px; }
+.det-header-band h2 small { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-left: 6px; }
+.det-acciones { display: grid; gap: 8px; margin: 12px 0 16px; }
+.det-acciones .btn-accion { width: 100%; margin: 0; min-height: 54px; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.det-acciones .btn-sec { background: var(--surface); color: var(--text-primary); border: 1px solid var(--border-mid); box-shadow: none; }
+.det-table td, .det-table th { padding-top: 8px; padding-bottom: 8px; }
+
+/* Observaciones: plegadas (no estorban el escaneo) */
+.sc-obs { margin: 14px 0 0; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card); }
+.sc-obs summary { padding: 11px 14px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); cursor: pointer; list-style: none; }
+.sc-obs summary::-webkit-details-marker { display: none; }
+.sc-obs summary::after { content: "＋"; float: right; }
+.sc-obs[open] summary::after { content: "−"; }
+.sc-obs textarea { width: 100%; box-sizing: border-box; min-height: 70px; padding: 10px 14px; border: 0; border-top: 1px solid var(--border-color); border-radius: 0 0 12px 12px; background: var(--bg-input); color: var(--text-primary); font: inherit; font-size: 14px; resize: vertical; }
+
+/* ── Escaneo: barra superior fija ── */
+#screen-escaneo { --sc-top-h: 250px; padding: 0 12px 96px; }
+.sc-top { top: var(--tb-h, 56px); padding: 8px 12px 8px; margin: 0 -12px 8px; box-shadow: 0 8px 18px -14px rgba(0,0,0,.45); }
+.sc-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+.sc-back { flex: none; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--surface); color: var(--text-primary); display: grid; place-items: center; cursor: pointer; font-size: 18px; -webkit-tap-highlight-color: transparent; }
+.sc-title { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+.sc-title b { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-title small { font-size: 11.5px; color: var(--text-secondary); }
+.sc-count { text-align: right; flex: none; }
+.sc-count b { display: block; font-size: 19px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.sc-count small { font-size: 11px; color: var(--text-secondary); }
+.sc-track { height: 5px; margin: 0 0 8px; }
+
+/* ── Cámara continua ── */
+.sc-cam { display: none; position: relative; height: min(28vh, 220px); border-radius: 14px; overflow: hidden; background: #000; margin-bottom: 8px; }
+.sc-cam.on { display: block; }
+.sc-cam video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sc-reticle { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.sc-reticle span { position: relative; width: 78%; height: 48%; border: 2px solid rgba(255,255,255,.92); border-radius: 12px; box-shadow: 0 0 0 999px rgba(0,0,0,.30); transition: border-color .15s; }
+.sc-reticle span::after { content: ""; position: absolute; left: 6%; right: 6%; top: 18%; height: 2px; background: var(--accent, #FFB800); box-shadow: 0 0 8px var(--accent, #FFB800); animation: scLinea 1.5s ease-in-out infinite alternate; }
+@keyframes scLinea { to { top: 82%; } }
+.sc-cam.ok .sc-reticle span { border-color: #22c55e; box-shadow: 0 0 0 999px rgba(34,197,94,.22); }
+.sc-cam-btns { position: absolute; top: 8px; right: 8px; display: flex; gap: 8px; }
+.sc-cam-btns button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(0,0,0,.55); color: #fff; display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sc-cam-btns button.on { background: var(--accent, #FFB800); color: #1a1a1a; }
+.sc-cam-msg { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); max-width: 92%; padding: 5px 12px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-cam.ok .sc-cam-msg { background: #15803d; }
+.sc-cam-on { display: none; width: 100%; margin-bottom: 8px; min-height: 44px; border-radius: 12px; border: 1.5px dashed var(--accent, #FFB800); background: var(--accent-light, rgba(255,184,0,.12)); color: var(--text-primary); font: inherit; font-size: 14px; font-weight: 700; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.sc-cam:not(.on) + .sc-cam-on { display: flex; }
+
+/* ── Entrada manual compacta ── */
+.sc-entrada { margin: 0; gap: 6px; }
+.sc-entrada #scannerInput { padding: 9px 12px; font-size: 15px; letter-spacing: 1px; border-width: 1.5px; border-color: var(--border-mid); }
+.sc-entrada .btn-camara, .sc-entrada .btn-buscar-scan { width: 44px; height: 44px; }
+
+/* ── Último escaneo en una línea ── */
+.scan-last-card { padding: 8px 12px; margin: 0 0 8px; border-radius: 12px; gap: 10px; }
+.scan-last-icon svg { width: 22px; height: 22px; }
+.scan-last-name { font-size: 13px; }
+.scan-last-meta { font-size: 11.5px; margin-top: 1px; }
+.scan-last-count { font-size: 20px; }
+.scan-feedback { margin: 0 0 8px; padding: 9px 12px; font-size: 13px; }
+
+/* ── Agrupar por ── */
+.sc-vista { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 2px 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); }
+.sc-vista > span { white-space: nowrap; }
+.sc-vista .seg-group { margin: 0; flex: 1 1 auto; max-width: 250px; }
+.sc-vista .seg-group button { padding: 6px 10px; font-size: 12px; display: inline-flex; align-items: center; gap: 4px; }
+.sc-vista svg { width: 14px; height: 14px; }
+
+/* ── Productos: filas compactas ── */
+.scan-list { padding: 0; }
+.scan-grupo-header { padding: 8px 4px 4px; margin-top: 2px; font-size: 10.5px; }
+.scan-item { padding: 8px 10px 7px; margin-bottom: 6px; border-radius: 12px; border-width: 1.2px; scroll-margin-top: calc(var(--tb-h, 56px) + var(--sc-top-h) + 8px); scroll-margin-bottom: 96px; }
+.scan-item-name { font-size: 14px; line-height: 1.2; }
+.scan-item-estado { font-size: 11.5px; color: var(--text-secondary); margin-top: 1px; }
+.scan-item-estado .scan-item-stock { font-size: 11.5px; margin: 0; }
+.scan-adj-btn { width: 38px !important; height: 38px !important; }
+.scan-count-val { font-size: 20px; }
+.scan-item-progress { height: 3px; margin-top: 6px; }
+.scan-item-acciones { margin-top: 7px; gap: 6px; }
+.btn-tap-completar, .btn-cerrar-parcial { min-height: 34px; padding: 6px 8px; font-size: 12px; }
+.scan-ocultos-banner { padding: 8px 12px; margin: 0 0 6px; font-size: 13px; }
+.scan-item.sc-flash { box-shadow: 0 0 0 3px rgba(34,197,94,.45); }
+
+/* ── Barra inferior fija ── */
+.sc-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; margin: 0; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 18px -14px rgba(0,0,0,.45); }
+.sc-bottom button { min-height: 48px; }
+.sc-bottom .btn-cancelar-scan { flex: 0 0 34%; font-size: 13px; }
+.sc-bottom .btn-finalizar { flex: 1; }
+body.en-escaneo #versionBadge { display: none; }

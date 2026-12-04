@@ -147,7 +147,7 @@
 
           <!-- Con submenús, menú recogido: el icono abre una lista flotante con submenús e ítems -->
           <div v-else-if="compacto && !isMobile" :style="{ '--mod-color': mod.color }">
-            <v-menu location="end top" :offset="10" transition="fade-transition">
+            <v-menu class="sb-flot" location="end top" :offset="10" transition="fade-transition" scrim>
               <template #activator="{ props: menuProps, isActive: menuAbierto }">
                 <router-link :to="mod.path" custom v-slot="{ isActive }">
                   <div v-bind="menuProps" class="menu-item" :class="{ 'menu-item-active': isActive || menuAbierto, 'menu-flot-abierto': menuAbierto }" :title="mod.name">
@@ -1665,6 +1665,12 @@ const handleLogout = () => {
 </style>
 
 <style>
+/* Al abrir la lista flotante, el resto de la app se desenfoca (el menú lateral queda nítido) */
+.sb-flot > .v-overlay__scrim {
+  left: 76px !important; opacity: 1 !important;
+  background: rgba(15, 15, 15, 0.28) !important;
+  -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+}
 /* El contenido y la barra superior acompañan al menú lateral con la misma transición de 1200 ms */
 .v-main, .v-app-bar, .v-layout-item {
   transition-duration: 1200ms !important;
