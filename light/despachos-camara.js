@@ -9,7 +9,7 @@
     'use strict';
     const LS = 'despCamara';                       // '1' = encendida · '0' = apagada
     const FORMATOS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf', 'codabar'];
-    const ESPERA_MISMO = 1600;                     // ms: el mismo código no se cuenta dos veces seguidas
+    const ESPERA_MISMO = 600;                      // ms sin ver el código para poder contarlo otra vez (aparta la caja y acerca la siguiente)
     const ESPERA_ENTRE = 450;                      // ms mínimos entre dos lecturas cualesquiera
 
     const C = { stream: null, activa: false, detector: null, reader: null, timer: null, ultimo: '', ultimoT: 0, lectura: 0, linterna: false, msgT: null, iniciando: false, reanudar: false };

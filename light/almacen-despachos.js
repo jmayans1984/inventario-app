@@ -265,7 +265,7 @@ function iniciarEscaneo() {
     // Un solo toque: arranca con la última vista usada (se cambia dentro del escaneo)
     let v = 'ubicacion';
     try { v = localStorage.getItem('despVista') || 'ubicacion'; } catch (e) {}
-    confirmarIniciarEscaneo(v === 'categoria' ? 'categoria' : 'ubicacion');
+    confirmarIniciarEscaneo(['categoria','alfabetico'].includes(v) ? v : 'ubicacion');
 }
 
 function cambiarVista(v) {
@@ -276,7 +276,8 @@ function cambiarVista(v) {
 }
 
 function marcarVista() {
-    const u = document.getElementById('vistaUbicacion'), c = document.getElementById('vistaCategoria');
+    const u = document.getElementById('vistaUbicacion'), c = document.getElementById('vistaCategoria'), a = document.getElementById('vistaAlfabetico');
+    if (a) a.classList.toggle('seg-on', modoVisualizacion === 'alfabetico');
     if (u) u.classList.toggle('seg-on', modoVisualizacion === 'ubicacion');
     if (c) c.classList.toggle('seg-on', modoVisualizacion === 'categoria');
 }
@@ -362,7 +363,10 @@ function renderScanList(campo) {
     const grupos = {};
     let gruposOrdenados;
 
-    if (modoVisualizacion === 'ubicacion') {
+    if (modoVisualizacion === 'alfabetico') {
+        grupos['~'] = visibles.slice().sort((a, b) => (a.producto_nombre || '').localeCompare(b.producto_nombre || '', 'es', { sensitivity: 'base' }));
+        gruposOrdenados = ['~'];
+    } else if (modoVisualizacion === 'ubicacion') {
         visibles.forEach(item => {
             const ub = (item.ubicacion || '').trim();
             // Prefijo ~ garantiza que "sin ubicación" quede al final en el sort
@@ -403,7 +407,9 @@ function renderScanList(campo) {
     let html = ocBanner;
     gruposOrdenados.forEach(grupoKey => {
         let grupoLabel;
-        if (modoVisualizacion === 'ubicacion') {
+        if (modoVisualizacion === 'alfabetico') {
+            grupoLabel = 'Todos · A–Z';
+        } else if (modoVisualizacion === 'ubicacion') {
             grupoLabel = grupoKey === '~~~SIN_UBICACION'
                 ? '<i data-icono="almacen"></i>Sin ubicación específica'
                 : `<i data-icono="pin"></i>${grupoKey}`;
