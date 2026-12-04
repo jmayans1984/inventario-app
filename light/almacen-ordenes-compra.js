@@ -117,7 +117,7 @@ function toggleEstado(val) {
 function estadoColor(estado) {
     switch (estado) {
         case 'PENDIENTE': return '#f59e0b';
-        case 'ENTREGADA': return '#3b82f6';
+        case 'ENTREGADA': return '#52525B';
         case 'FACTURADA': return '#22c55e';
         case 'ANULADA':   return '#ef4444';
         default: return '#6C6C70';
@@ -143,7 +143,7 @@ function renderLista() {
                 <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Pend.</div>
             </div>
             <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center">
-                <div style="font-size:16px;font-weight:800;color:#3b82f6">${ordenes.filter(o => o.estado === 'ENTREGADA').length}</div>
+                <div style="font-size:16px;font-weight:800;color:#52525B">${ordenes.filter(o => o.estado === 'ENTREGADA').length}</div>
                 <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Entreg.</div>
             </div>
             <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center">
@@ -180,7 +180,7 @@ function renderLista() {
                     <span style="font-family:var(--font-numeric);font-weight:800;font-size:16px;color:#10b981">${fmt(o.total)}</span>
                     <div style="display:flex;gap:6px">
                         <button onclick="verDetalle('${o.codigo}')" style="background:rgba(16,185,129,.1);color:#10b981;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">👁 Ver</button>
-                        <button onclick="abrirSoportes('${o.codigo}')" style="background:rgba(6,182,212,.1);color:#06b6d4;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">📷</button>
+                        <button onclick="abrirSoportes('${o.codigo}')" style="background:rgba(82,82,91,.1);color:#52525B;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">📷</button>
                         ${o.estado === 'PENDIENTE' ? `<button onclick="abrirEditar('${o.codigo}')" style="background:rgba(245,158,11,.1);color:#f59e0b;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">✏️</button>` : ''}
                     </div>
                 </div>
@@ -586,7 +586,7 @@ async function abrirSoportes(codigo) {
                     <img src="${s.url}" style="width:100%;height:140px;object-fit:cover;display:block" onclick="verImagenCompleta(${i})">
                     <div style="padding:6px 8px;font-size:10px;color:var(--text-tertiary);display:flex;justify-content:space-between;align-items:center">
                         <span>${fmtFecha(s.fecha_subida)}</span>
-                        <a href="${s.url}" download="${s.nombre_archivo || 'soporte-' + s.id}" style="color:#06b6d4;font-weight:700;text-decoration:none">⬇</a>
+                        <a href="${s.url}" download="${s.nombre_archivo || 'soporte-' + s.id}" style="color:#52525B;font-weight:700;text-decoration:none">⬇</a>
                     </div>
                 </div>`;
             } else {

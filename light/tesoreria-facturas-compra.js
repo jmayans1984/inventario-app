@@ -40,7 +40,7 @@ function cargarFacturasCompra() {
                 </div>
 
                 <div style="display: flex; align-items: flex-end;">
-                    <button onclick="buscarFacturasCompra()" style="width: 100%; padding: 0.7rem 1.5rem; background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: white; border: none; border-radius: 6px; font-size: 0.9rem; font-weight: 700; cursor: pointer; text-transform: uppercase; transition: all 0.3s;">
+                    <button onclick="buscarFacturasCompra()" style="width: 100%; padding: 0.7rem 1.5rem; background: linear-gradient(180deg,#2B2B2B,#171717); color: white; border: none; border-radius: 6px; font-size: 0.9rem; font-weight: 700; cursor: pointer; text-transform: uppercase; transition: all 0.3s;">
                         🔍 Buscar
                     </button>
                 </div>
@@ -129,7 +129,7 @@ function renderFacturasCompra() {
         }
 
         htmlGrid += `
-            <div style="background: var(--bg-secondary); border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border); transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 24px rgba(139,92,246,0.2)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
+            <div style="background: var(--bg-secondary); border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border); transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 24px rgba(200,138,0,0.2)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
                 <!-- HEADER -->
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);">
                     <div>
@@ -196,7 +196,7 @@ function renderFacturasCompra() {
 
                 <!-- BOTONES -->
                 <div style="margin-top: 1rem; display: grid; grid-template-columns: ${factura.estado === 'PENDIENTE' ? '1fr 1fr' : '1fr 1fr'}; gap: 0.75rem;">
-                    <button onclick="verDetalleFactura('${factura.codigo}')" style="width: 100%; padding: 0.75rem; background: rgba(59, 130, 246, 0.1); color: var(--accent); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='rgba(59, 130, 246, 0.2)'" onmouseout="this.style.background='rgba(59, 130, 246, 0.1)'">
+                    <button onclick="verDetalleFactura('${factura.codigo}')" style="width: 100%; padding: 0.75rem; background: rgba(82,82,91,0.1); color: var(--accent); border: 1px solid rgba(82,82,91,0.3); border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='rgba(82,82,91,0.2)'" onmouseout="this.style.background='rgba(82,82,91,0.1)'">
                         👁️ Ver Detalles
                     </button>
                     ${factura.estado === 'PENDIENTE' ? `
@@ -205,7 +205,7 @@ function renderFacturasCompra() {
                     </button>
                     ` : ''}
                     ${factura.estado === 'POR VERIFICAR' || factura.estado === 'PAGADA' ? `
-                    <button onclick="verSoportePago('${factura.codigo}')" style="width: 100%; padding: 0.75rem; background: rgba(59, 130, 246, 0.1); color: var(--info); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='rgba(59, 130, 246, 0.2)'" onmouseout="this.style.background='rgba(59, 130, 246, 0.1)'">
+                    <button onclick="verSoportePago('${factura.codigo}')" style="width: 100%; padding: 0.75rem; background: rgba(82,82,91,0.1); color: var(--info); border: 1px solid rgba(82,82,91,0.3); border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='rgba(82,82,91,0.2)'" onmouseout="this.style.background='rgba(82,82,91,0.1)'">
                         🖼️ Ver Soporte
                     </button>
                     ` : ''}
@@ -366,7 +366,7 @@ function mostrarModalDetalle(factura, detalle) {
                                 </tr>
                             </thead>
                             <tbody>
-                                ${detalle.map((item, index) => `<tr style="background: ${index % 2 === 0 ? 'rgba(59, 130, 246, 0.05)' : 'transparent'}; border-bottom: 1px solid var(--border);"><td style="padding: 0.65rem 1rem;">${item.producto_nombre}</td><td style="padding: 0.65rem 1rem; text-align: right; font-family:var(--font-numeric); font-weight: 600;">${parseFloat(item.cantidad).toFixed(2)}</td><td style="padding: 0.65rem 1rem; text-align: right; font-family:var(--font-numeric); font-weight: 600;">${formatMoneyFC(item.precio_unitario)}</td><td style="padding: 0.65rem 1rem; text-align: right; font-family:var(--font-numeric); font-weight: 700; color: var(--accent);">${formatMoneyFC(item.subtotal)}</td></tr>`).join('')}
+                                ${detalle.map((item, index) => `<tr style="background: ${index % 2 === 0 ? 'rgba(82,82,91,0.05)' : 'transparent'}; border-bottom: 1px solid var(--border);"><td style="padding: 0.65rem 1rem;">${item.producto_nombre}</td><td style="padding: 0.65rem 1rem; text-align: right; font-family:var(--font-numeric); font-weight: 600;">${parseFloat(item.cantidad).toFixed(2)}</td><td style="padding: 0.65rem 1rem; text-align: right; font-family:var(--font-numeric); font-weight: 600;">${formatMoneyFC(item.precio_unitario)}</td><td style="padding: 0.65rem 1rem; text-align: right; font-family:var(--font-numeric); font-weight: 700; color: var(--accent);">${formatMoneyFC(item.subtotal)}</td></tr>`).join('')}
                             </tbody>
                         </table>
                     </div>

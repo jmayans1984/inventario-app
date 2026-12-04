@@ -89,7 +89,7 @@ function renderTodo() {
     const esAprobada = liqActual?.estado === 'APROBADA';
 
     let html = `
-        <div style="background:linear-gradient(135deg,#1a0a2e,#3b1a5e);border-radius:16px;padding:16px;margin-bottom:14px;color:white">
+        <div style="background:linear-gradient(135deg,#2B2B2B,#171717);border-radius:16px;padding:16px;margin-bottom:14px;color:white">
             <div style="font-size:16px;font-weight:800;margin-bottom:4px">🧮 LIQUIDACIÓN DE NÓMINA</div>
             ${liqActual ? `<div style="font-size:12px;opacity:.7">${fmtFecha(liqActual.semana_inicio)} — ${fmtFecha(liqActual.semana_fin)}
                 <span style="background:rgba(255,255,255,.15);padding:2px 8px;border-radius:5px;font-size:10px;font-weight:800;margin-left:6px">${liqActual.estado}</span></div>` : ''}
@@ -98,10 +98,10 @@ function renderTodo() {
                 ${liquidaciones.map(l => `<option value="${l.id}" ${String(l.id) === String(liqSelId) ? 'selected' : ''}>${fmtFecha(l.semana_inicio)} · ${l.estado}</option>`).join('')}
             </select>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
-                <button onclick="abrirNueva()" style="background:rgba(139,92,246,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">＋ Nueva</button>
-                ${esBorrador ? `<button onclick="calcular()" style="background:rgba(139,92,246,.5);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">🧮 Calcular</button>` : ''}
+                <button onclick="abrirNueva()" style="background:rgba(200,138,0,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">＋ Nueva</button>
+                ${esBorrador ? `<button onclick="calcular()" style="background:rgba(200,138,0,.5);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">🧮 Calcular</button>` : ''}
                 ${esBorrador && lineas.length ? `<button onclick="abrirAprobar()" style="background:rgba(16,185,129,.5);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">✓ Aprobar</button>` : ''}
-                ${esAprobada ? `<button onclick="window.location.href='nomina-recibos.html'" style="background:rgba(6,182,212,.5);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">📄 Recibos</button>` : ''}
+                ${esAprobada ? `<button onclick="window.location.href='nomina-recibos.html'" style="background:rgba(82,82,91,.5);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">📄 Recibos</button>` : ''}
                 ${esBorrador ? `<button onclick="borrarLiq()" style="background:rgba(239,68,68,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">🗑</button>` : ''}
             </div>
         </div>`;
@@ -127,7 +127,7 @@ function renderTodo() {
         <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px">
             <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:12px">
                 <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Bruto Total</div>
-                <div style="font-size:16px;font-weight:800;color:#8b5cf6">${fmtMoney(liqActual.total_bruto)}</div>
+                <div style="font-size:16px;font-weight:800;color:#C88A00">${fmtMoney(liqActual.total_bruto)}</div>
             </div>
             <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:12px">
                 <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Deducciones</div>
@@ -139,7 +139,7 @@ function renderTodo() {
             </div>
             <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:12px">
                 <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Costo Empresa</div>
-                <div style="font-size:16px;font-weight:800;color:#06b6d4">${fmtMoney(costoTotal)}</div>
+                <div style="font-size:16px;font-weight:800;color:#52525B">${fmtMoney(costoTotal)}</div>
             </div>
         </div>`;
 
@@ -155,7 +155,7 @@ function renderTodo() {
                             <div style="font-weight:700;font-size:13px">${l.apellido}, ${l.nombre}</div>
                             ${l.empresa_contratista ? `<div style="font-size:10px;color:var(--text-tertiary)">${l.empresa_contratista}</div>` : ''}
                         </div>
-                        <span style="font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;background:${esW2 ? 'rgba(139,92,246,.15)' : 'rgba(245,158,11,.15)'};color:${esW2 ? '#8b5cf6' : '#f59e0b'}">${l.tipo_empleado}</span>
+                        <span style="font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;background:${esW2 ? 'rgba(200,138,0,.15)' : 'rgba(245,158,11,.15)'};color:${esW2 ? '#8b5cf6' : '#f59e0b'}">${l.tipo_empleado}</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary)">
                         <span>${fmtNum(l.horas_regulares)}h reg${parseFloat(l.horas_overtime) > 0 ? ` <b style="color:#ef4444">+${fmtNum(l.horas_overtime)}h OT</b>` : ''}</span>
@@ -319,7 +319,7 @@ async function abrirAprobar() {
         <div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0"><span>Período</span><span style="font-weight:600">${fmtFecha(liqActual?.semana_inicio)} — ${fmtFecha(liqActual?.semana_fin)}</span></div>
         <div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0"><span>Bruto empleados</span><span style="font-weight:600">${fmtMoney(liqActual?.total_bruto)}</span></div>
         <div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0"><span>Aportes empleador</span><span style="font-weight:600">${fmtMoney(liqActual?.total_aportes_er)}</span></div>
-        <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid var(--border);font-weight:700"><span>Costo total empresa</span><span style="color:#8b5cf6">${fmtMoney(costoTotal)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-top:1px solid var(--border);font-weight:700"><span>Costo total empresa</span><span style="color:#C88A00">${fmtMoney(costoTotal)}</span></div>
         <div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0;font-weight:800;color:#10b981"><span>NETO A PAGAR</span><span>${fmtMoney(liqActual?.total_neto)}</span></div>
     `;
     document.getElementById('lqProrateInfo').style.display = cruzaMeses() ? 'block' : 'none';

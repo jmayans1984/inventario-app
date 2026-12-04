@@ -96,7 +96,7 @@ function mostrarPopupVisualizacion() {
 
         <button onclick="confirmarVisualizacion('ubicacion')"
           style="width:100%;padding:18px 16px;border-radius:14px;border:none;cursor:pointer;
-                 background:#0ea5e9;color:white;font-size:15px;font-weight:700;margin-bottom:12px;
+                 background:#171717;color:white;font-size:15px;font-weight:700;margin-bottom:12px;
                  display:flex;align-items:center;gap:14px;text-align:left">
           <span style="font-size:26px;flex-shrink:0">📍</span>
           <div>
@@ -107,7 +107,7 @@ function mostrarPopupVisualizacion() {
 
         <button onclick="confirmarVisualizacion('categoria')"
           style="width:100%;padding:18px 16px;border-radius:14px;border:none;cursor:pointer;
-                 background:#8b5cf6;color:white;font-size:15px;font-weight:700;margin-bottom:20px;
+                 background:#171717;color:white;font-size:15px;font-weight:700;margin-bottom:20px;
                  display:flex;align-items:center;gap:14px;text-align:left">
           <span style="font-size:26px;flex-shrink:0">📂</span>
           <div>

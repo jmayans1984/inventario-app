@@ -108,7 +108,7 @@ function renderReporte(resumen) {
             </div>
             <div class="resumen-item">
                 <div class="resumen-label">Saldo Final</div>
-                <div class="resumen-value" style="color: #a78bfa;">${formatCurrency(resumen.saldo_final)}</div>
+                <div class="resumen-value" style="color:#C88A00;">${formatCurrency(resumen.saldo_final)}</div>
             </div>
         </div>
     `;

@@ -123,7 +123,7 @@ function renderReporteMovimientos(resumen) {
             </div>
             <div style="text-align: center;">
                 <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem;">Saldo Final</div>
-                <div style="font-size: 1.75rem; font-weight: 800; font-family:var(--font-numeric); color: #a78bfa;">${formatCurrency(resumen.saldo_final)}</div>
+                <div style="font-size: 1.75rem; font-weight: 800; font-family:var(--font-numeric); color:#C88A00;">${formatCurrency(resumen.saldo_final)}</div>
             </div>
         </div>
     `;

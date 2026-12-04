@@ -190,9 +190,9 @@ function tipoBadgeColor(tipo) {
     if (t.includes('COMPRA') || t.includes('ENTRADA')) return '#10b981';
     if (t.includes('VENTA'))    return '#ef4444';
     if (t.includes('SALIDA'))   return '#f59e0b';
-    if (t.includes('AJUSTE'))   return '#8b5cf6';
-    if (t.includes('DEVOL'))    return '#06b6d4';
-    if (t.includes('TRASLADO')) return '#3b82f6';
+    if (t.includes('AJUSTE'))   return '#C88A00';
+    if (t.includes('DEVOL'))    return '#52525B';
+    if (t.includes('TRASLADO')) return '#52525B';
     return '#6C6C70';
 }
 
