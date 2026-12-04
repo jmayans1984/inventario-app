@@ -15,12 +15,9 @@
 .det-table td, .det-table th { padding-top: 8px; padding-bottom: 8px; }
 
 /* Observaciones: plegadas (no estorban el escaneo) */
-.sc-obs { margin: 14px 0 0; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card); }
-.sc-obs summary { padding: 11px 14px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); cursor: pointer; list-style: none; }
-.sc-obs summary::-webkit-details-marker { display: none; }
-.sc-obs summary::after { content: "＋"; float: right; }
-.sc-obs[open] summary::after { content: "−"; }
-.sc-obs textarea { width: 100%; box-sizing: border-box; min-height: 70px; padding: 10px 14px; border: 0; border-top: 1px solid var(--border-color); border-radius: 0 0 12px 12px; background: var(--bg-input); color: var(--text-primary); font: inherit; font-size: 14px; resize: vertical; }
+.sc-obs { margin: 12px 0; padding: 10px 12px 12px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card); }
+.sc-obs label { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); }
+.sc-obs textarea { width: 100%; box-sizing: border-box; min-height: 56px; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--bg-input); color: var(--text-primary); font: inherit; font-size: 16px; resize: vertical; }
 
 /* ── Escaneo: barra superior fija ── */
 #screen-escaneo { --sc-top-h: 250px; padding: 0 12px 96px; }

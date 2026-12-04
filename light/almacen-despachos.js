@@ -236,6 +236,13 @@ function renderDetalle() {
 
         <div class="det-acciones no-print">${acciones}</div>
 
+        <div class="sc-obs">
+            <label for="detalleObservacionesField">Observaciones del despacho</label>
+            <textarea id="detalleObservacionesField" rows="3"
+                placeholder="Agrega notas o comentarios sobre este despacho..."
+                onchange="guardarObservacionesDetalle()">${o.observaciones || ''}</textarea>
+        </div>
+
         <div style="overflow-x:auto;margin-bottom:16px">
             <table class="det-table">
                 <thead><tr>
@@ -248,12 +255,6 @@ function renderDetalle() {
             </table>
         </div>
 
-        <details class="sc-obs">
-            <summary>Observaciones del despacho</summary>
-            <textarea id="detalleObservacionesField"
-                placeholder="Agrega notas o comentarios sobre este despacho..."
-                onchange="guardarObservacionesDetalle()">${o.observaciones || ''}</textarea>
-        </details>
     `;
     if (window.hidratarIconos) window.hidratarIconos(document.getElementById('detalleContenido'));
 }

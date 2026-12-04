@@ -782,7 +782,7 @@
             padding-bottom: 120px;
         }
     </style>
-    <link rel="stylesheet" href="despachos-v3.css?v=20261204">
+    <link rel="stylesheet" href="despachos-v3.css?v=20261204b">
     <meta name="permiso" content="/almacen/procesos/despachos">
 </head>
 <body>
@@ -870,13 +870,15 @@
                 </div>
             </div>
 
+
+            <div class="sc-obs">
+                <label for="observacionesField">Observaciones del despacho</label>
+                <textarea id="observacionesField" rows="2" placeholder="Agrega notas o comentarios sobre este despacho..." onchange="guardarObservaciones()"></textarea>
+            </div>
+
             <!-- Lista de productos con contadores -->
             <div id="scanList" class="scan-list"></div>
 
-            <details class="sc-obs">
-                <summary>Observaciones del despacho</summary>
-                <textarea id="observacionesField" placeholder="Agrega notas o comentarios sobre este despacho..." onchange="guardarObservaciones()"></textarea>
-            </details>
 
             <!-- Barra inferior fija -->
             <div class="scan-bottom-bar no-print sc-bottom">
@@ -993,7 +995,7 @@
     <script src="rm-movil.js"></script>
     <script src="header.js"></script>
     <script src="permisos.js"></script>
-    <script src="almacen-despachos.js?v=20261204-v4"></script>
+    <script src="almacen-despachos.js?v=20261204-v6"></script>
     <script src="despachos-camara.js?v=20261204c"></script>
     <script>
         // Mostrar versión en el badge
