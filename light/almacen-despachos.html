@@ -782,6 +782,7 @@
             padding-bottom: 120px;
         }
     </style>
+    <link rel="stylesheet" href="despachos-v3.css?v=20261204">
     <meta name="permiso" content="/almacen/procesos/despachos">
 </head>
 <body>
@@ -819,48 +820,66 @@
         <!-- PANTALLA 3: ESCANEO (PICKING O PACKING)            -->
         <!-- ══════════════════════════════════════════════════ -->
         <div id="screen-escaneo" class="screen">
-            <!-- STICKY: header compacto + progreso + input -->
-            <div class="scan-sticky">
-                <div class="scan-hero" id="scanHero"></div>
-                <div class="scan-progress-track"><div class="scan-progress-fill" id="scanProgressFill"></div></div>
-                <div class="scan-input-wrap">
+            <!-- Barra superior fija: volver · destino · avance -->
+            <div class="scan-sticky sc-top">
+                <div class="sc-bar">
+                    <button class="sc-back" onclick="volverAlDetalle()" aria-label="Guardar y salir"><i data-icono="volver"></i></button>
+                    <div class="sc-title" id="scanHero"></div>
+                    <div class="sc-count"><b id="scanHeroCount">0/0</b><small id="scanHeroPct">0%</small></div>
+                </div>
+                <div class="scan-progress-track sc-track"><div class="scan-progress-fill" id="scanProgressFill"></div></div>
+
+                <!-- Cámara continua: apuntas, suena y suma 1 -->
+                <div class="sc-cam" id="scCam">
+                    <video id="scVideo" autoplay muted playsinline></video>
+                    <div class="sc-reticle"><span></span></div>
+                    <div class="sc-cam-btns">
+                        <button type="button" id="scTorch" onclick="camaraLinterna()" aria-label="Linterna" hidden><i data-icono="rayo"></i></button>
+                        <button type="button" onclick="camaraApagar()" aria-label="Cerrar cámara"><i data-icono="equis"></i></button>
+                    </div>
+                    <div class="sc-cam-msg" id="scCamMsg">Apunta al código de barras</div>
+                </div>
+                <button type="button" class="sc-cam-on" id="scCamOn" onclick="camaraEncender()"><i data-icono="camara"></i> Usar la cámara del celular</button>
+
+                <!-- Entrada manual / lector Bluetooth -->
+                <div class="scan-input-wrap sc-entrada">
                     <input type="text" id="scannerInput"
-                        placeholder="Escanea o escribe el código…"
+                        placeholder="Código o lector Bluetooth…"
                         autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
                         inputmode="numeric"
                         onkeydown="onScanKeydown(event)"
                         oninput="onScanInput(event)" />
-                    <button class="btn-camara" onclick="abrirCamara()" title="Usar cámara" style="display:none"><i data-icono="camara"></i></button>
-                    <button class="btn-camara" onclick="abrirCatalogoManual()" title="Agregar producto de la Bodega Maestra"><i data-icono="conteo"></i></button>
                     <button class="btn-buscar-scan" onclick="ejecutarScanManual()" title="Buscar código"><i data-icono="lupa"></i></button>
+                    <button class="btn-camara" onclick="abrirCatalogoManual()" title="Agregar producto de la Bodega Maestra"><i data-icono="conteo"></i></button>
                 </div>
-                <!-- Indicador foco scanner -->
-                <div id="scannerFocusHint" class="scanner-focus-hint activo" onclick="document.getElementById('scannerInput').focus()" style="padding:4px 0 2px">Scanner activo — listo para escanear</div>
+                <div id="scannerFocusHint" class="scanner-focus-hint activo" hidden></div>
             </div>
 
-            <!-- Tarjeta grande del último escaneo -->
+            <!-- Confirmación del último escaneo (una sola línea) -->
             <div id="scanLastCard" class="scan-last-card"></div>
-
-            <!-- Feedback del último scan (errores/avisos) -->
             <div id="scanFeedback" class="scan-feedback"></div>
 
-            <!-- Lista de productos con contadores -->
-            <div class="section-title">PRODUCTOS DE LA ORDEN</div>
-            <div id="scanList" class="scan-list"></div>
-
-            <!-- OTROS -->
-            <div style="margin-top:20px;margin-bottom:16px">
-                <label style="display:block;font-size:11px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px">Observaciones</label>
-                <textarea id="observacionesField"
-                    style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--border-color);background:var(--bg-input);color:var(--text-primary);font-size:14px;font-family:inherit;resize:vertical;min-height:80px;outline:none;box-sizing:border-box"
-                    placeholder="Agrega notas o comentarios sobre este despacho..."
-                    onchange="guardarObservaciones()"></textarea>
+            <!-- Vista: ubicación / categoría -->
+            <div class="sc-vista">
+                <span>Agrupar</span>
+                <div class="seg-group">
+                    <button id="vistaUbicacion" onclick="cambiarVista('ubicacion')"><i data-icono="pin"></i> Ubicación</button>
+                    <button id="vistaCategoria" onclick="cambiarVista('categoria')"><i data-icono="conteo"></i> Categoría</button>
+                </div>
             </div>
 
+            <!-- Lista de productos con contadores -->
+            <div id="scanList" class="scan-list"></div>
+
+            <details class="sc-obs">
+                <summary>Observaciones del despacho</summary>
+                <textarea id="observacionesField" placeholder="Agrega notas o comentarios sobre este despacho..." onchange="guardarObservaciones()"></textarea>
+            </details>
+
             <!-- Barra inferior fija -->
-            <div class="scan-bottom-bar no-print">
-                <button class="btn-cancelar-scan" onclick="cancelarEscaneo()">Cancelar</button>
-                <button class="btn-finalizar" onclick="finalizarEscaneo()">Finalizar escaneo</button>
+            <div class="scan-bottom-bar no-print sc-bottom">
+                <button class="btn-cancelar-scan" onclick="cancelarEscaneo()">Deshacer todo</button>
+                <button class="btn-finalizar" onclick="finalizarEscaneo()">Terminar</button>
             </div>
         </div>
 
@@ -892,22 +911,6 @@
                 <button class="bs-cancel" onclick="cerrarAsociador()">Cancelar — ignorar este escaneo</button>
             </div>
         </div>
-    </div>
-
-    <!-- ══════════════════════════════════════════════════ -->
-    <!-- OVERLAY CÁMARA BARCODE                             -->
-    <!-- ══════════════════════════════════════════════════ -->
-    <div id="camaraOverlay">
-        <video id="camaraVideo" autoplay muted playsinline></video>
-        <div class="camara-ui">
-            <div class="camara-mira"></div>
-            <div class="camara-hint">Apunta al código de barras</div>
-        </div>
-        <div class="camara-top-bar">
-            <span class="camara-titulo">📷 Escáner de cámara</span>
-            <button class="btn-cerrar-camara" onclick="cerrarCamara()">✕ Cerrar</button>
-        </div>
-        <div id="camaraFeedback" class="camara-feedback"></div>
     </div>
 
     <!-- POPUP MODAL: ENTRADA MANUAL DE CANTIDAD -->
@@ -988,7 +991,8 @@
     <script src="rm-movil.js"></script>
     <script src="header.js"></script>
     <script src="permisos.js"></script>
-    <script src="almacen-despachos.js?v=20260925-stockdestino"></script>
+    <script src="almacen-despachos.js?v=20261204-v3"></script>
+    <script src="despachos-camara.js?v=20261204"></script>
     <script>
         // Mostrar versión en el badge
         document.getElementById('versionBadge').textContent = 'v' + APP_VERSION;

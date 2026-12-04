@@ -162,9 +162,6 @@ function renderDetalle() {
     const o   = ordenActiva;
     const est = o.estado;
     const algoPicado    = o.detalle.some(i => parseFloat(i.cant_picking) > 0);
-    const puedePickear  = est === 'PENDIENTE' || est === 'EN_PICKING';
-    const puedePackear  = (est === 'EN_PICKING' && algoPicado) || est === 'EN_PACKING';
-    const puedeConfirmar= est === 'EN_PACKING' || (est === 'EN_PICKING' && algoPicado);
 
     // Totales para el resumen de la cabecera
     const totalUnidades = o.detalle.reduce((a, i) => a + (parseFloat(i.cant_requerida) || 0), 0);
@@ -207,17 +204,24 @@ function renderDetalle() {
 
     const filas = filasHtml;
 
+    const cerrada   = est === 'COMPLETADO' || est === 'CANCELADO';
+    const empezado  = algoPicado || packeados > 0;
+    // Una sola acción principal según lo que falta hacer:
+    //   sin empezar → Escanear · con escaneo hecho → Confirmar (y Seguir escaneando como secundaria) · cerrada → Imprimir
+    const acciones = est === 'COMPLETADO' ? `<button class="btn-accion btn-confirmar" onclick="imprimirReporte()"><i data-icono="impresora"></i> Imprimir reporte</button>`
+        : cerrada ? ''
+        : empezado ? `<button class="btn-accion btn-confirmar" onclick="mostrarConfirmacion()"><i data-icono="ok"></i> Confirmar y despachar</button>
+                      <button class="btn-accion btn-sec" onclick="iniciarEscaneo()"><i data-icono="escaner"></i> Seguir escaneando</button>`
+        : `<button class="btn-accion btn-picking" onclick="iniciarEscaneo()"><i data-icono="escaner"></i> Escanear productos</button>`;
+
     document.getElementById('detalleContenido').innerHTML = `
-        <button class="btn btn-secondary no-print" onclick="mostrarScreen('lista');cargarOrdenes()" style="margin-bottom:16px">
-            <i data-icono="volver"></i> Volver a la lista
-        </button>
+        <div class="det-top no-print">
+            <button class="btn btn-secondary" onclick="mostrarScreen('lista');cargarOrdenes()"><i data-icono="volver"></i> Órdenes</button>
+            <span class="estado-badge est-${est}">${estadoLabel(est)}</span>
+        </div>
 
         <div class="det-header-band est-${est}">
-            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
-                <h2>Orden #${o.id}</h2>
-                <span class="estado-badge est-${est}">${estadoLabel(est)}</span>
-            </div>
-            <p style="margin-bottom:6px">${fmtFecha(o.fecha)}</p>
+            <h2>Orden #${o.id} <small>${fmtFecha(o.fecha)}</small></h2>
             <p class="det-ruta">
                 <strong>${o.cc_origen_nombre}</strong>
                 <i data-icono="flecha"></i>
@@ -226,43 +230,30 @@ function renderDetalle() {
             <div class="det-resumen">
                 <div><b>${o.detalle.length}</b><span>Productos</span></div>
                 <div><b>${totalUnidades}</b><span>Unidades</span></div>
-                <div><b>${packeados}</b><span>Ya packeados</span></div>
+                <div><b>${packeados}</b><span>Escaneados</span></div>
             </div>
         </div>
+
+        <div class="det-acciones no-print">${acciones}</div>
 
         <div style="overflow-x:auto;margin-bottom:16px">
             <table class="det-table">
                 <thead><tr>
                     <th>Producto</th>
                     <th class="num">Pedido</th>
-                    <th class="num">Packeado</th>
+                    <th class="num">Escan.</th>
                     <th class="num">Dif.</th>
                 </tr></thead>
                 <tbody>${filas}</tbody>
             </table>
         </div>
 
-        <div style="margin-bottom:16px">
-            <label style="display:block;font-size:11px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px">Observaciones</label>
+        <details class="sc-obs">
+            <summary>Observaciones del despacho</summary>
             <textarea id="detalleObservacionesField"
-                style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--border-color);background:var(--bg-input);color:var(--text-primary);font-size:14px;font-family:inherit;resize:vertical;min-height:80px;outline:none;box-sizing:border-box"
                 placeholder="Agrega notas o comentarios sobre este despacho..."
                 onchange="guardarObservacionesDetalle()">${o.observaciones || ''}</textarea>
-        </div>
-
-        <button class="btn-accion btn-picking" onclick="iniciarEscaneo('packing')" style="width:100%">
-            Iniciar packing
-        </button>
-
-        ${puedeConfirmar ? `
-        <button class="btn-accion btn-confirmar" onclick="mostrarConfirmacion()">
-            Confirmar y despachar
-        </button>` : ''}
-
-        ${est === 'COMPLETADO' ? `
-        <button class="btn-accion btn-confirmar" onclick="imprimirReporte()">
-            Imprimir reporte
-        </button>` : ''}
+        </details>
     `;
     if (window.hidratarIconos) window.hidratarIconos(document.getElementById('detalleContenido'));
 }
@@ -270,49 +261,24 @@ function renderDetalle() {
 // ══════════════════════════════════════════════════════════════
 // PANTALLA 3 — ESCANEO (PICKING O PACKING)
 // ══════════════════════════════════════════════════════════════
-function iniciarEscaneo(modo) {
-    // Mostrar popup para elegir método de visualización
-    const overlay = document.getElementById('bsOverlay');
-    const panel   = overlay.querySelector('.bs-panel');
+function iniciarEscaneo() {
+    // Un solo toque: arranca con la última vista usada (se cambia dentro del escaneo)
+    let v = 'ubicacion';
+    try { v = localStorage.getItem('despVista') || 'ubicacion'; } catch (e) {}
+    confirmarIniciarEscaneo(v === 'categoria' ? 'categoria' : 'ubicacion');
+}
 
-    panel.innerHTML = `
-      <div style="padding:28px 20px 24px;text-align:center">
-        <div style="line-height:0;margin-bottom:14px;font-size:38px;color:var(--text-tertiary)"><i data-icono="almacen"></i></div>
-        <div style="font-size:19px;font-weight:800;margin-bottom:6px;color:var(--text-primary)">Iniciar Packing</div>
-        <div style="font-size:14px;color:var(--text-secondary);margin-bottom:24px;line-height:1.5">¿Cómo quieres visualizar los productos?</div>
+function cambiarVista(v) {
+    modoVisualizacion = v;
+    try { localStorage.setItem('despVista', v); } catch (e) {}
+    marcarVista();
+    renderScanList('cant_packing');
+}
 
-        <button onclick="confirmarIniciarEscaneo('ubicacion')"
-          style="width:100%;padding:18px 16px;border-radius:14px;border:none;cursor:pointer;
-                 background:#0ea5e9;color:white;font-size:15px;font-weight:700;margin-bottom:12px;
-                 display:flex;align-items:center;gap:14px;text-align:left">
-          <span style="font-size:26px;flex-shrink:0">📍</span>
-          <div>
-            <div style="font-size:15px;font-weight:800;letter-spacing:.3px">UBICACIÓN EN ALMACÉN</div>
-            <div style="font-size:12px;font-weight:400;opacity:.9;margin-top:2px">Agrupado por posición física en bodega</div>
-          </div>
-        </button>
-
-        <button onclick="confirmarIniciarEscaneo('categoria')"
-          style="width:100%;padding:18px 16px;border-radius:14px;border:none;cursor:pointer;
-                 background:#8b5cf6;color:white;font-size:15px;font-weight:700;margin-bottom:20px;
-                 display:flex;align-items:center;gap:14px;text-align:left">
-          <span style="font-size:26px;flex-shrink:0">📂</span>
-          <div>
-            <div style="font-size:15px;font-weight:800;letter-spacing:.3px">CATEGORÍA DE PRODUCTOS</div>
-            <div style="font-size:12px;font-weight:400;opacity:.9;margin-top:2px">Agrupado por tipo/categoría</div>
-          </div>
-        </button>
-
-        <button onclick="document.getElementById('bsOverlay').classList.remove('open')"
-          style="width:100%;padding:12px;border-radius:14px;border:1px solid rgba(239,68,68,.3);
-                 background:rgba(239,68,68,.1);color:#ef4444;font-size:14px;font-weight:600;cursor:pointer">
-          Cancelar
-        </button>
-      </div>
-    `;
-
-    if (window.hidratarIconos) window.hidratarIconos(panel);
-    overlay.classList.add('open');
+function marcarVista() {
+    const u = document.getElementById('vistaUbicacion'), c = document.getElementById('vistaCategoria');
+    if (u) u.classList.toggle('seg-on', modoVisualizacion === 'ubicacion');
+    if (c) c.classList.toggle('seg-on', modoVisualizacion === 'categoria');
 }
 
 async function confirmarIniciarEscaneo(modoViz) {
@@ -362,26 +328,18 @@ function renderEscaneo() {
     const campo = 'cant_packing';
 
     document.getElementById('scanHero').innerHTML = `
-        <div class="scan-hero-icon"><i data-icono="camion"></i></div>
-        <div class="scan-hero-info">
-            <div class="scan-hero-title">PACKING — Despacho</div>
-            <div class="scan-hero-sub">${ordenActiva.destino_nombre || ordenActiva.cc_destino_nombre || ordenActiva.cc_destino || ordenActiva.orden_compra} · #${ordenActiva.id}</div>
-        </div>
-        <div class="scan-hero-stats">
-            <div class="scan-hero-count" id="scanHeroCount">0/0</div>
-            <div class="scan-hero-pct" id="scanHeroPct">0%</div>
-        </div>
-    `;
+        <b>${ordenActiva.destino_nombre || ordenActiva.cc_destino_nombre || ordenActiva.cc_destino || ordenActiva.orden_compra || 'Despacho'}</b>
+        <small>Orden #${ordenActiva.id}</small>`;
+    marcarVista();
 
     const inp = document.getElementById('scannerInput');
     inp.value = '';
-    inp.className = 'packing-mode';
 
     // Ocultar tarjeta de último escaneo al (re)entrar
     const lastCard = document.getElementById('scanLastCard');
     if (lastCard) { lastCard.className = 'scan-last-card'; lastCard.innerHTML = ''; }
 
-    if (window.hidratarIconos) window.hidratarIconos(document.getElementById('scanHero'));
+    if (window.hidratarIconos) window.hidratarIconos(document.getElementById('screen-escaneo'));
 
     renderScanList(campo);
     actualizarStatsBanner(campo); // pinta contador + barra de progreso iniciales
@@ -571,8 +529,7 @@ function renderScanItem(item, campo) {
             <div class="scan-item-icon" style="color:${colorContador}"><i data-icono="${icono}"></i></div>
             <div class="scan-item-body" onclick="mostrarEntradaManual('${cod}','${campo}')">
                 <div class="scan-item-name">${item.producto_nombre}</div>
-                <div class="scan-item-estado">${etiqueta}</div>
-                ${stockDestino && cod in stockDestino ? `<div class="scan-item-stock${stockDestino[cod] <= 0 ? ' stock-cero' : ''}">Stock en destino: ${fmtStock(stockDestino[cod])}</div>` : ''}
+                <div class="scan-item-estado">${etiqueta}${stockDestino && cod in stockDestino ? ` <span class="scan-item-stock${stockDestino[cod] <= 0 ? ' stock-cero' : ''}">· en destino: ${fmtStock(stockDestino[cod])}</span>` : ''}</div>
             </div>
             <div class="scan-counter">
                 <button class="scan-adj-btn" onclick="ajustarCantidad('${cod}','${campo}',-1)">−</button>
@@ -1309,14 +1266,14 @@ function setupScannerAutoFocus() {
         if (hint) { hint.textContent = 'Scanner inactivo — toca aquí para activar'; hint.className = 'scanner-focus-hint inactivo'; }
         const escaneoActivo = document.getElementById('screen-escaneo').classList.contains('active');
         const bsOpen        = document.getElementById('bsOverlay').classList.contains('open');
-        const camaraOpen    = document.getElementById('camaraOverlay').classList.contains('activo');
+        const camaraOpen    = !!(window.camaraActiva && window.camaraActiva());
         const popupOpen     = document.getElementById('popupEntradaManual')?.style.display === 'flex';
         if (escaneoActivo && !bsOpen && !camaraOpen && !popupOpen) {
             setTimeout(() => {
                 const i       = document.getElementById('scannerInput');
                 const aun     = document.getElementById('screen-escaneo').classList.contains('active');
                 const bs2     = document.getElementById('bsOverlay').classList.contains('open');
-                const cam2    = document.getElementById('camaraOverlay').classList.contains('activo');
+                const cam2    = !!(window.camaraActiva && window.camaraActiva());
                 const popup2  = document.getElementById('popupEntradaManual')?.style.display === 'flex';
                 if (i && aun && !bs2 && !cam2 && !popup2) i.focus();
             }, 150);
@@ -1382,79 +1339,13 @@ function preguntarPacking(item) {
 
 function actualizarFilaScan(item, campo) {
     try {
+        renderScanList(campo);                                   // una sola forma de pintar la fila (iconos, acciones y colores iguales siempre)
         const el = document.getElementById('si-' + item.producto_codigo);
-        if (!el) { renderScanList(campo); return; }
-        const req  = parseFloat(item.cant_requerida) || 0;
-        const esc  = parseFloat(item[campo]) || 0;
-        const dif  = esc - req;
-        let cls = '', icon = '', colorBarra = '#e5e7eb', colorContador = 'var(--text-tertiary)';
-        if (esc === 0)    { cls = '';           icon = '⬜'; }
-        else if (dif < 0) { cls = 'item-falta'; icon = '⚠️'; colorBarra = '#ef4444'; colorContador = '#ef4444'; }
-        else if (dif > 0) { cls = 'item-sobre'; icon = '🔴'; colorBarra = '#f59e0b'; colorContador = '#f59e0b'; }
-        else              { cls = 'item-ok';    icon = '✅'; colorBarra = '#10b981'; colorContador = '#10b981'; }
-
-        const pct        = req > 0 ? Math.min(100, Math.round((esc / req) * 100)) : 0;
-        // Mismo criterio que renderScanItem: tambien hay que poder ocultar
-        // un sobrante (o un producto fuera de lista, que llega como
-        // sobrante puro con requerida=0), no solo un faltante.
-        const mostrarAcciones = esc > 0 && dif !== 0;
-
-        el.className = `scan-item ${cls}${itemsOcultos.has(item.producto_codigo) ? ' item-oculto' : ''}`;
-
-        const iconEl      = el.querySelector('.scan-item-icon');
-        const countVal    = el.querySelector('.scan-count-val');
-        const progressBar = el.querySelector('.scan-item-progress-bar');
-        if (iconEl)      { iconEl.textContent = icon; }
-        if (countVal)    { countVal.textContent = esc; countVal.style.color = colorContador; }
-        if (progressBar) { progressBar.style.width = pct + '%'; progressBar.style.background = colorBarra; }
-
-        // El bloque de acciones (Completar + Ocultar) es el mismo que arma
-        // renderScanList para la tarjeta completa. Antes esta funcion solo
-        // gestionaba el boton de Completar, asi que tras el primer escaneo de
-        // un producto (que llega por aqui, sin pasar por el render completo)
-        // el boton de Ocultar no existia todavia: aparecia recien en el
-        // siguiente render completo, por ejemplo al escanear otro producto.
-        let acciones = el.querySelector('.scan-item-acciones');
-        if (mostrarAcciones) {
-            if (!acciones) {
-                acciones = document.createElement('div');
-                acciones.className = 'scan-item-acciones';
-                // El texto va en un <span> aparte, no como texto suelto tras el
-                // <i>: hidratarIconos reemplaza el <i> por un <svg> con
-                // replaceWith, y sin el span no queda un nodo estable donde
-                // despues escribir el numero que va cambiando en cada escaneo.
-                acciones.innerHTML =
-                    '<button class="btn-tap-completar"><i data-icono="rayo"></i><span></span></button>' +
-                    '<button class="btn-cerrar-parcial"><i data-icono="ojoTachado"></i><span></span></button>';
-                el.appendChild(acciones);
-                if (window.hidratarIconos) window.hidratarIconos(acciones);
-            }
-            const tapBtn    = acciones.querySelector('.btn-tap-completar');
-            const cerrarBtn = acciones.querySelector('.btn-cerrar-parcial');
-            // "Completar" solo tiene sentido si falta (dif < 0): con
-            // sobrante, req - esc ya es negativo y no hay nada que completar.
-            tapBtn.style.display = dif < 0 ? '' : 'none';
-            if (dif < 0) {
-                tapBtn.querySelector('span').textContent = `Completar (${req - esc})`;
-                tapBtn.onclick                            = () => tapParaCompletar(item.producto_codigo, campo);
-            }
-            cerrarBtn.querySelector('span').textContent = `Ocultar con ${esc}`;
-            cerrarBtn.onclick                            = () => cerrarParcial(item.producto_codigo, campo);
-            // Mismo criterio que renderScanItem: si "Ocultar" es la unica
-            // accion (sobrante o fuera de lista), se ve prominente en vez de
-            // con el estilo secundario apagado que comparte con "Completar".
-            cerrarBtn.classList.toggle('btn-cerrar-parcial--solo', dif > 0);
-        } else if (acciones) {
-            acciones.remove();
-        }
-
-        actualizarStatsBanner(campo);
-
-        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        el.style.transition = 'box-shadow .15s';
-        el.style.boxShadow  = '0 0 0 3px rgba(16,185,129,.5)';
-        setTimeout(() => { if (el) el.style.boxShadow = ''; }, 600);
-    } catch(e) {
+        if (!el) return;
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });   // respeta scroll-margin: no queda bajo la cámara
+        el.classList.add('sc-flash');
+        setTimeout(() => el.classList.remove('sc-flash'), 700);
+    } catch (e) {
         console.error('[ACTUALIZAR FILA SCAN ERROR]', e);
     }
 }
@@ -1483,6 +1374,7 @@ function hideFeedback() {
 }
 
 function refocusInput() {
+    if (window.camaraActiva && window.camaraActiva()) return;      // con la cámara no se abre el teclado en cada escaneo
     setTimeout(() => {
         if (document.getElementById('popupEntradaManual')?.style.display === 'flex') return;
         const i = document.getElementById('scannerInput');
@@ -2541,47 +2433,7 @@ async function confirmarAgregarManual() {
     }
 }
 
-// ══════════════════════════════════════════════════════════════
-// CÁMARA — Escáner de barcode con cámara del celular
-// ══════════════════════════════════════════════════════════════
-let codeReader = null;
-
-async function abrirCamara() {
-    const overlay = document.getElementById('camaraOverlay');
-    overlay.classList.add('activo');
-
-    try {
-        codeReader = new ZXing.BrowserMultiFormatReader();
-        const video = document.getElementById('camaraVideo');
-
-        await codeReader.decodeFromConstraints(
-            { video: { facingMode: 'environment' } },
-            video,
-            (result, err) => {
-                if (result) {
-                    const codigo = result.getText();
-                    cerrarCamara();
-                    registrarScanLocal(codigo);
-                }
-            }
-        );
-    } catch (e) {
-        cerrarCamara();
-        const msg = e.name === 'NotAllowedError'
-            ? 'Permiso de cámara denegado. Actívalo en la configuración del navegador.'
-            : 'No se pudo acceder a la cámara: ' + e.message;
-        alert(msg);
-    }
-}
-
-function cerrarCamara() {
-    if (codeReader) {
-        codeReader.reset();
-        codeReader = null;
-    }
-    document.getElementById('camaraOverlay').classList.remove('activo');
-    refocusInput();
-}
+// La cámara continua vive en despachos-camara.js
 
 // ── Helpers ───────────────────────────────────────────────────
 function fmtFecha(f) {
