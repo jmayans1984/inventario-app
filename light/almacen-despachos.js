@@ -70,6 +70,15 @@ function mostrarScreen(id) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// Flecha de la barra superior: retrocede un paso dentro del módulo
+window.rmAtras = function () {
+    const a = document.querySelector('.screen.active'), id = a ? a.id.replace('screen-', '') : '';
+    if (id === 'escaneo')      { volverAlDetalle(); return true; }
+    if (id === 'confirmacion') { mostrarScreen('detalle'); return true; }
+    if (id === 'detalle')      { mostrarScreen('lista'); cargarOrdenes(); return true; }
+    return false;
+};
+
 // ══════════════════════════════════════════════════════════════
 // PANTALLA 1 — LISTA DE ÓRDENES
 // ══════════════════════════════════════════════════════════════
@@ -216,7 +225,7 @@ function renderDetalle() {
 
     document.getElementById('detalleContenido').innerHTML = `
         <div class="det-top no-print">
-            <button class="btn btn-secondary" onclick="mostrarScreen('lista');cargarOrdenes()"><i data-icono="volver"></i> Órdenes</button>
+            <span class="det-crumb">Órdenes › Orden #${o.id}</span>
             <span class="estado-badge est-${est}">${estadoLabel(est)}</span>
         </div>
 

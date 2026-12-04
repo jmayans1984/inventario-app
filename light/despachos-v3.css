@@ -90,3 +90,6 @@
 .sc-bottom .btn-cancelar-scan { flex: 0 0 34%; font-size: 13px; }
 .sc-bottom .btn-finalizar { flex: 1; }
 body.en-escaneo #versionBadge { display: none; }
+
+.det-crumb { font-size: 12px; font-weight: 600; color: var(--text-secondary); letter-spacing: .02em; }
+#screen-lista, #screen-detalle, #screen-confirmacion { padding-left: 12px; padding-right: 12px; }

@@ -68,13 +68,15 @@
         topBar.className = 'rm-top';
         topBar.innerHTML = `
             <div class="rm-top__in">
-                <a class="rm-top__back" href="${info.back}" aria-label="Volver">
+                <a class="rm-top__back" href="${info.back}" aria-label="Volver" id="rmAtras">
                     <svg width="9" height="15" viewBox="0 0 9 15" fill="none" aria-hidden="true"><path d="M7.5 1L1.5 7.5L7.5 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
-                ${marca}
+                <a class="rm-top__logo" href="principal.html" aria-label="Ir al inicio">${marca}</a>
                 <div class="rm-top__ttl">
                     <div class="rm-top__name">${info.title}</div>
-                    ${info.module ? `<span class="rm-top__chip">${MODULE_LABEL[info.module] || info.module}</span>` : ''}
+                    ${(info.module && info.title !== (MODULE_LABEL[info.module] || info.module)) ? (info.back === info.module + '.html'
+                        ? `<a class="rm-top__chip" href="${info.module}.html" aria-label="Ir a ${MODULE_LABEL[info.module] || info.module}">${MODULE_LABEL[info.module] || info.module} ›</a>`
+                        : `<span class="rm-top__chip">${MODULE_LABEL[info.module] || info.module}</span>`) : ''}
                 </div>
                 <button class="rm-top__btn" onclick="cambiarTema()" aria-label="Cambiar tema">
                     <span class="theme-icon-light">${SVG_SOL}</span>
@@ -84,6 +86,13 @@
         `;
 
         document.body.insertBefore(topBar, document.body.firstChild);
+
+        // La flecha de la barra superior retrocede UN paso: si la página tiene pantallas
+        // internas (lista → detalle → escaneo) registra window.rmAtras y vuelve a la anterior;
+        // si no, sube al menú del módulo.
+        topBar.querySelector('#rmAtras').addEventListener('click', function (e) {
+            try { if (typeof window.rmAtras === 'function' && window.rmAtras() === true) e.preventDefault(); } catch (err) {}
+        });
     }
 
     // ── Búsqueda global ───────────────────────────────────────────

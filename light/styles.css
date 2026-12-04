@@ -610,3 +610,8 @@ h1, h2, h3 { text-wrap: balance; }
     table.rm-cards td[data-label]:first-child { font-weight: 600; font-size: 14.5px; }
     .table-container:has(table.rm-cards) { background: transparent; box-shadow: none; overflow: visible; }
 }
+
+/* Barra superior: logo → Inicio, chip del módulo → menú del módulo */
+.rm-top__logo { display: inline-flex; flex: none; -webkit-tap-highlight-color: transparent; }
+a.rm-top__chip { text-decoration: none; }
+a.rm-top__chip:active { opacity: .7; }

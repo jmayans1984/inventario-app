@@ -155,3 +155,10 @@ document.addEventListener('DOMContentLoaded', () => {
         buscarDespachos();
     }, 300);
 });
+
+// Flecha de la barra superior: del reporte vuelve a la lista
+window.rmAtras = function () {
+    const a = document.querySelector('.screen.active');
+    if (a && a.id === 'screen-reporte') { volverDelReporteInformes(); return true; }
+    return false;
+};
