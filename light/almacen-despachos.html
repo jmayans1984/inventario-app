@@ -834,6 +834,7 @@
                     <video id="scVideo" autoplay muted playsinline></video>
                     <div class="sc-reticle"><span></span></div>
                     <div class="sc-cam-btns">
+                        <button type="button" id="scZoom" onclick="camaraZoom()" aria-label="Zoom" hidden>1×</button>
                         <button type="button" id="scTorch" onclick="camaraLinterna()" aria-label="Linterna" hidden><i data-icono="rayo"></i></button>
                         <button type="button" onclick="camaraApagar()" aria-label="Cerrar cámara"><i data-icono="equis"></i></button>
                     </div>
@@ -993,7 +994,7 @@
     <script src="header.js"></script>
     <script src="permisos.js"></script>
     <script src="almacen-despachos.js?v=20261204-v4"></script>
-    <script src="despachos-camara.js?v=20261204b"></script>
+    <script src="despachos-camara.js?v=20261204c"></script>
     <script>
         // Mostrar versión en el badge
         document.getElementById('versionBadge').textContent = 'v' + APP_VERSION;

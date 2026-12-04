@@ -9,7 +9,8 @@
     'use strict';
     const LS = 'despCamara';                       // '1' = encendida · '0' = apagada
     const FORMATOS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf', 'codabar'];
-    const ESPERA_MISMO = 600;                      // ms sin ver el código para poder contarlo otra vez (aparta la caja y acerca la siguiente)
+    const AUSENTE_MS = 250;                        // ms sin ver el código y ya cuenta de nuevo (aparta la caja y acerca la siguiente)
+    const REPETIR_MS = 1100;                       // ms con el MISMO código quieto a la vista y cuenta otro (varias unidades iguales)
     const ESPERA_ENTRE = 450;                      // ms mínimos entre dos lecturas cualesquiera
 
     const C = { stream: null, activa: false, detector: null, reader: null, timer: null, ultimo: '', ultimoT: 0, lectura: 0, linterna: false, msgT: null, iniciando: false, reanudar: false };
@@ -53,7 +54,7 @@
         const ahora = Date.now(), cod = String(texto || '').trim();
         if (!cod || !C.activa || !enEscaneo() || bloqueada()) return;
         if (ahora - C.lectura < ESPERA_ENTRE) return;
-        if (cod === C.ultimo && ahora - C.ultimoT < ESPERA_MISMO) { C.ultimoT = ahora; return; }   // sigue apuntando al mismo
+        if (cod === C.ultimo && ahora - C.ultimoT < AUSENTE_MS && ahora - C.lectura < REPETIR_MS) { C.ultimoT = ahora; return; }   // sigue apuntando al mismo
         C.ultimo = cod; C.ultimoT = ahora; C.lectura = ahora;
         pitido(); try { navigator.vibrate && navigator.vibrate(45); } catch (e) {}
         mensaje(cod, true);
@@ -68,7 +69,7 @@
         }
         C.iniciando = true;
         try {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
             if (!enEscaneo()) { stream.getTracks().forEach((t) => t.stop()); return; }      // salió mientras pedía permiso
             C.stream = stream; C.activa = true;
             const v = $('scVideo'); v.srcObject = stream; await v.play().catch(() => {});
@@ -77,6 +78,9 @@
                 const tr = stream.getVideoTracks()[0], caps = tr.getCapabilities ? tr.getCapabilities() : {};
                 if (caps.focusMode && caps.focusMode.includes('continuous')) await tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
                 const t = $('scTorch'); if (t) t.hidden = !caps.torch;
+                C.zoomCaps = caps.zoom || null;
+                const zb = $('scZoom'); if (zb) zb.hidden = !C.zoomCaps;
+                if (C.zoomCaps) { let z = 1; try { z = parseFloat(localStorage.getItem('despZoom')) || 1.5; } catch (e) {} await ponerZoom(z); }
             } catch (e) {}
             await arrancarLector(stream, v);
             guarda(true); aplicarAltura(); setTimeout(aplicarAltura, 200);
@@ -104,7 +108,7 @@
                                 if (r && r.length) alLeer(r[0].rawValue);
                             }
                         } catch (e) {}
-                        C.timer = setTimeout(ciclo, 110);
+                        C.timer = setTimeout(ciclo, 80);
                     };
                     ciclo(); return;
                 }
@@ -122,7 +126,7 @@
                 if (!C.activa || C.reader !== lector) return;
                 try {
                     if (video.readyState >= 2 && video.videoWidth && !document.hidden && !bloqueada()) {
-                        const k = Math.min(1, 960 / video.videoWidth);
+                        const k = Math.min(1, 1280 / video.videoWidth);
                         cv.width = Math.round(video.videoWidth * k); cv.height = Math.round(video.videoHeight * k);
                         cx.drawImage(video, 0, 0, cv.width, cv.height);
                         const bmp = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv)));
@@ -144,7 +148,8 @@
         const v = $('scVideo'); if (v) v.srcObject = null;
         const cam = $('scCam'); if (cam) cam.classList.remove('on', 'ok');
         const t = $('scTorch'); if (t) { t.hidden = true; t.classList.remove('on'); }
-        C.linterna = false; C.ultimo = '';
+        C.linterna = false; C.ultimo = ''; C.zoom = 0; C.zoomCaps = null;
+        const zb = $('scZoom'); if (zb) zb.hidden = true;
         if (recordar) guarda(false);
         aplicarAltura();
     }
@@ -159,6 +164,18 @@
 
     window.camaraEncender = () => { guarda(true); iniciar(); };
     window.camaraApagar = () => { detener(true); };
+    // Zoom óptico/digital del celular: ayuda con códigos pequeños (1× → 2× → 3×)
+    async function ponerZoom(z) {
+        const tr = C.stream && C.stream.getVideoTracks()[0], cz = C.zoomCaps; if (!tr || !cz) return;
+        z = Math.max(cz.min || 1, Math.min(cz.max || 1, z));
+        try { await tr.applyConstraints({ advanced: [{ zoom: z }] }); } catch (e) { return; }
+        C.zoom = z; try { localStorage.setItem('despZoom', String(z)); } catch (e) {}
+        const zb = $('scZoom'); if (zb) zb.textContent = (Math.round(z * 10) / 10) + '×';
+    }
+    window.camaraZoom = () => {
+        const z = C.zoom || 1, max = (C.zoomCaps && C.zoomCaps.max) || 1;
+        ponerZoom(z < 1.9 ? 2 : z < 2.9 ? Math.min(3, max) : 1);
+    };
     window.camaraLinterna = async () => {
         try {
             const tr = C.stream && C.stream.getVideoTracks()[0]; if (!tr) return;
