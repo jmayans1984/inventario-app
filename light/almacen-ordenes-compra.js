@@ -132,9 +132,9 @@ function renderLista() {
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
             <div style="min-width:0">
                 <div style="font-size:12px;color:var(--text-tertiary)">Proveedor</div>
-                <div style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${proveedor?.nombre || '...'}${listaPrecio ? ` · <span style="color:#10b981">${listaPrecio.lista}</span>` : ''}</div>
+                <div style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${proveedor?.nombre || '...'}${listaPrecio ? ` · <span style="color:#C88A00">${listaPrecio.lista}</span>` : ''}</div>
             </div>
-            <button class="btn btn-primary" style="background:#10b981;flex-shrink:0;padding:10px 14px" onclick="abrirNuevoPedido()">＋ Nueva</button>
+            <button class="btn btn-primary" style="flex-shrink:0;padding:10px 14px" onclick="abrirNuevoPedido()">＋ Nueva</button>
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">
@@ -151,7 +151,7 @@ function renderLista() {
                 <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Fact.</div>
             </div>
             <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center">
-                <div style="font-size:13px;font-weight:800;color:#10b981">${fmt(totalPendiente)}</div>
+                <div style="font-size:13px;font-weight:800;color:#C88A00">${fmt(totalPendiente)}</div>
                 <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Pendiente</div>
             </div>
         </div>
@@ -177,9 +177,9 @@ function renderLista() {
                     <span>🚚 ${o.fecha_entrega ? fmtFecha(o.fecha_entrega) : '—'}</span>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center">
-                    <span style="font-family:var(--font-numeric);font-weight:800;font-size:16px;color:#10b981">${fmt(o.total)}</span>
+                    <span style="font-family:var(--font-numeric);font-weight:800;font-size:16px;color:#C88A00">${fmt(o.total)}</span>
                     <div style="display:flex;gap:6px">
-                        <button onclick="verDetalle('${o.codigo}')" style="background:rgba(16,185,129,.1);color:#10b981;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">👁 Ver</button>
+                        <button onclick="verDetalle('${o.codigo}')" style="background:rgba(255,184,0,.1);color:#C88A00;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">👁 Ver</button>
                         <button onclick="abrirSoportes('${o.codigo}')" style="background:rgba(82,82,91,.1);color:#52525B;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">📷</button>
                         ${o.estado === 'PENDIENTE' ? `<button onclick="abrirEditar('${o.codigo}')" style="background:rgba(245,158,11,.1);color:#f59e0b;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">✏️</button>` : ''}
                     </div>
@@ -302,7 +302,7 @@ function renderGridProductos() {
     `;
 
     grupos.forEach(([grupo, items]) => {
-        html += `<div style="grid-column:1/-1;padding:8px 14px;background:var(--bg-tertiary);font-size:11px;font-weight:700;text-transform:uppercase;color:#10b981;border-top:1px solid rgba(16,185,129,.2)">📁 ${grupo} <span style="color:var(--text-tertiary);font-weight:400">· ${items.length}</span></div>`;
+        html += `<div style="grid-column:1/-1;padding:8px 14px;background:var(--bg-tertiary);font-size:11px;font-weight:700;text-transform:uppercase;color:#C88A00;border-top:1px solid rgba(255,184,0,.2)">📁 ${grupo} <span style="color:var(--text-tertiary);font-weight:400">· ${items.length}</span></div>`;
         items.forEach(p => {
             const cant = cantidades[p.codigo] || 0;
             const precio = getPrecio(p);
@@ -467,7 +467,7 @@ async function verDetalle(codigo) {
 
         let html = '';
         grupos.forEach(([nombre, items]) => {
-            html += `<div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#10b981;padding:10px 4px 6px">📁 ${nombre}</div>`;
+            html += `<div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#C88A00;padding:10px 4px 6px">📁 ${nombre}</div>`;
             items.forEach(d => {
                 html += `
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 4px;border-bottom:1px solid var(--border);gap:8px">
@@ -475,7 +475,7 @@ async function verDetalle(codigo) {
                         <div style="font-size:13px;font-weight:600">${d.producto_nombre || d.nombre_producto || d.producto_venta}</div>
                         <div style="font-size:11px;color:var(--text-tertiary)">${d.cantidad} × ${fmt(d.precio_unitario)}</div>
                     </div>
-                    <span style="font-family:var(--font-numeric);font-weight:700;color:#10b981">${fmt(d.subtotal)}</span>
+                    <span style="font-family:var(--font-numeric);font-weight:700;color:#C88A00">${fmt(d.subtotal)}</span>
                 </div>`;
             });
         });
@@ -483,7 +483,7 @@ async function verDetalle(codigo) {
         html += `
         <div style="display:flex;justify-content:space-between;padding:14px 4px;margin-top:8px;border-top:2px solid var(--border)">
             <span style="font-weight:800;font-size:15px">TOTAL</span>
-            <span style="font-family:var(--font-numeric);font-weight:800;font-size:17px;color:#10b981">${fmt(o.total)}</span>
+            <span style="font-family:var(--font-numeric);font-weight:800;font-size:17px;color:#C88A00">${fmt(o.total)}</span>
         </div>`;
 
         if (o.observaciones) {

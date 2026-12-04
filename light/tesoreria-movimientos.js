@@ -60,8 +60,8 @@ function cargarFormMovimientos() {
         </div>
 
         <!-- BOTÓN GUARDAR -->
-        <div style="text-align: right;">
-            <button onclick="guardarMovimiento()" style="padding: 1rem 2rem; background: var(--success); color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; text-transform: uppercase; transition: all 0.3s;">
+        <div style="margin-top: 1rem;">
+            <button class="btn btn-primary" onclick="guardarMovimiento()" style="width: 100%; padding: 0.9rem 1rem; font-size: 1rem;">
                 💾 Guardar Movimiento
             </button>
         </div>

@@ -17,8 +17,8 @@
             display: flex; align-items: center; gap: 12px; background: var(--bg-card);
             border: 1px solid var(--border-color); border-radius: 10px; padding: 12px 14px; cursor: pointer;
         }
-        .bc-item.sel { border-color: #10b981; background: rgba(16,185,129,.08); }
-        .bc-item input[type=checkbox] { width: 20px; height: 20px; flex-shrink: 0; accent-color: #10b981; }
+        .bc-item.sel { border-color: #C88A00; background: rgba(255,184,0,.08); }
+        .bc-item input[type=checkbox] { width: 20px; height: 20px; flex-shrink: 0; accent-color: #C88A00; }
         .bc-item-nombre { font-weight: 600; font-size: 14px; color: var(--text-primary); }
         .bc-item-cod { font-size: 12px; color: var(--text-secondary); font-family:var(--font-numeric); }
         .bc-bottom-bar {
@@ -28,7 +28,7 @@
         }
         .bc-bottom-bar button { flex: 1; max-width: 280px; padding: 13px; border-radius: 12px; border: none; font-size: 15px; font-weight: 700; cursor: pointer; }
         .btn-bc-todos { background: var(--bg-input); color: var(--text-primary); border: 1.5px solid var(--border-color) !important; }
-        .btn-bc-imprimir { background: #047857; color: white; }
+        .btn-bc-imprimir { background: #FFB800; color: #1a1a1a; }
         .bc-empty { text-align: center; padding: 40px 16px; color: var(--text-tertiary); }
 
         /* Opciones de impresión */
@@ -41,34 +41,10 @@
 </head>
 <body>
     <!-- HEADER UNIVERSAL -->
-    <header class="header">
-        <div class="header-info">
-            <div class="user-info">
-                <span class="user-name" id="userName">👤 Usuario</span>
-                <span class="empresa-info">| 🏢 <span id="empresaCode">-</span></span>
-            </div>
-            <div class="theme-switch-container">
-                <span class="theme-label">🌙</span>
-                <label class="theme-switch">
-                    <input type="checkbox" onchange="cambiarTema()">
-                    <span class="theme-slider"></span>
-                </label>
-                <span class="theme-label">☀️</span>
-            </div>
-        </div>
-        <div class="header-actions">
-            <button class="btn-header" onclick="window.location.href='almacen.html'">
-                ← Almacén
-            </button>
-            <button class="btn-header" onclick="cerrarSesion()">
-                🚪 Salir
-            </button>
-        </div>
-    </header>
 
     <!-- CONTENIDO -->
-    <div style="max-width: 900px; margin: 0 auto; padding: 1.5rem 1rem;">
-        <h1 style="margin-bottom: 1.2rem; color: var(--text-primary); font-size: 1.4rem;">🏷️ Impresión de Códigos de Barras</h1>
+    <div style="max-width: 900px; margin: 0 auto; padding: 0 1rem 1.5rem;">
+        <div class="mod-hero mod-hero-almacen"><div class="mod-hero-title">Códigos de Barras</div><div class="mod-hero-sub">Impresión de etiquetas</div></div>
 
         <div class="bc-opciones">
             <label>Cant. por etiqueta:
