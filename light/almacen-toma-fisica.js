@@ -181,7 +181,7 @@ function renderProductos() {
         });
     }
 
-    let html = '<table class="grid-table">';
+    let html = '<table class="grid-table no-cards">';
     html += '<thead><tr>'
           + '<th class="tf-cod" style="width:70px">CÓDIGO</th>'
           + '<th class="tf-nom">NOMBRE</th>'
@@ -214,7 +214,7 @@ function renderProductos() {
                 <td class="tf-cod"><span style="background:var(--bg-tertiary);padding:4px 8px;border-radius:4px;font-size:11px;font-weight:600">${p.codigo}</span></td>
                 <td class="tf-nom" style="padding:8px">${p.nombre}<span class="tf-und-mini">${p.und}</span></td>
                 <td class="tf-und" style="text-align:center;font-size:12px;font-weight:600;padding:8px">${p.und}</td>
-                <td class="tf-stk" style="text-align:right;padding:8px;font-family:monospace;font-weight:600;color:var(--text-secondary)">${stock.toFixed(2)}</td>
+                <td class="tf-stk" style="text-align:right;padding:8px;font-family:var(--font-numeric);font-weight:600;color:var(--text-secondary)">${stock.toFixed(2)}</td>
                 <td class="tf-fis" style="padding:8px">
                     <input type="number" inputmode="decimal" enterkeyhint="next"
                         class="fisico-input"
@@ -228,7 +228,7 @@ function renderProductos() {
                         onfocus="this.select()" onkeydown="if(event.key==='Enter'){event.preventDefault();siguienteFisico(this)}"
                         style="width:100%;padding:6px;border:1px solid var(--border);border-radius:6px">
                 </td>
-                <td class="tf-dif" id="diff-${p.codigo}" style="text-align:right;padding:8px;font-family:monospace;font-weight:600;color:${diffColor}">
+                <td class="tf-dif" id="diff-${p.codigo}" style="text-align:right;padding:8px;font-family:var(--font-numeric);font-weight:600;color:${diffColor}">
                     ${diffText}
                 </td>
             </tr>`;

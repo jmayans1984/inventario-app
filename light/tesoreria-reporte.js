@@ -111,19 +111,19 @@ function renderReporteMovimientos(resumen) {
         <div style="background: var(--bg-card); border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border); margin-bottom: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
             <div style="text-align: center;">
                 <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem;">Saldo Inicial</div>
-                <div style="font-size: 1.75rem; font-weight: 800; font-family: 'Courier New', monospace; color: #60a5fa;">${formatCurrency(resumen.saldo_inicial)}</div>
+                <div style="font-size: 1.75rem; font-weight: 800; font-family:var(--font-numeric); color: #60a5fa;">${formatCurrency(resumen.saldo_inicial)}</div>
             </div>
             <div style="text-align: center;">
                 <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem;">Total Ingresos</div>
-                <div style="font-size: 1.75rem; font-weight: 800; font-family: 'Courier New', monospace; color: var(--success);">+${formatCurrency(resumen.total_ingresos)}</div>
+                <div style="font-size: 1.75rem; font-weight: 800; font-family:var(--font-numeric); color: var(--success);">+${formatCurrency(resumen.total_ingresos)}</div>
             </div>
             <div style="text-align: center;">
                 <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem;">Total Egresos</div>
-                <div style="font-size: 1.75rem; font-weight: 800; font-family: 'Courier New', monospace; color: var(--danger);">-${formatCurrency(resumen.total_egresos)}</div>
+                <div style="font-size: 1.75rem; font-weight: 800; font-family:var(--font-numeric); color: var(--danger);">-${formatCurrency(resumen.total_egresos)}</div>
             </div>
             <div style="text-align: center;">
                 <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem;">Saldo Final</div>
-                <div style="font-size: 1.75rem; font-weight: 800; font-family: 'Courier New', monospace; color: #a78bfa;">${formatCurrency(resumen.saldo_final)}</div>
+                <div style="font-size: 1.75rem; font-weight: 800; font-family:var(--font-numeric); color: #a78bfa;">${formatCurrency(resumen.saldo_final)}</div>
             </div>
         </div>
     `;
@@ -169,8 +169,8 @@ function renderReporteMovimientos(resumen) {
                 <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border);">${fecha}</td>
                 <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border);">${mov.beneficiario || '-'}</td>
                 <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border);">${mov.concepto || '-'}</td>
-                <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); text-align: right; font-family: 'Courier New', monospace; font-weight: 600; color: var(--success);">${ingreso > 0 ? formatCurrency(ingreso) : ''}</td>
-                <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); text-align: right; font-family: 'Courier New', monospace; font-weight: 600; color: var(--danger);">${egreso > 0 ? formatCurrency(egreso) : ''}</td>
+                <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); text-align: right; font-family:var(--font-numeric); font-weight: 600; color: var(--success);">${ingreso > 0 ? formatCurrency(ingreso) : ''}</td>
+                <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); text-align: right; font-family:var(--font-numeric); font-weight: 600; color: var(--danger);">${egreso > 0 ? formatCurrency(egreso) : ''}</td>
             </tr>
         `;
     });

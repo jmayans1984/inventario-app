@@ -194,17 +194,17 @@ function renderReporte(fechaIni, fechaFin) {
             const variacion = parseFloat(p.total_sobrante) - parseFloat(p.total_faltante);
             const color = variacion > 0 ? '#059669' : (variacion < 0 ? '#d97706' : 'inherit');
             html += `<tr>
-                <td style="padding:6px 10px;font-size:12px;font-family:monospace">${p.codigo}</td>
+                <td style="padding:6px 10px;font-size:12px;font-family:var(--font-numeric)">${p.codigo}</td>
                 <td style="padding:6px 10px;font-size:13px;font-weight:500">${p.nombre}${p.descripcion ? `<span style="display:block;font-size:10px;color:var(--text-tertiary)">${p.descripcion}</span>` : ''}</td>
                 <td style="padding:6px 10px;text-align:center;font-size:12px">${p.und}</td>
-                <td style="padding:6px 10px;text-align:right;font-family:monospace;font-weight:700;color:${color}">${formatNum(variacion)}</td>
+                <td style="padding:6px 10px;text-align:right;font-family:var(--font-numeric);font-weight:700;color:${color}">${formatNum(variacion)}</td>
             </tr>`;
         });
     });
 
     html += `<tr style="border-top:2px solid var(--border);background:var(--bg-secondary)">
         <td colspan="3" style="padding:10px;font-weight:800">TOTALES</td>
-        <td style="padding:10px;text-align:right;font-family:monospace;font-weight:800;color:${varColor}">${formatNum(varTotal)}</td>
+        <td style="padding:10px;text-align:right;font-family:var(--font-numeric);font-weight:800;color:${varColor}">${formatNum(varTotal)}</td>
     </tr>`;
     html += '</tbody></table></div>';
     document.getElementById('tfReporte').innerHTML = html;

@@ -169,7 +169,7 @@ function renderLista() {
             html += `
             <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-                    <span style="background:var(--bg-tertiary);padding:3px 10px;border-radius:6px;font-size:12px;font-weight:700;font-family:monospace">${o.codigo}</span>
+                    <span style="background:var(--bg-tertiary);padding:3px 10px;border-radius:6px;font-size:12px;font-weight:700;font-family:var(--font-numeric)">${o.codigo}</span>
                     <span style="background:${color}1a;color:${color};padding:3px 10px;border-radius:6px;font-size:10px;font-weight:800">${o.estado}</span>
                 </div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);margin-bottom:4px">
@@ -177,7 +177,7 @@ function renderLista() {
                     <span>🚚 ${o.fecha_entrega ? fmtFecha(o.fecha_entrega) : '—'}</span>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center">
-                    <span style="font-family:monospace;font-weight:800;font-size:16px;color:#10b981">${fmt(o.total)}</span>
+                    <span style="font-family:var(--font-numeric);font-weight:800;font-size:16px;color:#10b981">${fmt(o.total)}</span>
                     <div style="display:flex;gap:6px">
                         <button onclick="verDetalle('${o.codigo}')" style="background:rgba(16,185,129,.1);color:#10b981;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">👁 Ver</button>
                         <button onclick="abrirSoportes('${o.codigo}')" style="background:rgba(6,182,212,.1);color:#06b6d4;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">📷</button>
@@ -475,7 +475,7 @@ async function verDetalle(codigo) {
                         <div style="font-size:13px;font-weight:600">${d.producto_nombre || d.nombre_producto || d.producto_venta}</div>
                         <div style="font-size:11px;color:var(--text-tertiary)">${d.cantidad} × ${fmt(d.precio_unitario)}</div>
                     </div>
-                    <span style="font-family:monospace;font-weight:700;color:#10b981">${fmt(d.subtotal)}</span>
+                    <span style="font-family:var(--font-numeric);font-weight:700;color:#10b981">${fmt(d.subtotal)}</span>
                 </div>`;
             });
         });
@@ -483,7 +483,7 @@ async function verDetalle(codigo) {
         html += `
         <div style="display:flex;justify-content:space-between;padding:14px 4px;margin-top:8px;border-top:2px solid var(--border)">
             <span style="font-weight:800;font-size:15px">TOTAL</span>
-            <span style="font-family:monospace;font-weight:800;font-size:17px;color:#10b981">${fmt(o.total)}</span>
+            <span style="font-family:var(--font-numeric);font-weight:800;font-size:17px;color:#10b981">${fmt(o.total)}</span>
         </div>`;
 
         if (o.observaciones) {

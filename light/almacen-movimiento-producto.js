@@ -245,7 +245,7 @@ function renderReporte() {
                     </div>
                     <div style="text-align:right;flex-shrink:0">
                         <div style="font-size:10px;color:var(--text-tertiary)">INICIAL</div>
-                        <div style="font-family:monospace;font-weight:700;font-size:13px">${fmtNum(prod.stockInicial)}</div>
+                        <div style="font-family:var(--font-numeric);font-weight:700;font-size:13px">${fmtNum(prod.stockInicial)}</div>
                     </div>
                 </div>
                 <div style="overflow-x:auto">
@@ -265,21 +265,21 @@ function renderReporte() {
                 html += `<tr style="border-bottom:1px solid var(--border)">
                     <td style="padding:5px 8px;white-space:nowrap">${fmtFecha(dia.fecha)}</td>
                     <td style="padding:5px 8px"><span style="font-size:9px;font-weight:700;padding:1px 6px;border-radius:4px;background:${tipoBadgeColor(dia.tipo)}1a;color:${tipoBadgeColor(dia.tipo)}">${dia.tipo}</span></td>
-                    <td style="padding:5px 8px;text-align:right;font-family:monospace;color:var(--text-tertiary)">${fmtNum(dia.saldoAnterior)}</td>
-                    <td style="padding:5px 8px;text-align:right;font-family:monospace;color:${dia.entradas > 0 ? '#10b981;font-weight:600' : 'var(--text-tertiary)'}">${dia.entradas > 0 ? '+' + fmtNum(dia.entradas) : '—'}</td>
-                    <td style="padding:5px 8px;text-align:right;font-family:monospace;color:${dia.salidas > 0 ? '#f59e0b;font-weight:600' : 'var(--text-tertiary)'}">${dia.salidas > 0 ? fmtNum(dia.salidas) : '—'}</td>
-                    <td style="padding:5px 8px;text-align:right;font-family:monospace;color:${dia.ventas > 0 ? '#ef4444;font-weight:600' : 'var(--text-tertiary)'}">${dia.ventas > 0 ? fmtNum(dia.ventas) : '—'}</td>
-                    <td style="padding:5px 8px;text-align:right;font-family:monospace;font-weight:700;color:${dia.saldoFinal < 0 ? '#ef4444' : '#0891b2'}">${fmtNum(dia.saldoFinal)}</td>
+                    <td style="padding:5px 8px;text-align:right;font-family:var(--font-numeric);color:var(--text-tertiary)">${fmtNum(dia.saldoAnterior)}</td>
+                    <td style="padding:5px 8px;text-align:right;font-family:var(--font-numeric);color:${dia.entradas > 0 ? '#10b981;font-weight:600' : 'var(--text-tertiary)'}">${dia.entradas > 0 ? '+' + fmtNum(dia.entradas) : '—'}</td>
+                    <td style="padding:5px 8px;text-align:right;font-family:var(--font-numeric);color:${dia.salidas > 0 ? '#f59e0b;font-weight:600' : 'var(--text-tertiary)'}">${dia.salidas > 0 ? fmtNum(dia.salidas) : '—'}</td>
+                    <td style="padding:5px 8px;text-align:right;font-family:var(--font-numeric);color:${dia.ventas > 0 ? '#ef4444;font-weight:600' : 'var(--text-tertiary)'}">${dia.ventas > 0 ? fmtNum(dia.ventas) : '—'}</td>
+                    <td style="padding:5px 8px;text-align:right;font-family:var(--font-numeric);font-weight:700;color:${dia.saldoFinal < 0 ? '#ef4444' : '#0891b2'}">${fmtNum(dia.saldoFinal)}</td>
                 </tr>`;
             });
 
             html += `<tr style="background:var(--bg-secondary)">
                     <td colspan="2" style="padding:7px 8px;font-weight:700;font-size:10px;text-transform:uppercase">TOTAL</td>
-                    <td style="padding:7px 8px;text-align:right;font-family:monospace;color:var(--text-tertiary)">${fmtNum(prod.stockInicial)}</td>
-                    <td style="padding:7px 8px;text-align:right;font-family:monospace;font-weight:700;color:#10b981">${fmtNum(prod.totalEntradas)}</td>
-                    <td style="padding:7px 8px;text-align:right;font-family:monospace;font-weight:700;color:#f59e0b">${fmtNum(prod.totalSalidas)}</td>
-                    <td style="padding:7px 8px;text-align:right;font-family:monospace;font-weight:700;color:#ef4444">${fmtNum(prod.totalVentas)}</td>
-                    <td style="padding:7px 8px;text-align:right;font-family:monospace;font-weight:800;color:${prod.stockFinal < 0 ? '#ef4444' : '#0891b2'}">${fmtNum(prod.stockFinal)}</td>
+                    <td style="padding:7px 8px;text-align:right;font-family:var(--font-numeric);color:var(--text-tertiary)">${fmtNum(prod.stockInicial)}</td>
+                    <td style="padding:7px 8px;text-align:right;font-family:var(--font-numeric);font-weight:700;color:#10b981">${fmtNum(prod.totalEntradas)}</td>
+                    <td style="padding:7px 8px;text-align:right;font-family:var(--font-numeric);font-weight:700;color:#f59e0b">${fmtNum(prod.totalSalidas)}</td>
+                    <td style="padding:7px 8px;text-align:right;font-family:var(--font-numeric);font-weight:700;color:#ef4444">${fmtNum(prod.totalVentas)}</td>
+                    <td style="padding:7px 8px;text-align:right;font-family:var(--font-numeric);font-weight:800;color:${prod.stockFinal < 0 ? '#ef4444' : '#0891b2'}">${fmtNum(prod.stockFinal)}</td>
                 </tr>
                         </tbody>
                     </table>

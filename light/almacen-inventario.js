@@ -126,7 +126,7 @@ function renderInventario() {
                 <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border);"><strong>${item.codigo}</strong></td>
                 <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border);">${item.nombre}</td>
                 <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border);">${item.unidad || '-'}</td>
-                <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); text-align: right; font-family: 'Courier New', monospace; font-weight: 600;"><strong style="color: #60a5fa;">${stockFormateado}</strong></td>
+                <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); text-align: right; font-family:var(--font-numeric); font-weight: 600;"><strong style="color: #60a5fa;">${stockFormateado}</strong></td>
             </tr>
         `;
     });

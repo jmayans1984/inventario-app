@@ -194,7 +194,7 @@ function renderReporte(fechaIni, fechaFin) {
         grupo.items.forEach(p => {
             html += `<tr>
                 <td style="padding:6px 10px;font-size:13px;font-weight:500">${p.nombre}<span style="display:block;font-size:10px;color:var(--text-tertiary)">${p.codigo} · ${p.und}</span></td>
-                <td style="padding:6px 10px;text-align:right;font-family:monospace;font-weight:700;color:#dc2626">${formatNum(p.total_consumido)}</td>
+                <td style="padding:6px 10px;text-align:right;font-family:var(--font-numeric);font-weight:700;color:#dc2626">${formatNum(p.total_consumido)}</td>
                 <td style="padding:6px 10px;text-align:right"><span style="background:var(--bg-tertiary);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">${p.num_movimientos}</span></td>
             </tr>`;
         });
@@ -202,7 +202,7 @@ function renderReporte(fechaIni, fechaFin) {
 
     html += `<tr style="border-top:2px solid var(--border);background:var(--bg-secondary)">
         <td style="padding:10px;font-weight:800">TOTALES</td>
-        <td style="padding:10px;text-align:right;font-family:monospace;font-weight:800;color:#dc2626">${formatNum(totalConsumido())}</td>
+        <td style="padding:10px;text-align:right;font-family:var(--font-numeric);font-weight:800;color:#dc2626">${formatNum(totalConsumido())}</td>
         <td style="padding:10px;text-align:right;font-weight:800">${totalMovimientos()}</td>
     </tr>`;
     html += '</tbody></table></div>';

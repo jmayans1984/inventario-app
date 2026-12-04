@@ -155,11 +155,11 @@ function renderReporte() {
         grupo.items.forEach(p => {
             html += `<tr>
                 <td style="padding:6px 10px;font-size:12px;font-weight:500">${p.nombre}<span style="display:block;font-size:10px;color:var(--text-tertiary)">${p.codigo} · ${p.und}</span></td>
-                <td style="padding:6px 8px;text-align:right;font-family:monospace;font-size:12px;${p.stock_anterior < 0 ? 'color:#ef4444;font-weight:700' : ''}">${formatNum(p.stock_anterior)}</td>
-                <td style="padding:6px 8px;text-align:right;font-family:monospace;font-size:12px;color:${p.entradas_dia > 0 ? '#10b981;font-weight:600' : 'var(--text-tertiary)'}">${p.entradas_dia > 0 ? '+' + formatNum(p.entradas_dia) : '—'}</td>
-                <td style="padding:6px 8px;text-align:right;font-family:monospace;font-size:12px;color:${p.salidas_dia > 0 ? '#f59e0b;font-weight:600' : 'var(--text-tertiary)'}">${p.salidas_dia > 0 ? formatNum(p.salidas_dia) : '—'}</td>
-                <td style="padding:6px 8px;text-align:right;font-family:monospace;font-size:12px;color:${p.ventas_dia > 0 ? '#ef4444;font-weight:600' : 'var(--text-tertiary)'}">${p.ventas_dia > 0 ? formatNum(p.ventas_dia) : '—'}</td>
-                <td style="padding:6px 8px;text-align:right;font-family:monospace;font-size:12px;font-weight:700;color:${p.stock_final < 0 ? '#ef4444' : '#0891b2'}">${formatNum(p.stock_final)}</td>
+                <td style="padding:6px 8px;text-align:right;font-family:var(--font-numeric);font-size:12px;${p.stock_anterior < 0 ? 'color:#ef4444;font-weight:700' : ''}">${formatNum(p.stock_anterior)}</td>
+                <td style="padding:6px 8px;text-align:right;font-family:var(--font-numeric);font-size:12px;color:${p.entradas_dia > 0 ? '#10b981;font-weight:600' : 'var(--text-tertiary)'}">${p.entradas_dia > 0 ? '+' + formatNum(p.entradas_dia) : '—'}</td>
+                <td style="padding:6px 8px;text-align:right;font-family:var(--font-numeric);font-size:12px;color:${p.salidas_dia > 0 ? '#f59e0b;font-weight:600' : 'var(--text-tertiary)'}">${p.salidas_dia > 0 ? formatNum(p.salidas_dia) : '—'}</td>
+                <td style="padding:6px 8px;text-align:right;font-family:var(--font-numeric);font-size:12px;color:${p.ventas_dia > 0 ? '#ef4444;font-weight:600' : 'var(--text-tertiary)'}">${p.ventas_dia > 0 ? formatNum(p.ventas_dia) : '—'}</td>
+                <td style="padding:6px 8px;text-align:right;font-family:var(--font-numeric);font-size:12px;font-weight:700;color:${p.stock_final < 0 ? '#ef4444' : '#0891b2'}">${formatNum(p.stock_final)}</td>
             </tr>`;
         });
     });

@@ -48,7 +48,7 @@ function cargarFormMovimientos() {
                 <!-- VALOR -->
                 <div>
                     <label style="display: block; margin-bottom: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Valor</label>
-                    <input type="number" id="valorMovimiento" step="0.01" min="0" value="0.00" style="width: 100%; padding: 0.7rem; background: var(--bg); border: 2px solid var(--border); border-radius: 6px; color: var(--text); font-size: 0.9rem; font-family: 'Courier New', monospace; font-weight: 600; text-align: right;">
+                    <input type="number" id="valorMovimiento" step="0.01" min="0" value="0.00" style="width: 100%; padding: 0.7rem; background: var(--bg); border: 2px solid var(--border); border-radius: 6px; color: var(--text); font-size: 0.9rem; font-family:var(--font-numeric); font-weight: 600; text-align: right;">
                 </div>
             </div>
 

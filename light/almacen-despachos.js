@@ -1870,7 +1870,7 @@ async function seleccionarProductoParaBarcode(productoCodigo) {
     panel.innerHTML = `
       <div style="padding:20px 16px 16px">
         <div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Código escaneado</div>
-        <div style="font-size:15px;font-weight:700;font-family:monospace;margin-bottom:16px">${barcode}</div>
+        <div style="font-size:15px;font-weight:700;font-family:var(--font-numeric);margin-bottom:16px">${barcode}</div>
         <div style="font-size:13px;color:var(--text-secondary);margin-bottom:8px">
           ¿Cuántas <strong>unidades</strong> representa este código de barras?
         </div>
@@ -2529,7 +2529,7 @@ async function abrirAnalisisFaltantes() {
 
         const filas = analisis.map(item => `
             <tr style="${item.ok ? 'background:rgba(16,185,129,.04)' : 'background:rgba(239,68,68,.04)'}">
-                <td style="padding:10px 8px;font-family:monospace;font-size:11px;color:#6366f1;white-space:nowrap">${item.codigo}</td>
+                <td style="padding:10px 8px;font-family:var(--font-numeric);font-size:11px;color:#6366f1;white-space:nowrap">${item.codigo}</td>
                 <td style="padding:10px 8px">
                     <div style="font-weight:600;font-size:13px">${item.nombre}</div>
                     <div style="font-size:11px;color:var(--text-tertiary)">${item.grupo_nombre}</div>
@@ -2619,7 +2619,7 @@ function imprimirFaltantes() {
         </tr>`;
         for (const item of items) {
             filas += `<tr>
-                <td style="padding:4px 8px;border-bottom:1px solid #e5e7eb;font-family:monospace;font-size:10px">${item.codigo}</td>
+                <td style="padding:4px 8px;border-bottom:1px solid #e5e7eb;font-family:var(--font-numeric);font-size:10px">${item.codigo}</td>
                 <td style="padding:4px 8px;border-bottom:1px solid #e5e7eb;font-weight:600;font-size:10px">${item.nombre}</td>
                 <td style="padding:4px 8px;border-bottom:1px solid #e5e7eb;text-align:center;font-size:10px">${item.und}</td>
                 <td style="padding:4px 8px;border-bottom:1px solid #e5e7eb;text-align:center;font-weight:700;font-size:10px">${item.faltante.toFixed(0)}</td>
