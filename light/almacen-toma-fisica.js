@@ -183,12 +183,12 @@ function renderProductos() {
 
     let html = '<table class="grid-table">';
     html += '<thead><tr>'
-          + '<th style="width:70px">CÓDIGO</th>'
-          + '<th>NOMBRE</th>'
-          + '<th style="width:50px">UND</th>'
-          + '<th style="width:90px">STOCK</th>'
-          + '<th style="width:90px">FÍSICO</th>'
-          + '<th style="width:80px">DIF</th>'
+          + '<th class="tf-cod" style="width:70px">CÓDIGO</th>'
+          + '<th class="tf-nom">NOMBRE</th>'
+          + '<th class="tf-und" style="width:50px">UND</th>'
+          + '<th class="tf-stk">STOCK</th>'
+          + '<th class="tf-fis">FÍSICO</th>'
+          + '<th class="tf-dif">DIF</th>'
           + '</tr></thead><tbody>';
 
     const gruposOrdenados = Object.entries(grupos).sort(([ka], [kb]) => ka.localeCompare(kb));
@@ -211,12 +211,12 @@ function renderProductos() {
                             : (diff > 0 ? '+' : '') + diff.toFixed(2);
 
             html += `<tr onfocusin="this.style.background='rgba(245,158,11,.18)'" onfocusout="this.style.background=''">
-                <td><span style="background:var(--bg-tertiary);padding:4px 8px;border-radius:4px;font-size:11px;font-weight:600">${p.codigo}</span></td>
-                <td style="padding:8px">${p.nombre}</td>
-                <td style="text-align:center;font-size:12px;font-weight:600;padding:8px">${p.und}</td>
-                <td style="text-align:right;padding:8px;font-family:monospace;font-weight:600;color:var(--text-secondary)">${stock.toFixed(2)}</td>
-                <td style="padding:8px">
-                    <input type="number"
+                <td class="tf-cod"><span style="background:var(--bg-tertiary);padding:4px 8px;border-radius:4px;font-size:11px;font-weight:600">${p.codigo}</span></td>
+                <td class="tf-nom" style="padding:8px">${p.nombre}<span class="tf-und-mini">${p.und}</span></td>
+                <td class="tf-und" style="text-align:center;font-size:12px;font-weight:600;padding:8px">${p.und}</td>
+                <td class="tf-stk" style="text-align:right;padding:8px;font-family:monospace;font-weight:600;color:var(--text-secondary)">${stock.toFixed(2)}</td>
+                <td class="tf-fis" style="padding:8px">
+                    <input type="number" inputmode="decimal" enterkeyhint="next"
                         class="fisico-input"
                         data-codigo="${p.codigo}"
                         data-stock="${stock}"
@@ -225,9 +225,10 @@ function renderProductos() {
                         step="0.01"
                         min="0"
                         oninput="actualizarDiferencia(this)"
-                        style="width:100%;padding:6px;border:1px solid var(--border);border-radius:6px;font-size:14px">
+                        onfocus="this.select()" onkeydown="if(event.key==='Enter'){event.preventDefault();siguienteFisico(this)}"
+                        style="width:100%;padding:6px;border:1px solid var(--border);border-radius:6px">
                 </td>
-                <td id="diff-${p.codigo}" style="text-align:right;padding:8px;font-family:monospace;font-weight:600;color:${diffColor}">
+                <td class="tf-dif" id="diff-${p.codigo}" style="text-align:right;padding:8px;font-family:monospace;font-weight:600;color:${diffColor}">
                     ${diffText}
                 </td>
             </tr>`;
@@ -254,6 +255,13 @@ function onCierreChange(el) {
 }
 
 // ── Input handlers ────────────────────────────────────────────────
+// Enter = pasa al siguiente producto sin cerrar el teclado
+function siguienteFisico(el) {
+    const todos = Array.from(document.querySelectorAll('.fisico-input'));
+    const sig = todos[todos.indexOf(el) + 1];
+    if (sig) { sig.focus(); sig.scrollIntoView({ block: 'center', behavior: 'smooth' }); } else { el.blur(); }
+}
+
 function actualizarDiferencia(el) {
     const codigo = el.dataset.codigo;
     const stock  = parseFloat(el.dataset.stock);
@@ -340,7 +348,7 @@ function renderFormulario() {
                 <div style="display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;flex-wrap:wrap">
                     <input type="text" id="buscarProducto" placeholder="🔍 Buscar producto..."
                         oninput="filtrarProductos(this.value)"
-                        style="flex:1;max-width:220px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;background:var(--bg-primary);color:var(--text-primary)">
+                        style="flex:1;max-width:220px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-primary);color:var(--text-primary)">
                     <button class="btn btn-secondary" style="font-size:12px;padding:6px 12px" onclick="limpiarProductos()">Limpiar</button>
                 </div>
             </div>
