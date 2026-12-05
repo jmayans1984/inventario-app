@@ -70,3 +70,48 @@
 .lista-std.lista-std .data-table .badge-codigo { background: none !important; padding: 0 !important; border-radius: 0 !important; font-size: 12.5px; }
 .lista-std.lista-std .data-table .badge-centro, .lista-std.lista-std .data-table .badge-forma-pago { padding-top: 1px !important; padding-bottom: 1px !important; }
 .lista-std.lista-std .data-table tbody .v-btn--icon { width: 26px !important; height: 26px !important; }
+
+/* ── Reporte de Gastos ───────────────────────────────────────── */
+/* Filtros en una sola fila */
+.rg-std.rg-std .filters-panel-modern { padding: 14px 18px 12px !important; margin-bottom: 14px !important; }
+.rg-std.rg-std .filters-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px !important; padding: 0 !important; }
+.rg-std.rg-std .filters-title { font-size: 14px !important; font-weight: 700 !important; margin: 0 !important; }
+.rg-std.rg-std .filters-subtitle { font-size: 12px !important; }
+.rg-std.rg-std .filters-grid-modern { grid-template-columns: 1.5fr repeat(4, 1fr) auto !important; gap: 12px !important; margin-bottom: 8px !important; align-items: end; }
+.rg-std.rg-std .filter-group-modern { gap: 5px !important; }
+.rg-std.rg-std .filter-label-modern { font-size: 10px !important; }
+.rg-std.rg-std .filter-select-modern, .rg-std.rg-std .date-input-modern { height: 36px !important; min-height: 36px !important; font-size: 12px !important; }
+.rg-std.rg-std .filters-actions { margin: 0 !important; padding: 0 !important; display: flex; align-items: flex-end; }
+.rg-std.rg-std .btn-consultar-modern { height: 36px !important; padding: 0 18px !important; background: #141414 !important; color: #FFB800 !important; box-shadow: none !important; border-radius: 10px !important; }
+.rg-std.rg-std .btn-consultar-modern * { color: #FFB800 !important; }
+.rg-std.rg-std .compare-row-modern { margin: 0 !important; padding: 6px 0 0 !important; }
+@media (max-width: 1100px) { .rg-std.rg-std .filters-grid-modern { grid-template-columns: 1fr 1fr !important; } }
+
+/* KPIs horizontales y compactos */
+.rg-std.rg-std .kpi-row { gap: 12px !important; margin-bottom: 14px !important; }
+.rg-std.rg-std .kpi-row .kpi-card { display: grid !important; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; padding: 10px 14px !important; }
+.rg-std.rg-std .kpi-row .kpi-top { grid-row: 1 / span 2; margin: 0 !important; }
+.rg-std.rg-std .kpi-row .kpi-icon-wrap { width: 40px !important; height: 40px !important; }
+.rg-std.rg-std .kpi-row .kpi-label { margin: 0 !important; align-self: end; }
+.rg-std.rg-std .kpi-row .kpi-value { margin: 0 !important; font-size: 22px !important; align-self: start; }
+
+/* Gráfico de barras más compacto */
+.rg-std.rg-std .rg-dist-card { padding-top: 12px !important; padding-bottom: 6px !important; }
+.rg-std.rg-std .rg-dist-head { padding-bottom: 6px !important; }
+.rg-std.rg-std .rm-bars__fila { padding: 3px 10px !important; }
+.rg-std.rg-std .rm-bars__top { margin-bottom: 2px !important; }
+.rg-std.rg-std .rm-bars__pista { height: 5px !important; }
+.rg-std.rg-std .rm-bars__meta { display: none !important; }
+
+/* Encabezado de grupo: banda negra con código amarillo */
+.rg-std.rg-std .grupo-block-modern { margin-bottom: 14px !important; overflow: hidden; }
+.rg-std.rg-std .grupo-header-modern { background: #141414 !important; border-bottom: 3px solid #FFB800 !important; padding: 8px 14px !important; }
+.rg-std.rg-std .cuenta-badge-modern { background: #FFB800 !important; color: #141414 !important; border: 0 !important; font-weight: 800 !important; border-radius: 6px !important; }
+.rg-std.rg-std .cuenta-nombre-modern { color: #fff !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: .06em; font-size: 13px !important; }
+.rg-std.rg-std .grupo-count-modern { color: rgba(255,255,255,.6) !important; }
+.rg-std.rg-std .grupo-info { flex-direction: row !important; align-items: baseline; gap: 10px !important; }
+.rg-std.rg-std .grupo-subtotal-pill { background: transparent !important; border: 1px solid #FFB800 !important; color: #FFB800 !important; }
+/* Filas de la tabla de cada grupo, compactas */
+.rg-std.rg-std .table-header-modern th { padding: 7px 10px !important; background: rgba(255,184,0,.12) !important; }
+.rg-std.rg-std .table-row-modern td { padding: 3px 10px !important; }
+.rg-std.rg-std .badge-codigo-moderno { background: none !important; border: 0 !important; padding: 0 !important; }

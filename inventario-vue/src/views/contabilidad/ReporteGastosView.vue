@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-
+    <div class="lista-std rg-std">
     <PageHeader
       title="Reporte de Gastos"
       description="Análisis detallado agrupado por cuenta contable"
@@ -122,19 +122,19 @@
           </div>
         </div>
 
-      </div>
+        <!-- Botón consultar mejorado -->
+        <div class="filters-actions">
+          <button class="btn-consultar-modern" :disabled="loading" @click="consultar">
+            <span class="btn-icon" v-if="!loading">
+              <v-icon size="18">mdi-magnify</v-icon>
+            </span>
+            <span class="btn-icon" v-else>
+              <v-progress-circular size="16" width="2" indeterminate color="white" />
+            </span>
+            <span class="btn-text">{{ loading ? 'Consultando...' : 'Consultar' }}</span>
+          </button>
+        </div>
 
-      <!-- Botón consultar mejorado -->
-      <div class="filters-actions">
-        <button class="btn-consultar-modern" :disabled="loading" @click="consultar">
-          <span class="btn-icon" v-if="!loading">
-            <v-icon size="18">mdi-magnify</v-icon>
-          </span>
-          <span class="btn-icon" v-else>
-            <v-progress-circular size="16" width="2" indeterminate color="white" />
-          </span>
-          <span class="btn-text">{{ loading ? 'Consultando...' : 'Consultar' }}</span>
-        </button>
       </div>
 
       <!-- Comparar con período anterior -->
@@ -311,6 +311,7 @@
       </div>
     </div>
 
+  </div>
   </MainLayout>
 </template>
 
