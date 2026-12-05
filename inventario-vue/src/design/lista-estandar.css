@@ -40,3 +40,18 @@
 .lista-std.lista-std table thead th.th-acciones,
 .lista-std.lista-std table thead th.th-checkbox,
 .lista-std.lista-std table thead th.th { color: rgba(255,255,255,.92) !important; }
+
+/* Filas compactas */
+.lista-std.lista-std table tbody tr { height: 36px; }
+.lista-std.lista-std table tbody td,
+.lista-std.lista-std table tbody .td { padding-top: 3px !important; padding-bottom: 3px !important; line-height: 1.25; }
+.lista-std.lista-std table tbody .v-selection-control,
+.lista-std.lista-std table tbody .v-input__control { min-height: 26px !important; height: 26px !important; }
+.lista-std.lista-std table tbody .v-selection-control__wrapper { height: 26px !important; width: 26px !important; }
+.lista-std.lista-std table tbody .v-selection-control__input { height: 26px !important; width: 26px !important; }
+.lista-std.lista-std table tbody .v-btn--icon { width: 28px !important; height: 28px !important; }
+/* Código sin recuadro */
+.lista-std.lista-std .codigo-badge { background: none !important; padding: 0 !important; border-radius: 0 !important; font-size: 12.5px; }
+.lista-std.lista-std .codigo-badge { border: 0 !important; box-shadow: none !important; text-decoration: none !important; }
+.lista-std.lista-std table thead th { padding-top: 6px !important; padding-bottom: 6px !important; height: 40px; }
+.lista-std.lista-std table thead .v-selection-control, .lista-std.lista-std table thead .v-input__control { min-height: 26px !important; height: 26px !important; }
