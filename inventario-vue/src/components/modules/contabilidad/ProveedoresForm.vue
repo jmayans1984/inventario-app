@@ -1,10 +1,9 @@
 ﻿<template>
   <v-dialog transition="rm-dialog" :model-value="open" max-width="650" @update:model-value="$emit('update:open', $event)">
     <v-card class="form-card">
-      <!-- HEADER -->
+      <!-- HEADER (negro, barra amarilla) -->
       <div class="form-header">
         <div class="header-content">
-          <v-icon size="32" color="white">{{ esEdicion ? 'mdi-pencil-box-outline' : 'mdi-plus-box-outline' }}</v-icon>
           <div class="header-text">
             <h2 class="header-title">{{ esEdicion ? 'EDITAR PROVEEDOR' : 'NUEVO PROVEEDOR' }}</h2>
             <p class="header-sub">{{ esEdicion ? 'Actualiza la información del proveedor' : 'Completa los datos del nuevo proveedor' }}</p>
@@ -18,6 +17,7 @@
           @click="cerrar"
         />
       </div>
+      <div class="form-linea" aria-hidden="true"><span></span></div>
 
       <!-- FORMULARIO -->
       <v-card-text class="form-content">
@@ -122,14 +122,16 @@
 
       <!-- ACCIONES -->
       <v-card-actions class="form-actions">
-        <v-spacer />
         <v-btn
           variant="text"
+          color="error"
+          prepend-icon="mdi-close"
           @click="cerrar"
           :disabled="guardando"
         >
           Cancelar
         </v-btn>
+        <v-spacer />
         <v-btn
           color="primary"
           variant="elevated"
@@ -418,16 +420,29 @@ function cerrar() {
   gap: 12px;
 }
 
-/* ═══════════ Rediseño premium: mismo encabezado que los demás formularios ═══════════ */
-.form-header { color: var(--rm-ink); padding: 20px 20px 18px 24px; }
-.header-content > .v-icon {
-  width: 44px; height: 44px; border-radius: 13px; font-size: 24px !important; color: #fff !important;
-  background: linear-gradient(135deg, var(--indigo), var(--gold));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 20px -8px color-mix(in srgb, var(--gold) 80%, transparent);
-  animation: rm-pop 520ms var(--rm-spring) 120ms both;
+/* ═══════════ Estilo de ventanas: cabecera negra + barra amarilla (igual que Nuevo Gasto) ═══════════
+   Los selectores llevan html.rm-premium para ganarle a los estilos globales de design/. */
+html.rm-premium .form-card .form-header {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: #141414 !important; color: #fff;
+  padding: 16px 20px !important; border-bottom: 0;
 }
-.header-title { color: var(--rm-ink); font-size: 17px; letter-spacing: -0.01em; }
-.header-sub { color: var(--rm-ink-3); opacity: 1; }
-.form-header :deep(.v-btn) { color: var(--rm-ink-3) !important; }
+html.rm-premium .form-card .form-header::before {
+  content: ''; position: absolute; width: 260px; height: 260px; right: -70px; top: -150px; z-index: -1;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,184,0,.5), rgba(255,184,0,0) 70%);
+}
+html.rm-premium .form-card .header-title {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: #fff !important; font-size: 15px !important; font-weight: 700 !important;
+  letter-spacing: .04em !important; text-transform: uppercase !important;
+}
+html.rm-premium .form-card .header-title::before { content: ''; width: 4px; height: 18px; border-radius: 3px; background: #FFB800; }
+html.rm-premium .form-card .header-sub { color: rgba(255,255,255,.55) !important; opacity: 1; padding-left: 14px; }
+html.rm-premium .form-card .form-header :deep(.v-btn),
+html.rm-premium .form-card .form-header :deep(.v-btn .v-icon) { color: #fff !important; opacity: 1 !important; }
+.form-linea { height: 3px; background: var(--rm-surface-sunken, #F6F7F9); }
+.form-linea span { display: block; width: 33%; height: 100%; background: linear-gradient(90deg, #FFCB3D, #FFB800 60%, #C88A00); box-shadow: 0 0 10px rgba(255,184,0,.6); }
 .field-label { color: var(--rm-ink-3); letter-spacing: 0.1em; }
+.form-actions { background: var(--rm-surface, #fff); }
 </style>
