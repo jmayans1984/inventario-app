@@ -560,7 +560,7 @@ import { useRouter, useRoute } from 'vue-router'
 import { useDisplay } from 'vuetify'
 import { useAuthStore } from '../../stores/auth'
 import { useAppStore } from '../../stores/app'
-import { MODULES } from '../../utils/constants'
+import { MODULES, NOTIFICACIONES_ACTIVAS } from '../../utils/constants'
 import { formatFechaLarga } from '../../utils/formatters'
 import { notificacionesService } from '../../services/notificaciones.service'
 import ActualizacionesModal from '../ActualizacionesModal.vue'
@@ -815,11 +815,13 @@ onMounted(() => {
       })
     }
   })
-  cargarNotificaciones(true)
+  if (NOTIFICACIONES_ACTIVAS) cargarNotificaciones(true)
   // Cada vista monta su propio MainLayout: sin limpiar este temporizador al salir se
   // acumulaba uno por cada pantalla visitada. Además solo consulta si hay alguien presente.
-  timerNotif = setInterval(() => { if (activaUsuario.value) cargarNotificaciones(false) }, 60000)
-  quitarAvisoActividad = alCambiarActividad((a) => { if (a) cargarNotificaciones(false) })
+  if (NOTIFICACIONES_ACTIVAS) {
+    timerNotif = setInterval(() => { if (activaUsuario.value) cargarNotificaciones(false) }, 60000)
+    quitarAvisoActividad = alCambiarActividad((a) => { if (a) cargarNotificaciones(false) })
+  }
 })
 
 onBeforeUnmount(() => {

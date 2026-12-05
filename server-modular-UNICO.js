@@ -13,6 +13,10 @@ require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+// Notificaciones (stock bajo, órdenes de compra, despachos, novedades): PAUSADAS por decisión de Juan, no se usan y
+// cada pantalla abierta las consultaba cada minuto. Para reactivarlas: variable de entorno NOTIFICACIONES_ACTIVAS=1
+// (y en el programa, NOTIFICACIONES_ACTIVAS = true en inventario-vue/src/utils/constants.js).
+const NOTIFICACIONES_ACTIVAS = process.env.NOTIFICACIONES_ACTIVAS === '1';
 // v1.10.0 - Predicción de Agotamiento
 
 // ================================================================
@@ -1306,7 +1310,7 @@ app.post('/api/almacen/despachos', async (req, res) => {
                 [empresa]
             );
 
-            if (prefRes.rows.length > 0) {
+            if (NOTIFICACIONES_ACTIVAS && prefRes.rows.length > 0) {
                 const usuarios = JSON.parse(prefRes.rows[0].usuarios_receptores || '[]');
 
                 if (usuarios.length > 0) {
@@ -1659,7 +1663,7 @@ app.post('/api/almacen/despachos/:id/confirmar', async (req, res) => {
                 [empresa]
             );
 
-            if (prefRes.rows.length > 0) {
+            if (NOTIFICACIONES_ACTIVAS && prefRes.rows.length > 0) {
                 const usuarios = JSON.parse(prefRes.rows[0].usuarios_receptores || '[]');
 
                 if (usuarios.length > 0) {
@@ -7726,7 +7730,7 @@ async function crearDespachoVentaOC(client, { codigo, empresaProveedor, fecha, c
              WHERE empresa = $1 AND tipo = 'DESPACHO_BODEGA' AND activa = 'SI'`,
             [empresaProveedor]
         );
-        if (prefRes.rows.length > 0) {
+        if (NOTIFICACIONES_ACTIVAS && prefRes.rows.length > 0) {
             const usuarios = JSON.parse(prefRes.rows[0].usuarios_receptores || '[]');
             if (usuarios.length > 0) {
                 const notifResult = await client.query(
@@ -14448,6 +14452,7 @@ pool.query(`ALTER TABLE detalle_ordenes DROP CONSTRAINT IF EXISTS detalle_ordene
 
 // FUNCIÓN AUXILIAR: Crear notificación de orden de compra para proveedor
 async function crearNotificacionOrdenCompra(codigoOrden, cliente, accion = 'creada') {
+    if (!NOTIFICACIONES_ACTIVAS) return;
     try {
         // Obtener empresa PROVEEDOR
         const proveedorRes = await pool.query(
@@ -14516,6 +14521,7 @@ async function crearNotificacionOrdenCompra(codigoOrden, cliente, accion = 'crea
 // FUNCIÓN AUXILIAR: Verificar stock y generar notificaciones automáticas
 // SOLO genera notificaciones si el ccosto ES la bodega maestra de la empresa
 async function verificarYGenerarNotificacionesStock(codigo, ccosto, empresa) {
+    if (!NOTIFICACIONES_ACTIVAS) return;
     try {
         // Verificar que el ccosto sea la bodega maestra — si no, salir sin hacer nada
         const bodegaRes = await pool.query(
@@ -14631,6 +14637,7 @@ app.post('/api/verificar-stock/:codigo', async (req, res) => {
 
 app.get('/api/notificaciones', async (req, res) => {
     try {
+        if (!NOTIFICACIONES_ACTIVAS) return res.json({ success: true, data: [] });
         const usuarioCod = req.query.usuario || req.headers['x-usuario'];
         const empresaCod = req.query.empresa || req.headers['x-empresa'];
         if (!usuarioCod) return res.status(400).json({ success: false, error: 'Usuario requerido' });
@@ -14659,6 +14666,7 @@ app.get('/api/notificaciones', async (req, res) => {
 
 app.get('/api/notificaciones/sin-leer/count', async (req, res) => {
     try {
+        if (!NOTIFICACIONES_ACTIVAS) return res.json({ success: true, data: { total: 0 } });
         const usuarioCod = req.query.usuario || req.headers['x-usuario'];
         const empresaCod = req.query.empresa || req.headers['x-empresa'];
         if (!usuarioCod) return res.status(400).json({ success: false, error: 'Usuario requerido' });
@@ -15058,6 +15066,7 @@ app.post('/api/admin/actualizaciones', async (req, res) => {
 
 // Función interna para crear notificación (respeta preferencias)
 async function crearNotificacion(empresa, titulo, mensaje, tipo, usuarios_codigo = null, url = null, id_producto = null) {
+    if (!NOTIFICACIONES_ACTIVAS) return;
     try {
         // Insertar notificación base
         const notifRes = await pool.query(
