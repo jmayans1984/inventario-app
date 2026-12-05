@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="pg-container">
+    <div class="pg-container lista-std pgp-std pvn-std">
 
       <PageHeader
         title="Productos para Venta"

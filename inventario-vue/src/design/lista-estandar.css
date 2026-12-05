@@ -901,3 +901,16 @@
 .kcd-std.kcd-std .doc-tabla thead tr:nth-child(2) th,
 .kcd-std.kcd-std .doc-tabla thead th.col-stock, .kcd-std.kcd-std .doc-tabla thead th.col-blank, .kcd-std.kcd-std .doc-tabla thead th.col-nivel { background: #2a2a2a !important; color: #FFB800 !important; border-bottom: 3px solid #FFB800 !important; }
 .kcd-std.kcd-std .doc-tabla thead tr:first-child th[rowspan] { border-bottom: 3px solid #FFB800 !important; }
+
+/* ===== Productos para Venta (.pvn-std) ===== */
+.pvn-std.pvn-std .kpi-row { margin-bottom: 12px !important; }
+.pvn-std.pvn-std .kpi-card { padding: 10px 14px !important; }
+.pvn-std.pvn-std .kpi-icon { background: #141414 !important; border-radius: 12px !important; width: 40px !important; height: 40px !important; }
+.pvn-std.pvn-std .kpi-icon .v-icon { color: #FFB800 !important; }
+.pvn-std.pvn-std .kpi-val { color: #141414 !important; font-weight: 700 !important; }
+.pvn-std.pvn-std .toolbar .fil-select { background: #fff !important; color: #141414 !important; border: 0 !important; border-radius: 10px !important; }
+.pvn-std.pvn-std .toolbar .count-badge { background: #FFB800 !important; }
+.pvn-std.pvn-std .toolbar .v-btn { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; margin-left: auto; }
+.pvn-std.pvn-std .group-header-row td { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800 !important; letter-spacing: .08em; padding: 6px 12px !important; border: 0 !important; }
+.pvn-std.pvn-std .group-header-row .v-icon { color: #141414 !important; }
+.pvn-std.pvn-std .group-count { background: #141414; color: #FFB800; padding: 1px 10px; border-radius: 999px; margin-left: 8px; font-weight: 700; }
