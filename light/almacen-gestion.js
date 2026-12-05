@@ -143,16 +143,16 @@ function renderProductos() {
 
     Object.entries(grupos).forEach(([key, grupo]) => {
         html += `<tr>
-            <td colspan="4" style="background:var(--bg-secondary);padding:10px;font-weight:600;font-size:12px;border-bottom:2px solid var(--border)">
-                📁 ${grupo.nombre}
+            <td colspan="4" class="mf-grupo">
+                ${grupo.nombre}
             </td>
         </tr>`;
 
         grupo.items.forEach(p => {
             const cant = cantidades[p.codigo] || '';
             html += `<tr onfocusin="this.style.background='rgba(245,158,11,.18)'" onfocusout="this.style.background=''">
-                <td><span style="background:var(--bg-tertiary);padding:4px 8px;border-radius:4px;font-size:11px;font-weight:600">${p.codigo}</span></td>
-                <td style="padding:8px">${p.nombre}</td>
+                <td><span class="mf-cod">${p.codigo}</span></td>
+                <td class="mf-nom" style="padding:8px">${p.nombre}</td>
                 <td style="text-align:center;font-size:12px;font-weight:600;padding:8px">${p.und}</td>
                 <td style="padding:8px">
                     <input type="number"
@@ -194,7 +194,7 @@ function actualizarFooter() {
 
 function renderFormulario() {
     const html = `
-        <div class="filters-container">
+        <div class="filters-container mf-form">
             <div class="filter-group">
                 <label class="filter-label">Fecha *</label>
                 <input type="date" id="fecha" class="filter-input"
@@ -226,25 +226,23 @@ function renderFormulario() {
         </div>
 
         <div class="table-container" style="margin-top:20px">
-            <div style="padding:16px;border-bottom:1px solid var(--border);font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-                <span>📦 Productos de Inventario</span>
-                <div style="display:flex;gap:8px;align-items:center;flex:1 1 100%;flex-wrap:nowrap">
-                    <input type="text" id="buscarProducto" placeholder="🔍 Buscar producto..."
-                        oninput="filtrarProductos(this.value)"
-                        style="flex:1;min-width:0;max-width:none;padding:9px 12px;border:1px solid var(--border);border-radius:6px;font-size:13px;background:var(--bg-primary);color:var(--text-primary)">
-                    <button class="btn btn-secondary" style="font-size:12px;padding:6px 12px" onclick="limpiarCantidades()">Limpiar</button>
+            <div class="mf-prodbar">
+                <span class="mf-prodtit">Productos de Inventario</span>
+                <div class="mf-prodtools">
+                    <input type="text" id="buscarProducto" placeholder="Buscar producto..."
+                        oninput="filtrarProductos(this.value)">
+                    <button class="btn btn-secondary mf-btn-am" onclick="limpiarCantidades()">Limpiar</button>
                 </div>
             </div>
             <div id="gridProductos" style="overflow-x:auto"></div>
         </div>
 
-        <div style="margin-top:20px;padding:16px;background:var(--bg-secondary);border-radius:var(--radius-md);display:flex;justify-content:space-between;align-items:center">
-            <span style="font-size:13px;color:var(--text-secondary)">
-                <span id="productosConCant">0</span> producto(s) con cantidad
+        <div class="mf-footer">
+            <span class="mf-contados">
+                <b id="productosConCant">0</b> producto(s) con cantidad
             </span>
-            <button id="btnGuardar" class="btn btn-primary" disabled onclick="guardarMovimiento()"
-                style="padding:8px 16px;font-size:13px">
-                💾 Guardar Movimiento
+            <button id="btnGuardar" class="btn btn-primary mf-guardar" disabled onclick="guardarMovimiento()">
+                Guardar Movimiento
             </button>
         </div>
     `;
