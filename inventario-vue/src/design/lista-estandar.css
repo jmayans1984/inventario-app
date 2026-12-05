@@ -710,3 +710,20 @@
 .dbo-ana.dbo-ana .ana-table td { padding-top: 6px !important; padding-bottom: 6px !important; }
 .dbo-ana.dbo-ana .badge-cod { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; }
 .dbo-ana.dbo-ana .badge-und { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 600 !important; }
+
+/* ===== Nueva Orden de Despacho (modal, .dbo-frm) ===== */
+.dbo-frm.dbo-frm .form-sheet { padding-top: 0 !important; overflow: hidden; }
+.dbo-frm.dbo-frm .form-sheet > .sheet-hdr { background: #141414; border-bottom: 3px solid #FFB800; margin: 0 -16px 12px !important; padding: 9px 16px; }
+.dbo-frm.dbo-frm .sheet-hdr .sheet-ttl { color: #fff !important; }
+.dbo-frm.dbo-frm .sheet-hdr .v-icon { color: #FFB800 !important; }
+.dbo-frm.dbo-frm .sheet-hdr .sheet-count { color: rgba(255,255,255,.7) !important; }
+.dbo-frm.dbo-frm .gf-chip-on { background: #141414 !important; border-color: #141414 !important; color: #FFB800 !important; }
+.dbo-frm.dbo-frm .prod-grid thead, .dbo-frm.dbo-frm .prod-grid thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; }
+.dbo-frm.dbo-frm .prod-grid thead th { font-weight: 700 !important; letter-spacing: .09em !important; border-bottom: 3px solid #FFB800 !important; }
+.dbo-frm.dbo-frm .pg-th-hint { color: #FFB800 !important; }
+.dbo-frm.dbo-frm .pg-grupo-row, .dbo-frm.dbo-frm .pg-grupo-row td { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; }
+.dbo-frm.dbo-frm .pg-grupo-name { color: #141414 !important; font-weight: 800 !important; letter-spacing: .08em; }
+.dbo-frm.dbo-frm .pg-grupo-count { color: #141414 !important; opacity: .7; }
+.dbo-frm.dbo-frm .pg-grupo-row .v-icon { color: #141414 !important; }
+.dbo-frm.dbo-frm .pg-prod-row:hover td { background: rgba(255,184,0,.09) !important; }
+.dbo-frm.dbo-frm .v-card-actions .v-btn.bg-primary { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; }

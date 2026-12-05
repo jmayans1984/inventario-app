@@ -132,7 +132,7 @@
 
       <!-- ═══════════════ DIALOG CREAR / EDITAR ═══════════════ -->
       <v-dialog transition="rm-dialog" v-model="dlgForm" max-width="1000" scrollable>
-        <v-card rounded="lg" class="dlg-card">
+        <v-card rounded="lg" class="dlg-card dbo-ana dbo-frm">
           <div class="dlg-header">
             <div class="dlg-header-left">
               <div class="dlg-header-icon"><v-icon color="white" size="20">mdi-truck-delivery-outline</v-icon></div>
