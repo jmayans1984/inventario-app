@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="tn-wrap">
+    <div class="tn-wrap lista-std tnf-std">
       <PageHeader
         title="Tags NFC"
         description="Puntos de marcaje físicos. Cada tag queda atado a un centro de costo."

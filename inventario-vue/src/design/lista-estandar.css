@@ -1185,3 +1185,15 @@
 .cas-std.cas-std .ca-table tbody td { padding-top: 6px !important; padding-bottom: 6px !important; }
 .cas-std.cas-std .ca-table tbody tr:hover td { background: rgba(255,184,0,.09) !important; }
 .cas-std.cas-std .ca-hora { color: #141414 !important; font-weight: 700; }
+
+/* ===== Tags NFC (.tnf-std) ===== */
+.tnf-std.tnf-std .v-btn.bg-secondary { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; height: 36px !important; }
+.tnf-std.tnf-std .tn-banner { background: rgba(255,184,0,.14) !important; border: 0 !important; border-left: 4px solid #141414 !important; border-radius: 10px !important; color: #141414 !important; }
+.tnf-std.tnf-std .tn-banner .v-icon { color: #141414 !important; }
+.tnf-std.tnf-std .tn-card { border-radius: 12px; overflow: hidden; }
+.tnf-std.tnf-std .tn-table thead, .tnf-std.tnf-std .tn-table thead tr { background: #141414 !important; }
+.tnf-std.tnf-std .tn-table th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 9px 14px !important; border-bottom: 3px solid #FFB800 !important; }
+.tnf-std.tnf-std .tn-table tbody td { padding-top: 6px !important; padding-bottom: 6px !important; }
+.tnf-std.tnf-std .tn-table tbody tr:hover td { background: rgba(255,184,0,.09) !important; }
+.tnf-std.tnf-std .tn-etiqueta { color: #141414 !important; font-weight: 800 !important; }
+.tnf-std.tnf-std .chip-warn { background: #141414 !important; color: #FFB800 !important; font-weight: 800; }
