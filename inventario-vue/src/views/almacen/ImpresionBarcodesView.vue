@@ -27,34 +27,33 @@
           <span class="bcv-grupo-tit">Tamaño por hoja</span>
           <div class="bcv-grupo-fila">
             <div class="bcv-sub">
-              <span class="bcv-sub-tit">Cant. por etiqueta</span>
               <v-text-field
+                prefix="Cant. por etiqueta"
                 v-model.number="cantidad"
                 type="number"
                 min="1"
                 variant="outlined"
                 density="compact"
                 hide-details
-                style="width: 150px"
+                style="width: 230px"
               />
             </div>
             <div class="bcv-sub">
-              <span class="bcv-sub-tit">Etiquetas por fila</span>
               <v-select
+                prefix="Etiquetas por fila"
                 v-model="porFila"
                 :items="[2,3,4,5]"
                 variant="outlined"
                 density="compact"
                 hide-details
-                style="width: 150px"
+                style="width: 230px"
               />
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- FILTROS -->
       <div class="bcv-filtros">
+        <div class="bcv-grupo bcv-grupo-busca">
+          <span class="bcv-grupo-tit">Buscar producto</span>
         <div class="bcv-search">
           <v-icon size="18" style="color:rgba(var(--v-theme-on-surface),.4)">mdi-magnify</v-icon>
           <input
@@ -65,9 +64,11 @@
           />
           <v-icon v-if="search" size="16" style="cursor:pointer;color:rgba(var(--v-theme-on-surface),.4)" @click="search=''">mdi-close</v-icon>
         </div>
+        </div>
         <v-btn variant="text" prepend-icon="mdi-refresh" :loading="loading" @click="cargar">
           Actualizar
         </v-btn>
+      </div>
       </div>
 
       <div class="bcv-contador">
