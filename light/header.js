@@ -60,6 +60,15 @@
 
         if (!info.back) return; // principal.html no lleva barra superior
 
+        // Recientes: la pantalla de inicio muestra las últimas 4 que visitó el usuario
+        try {
+            if (/\.html$/.test(page) && !/^(principal|index|entrega-ordenes)/.test(page) && !/^(almacen|contabilidad|tesoreria|nomina|facturacion|inventario)\.html$/.test(page)) {
+                let r = JSON.parse(localStorage.getItem('rm_recientes') || '[]').filter(x => x.url !== page);
+                r.unshift({ url: page, title: info.title, module: info.module || '' });
+                localStorage.setItem('rm_recientes', JSON.stringify(r.slice(0, 6)));
+            }
+        } catch (e) {}
+
         const legacyHeader = document.querySelector('header.header');
         if (legacyHeader) legacyHeader.style.display = 'none';
 
