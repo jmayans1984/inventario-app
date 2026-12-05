@@ -192,3 +192,15 @@ body.en-escaneo #versionBadge { display: none; }
 .af-nums span { font-size: 9px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: rgba(20,20,20,.5); }
 .af-nums b { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: #141414; }
 .af-nums .af-neg { color: #c62828; } .af-nums .af-pos { color: #1b7f3b; } .af-nums .af-cero { color: rgba(20,20,20,.4); }
+
+/* Cabecera de la orden: mejor distribución */
+#screen-detalle .det-header-band { padding: 12px 14px 0; }
+#screen-detalle .det-header-band h2 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
+#screen-detalle .det-header-band h2 small { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+#screen-detalle .det-ruta { margin: 0 0 12px; padding: 6px 10px; background: rgba(255,255,255,.08); border-radius: 8px; font-size: 13px; justify-content: space-between; flex-wrap: nowrap; }
+#screen-detalle .det-ruta strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#screen-detalle .det-resumen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0 -14px; padding: 0; border-top: 1px solid rgba(255,255,255,.18); }
+#screen-detalle .det-resumen div { text-align: center; padding: 9px 4px 10px; }
+#screen-detalle .det-resumen div + div { border-left: 1px solid rgba(255,255,255,.18); }
+#screen-detalle .det-resumen b { font-size: 22px; line-height: 1.05; }
+#screen-detalle .det-resumen span { display: block; margin-top: 2px; font-size: 9.5px; }
