@@ -204,3 +204,9 @@ body.en-escaneo #versionBadge { display: none; }
 #screen-detalle .det-resumen div + div { border-left: 1px solid rgba(255,255,255,.18); }
 #screen-detalle .det-resumen b { font-size: 22px; line-height: 1.05; }
 #screen-detalle .det-resumen span { display: block; margin-top: 2px; font-size: 9.5px; }
+
+/* Agrupar por: banda negra */
+#screen-escaneo .sc-vista { background: #141414; border-bottom: 3px solid #FFB800; border-radius: 12px; padding: 6px 8px 6px 12px; margin: 2px 0 8px; color: rgba(255,255,255,.75); }
+#screen-escaneo .sc-vista .seg-group { background: rgba(255,255,255,.1); border: 0; border-radius: 9px; padding: 3px; gap: 3px; }
+#screen-escaneo .sc-vista .seg-group button { color: rgba(255,255,255,.85); border: 0 !important; border-radius: 7px; }
+#screen-escaneo .sc-vista .seg-group button.seg-on { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900); color: #141414; font-weight: 800; }
