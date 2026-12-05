@@ -1137,3 +1137,33 @@
 .emp-std.emp-std .nom-row:hover td { background: rgba(255,184,0,.09) !important; }
 .emp-std.emp-std .nom-id { color: #141414 !important; font-weight: 700 !important; }
 .emp-std.emp-std .nom-row .v-btn { color: #141414 !important; }
+
+/* ===== Nómina · Cargos, Plantillas de Horario, Configuración Fiscal (.nmc-std) ===== */
+.nmc-std.nmc-std .v-btn.bg-secondary { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; height: 36px !important; }
+.nmc-std.nmc-std .nom-card { border-radius: 12px; overflow: hidden; }
+.nmc-std.nmc-std .nom-table thead, .nmc-std.nmc-std .nom-table thead tr { background: #141414 !important; }
+.nmc-std.nmc-std .nom-table th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 9px 14px !important; border-bottom: 3px solid #FFB800 !important; }
+.nmc-std.nmc-std .nom-row td { padding-top: 6px !important; padding-bottom: 6px !important; }
+.nmc-std.nmc-std .nom-row:hover td { background: rgba(255,184,0,.09) !important; }
+.nmc-std.nmc-std .nom-row .v-btn { color: #c62828 !important; }
+/* Horario */
+.nmc-std.nmc-std .cfg-header { background: #141414 !important; border-bottom: 3px solid #FFB800 !important; padding: 12px 20px !important; }
+.nmc-std.nmc-std .cfg-header > div > div:first-child { color: #fff !important; font-weight: 800 !important; letter-spacing: .06em; text-transform: uppercase; }
+.nmc-std.nmc-std .cfg-header > div > div:last-child { color: rgba(255,255,255,.65) !important; }
+.nmc-std.nmc-std .cfg-header .v-btn { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; height: 30px !important; }
+.nmc-std.nmc-std .cfg-dia { padding: 14px 8px !important; background: #fff; }
+.nmc-std.nmc-std .cfg-dia:hover { background: rgba(255,184,0,.09); }
+.nmc-std.nmc-std .cfg-dia-nombre { color: #141414 !important; font-weight: 800 !important; letter-spacing: .08em !important; margin-bottom: 6px; }
+.nmc-std.nmc-std .cfg-dia-horas { color: #141414 !important; font-size: 13px !important; font-weight: 700 !important; }
+.nmc-std.nmc-std .cfg-dia-hrs { color: #555 !important; font-size: 11px !important; font-weight: 700; }
+.nmc-std.nmc-std .cfg-midnight { background: #141414 !important; color: #FFB800 !important; font-weight: 800; }
+/* Config fiscal */
+.nmc-std.nmc-std .cfg-section-title { display: flex; align-items: center; gap: 10px; background: #141414; color: #fff !important; font-weight: 800 !important; letter-spacing: .08em !important; padding: 8px 14px !important; border-radius: 10px 10px 0 0; border-bottom: 3px solid #FFB800 !important; margin-bottom: 14px !important; }
+.nmc-std.nmc-std .cfg-info { background: rgba(255,184,0,.14) !important; border-left: 3px solid #141414; border-radius: 8px !important; color: #141414 !important; padding: 8px 12px !important; margin-bottom: 14px !important; }
+.nmc-std.nmc-std .cfg-info .v-icon { color: #141414 !important; }
+.nmc-std.nmc-std .cfg-row { align-items: stretch !important; padding: 0 4px; }
+.nmc-std.nmc-std .cfg-item { justify-content: flex-end !important; }
+.nmc-std.nmc-std .cfg-item label { color: #141414 !important; font-weight: 700 !important; }
+.nmc-std.nmc-std .cfg-hint { color: #666 !important; }
+.nmc-std.nmc-std .drw-input, .nmc-std.nmc-std .drw-select { background: #fff !important; border: 1px solid rgba(0,0,0,.18) !important; border-radius: 8px !important; height: 36px !important; }
+.nmc-std.nmc-std .drw-input:focus, .nmc-std.nmc-std .drw-select:focus { outline: 0 !important; border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3) !important; }

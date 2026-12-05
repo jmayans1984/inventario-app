@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="nom-wrap">
+    <div class="nom-wrap lista-std nmc-std">
       <PageHeader
         title="Cargos y Posiciones"
         description="Catálogo de cargos para empleados"

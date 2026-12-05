@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="nom-wrap">
+    <div class="nom-wrap lista-std nmc-std">
       <PageHeader
         title="Plantillas de Horario"
         description="Configura los horarios base por día de la semana"

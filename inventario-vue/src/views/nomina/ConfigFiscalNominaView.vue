@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="nom-wrap">
+    <div class="nom-wrap lista-std nmc-std">
       <PageHeader
         title="Configuración Fiscal"
         description="Tasas federales y de Florida · IRS Publication 15-T"
