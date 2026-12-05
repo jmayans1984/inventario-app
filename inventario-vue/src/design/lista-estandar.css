@@ -485,3 +485,28 @@
 .cpc-std.cpc-std .input-wrap { background: #fff !important; border: 1px solid rgba(0,0,0,.18) !important; border-radius: 8px !important; }
 .cpc-std.cpc-std .input-wrap.sin-costo { background: #fff !important; border: 1px solid rgba(0,0,0,.18) !important; }
 .cpc-std.cpc-std .input-wrap:focus-within { border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3) !important; }
+
+/* ===== Precios de Compra / Venta (.prx-std) ===== */
+.prx-std.prx-std .prx-controles { background: #141414 !important; border-bottom: 3px solid #FFB800 !important; border-radius: 12px; padding: 10px 16px !important; }
+.prx-std.prx-std .prx-controles, .prx-std.prx-std .prx-controles label, .prx-std.prx-std .prx-controles .v-label { color: #fff !important; }
+.prx-std.prx-std .prx-search { background: #fff !important; border: 0 !important; border-radius: 10px !important; }
+.prx-std.prx-std .prx-search-input, .prx-std.prx-std .prx-search .v-icon { color: #141414 !important; }
+.prx-std.prx-std .prx-controles .v-field { background: #fff !important; border-radius: 10px !important; overflow: hidden; }
+.prx-std.prx-std .prx-controles .v-field .v-field__outline { display: none !important; }
+.prx-std.prx-std .prx-controles .v-field, .prx-std.prx-std .prx-controles .v-field * { color: #141414 !important; }
+.prx-std.prx-std .prx-controles .v-btn.bg-success, .prx-std.prx-std .prx-controles .v-btn.bg-primary, .prx-std.prx-std .prx-controles .v-btn { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; }
+.prx-std.prx-std .lista-info { background: rgba(255,184,0,.14) !important; border-left: 3px solid #141414 !important; color: #141414 !important; }
+.prx-std.prx-std .grupo-header { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; border-left: 0 !important; border-radius: 10px 10px 0 0 !important; padding: 6px 14px !important; margin: 18px 0 0 0 !important; }
+.prx-std.prx-std .grupo-header .v-icon { color: #141414 !important; }
+.prx-std.prx-std .grupo-nombre { color: #141414 !important; font-weight: 800 !important; letter-spacing: .08em; }
+.prx-std.prx-std .grupo-count { background: #141414 !important; color: #FFB800 !important; padding: 1px 10px; border-radius: 999px; font-weight: 700 !important; }
+.prx-std.prx-std .prx-table { border-radius: 0 0 10px 10px !important; }
+.prx-std.prx-std .prx-table thead { background: #141414 !important; border-bottom: 3px solid #FFB800 !important; }
+.prx-std.prx-std .prx-table th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 9px 12px !important; border-right: 0 !important; }
+.prx-std.prx-std .prx-table td { padding: 4px 12px !important; border-right: 0 !important; }
+.prx-std.prx-std .prx-table tbody tr:hover td { background: rgba(255,184,0,.09) !important; }
+.prx-std.prx-std .badge-cod { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; font-size: 12px !important; }
+.prx-std.prx-std .precio-venta-cell { color: #1b7f3b !important; }
+.prx-std.prx-std .input-wrap { background: #fff !important; border: 1px solid rgba(0,0,0,.18) !important; border-radius: 8px !important; padding: 3px 8px !important; }
+.prx-std.prx-std .precio-input, .prx-std.prx-std .precio-input:focus { border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important; }
+.prx-std.prx-std .input-wrap:focus-within { border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3) !important; }

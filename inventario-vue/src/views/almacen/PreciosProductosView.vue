@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="prx-container">
+    <div class="prx-container lista-std prx-std">
 
       <PageHeader
         title="Precios de Compra / Venta"
