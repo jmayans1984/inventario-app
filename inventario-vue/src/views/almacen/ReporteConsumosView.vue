@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="rc-container">
+    <div class="rc-container lista-std rcs-std">
 
       <PageHeader
         title="Consumos de Productos"

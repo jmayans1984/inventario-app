@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="as-container">
+    <div class="as-container lista-std ast-std">
 
       <PageHeader
         title="Alertas de Stock"
