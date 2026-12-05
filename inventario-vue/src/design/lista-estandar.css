@@ -138,13 +138,3 @@
 .er-std.er-std .rm-wf__barra--negativo { background: repeating-linear-gradient(135deg, #141414 0 6px, #FFB800 6px 12px) !important; box-shadow: none !important; }
 .er-std.er-std .rm-wf__valor--resta { color: #141414 !important; }
 .er-std.er-std .er-chart-card .er-card-header .v-icon { color: #FFB800 !important; }
-
-/* Encabezado de la tabla: amarillo degradado como los botones */
-.er-std.er-std .er-table thead th { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; font-weight: 800 !important; font-size: 10.5px !important; letter-spacing: .09em !important; padding: 9px 10px !important; border-bottom: 2px solid #141414 !important; }
-.er-std.er-std .er-table thead th * { color: #141414 !important; }
-/* Bandas de grupo: negro con texto dorado */
-.er-std.er-std .er-row-grupo-header td { background: #141414 !important; color: #FFB800 !important; padding: 7px 10px !important; font-weight: 700 !important; letter-spacing: .1em !important; border: 0 !important; }
-.er-std.er-std .er-row-cuenta td { padding-top: 3px !important; padding-bottom: 3px !important; }
-.er-std.er-std .er-row-cuenta:hover td { background: rgba(255,184,0,.09) !important; }
-.er-std.er-std .er-row-subtotal td { background: rgba(255,184,0,.14) !important; border-top: 1px solid rgba(255,184,0,.6) !important; font-weight: 700; }
-.er-std.er-std .er-row-subtotal .td-pct { color: #141414 !important; }

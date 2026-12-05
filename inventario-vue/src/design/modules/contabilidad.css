@@ -47,3 +47,21 @@ html.rm-premium[data-rm-module="contabilidad"] :is(.grupo-block-modern, .er-card
   border-radius: var(--rm-r-lg) !important;
   box-shadow: var(--rm-e2), var(--rm-inner-hi) !important;
 }
+
+/* Estado de Resultados · grid con la paleta base (negro / amarillo degradado) */
+html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table thead th {
+  background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important;
+  color: #141414 !important; font-weight: 800 !important; font-size: 10.5px !important; letter-spacing: .09em !important;
+  padding: 9px 10px !important; border-bottom: 2px solid #141414 !important;
+}
+html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table thead th * { color: #141414 !important; }
+html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table .er-row-grupo-header td {
+  background: #141414 !important; color: #FFB800 !important; padding: 7px 10px !important;
+  font-weight: 700 !important; letter-spacing: .1em !important; border: 0 !important;
+}
+html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table .er-row-cuenta td { padding-top: 3px !important; padding-bottom: 3px !important; }
+html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table .er-row-expandible:hover td { background: rgba(255,184,0,.09) !important; }
+html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table .er-row-subtotal td {
+  background: rgba(255,184,0,.14) !important; border-top: 1px solid rgba(255,184,0,.6) !important; font-weight: 700;
+}
+html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table .er-row-subtotal .td-pct { color: #141414 !important; }
