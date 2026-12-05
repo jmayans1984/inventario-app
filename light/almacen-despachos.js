@@ -35,7 +35,7 @@ let recentlyCompleted   = new Set(); // codigos completados en los últimos POPU
 let syncTimer           = null;   // debounce del flush
 let syncEnVuelo         = false;  // evita flushes concurrentes
 const SYNC_DEBOUNCE      = 500;   // ms de espera antes de enviar el lote
-const POPUP_BLOCK_MS     = 1600;  // ms que se ignoran re-escaneos del mismo producto al completar
+const POPUP_BLOCK_MS     = 3200;  // ms que se ignoran re-escaneos del mismo producto al completar
 let stockDestino        = null;   // codigo -> stock actual en el CC destino (solo productos activos en ese CC)
 
 // ── Init ──────────────────────────────────────────────────────
@@ -2679,5 +2679,5 @@ function mostrarPopupCompletado(item, onClose) {
     window._popCompTimer = setTimeout(() => {
         popup.classList.remove('mostrar');
         if (onClose) onClose();
-    }, 1600);
+    }, POPUP_BLOCK_MS);
 }
