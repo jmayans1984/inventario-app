@@ -10,15 +10,15 @@
         <template #actions>
           <v-btn
             color="primary"
-            variant="elevated"
+            variant="flat"
             prepend-icon="mdi-magnify"
             :loading="loading"
             @click="generar"
           >Generar</v-btn>
           <v-btn
             v-if="grupos.length"
-            color="primary"
-            variant="outlined"
+            color="secondary"
+            variant="flat"
             prepend-icon="mdi-file-pdf-box"
             class="ml-2"
             @click="exportarPDF"
@@ -56,28 +56,20 @@
       <!-- TABLA DE RESULTADOS -->
       <template v-else>
 
-        <!-- Resumen -->
-        <div class="as-resumen">
-          <div class="as-res-chip as-res-total">
-            <v-icon size="15">mdi-package-variant</v-icon>
-            <span>{{ totalProductos }} producto{{ totalProductos !== 1 ? 's' : '' }} en alerta</span>
-          </div>
-          <div class="as-res-chip as-res-cero">
-            <v-icon size="15">mdi-alert</v-icon>
-            <span>{{ totalCero }} con stock cero o negativo</span>
-          </div>
-          <div v-if="bodega" class="as-res-chip as-res-bodega">
-            <v-icon size="15">mdi-warehouse</v-icon>
-            <span>Bodega: {{ bodega }}</span>
-          </div>
+        <!-- KPIs -->
+        <div class="as-kpi-grid">
+          <KpiCard :index="0" label="Productos en alerta" :value="String(totalProductos)" icon="mdi-package-variant" color="var(--gold)" />
+          <KpiCard :index="1" label="Stock cero o negativo" :value="String(totalCero)" icon="mdi-alert" color="var(--error)" />
+          <KpiCard :index="2" label="Bajo mínimo" :value="String(totalProductos - totalCero)" icon="mdi-arrow-down-bold-circle-outline" color="var(--gold)" />
+          <KpiCard :index="3" label="Bodega maestra" :value="bodega || '—'" icon="mdi-warehouse" color="var(--ink-400)" />
         </div>
 
         <!-- Grupos -->
         <div v-for="grupo in grupos" :key="grupo.nombre" class="as-grupo-block">
           <div class="as-grupo-header">
-            <v-icon size="14" color="var(--error)" class="mr-1">mdi-folder-outline</v-icon>
+            <span class="as-grupo-bar" />
             <span class="as-grupo-nombre">{{ grupo.nombre }}</span>
-            <span class="as-grupo-count">{{ grupo.items.length }} producto{{ grupo.items.length !== 1 ? 's' : '' }}</span>
+            <span class="as-grupo-count">{{ grupo.items.length }}</span>
           </div>
 
           <table class="as-table">
@@ -129,6 +121,7 @@
 import { ref, computed } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'
+import KpiCard from '../../components/common/KpiCard.vue'
 import { useAuthStore } from '../../stores/auth'
 import api from '../../services/api'
 import jsPDF from 'jspdf'
@@ -258,60 +251,55 @@ function exportarPDF() {
 </script>
 
 <style scoped>
-.as-container { padding: 20px 24px; max-width: 1200px; }
+.as-container { padding: 24px; width: 100%; max-width: none; margin: 0 auto; }
 
 /* Loading / Empty */
 .as-loading { display:flex; align-items:center; gap:12px; padding:48px; justify-content:center; color:rgba(var(--v-theme-on-surface),.5); font-size:14px; }
-.as-empty-state { display:flex; flex-direction:column; align-items:center; gap:10px; padding:64px 24px; text-align:center; color:rgba(var(--v-theme-on-surface),.45); font-size:13px; }
+.as-empty-state { display:flex; flex-direction:column; align-items:center; gap:10px; padding:64px 24px; text-align:center; color:rgba(var(--v-theme-on-surface),.45); font-size:13px; background: rgb(var(--v-theme-surface)); border:1px solid rgba(var(--v-theme-on-surface),.08); border-radius:16px; }
 .as-empty-state strong { color:rgba(var(--v-theme-on-surface),.7); }
 .as-ok p { color:rgba(var(--v-theme-on-surface),.6); }
 
-/* Resumen chips */
-.as-resumen { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
-.as-res-chip { display:flex; align-items:center; gap:5px; padding:5px 12px; border-radius:20px; font-size:11px; font-weight:600; }
-.as-res-total  { background:var(--error-wash);  color:var(--error); border:1px solid color-mix(in srgb, var(--error) 25%, transparent); }
-.as-res-cero   { background:color-mix(in srgb, var(--error) 6%, transparent); color:var(--error); border:1px solid color-mix(in srgb, var(--error) 15%, transparent); }
-.as-res-bodega { background:rgba(var(--v-theme-on-surface),.06); color:rgba(var(--v-theme-on-surface),.6); border:1px solid rgba(var(--v-theme-on-surface),.12); }
+.as-kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; margin-bottom:16px; }
+@media (max-width: 900px) { .as-kpi-grid { grid-template-columns:repeat(2, minmax(0,1fr)); } }
 
 /* Grupo */
-.as-grupo-block  { margin-bottom:24px; border:1px solid rgba(var(--v-theme-on-surface),.08); border-radius:10px; overflow:hidden; }
-.as-grupo-header { display:flex; align-items:center; gap:6px; padding:9px 16px; background:var(--error-wash); border-bottom:1px solid color-mix(in srgb, var(--error) 10%, transparent); }
-.as-grupo-nombre { font-size:12px; font-weight:600; color:rgba(var(--v-theme-on-surface),.8); text-transform:uppercase; letter-spacing:.4px; }
-.as-grupo-count  { font-size:11px; color:rgba(var(--v-theme-on-surface),.4); margin-left:6px; }
+.as-grupo-block  { margin-bottom:16px; background: rgb(var(--v-theme-surface)); border:1px solid rgba(var(--v-theme-on-surface),.08); border-radius:16px; box-shadow: var(--rm-e1, 0 1px 3px rgba(0,0,0,.06)); overflow:hidden; }
+.as-grupo-header { display:flex; align-items:center; gap:8px; padding:10px 16px; background:rgba(255,184,0,.08); border-bottom:1px solid rgba(255,184,0,.2); }
+.as-grupo-bar    { display:inline-block; width:4px; height:14px; border-radius:2px; background:#FFB800; }
+.as-grupo-nombre { font-size:12px; font-weight:700; color:rgb(var(--v-theme-on-surface)); text-transform:uppercase; letter-spacing:.6px; }
+.as-grupo-count  { font-size:11px; font-weight:600; padding:1px 8px; border-radius:999px; background:rgba(var(--v-theme-on-surface),.08); color:rgba(var(--v-theme-on-surface),.6); }
 
 /* Tabla */
-.as-table { width:100%; border-collapse:collapse; font-size:12.5px; }
-.as-table thead th { padding:8px 12px; text-align:left; font-size:10px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; color:rgba(var(--v-theme-on-surface),.5); background:rgba(var(--v-theme-on-surface),.03); border-bottom:1px solid rgba(var(--v-theme-on-surface),.07); white-space:nowrap; }
+.as-table { width:100%; border-collapse:collapse; font-size:13px; }
+.as-table thead th { padding:10px 16px; text-align:left; font-size:10.5px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:rgba(var(--v-theme-on-surface),.55); border-bottom:1px solid rgba(var(--v-theme-on-surface),.1); white-space:nowrap; }
 
 .as-row { border-bottom:1px solid rgba(var(--v-theme-on-surface),.05); }
-.as-row:hover { background:rgba(var(--v-theme-on-surface),.03); }
-.as-row-cero  { background:color-mix(in srgb, var(--error) 4%, transparent); }
-.as-row-cero:hover { background:color-mix(in srgb, var(--error) 8%, transparent); }
+.as-row:hover { background:rgba(255,184,0,.07); }
+.as-row-cero  { box-shadow: inset 3px 0 0 var(--error); }
 
-.as-table td { padding:9px 12px; vertical-align:middle; }
+.as-table td { padding:9px 16px; vertical-align:middle; }
 
-.th-cod   { width:80px; }
-.th-nom   { width:200px; }
-.th-desc  { }
-.th-und   { width:60px; }
-.th-num   { width:100px; text-align:right !important; }
-.th-barra { width:110px; }
+.th-cod   { width:100px; }
+.th-nom   { width:26%; }
+.th-und   { width:80px; }
+.th-num   { width:120px; text-align:right !important; }
+.th-barra { width:170px; }
 
 .td-nom  { font-weight:600; }
 .td-desc { color:rgba(var(--v-theme-on-surface),.5); font-size:12px; }
-.td-num  { text-align:right; font-variant-numeric: tabular-nums; font-size:12px; }
-.td-bajo    { color:var(--gold); font-weight:600; }
-.td-cero    { color:var(--error); font-weight:600; }
-.td-faltante { color:var(--error); font-weight:600; }
+.td-num  { text-align:right; font-variant-numeric: tabular-nums; font-size:13px; }
+.td-bajo    { color:#C88A00; font-weight:700; }
+.td-cero    { color:var(--error); font-weight:700; }
+.td-faltante { color:var(--error); font-weight:700; }
 
-.badge-cod { background:rgba(var(--v-theme-on-surface),.07); border-radius:4px; padding:2px 7px; font-size:11px; font-weight:600; font-family: var(--font-numeric); }
-.badge-und { background:color-mix(in srgb, var(--indigo) 10%, transparent); color:var(--indigo); border-radius:4px; padding:2px 7px; font-size:10px; font-weight:600; }
+.badge-cod { background:rgba(var(--v-theme-on-surface),.07); border-radius:6px; padding:2px 8px; font-size:12px; font-weight:600; font-family: var(--font-numeric); }
+.badge-und { background:rgba(255,184,0,.16); color:#9A6A00; border-radius:6px; padding:2px 8px; font-size:11px; font-weight:700; }
 
 /* Barra nivel */
 .td-barra { vertical-align:middle; }
-.nivel-bar-bg   { height:6px; background:rgba(var(--v-theme-on-surface),.1); border-radius:3px; overflow:hidden; display:inline-block; width:70px; vertical-align:middle; }
-.nivel-bar-fill { height:100%; border-radius:3px; transition:width var(--dur-slow) var(--ease-out); }
-.nivel-bajo { background:var(--gold); }
+.nivel-bar-bg   { height:7px; background:rgba(var(--v-theme-on-surface),.1); border-radius:4px; overflow:hidden; display:inline-block; width:100px; vertical-align:middle; }
+.nivel-bar-fill { height:100%; border-radius:4px; transition:width var(--dur-slow) var(--ease-out); }
+.nivel-bajo { background:linear-gradient(180deg,#FFCB3D,#FFB800); }
 .nivel-cero { background:var(--error); width:0% !important; }
-.nivel-pct  { font-size:10px; color:rgba(var(--v-theme-on-surface),.4); margin-left:6px; font-variant-numeric: tabular-nums; }
+.nivel-pct  { font-size:11px; font-weight:600; color:rgba(var(--v-theme-on-surface),.5); margin-left:8px; font-variant-numeric: tabular-nums; }
 </style>
