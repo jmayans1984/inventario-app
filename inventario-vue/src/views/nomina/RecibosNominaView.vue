@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="nom-wrap">
+    <div class="nom-wrap lista-std rcb-std">
       <!-- HEADER -->
       <PageHeader
         title="Recibos de Pago — Pay Stubs"

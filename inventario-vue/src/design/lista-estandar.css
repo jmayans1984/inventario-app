@@ -1304,3 +1304,19 @@
   .rhr-std.rhr-std .rh-emp-nombre { color: #141414; font-weight: 800; }
   .rhr-std.rhr-std .rh-horas { color: #141414 !important; font-weight: 700; }
 }
+
+/* ===== Recibos de Pago (.rcb-std) — solo pantalla; los recibos impresos no cambian ===== */
+@media screen {
+  .rcb-std.rcb-std .v-btn.bg-secondary { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; }
+  .rcb-std.rcb-std .estado-aprobada { background: #141414 !important; color: #FFB800 !important; font-weight: 800; }
+  .rcb-std.rcb-std .recibo { border-radius: 12px; }
+  .rcb-std.rcb-std .rec-header-container { background: #141414 !important; border-bottom: 3px solid #FFB800; }
+  .rcb-std.rcb-std .rec-empresa { color: #FFB800 !important; }
+  .rcb-std.rcb-std .rec-periodo { color: rgba(255,255,255,.7) !important; }
+  .rcb-std.rcb-std .rec-print-btn, .rcb-std.rcb-std .rec-print-btn .v-icon { color: #FFB800 !important; }
+  .rcb-std.rcb-std .rec-emp-nombre { color: #141414; font-weight: 800; }
+  .rcb-std.rcb-std .rec-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em; }
+  .rcb-std.rcb-std .rec-table tbody tr:hover td { background: rgba(255,184,0,.09) !important; }
+  .rcb-std.rcb-std .rec-net-footer { background: #FFF1C7 !important; border-top: 2px solid #141414; }
+  .rcb-std.rcb-std .rec-badge { font-weight: 800; }
+}
