@@ -1,61 +1,49 @@
 <template>
   <div :class="['login-page', isDarkMode ? 'dark' : 'light']">
-    <section class="login-stage" aria-label="RestManager Pro">
-      <div class="brand-composition">
-        <div class="brand-status">
-          <span class="brand-status-dot"></span>
-          <span>Suite operativa</span>
+    <section class="login-stage" aria-label="Rest Manager Pro">
+      <div class="fx-aurora fx-aurora--a" aria-hidden="true"></div>
+      <div class="fx-aurora fx-aurora--b" aria-hidden="true"></div>
+      <div class="fx-floor" aria-hidden="true"></div>
+      <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+      <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+      <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+      <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+
+      <div class="hud hud--top">
+        <span class="hud-dot"></span>
+        <span>Sistema en línea</span>
+        <span class="hud-sep"></span>
+        <span class="hud-mono">{{ horaActual }}</span>
+      </div>
+
+      <div class="brand-core">
+        <div class="brand-mark">
+          <span class="mark-halo" aria-hidden="true"></span>
+          <span class="mark-ring mark-ring--1" aria-hidden="true"></span>
+          <span class="mark-ring mark-ring--2" aria-hidden="true"></span>
+          <span class="mark-ring mark-ring--3" aria-hidden="true"></span>
+          <img :src="insignia" class="brand-insignia" alt="" draggable="false" />
         </div>
 
-        <div class="brand-emblem">
-          <img :src="logoSrc" class="brand-logo" alt="RestManager Pro" />
-        </div>
+        <img :src="letrasOscuro" class="brand-letras" alt="Rest Manager Pro" draggable="false" />
 
-        <div class="brand-copy">
-          <p class="brand-kicker">RestManager Pro</p>
-          <h1 class="brand-title">Control total para restaurantes.</h1>
-          <p class="brand-subtitle">
-            Caja, inventario, tesoreria y reportes conectados en una sola plataforma.
-          </p>
+        <p class="brand-line">Control total para <span class="gold-text">restaurantes.</span></p>
+        <p class="brand-subtitle">Caja, inventario, tesorería y reportes conectados en una sola plataforma.</p>
+
+        <div class="brand-modules" aria-hidden="true">
+          <span class="bm-chip"><v-icon size="16">mdi-cash-register</v-icon>Ventas</span>
+          <span class="bm-chip"><v-icon size="16">mdi-bank-outline</v-icon>Tesorería</span>
+          <span class="bm-chip"><v-icon size="16">mdi-warehouse</v-icon>Inventario</span>
+          <span class="bm-chip"><v-icon size="16">mdi-chart-line</v-icon>Reportes</span>
         </div>
       </div>
 
-      <div class="module-showcase" aria-hidden="true">
-        <div class="module-card module-card--active">
-          <span class="module-index">01</span>
-          <v-icon size="19">mdi-cash-register</v-icon>
-          <span>Ventas y caja</span>
-        </div>
-        <div class="module-card">
-          <span class="module-index">02</span>
-          <v-icon size="19">mdi-bank-outline</v-icon>
-          <span>Tesoreria</span>
-        </div>
-        <div class="module-card">
-          <span class="module-index">03</span>
-          <v-icon size="19">mdi-warehouse</v-icon>
-          <span>Inventario</span>
-        </div>
-        <div class="module-card">
-          <span class="module-index">04</span>
-          <v-icon size="19">mdi-chart-line</v-icon>
-          <span>Reportes</span>
-        </div>
-      </div>
-
-      <div class="stage-footer">
-        <div>
-          <span class="stage-label">Acceso</span>
-          <strong>Seguro</strong>
-        </div>
-        <div>
-          <span class="stage-label">Modo</span>
-          <strong>Multiempresa</strong>
-        </div>
-        <div>
-          <span class="stage-label">Version</span>
-          <strong>2.0</strong>
-        </div>
+      <div class="hud hud--bottom">
+        <span><v-icon size="13">mdi-shield-check-outline</v-icon> Acceso cifrado</span>
+        <span class="hud-sep"></span>
+        <span>Multiempresa</span>
+        <span class="hud-sep"></span>
+        <span class="hud-mono">v2.0</span>
       </div>
     </section>
 
@@ -72,13 +60,14 @@
         </button>
 
         <div class="mobile-brand">
-          <img :src="logoSrc" class="mobile-logo" alt="RestManager Pro" />
-          <span>RestManager Pro</span>
+          <img :src="isDarkMode ? logoOscuro : logoClaro" class="mobile-logo" alt="Rest Manager Pro" draggable="false" />
         </div>
+
+        <div class="form-card">
 
         <header class="form-head">
           <p class="form-eyebrow">Acceso privado</p>
-          <h2 class="form-title">Iniciar sesión</h2>
+          <div class="form-title">Iniciar sesión</div>
           <p class="form-sub">Ingresa con tu usuario para continuar.</p>
         </header>
 
@@ -143,7 +132,9 @@
             </template>
           </button>
         </form>
+        </div>
 
+        <p class="panel-foot">© {{ anio }} Rest Manager Pro · Todos los derechos reservados</p>
       </div>
     </main>
 
@@ -202,12 +193,15 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted, onUnmounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { useAppStore } from '../stores/app'
 import authService from '../services/auth.service'
-import logoSrc from '../assets/logo.png'
+import insignia from '../design/assets/insignia.png'
+import letrasOscuro from '../design/assets/letras-oscuro.png'
+import logoOscuro from '../design/assets/logo-oscuro.png'
+import logoClaro from '../design/assets/logo-claro.png'
 
 const router    = useRouter()
 const authStore = useAuthStore()
@@ -221,6 +215,12 @@ const showEmpresaSelector = ref(false)
 const empresas            = ref([])
 const showPassword        = ref(false)
 const rememberUser        = ref(false)
+const anio                = new Date().getFullYear()
+const horaActual          = ref('')
+let relojTimer = null
+const tick = () => { horaActual.value = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }) }
+onMounted(() => { tick(); relojTimer = setInterval(tick, 1000) })
+onUnmounted(() => clearInterval(relojTimer))
 
 onMounted(() => {
   const saved = localStorage.getItem('savedUsuario')
@@ -1123,5 +1123,200 @@ const toggleTema = () => {
   .password-btn {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ══════════ Rediseño futurista negro + oro (2026-12) ══════════ */
+.login-page { --gold: #FFB800; --gold-2: #C88A00; --gold-3: #9A6A00; }
+.login-page.light { --login-panel: #f6f2ea; --login-field: #fbf9f4; --login-line: #e4dccb; --login-accent: #C88A00; --login-accent-strong: #9A6A00; }
+.login-page.dark { --login-panel: #0b0b0b; --login-field: #151515; --login-line: #2a261e; --login-accent: #FFB800; --login-accent-strong: #C88A00; }
+
+/* Escenario */
+.login-stage {
+  align-items: center;
+  padding: 64px 48px;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,.7) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 76% 12%, rgba(255,214,120,.6) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 32% 72%, rgba(255,255,255,.45) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 90% 58%, rgba(255,255,255,.6) 0 1px, transparent 1.5px),
+    radial-gradient(ellipse at 50% 38%, #1d170b 0%, #0a0907 46%, #000 100%);
+  background-size: 170px 170px, 230px 230px, 190px 190px, 260px 260px, auto;
+}
+.login-stage::after { background: radial-gradient(ellipse at 50% 42%, transparent 0 40%, rgba(0,0,0,.6) 100%); z-index: -1; }
+.login-stage::before { z-index: -1; }
+
+.fx-aurora { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; z-index: 0; }
+.fx-aurora--a { width: 520px; height: 420px; left: -140px; top: -120px; background: radial-gradient(circle, rgba(255,184,0,.38), transparent 68%); animation: lg-aurora-a 14s ease-in-out infinite alternate; }
+.fx-aurora--b { width: 560px; height: 460px; right: -200px; bottom: -160px; background: radial-gradient(circle, rgba(200,138,0,.32), transparent 70%); animation: lg-aurora-b 17s ease-in-out infinite alternate; }
+
+.fx-floor {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 38%; z-index: 0; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 220' preserveAspectRatio='none'%3E%3Cg stroke='%23FFB800' stroke-width='1.2' fill='none' vector-effect='non-scaling-stroke'%3E%3Cline x1='600' y1='-60' x2='-1800' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-1710' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-1620' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-1530' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-1440' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-1350' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-1260' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-1170' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-1080' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-990' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-900' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-810' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-720' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-630' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-540' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-450' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-360' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-270' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-180' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-90' y2='220'/%3E%3Cline x1='600' y1='-60' x2='0' y2='220'/%3E%3Cline x1='600' y1='-60' x2='90' y2='220'/%3E%3Cline x1='600' y1='-60' x2='180' y2='220'/%3E%3Cline x1='600' y1='-60' x2='270' y2='220'/%3E%3Cline x1='600' y1='-60' x2='360' y2='220'/%3E%3Cline x1='600' y1='-60' x2='450' y2='220'/%3E%3Cline x1='600' y1='-60' x2='540' y2='220'/%3E%3Cline x1='600' y1='-60' x2='630' y2='220'/%3E%3Cline x1='600' y1='-60' x2='720' y2='220'/%3E%3Cline x1='600' y1='-60' x2='810' y2='220'/%3E%3Cline x1='600' y1='-60' x2='900' y2='220'/%3E%3Cline x1='600' y1='-60' x2='990' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1080' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1170' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1260' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1350' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1440' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1530' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1620' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1710' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1800' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1890' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1980' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2070' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2160' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2250' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2340' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2430' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2520' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2610' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2700' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2790' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2880' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2970' y2='220'/%3E%3Cline x1='0' y1='8.0' x2='1200' y2='8.0'/%3E%3Cline x1='0' y1='14.0' x2='1200' y2='14.0'/%3E%3Cline x1='0' y1='21.9' x2='1200' y2='21.9'/%3E%3Cline x1='0' y1='32.4' x2='1200' y2='32.4'/%3E%3Cline x1='0' y1='46.2' x2='1200' y2='46.2'/%3E%3Cline x1='0' y1='64.4' x2='1200' y2='64.4'/%3E%3Cline x1='0' y1='88.4' x2='1200' y2='88.4'/%3E%3Cline x1='0' y1='120.2' x2='1200' y2='120.2'/%3E%3Cline x1='0' y1='162.1' x2='1200' y2='162.1'/%3E%3Cline x1='0' y1='217.4' x2='1200' y2='217.4'/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.5) 45%, transparent 100%);
+          mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.5) 45%, transparent 100%);
+  opacity: .4;
+  animation: lg-floor 5s ease-in-out infinite;
+}
+
+.hud-corner { position: absolute; width: 26px; height: 26px; border: 0 solid rgba(255,184,0,.55); z-index: 2; pointer-events: none; }
+.hud-corner--tl { top: 22px; left: 22px; border-top-width: 2px; border-left-width: 2px; }
+.hud-corner--tr { top: 22px; right: 22px; border-top-width: 2px; border-right-width: 2px; }
+.hud-corner--bl { bottom: 22px; left: 22px; border-bottom-width: 2px; border-left-width: 2px; }
+.hud-corner--br { bottom: 22px; right: 22px; border-bottom-width: 2px; border-right-width: 2px; }
+
+.hud {
+  position: absolute; left: 50%; transform: translateX(-50%); z-index: 2;
+  display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+  padding: 7px 14px; border: 1px solid rgba(255,184,0,.22); border-radius: 999px;
+  background: rgba(10,9,7,.55); backdrop-filter: blur(8px);
+  color: rgba(255,240,200,.72); font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+}
+.hud--top { top: 30px; }
+.hud--bottom { bottom: 30px; }
+.hud .v-icon { color: var(--gold); }
+.hud-mono { font-family: var(--font-numeric); font-variant-numeric: tabular-nums; color: var(--gold); letter-spacing: .08em; }
+.hud-sep { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,184,0,.5); }
+.hud-dot { width: 7px; height: 7px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: lg-ping 2s ease-out infinite; }
+
+.brand-core {
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
+  width: min(100%, 520px); animation: login-enter var(--dur-slow) var(--ease-out) both;
+}
+.brand-mark { position: relative; display: grid; place-items: center; width: 250px; height: 250px; margin-bottom: 22px; }
+.brand-insignia {
+  position: relative; z-index: 2; width: 150px; height: auto;
+  filter: drop-shadow(0 18px 30px rgba(0,0,0,.6)) drop-shadow(0 0 24px rgba(255,184,0,.35));
+  animation: lg-float 6s ease-in-out infinite;
+}
+.mark-halo { position: absolute; inset: 30px; border-radius: 50%; background: radial-gradient(circle, rgba(255,184,0,.42), rgba(255,184,0,.06) 55%, transparent 70%); filter: blur(8px); animation: lg-pulse 4s ease-in-out infinite; }
+.mark-ring { position: absolute; border-radius: 50%; pointer-events: none; }
+.mark-ring--1 {
+  inset: 6px;
+  background: conic-gradient(from 0deg, transparent 0 8%, rgba(255,184,0,.95) 14%, transparent 22% 50%, rgba(255,184,0,.7) 58%, transparent 66%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  animation: lg-spin 9s linear infinite;
+}
+.mark-ring--2 { inset: 26px; border: 1px dashed rgba(255,184,0,.35); animation: lg-spin 26s linear infinite reverse; }
+.mark-ring--3 { inset: -10px; border: 1px solid rgba(255,184,0,.12); }
+.mark-ring--3::before, .mark-ring--3::after { content: ''; position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); top: 50%; margin-top: -3px; }
+.mark-ring--3::before { left: -3px; } .mark-ring--3::after { right: -3px; }
+
+.brand-letras { width: min(80%, 360px); height: auto; filter: drop-shadow(0 6px 18px rgba(0,0,0,.5)); }
+
+.brand-line { margin: 30px 0 0; color: #fff; font-size: clamp(28px, 3vw, 40px); line-height: 1.08; font-weight: 700; letter-spacing: -.02em; }
+.gold-text {
+  background: linear-gradient(100deg, #FFE08A 0%, #FFB800 40%, #C88A00 70%, #FFD24D 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: lg-shine 6s ease-in-out infinite;
+}
+.brand-subtitle { margin: 14px auto 0; max-width: 400px; color: rgba(255,240,210,.58); font-size: 14.5px; }
+
+.brand-modules { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 28px; }
+.bm-chip {
+  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px;
+  border: 1px solid rgba(255,184,0,.2); border-radius: 999px;
+  background: linear-gradient(180deg, rgba(34,28,16,.92), rgba(12,10,7,.92)); backdrop-filter: blur(6px);
+  color: rgba(255,240,210,.82); font-size: 12px; font-weight: 600;
+  transition: border-color .25s, color .25s, transform .25s;
+}
+.bm-chip .v-icon { color: var(--gold); }
+.bm-chip:hover { border-color: rgba(255,184,0,.6); color: #fff; transform: translateY(-2px); }
+
+/* Panel del formulario */
+.login-panel {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 10%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 40%),
+    radial-gradient(circle at 10% 95%, color-mix(in srgb, var(--gold) 9%, transparent), transparent 42%),
+    var(--login-panel);
+}
+.login-panel::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--gold-2) 22%, transparent) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, transparent 30%, #000 85%);
+          mask-image: radial-gradient(ellipse at 50% 50%, transparent 30%, #000 85%);
+  opacity: .6;
+}
+.panel-shell { width: min(100%, 440px); z-index: 1; }
+.theme-btn { top: -54px; z-index: 3; }
+
+.form-card {
+  position: relative; padding: 34px 32px 30px; border-radius: 20px;
+  background: color-mix(in srgb, var(--login-field) 86%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 70px rgba(30,20,0,.14), 0 2px 0 rgba(255,255,255,.5) inset;
+  isolation: isolate;
+}
+.login-page.dark .form-card { box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,184,0,.08); }
+.form-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; z-index: -1;
+  background: conic-gradient(from var(--lg-ang, 0deg), rgba(255,184,0,.0) 0deg, rgba(255,184,0,.9) 60deg, rgba(255,184,0,.0) 140deg, rgba(200,138,0,.25) 220deg, rgba(255,184,0,0) 300deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: lg-borde 8s linear infinite;
+}
+.form-card::after {
+  content: ''; position: absolute; left: 32px; top: 0; width: 64px; height: 3px; border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-2));
+  box-shadow: 0 0 14px rgba(255,184,0,.6);
+}
+
+.form-head { margin-bottom: 26px; padding-right: 0; }
+.form-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--login-accent); font-size: 10.5px; letter-spacing: .18em; font-weight: 700; }
+.form-eyebrow::before { content: ''; width: 18px; height: 2px; background: currentColor; border-radius: 2px; }
+.form-title { margin: 10px 0 6px; font-size: 32px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+.field-lbl { text-transform: uppercase; letter-spacing: .1em; font-size: 10.5px; }
+.field-wrap { height: 54px; border-radius: 12px; background: var(--login-panel); }
+.login-page.light .field-wrap { background: #fff; }
+.field-wrap:focus-within .field-icon { color: var(--login-accent); }
+.field-wrap:focus-within { border-color: var(--login-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 16%, transparent), 0 10px 24px color-mix(in srgb, var(--gold) 12%, transparent); }
+
+.btn-submit {
+  position: relative; overflow: hidden; height: 54px; border-radius: 12px; margin-top: 4px;
+  background: linear-gradient(180deg, #232323, #0c0c0c);
+  color: var(--gold);
+  font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  box-shadow: 0 0 0 1px rgba(255,184,0,.35) inset, 0 16px 30px rgba(0,0,0,.22);
+}
+.btn-submit::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255,214,120,.35), transparent);
+  transform: skewX(-20deg); transition: left .6s var(--ease-out);
+}
+.btn-submit:hover::after { left: 120%; }
+.btn-submit:hover { box-shadow: 0 0 0 1px rgba(255,184,0,.7) inset, 0 18px 36px rgba(0,0,0,.28), 0 0 24px rgba(255,184,0,.2); }
+.login-page.dark .btn-submit { background: linear-gradient(180deg, #FFCB3D, #FFB800 60%, #E8A500); color: #141414; box-shadow: 0 0 0 1px rgba(255,255,255,.25) inset, 0 16px 34px rgba(255,184,0,.22); }
+.login-page.dark .btn-submit::after { background: linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent); }
+.btn-submit .loader-line { --on-gold: currentColor; }
+
+.panel-foot { margin: 22px 0 0; text-align: center; color: var(--login-muted); font-size: 11px; letter-spacing: .04em; }
+
+.mobile-brand { justify-content: center; margin-bottom: 28px; }
+.mobile-logo { width: 230px; height: auto; border-radius: 0; background: none; }
+
+@property --lg-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes lg-borde { to { --lg-ang: 360deg; } }
+@keyframes lg-spin { to { transform: rotate(360deg); } }
+@keyframes lg-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+@keyframes lg-pulse { 0%,100% { opacity: .7; transform: scale(.96) } 50% { opacity: 1; transform: scale(1.04) } }
+@keyframes lg-shine { 0%,100% { background-position: 0% 50% } 50% { background-position: 100% 50% } }
+@keyframes lg-ping { 0% { box-shadow: 0 0 0 0 rgba(61,220,132,.6) } 100% { box-shadow: 0 0 0 9px rgba(61,220,132,0) } }
+@keyframes lg-floor { 0%,100% { opacity: .3; } 50% { opacity: .55; } }
+@keyframes lg-aurora-a { to { transform: translate(120px, 80px) scale(1.15); } }
+@keyframes lg-aurora-b { to { transform: translate(-110px, -70px) scale(1.1); } }
+
+@media (max-width: 920px) {
+  .theme-btn { top: -6px; }
+  .mobile-brand { padding-right: 0; }
+}
+@media (max-width: 420px) {
+  .form-card { padding: 26px 20px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-aurora, .fx-floor, .brand-insignia, .mark-halo, .mark-ring, .gold-text, .hud-dot, .form-card::before { animation: none !important; }
 }
 </style>
