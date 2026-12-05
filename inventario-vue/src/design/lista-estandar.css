@@ -481,4 +481,7 @@
 .cpc-std.cpc-std .cp-row:hover td { background: rgba(255,184,0,.09) !important; }
 .cpc-std.cpc-std .badge-cod { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; }
 .cpc-std.cpc-std .badge-und { background: none !important; padding: 0 !important; }
-.cpc-std.cpc-std .costo-input:focus { border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.25) !important; }
+.cpc-std.cpc-std .costo-input, .cpc-std.cpc-std .costo-input:focus { border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important; }
+.cpc-std.cpc-std .input-wrap { background: #fff !important; border: 1px solid rgba(0,0,0,.18) !important; border-radius: 8px !important; }
+.cpc-std.cpc-std .input-wrap.sin-costo { background: #fff !important; border: 1px solid rgba(0,0,0,.18) !important; }
+.cpc-std.cpc-std .input-wrap:focus-within { border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3) !important; }
