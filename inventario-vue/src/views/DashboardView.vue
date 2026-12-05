@@ -200,36 +200,93 @@
         </div>
 
         <template v-if="comparativo">
-          <!-- Las brutas van fuera del grafico: contra ellas, devoluciones o
-               comisiones serian una linea de un pixel. -->
-          <div class="dx-comp-titular">
-            <div class="dx-comp-tit-izq">
+          <!-- Fila de resumen: anillo de ritmo + cifra principal + 3 datos clave -->
+          <div class="dx-resumen">
+            <div v-if="anillo" class="dx-anillo" :class="claseVar(varBrutas)">
+              <svg viewBox="0 0 120 120" class="dx-anillo-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="dxAnilloGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="var(--ring-a)" />
+                    <stop offset="100%" stop-color="var(--ring-b)" />
+                  </linearGradient>
+                </defs>
+                <circle cx="60" cy="60" r="50" class="dx-anillo-pista" />
+                <circle cx="60" cy="60" r="50" class="dx-anillo-arco"
+                        :stroke-dasharray="anillo.dash" stroke="url(#dxAnilloGrad)" />
+                <circle v-if="anillo.exceso" cx="60" cy="60" r="38" class="dx-anillo-arco dx-anillo-exceso"
+                        :stroke-dasharray="anillo.dashExceso" stroke="url(#dxAnilloGrad)" />
+              </svg>
+              <div class="dx-anillo-centro">
+                <div class="dx-anillo-pct">{{ anillo.pct }}%</div>
+                <div class="dx-anillo-lbl">vs mes ant.</div>
+              </div>
+            </div>
+
+            <div class="dx-resumen-main">
               <div class="dx-comp-tit-lbl">
                 Ventas brutas · {{ etiquetaMes(mesesSel[0]) }}
                 <template v-if="ccostoSel"> · {{ nombreCcosto }}</template>
               </div>
-              <div class="dx-comp-tit-val">{{ fmt(comparativo.brutas[0]) }}</div>
+              <div class="dx-comp-tit-val dx-grande">{{ fmt(comparativo.brutas[0]) }}</div>
+              <div v-if="comparativo.brutas.length > 1" class="dx-resumen-delta">
+                <span class="dx-comp-delta" :class="claseVar(varBrutas)">
+                  <v-icon size="16">{{ (varBrutas || 0) >= 0 ? 'mdi-trending-up' : 'mdi-trending-down' }}</v-icon>
+                  {{ textoVar(varBrutas) }}
+                </span>
+                <span class="dx-comp-tit-ant">
+                  {{ fmt(comparativo.brutas[1]) }} en {{ etiquetaMes(mesesSel[1]) }}
+                </span>
+              </div>
             </div>
-            <div v-if="comparativo.brutas.length > 1" class="dx-comp-tit-der">
-              <span class="dx-comp-delta" :class="claseVar(varBrutas)">
-                <v-icon size="16">{{ (varBrutas || 0) >= 0 ? 'mdi-trending-up' : 'mdi-trending-down' }}</v-icon>
-                {{ textoVar(varBrutas) }}
-              </span>
-              <span class="dx-comp-tit-ant">
-                {{ fmt(comparativo.brutas[1]) }} en {{ etiquetaMes(mesesSel[1]) }}
-              </span>
+
+            <div class="dx-stats">
+              <div class="dx-stat">
+                <v-icon size="16">mdi-calendar-today</v-icon>
+                <div class="dx-stat-val">{{ fmt(statsVentas.promedio) }}</div>
+                <div class="dx-stat-lbl">Promedio por día</div>
+              </div>
+              <div class="dx-stat">
+                <v-icon size="16">mdi-trophy-outline</v-icon>
+                <div class="dx-stat-val">{{ fmt(statsVentas.mejor) }}</div>
+                <div class="dx-stat-lbl">Mejor día · día {{ statsVentas.mejorDia }}</div>
+              </div>
+              <div v-if="statsVentas.proyeccion" class="dx-stat dx-stat-proy">
+                <v-icon size="16">mdi-flag-checkered</v-icon>
+                <div class="dx-stat-val">≈ {{ fmt(statsVentas.proyeccion) }}</div>
+                <div class="dx-stat-lbl">Proyección al cierre (estimada)</div>
+              </div>
             </div>
           </div>
 
-          <!-- Cada grafico dice que es. Antes eran dos lienzos seguidos y
-               habia que deducirlo del eje. -->
           <div class="dx-graf">
             <div class="dx-graf-cap">Acumulado día a día</div>
             <div ref="curvaRef" class="dx-curva"></div>
           </div>
+
+          <!-- Deducciones: dona del mes de referencia + lista con cambio vs el otro mes -->
           <div class="dx-graf">
             <div class="dx-graf-cap">Deducciones y recargos</div>
-            <div ref="compRef" class="dx-comp"></div>
+            <div class="dx-deduc">
+              <div class="dx-deduc-dona">
+                <div ref="compRef" class="dx-comp"></div>
+                <div class="dx-deduc-centro">
+                  <div class="dx-deduc-total">{{ fmt(totalDeduc) }}</div>
+                  <div class="dx-deduc-sub">{{ pctDeduc }}% de las ventas</div>
+                </div>
+              </div>
+              <div class="dx-deduc-lista">
+                <div v-for="(d, i) in listaDeduc" :key="d.clave" class="dx-deduc-fila">
+                  <i class="dx-deduc-dot" :style="{ background: colorDeduc(i) }"></i>
+                  <span class="dx-deduc-nom">{{ d.label }}</span>
+                  <span class="dx-deduc-bar"><i :style="{ width: d.pct + '%', background: colorDeduc(i) }"></i></span>
+                  <span class="dx-deduc-val">{{ fmt(d.valor) }}</span>
+                  <span v-if="d.cambio !== null" class="dx-deduc-cambio" :class="d.cambio > 0 ? 'dx-trend-down' : 'dx-trend-up'">
+                    {{ d.cambio > 0 ? '▲' : '▼' }} {{ Math.abs(d.cambio).toFixed(0) }}%
+                  </span>
+                  <span v-else class="dx-deduc-cambio dx-trend-neutral">nuevo</span>
+                </div>
+              </div>
+            </div>
           </div>
         </template>
 
@@ -568,7 +625,7 @@ function renderCurva() {
 
   chartCurva = new ApexCharts(curvaRef.value, {
     chart: {
-      type: 'area', height: 240, toolbar: { show: false },
+      type: 'area', height: 280, toolbar: { show: false },
       fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent',
       animations: { enabled: true, speed: 500 },
     },
@@ -659,49 +716,88 @@ function textoVar(v) {
   return `${v >= 0 ? '+' : ''}${v.toFixed(1)}%`
 }
 
-function renderComp() {
+// ── Datos derivados para el rediseño (anillo, estadísticas, dona) ──
+const anillo = computed(() => {
+  const b = comparativo.value?.brutas
+  if (!b || b.length < 2 || !b[1]) return null
+  const pct = Math.round((b[0] / b[1]) * 100)
+  const C = 2 * Math.PI * 50
+  const llenado = Math.min(pct, 100) / 100
+  const exceso = pct > 100
+  const C2 = 2 * Math.PI * 38
+  return {
+    pct,
+    dash: `${(C * llenado).toFixed(1)} ${C.toFixed(1)}`,
+    exceso,
+    dashExceso: `${(C2 * Math.min(pct - 100, 100) / 100).toFixed(1)} ${C2.toFixed(1)}`,
+  }
+})
+
+const statsVentas = computed(() => {
   const c = comparativo.value
-  if (!compRef.value || !c?.conceptos?.length) return
+  const serie = panel.value?.curva?.series?.[0]?.data || []
+  const hasta = c?.hastaDia || 0
+  let prev = 0, mejor = 0, mejorDia = 0
+  for (let i = 0; i < Math.min(hasta, serie.length); i++) {
+    const v = serie[i]
+    if (v == null) continue
+    const dia = v - prev
+    if (dia > mejor) { mejor = dia; mejorDia = i + 1 }
+    prev = v
+  }
+  const total = c?.brutas?.[0] || 0
+  const promedio = hasta ? total / hasta : 0
+  // Proyección solo si el mes de referencia sigue en curso
+  let proyeccion = 0
+  const k = mesesSel.value[0]
+  if (k && hasta) {
+    const [y, m] = k.split('-').map(Number)
+    const diasMes = new Date(y, m, 0).getDate()
+    if (hasta < diasMes) proyeccion = promedio * diasMes
+  }
+  return { promedio, mejor, mejorDia, proyeccion }
+})
+
+const COLORES_DEDUC = ['#ea580c', '#C88A00', '#db2777', '#15803d', '#6366f1', '#0ea5e9', '#a855f7']
+const colorDeduc = (i) => COLORES_DEDUC[i % COLORES_DEDUC.length]
+
+const listaDeduc = computed(() => {
+  const c = comparativo.value
+  if (!c?.conceptos?.length) return []
+  const filas = c.conceptos
+    .map(x => ({ clave: x.clave, label: x.label, valor: x.valores?.[0] || 0, antes: x.valores?.[1] }))
+    .filter(x => x.valor > 0)
+    .sort((a, b) => b.valor - a.valor)
+  const max = filas[0]?.valor || 1
+  return filas.map(x => ({
+    ...x,
+    pct: Math.max(4, (x.valor / max) * 100),
+    cambio: x.antes > 0 ? ((x.valor - x.antes) / x.antes) * 100 : null,
+  }))
+})
+const totalDeduc = computed(() => listaDeduc.value.reduce((t, x) => t + x.valor, 0))
+const pctDeduc = computed(() => {
+  const v = comparativo.value?.brutas?.[0]
+  return v ? ((totalDeduc.value / v) * 100).toFixed(1) : '0'
+})
+
+function renderComp() {
+  const lista = listaDeduc.value
+  if (!compRef.value || !lista.length) return
   chartComp?.destroy()
-  const { oscuro, serie, fg, grid } = paletaGrafico()
-
-  // De mayor a menor segun el mes de referencia: lo que mas pesa, arriba.
-  const ord = [...c.conceptos].sort((a, b) => (b.valores[0] || 0) - (a.valores[0] || 0))
-
+  const { oscuro } = paletaGrafico()
   chartComp = new ApexCharts(compRef.value, {
-    chart: {
-      type: 'bar', height: 320, toolbar: { show: false },
-      fontFamily: "'Inter Variable', Inter, sans-serif", background: 'transparent',
-      animations: { enabled: true, speed: 450 },
-    },
+    chart: { type: 'donut', height: 250, background: 'transparent', fontFamily: "'Inter Variable', Inter, sans-serif",
+             animations: { enabled: true, speed: 500 } },
     theme: { mode: oscuro ? 'dark' : 'light' },
-    series: (c.meses || []).map((mi, i) => ({
-      name: mi.label,
-      data: ord.map(x => x.valores[i] ?? 0),
-    })),
-    // Barras horizontales: las etiquetas ("Comisiones delivery") no caben
-    // bajo una barra vertical sin girarse o cortarse.
-    plotOptions: { bar: { horizontal: true, barHeight: '62%', borderRadius: 3, borderRadiusApplication: 'end' } },
-    colors: (c.meses || []).map((_, i) => serie[i % serie.length]),
-    xaxis: {
-      categories: ord.map(x => x.label),
-      labels: {
-        style: { colors: fg, fontSize: '11px' },
-        formatter: (v) => fmtEje(v),
-      },
-      axisBorder: { show: false }, axisTicks: { show: false },
-    },
-    yaxis: { labels: { style: { colors: fg, fontSize: '11.5px' } } },
-    grid: { borderColor: grid, strokeDashArray: 4 },
+    series: lista.map(x => x.valor),
+    labels: lista.map(x => x.label),
+    colors: lista.map((_, i) => colorDeduc(i)),
+    stroke: { width: 3, colors: [oscuro ? '#1a1a1a' : '#ffffff'] },
+    plotOptions: { pie: { donut: { size: '72%', labels: { show: false } } } },
     legend: { show: false },
-    // Sin cifras sobre las barras: caen encima del relleno y ningun color de
-    // texto funciona a la vez sobre el naranja, el indigo y el fondo. El dato
-    // exacto esta en el tooltip.
     dataLabels: { enabled: false },
-    tooltip: {
-      shared: true, intersect: false,
-      y: { formatter: (v) => fmt(v) },
-    },
+    tooltip: { y: { formatter: (v) => fmt(v) } },
   })
   chartComp.render()
 }
@@ -1371,4 +1467,52 @@ function fmt(val) {
   .dx-comp-tit-der { align-items: flex-start; }
 }
 
+
+/* ── Rediseño del análisis de ventas: anillo, estadísticas y dona ── */
+.dx-resumen {
+  display: grid; grid-template-columns: auto minmax(220px, 1fr) minmax(280px, 1.3fr);
+  gap: 18px 28px; align-items: center; padding: 18px 18px 8px;
+}
+.dx-anillo { --ring-a: #fb923c; --ring-b: #ea580c; position: relative; width: 132px; height: 132px; flex-shrink: 0; }
+.dx-anillo.dx-trend-down { --ring-a: #f87171; --ring-b: #dc2626; }
+.dx-anillo.dx-trend-up { --ring-a: #34d399; --ring-b: #15803d; }
+.dx-anillo-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.dx-anillo-pista, .dx-anillo-arco { fill: none; stroke-width: 11; }
+.dx-anillo-pista { stroke: rgba(var(--v-theme-on-surface), .08); }
+.dx-anillo-arco { stroke-linecap: round; transition: stroke-dasharray 900ms cubic-bezier(.22, 1, .36, 1); }
+.dx-anillo-exceso { stroke-width: 7; opacity: .55; }
+.dx-anillo-centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.dx-anillo-pct { font-family: var(--font-numeric); font-size: 28px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+.dx-anillo-lbl { font-size: 10px; margin-top: 3px; color: rgba(var(--v-theme-on-surface), .55); text-transform: uppercase; letter-spacing: .06em; }
+.dx-grande { font-size: 40px; }
+.dx-resumen-delta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; }
+.dx-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.dx-stat {
+  display: flex; flex-direction: column; gap: 3px; padding: 11px 12px; border-radius: 12px;
+  background: rgba(var(--v-theme-on-surface), .035); border: 1px solid rgba(var(--v-theme-on-surface), .07);
+}
+.dx-stat .v-icon { color: var(--gold); opacity: .9; }
+.dx-stat-val { font-family: var(--font-numeric); font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.dx-stat-lbl { font-size: 11px; color: rgba(var(--v-theme-on-surface), .55); }
+.dx-stat-proy { border-style: dashed; }
+
+.dx-deduc { display: grid; grid-template-columns: minmax(220px, 280px) 1fr; gap: 12px 28px; align-items: center; padding: 4px 10px 8px; }
+.dx-deduc-dona { position: relative; }
+.dx-deduc-centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.dx-deduc-total { font-family: var(--font-numeric); font-size: 22px; font-weight: 700; letter-spacing: -.03em; }
+.dx-deduc-sub { font-size: 11px; color: rgba(var(--v-theme-on-surface), .55); margin-top: 2px; }
+.dx-deduc-lista { display: flex; flex-direction: column; gap: 9px; }
+.dx-deduc-fila { display: grid; grid-template-columns: 10px minmax(110px, 160px) 1fr auto 58px; align-items: center; gap: 10px; font-size: 12.5px; }
+.dx-deduc-dot { width: 10px; height: 10px; border-radius: 3px; }
+.dx-deduc-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dx-deduc-bar { height: 6px; border-radius: 999px; background: rgba(var(--v-theme-on-surface), .07); overflow: hidden; }
+.dx-deduc-bar i { display: block; height: 100%; border-radius: 999px; transition: width 700ms cubic-bezier(.22, 1, .36, 1); }
+.dx-deduc-val { font-family: var(--font-numeric); font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.dx-deduc-cambio { font-size: 11px; font-weight: 600; text-align: right; white-space: nowrap; }
+@media (max-width: 900px) {
+  .dx-resumen { grid-template-columns: 1fr; justify-items: start; }
+  .dx-deduc { grid-template-columns: 1fr; }
+  .dx-deduc-fila { grid-template-columns: 10px 1fr auto 52px; }
+  .dx-deduc-bar { display: none; }
+}
 </style>
