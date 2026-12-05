@@ -2469,6 +2469,7 @@ function estadoLabel(e) {
 async function abrirAnalisisFaltantes() {
     const overlay = document.getElementById('analisisFaltantesOverlay');
     overlay.style.display = 'flex';
+    if (window.hidratarIconos) window.hidratarIconos(overlay);
 
     const content = document.getElementById('analisisContenido');
     content.innerHTML = '<div style="text-align:center;padding:40px"><div class="loading-spinner" style="margin:0 auto 16px;border-top-color:#52525B"></div><p style="color:var(--text-secondary);font-size:14px">Analizando despachos pendientes...</p></div>';
@@ -2537,65 +2538,55 @@ async function abrirAnalisisFaltantes() {
         const cumplibles    = analisis.filter(a => a.ok).length;
         const totalFaltante = analisis.reduce((s, a) => s + a.faltante, 0);
 
-        const filas = analisis.map(item => `
-            <tr style="${item.ok ? 'background:rgba(16,185,129,.04)' : 'background:rgba(239,68,68,.04)'}">
-                <td style="padding:10px 8px;font-family:var(--font-numeric);font-size:11px;color:#C88A00;white-space:nowrap">${item.codigo}</td>
-                <td style="padding:10px 8px">
-                    <div style="font-weight:600;font-size:13px">${item.nombre}</div>
-                    <div style="font-size:11px;color:var(--text-tertiary)">${item.grupo_nombre}</div>
-                </td>
-                <td style="padding:10px 8px;text-align:center;font-size:10px;font-weight:700;color:#52525B">${item.und}</td>
-                <td style="padding:10px 8px;text-align:center;font-weight:700;font-size:13px">${item.requerido.toFixed(0)}</td>
-                <td style="padding:10px 8px;text-align:center;font-weight:600;font-size:13px;color:${item.disponible > 0 ? '#10b981' : 'var(--text-tertiary)'}">${item.disponible.toFixed(0)}</td>
-                <td style="padding:10px 8px;text-align:center">
-                    ${item.faltante > 0
-                        ? `<span style="font-weight:800;color:#ef4444;font-size:13px">${item.faltante.toFixed(0)}</span>`
-                        : `<span style="color:#10b981;font-weight:700;font-size:16px">✓</span>`}
-                </td>
-                <td style="padding:10px 8px;text-align:center">
-                    <span style="font-size:11px;padding:3px 8px;border-radius:12px;font-weight:700;${item.ok ? 'background:rgba(16,185,129,.15);color:#10b981' : 'background:rgba(239,68,68,.15);color:#ef4444'}">
-                        ${item.ok ? 'OK' : 'FALTA'}
-                    </span>
-                </td>
-            </tr>
-        `).join('');
-
+        window._afFiltro = 'faltan';
         content.innerHTML = `
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px">
-                <div style="background:var(--bg-card);border-radius:10px;padding:14px;border-left:3px solid #ef4444">
-                    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary)">Con Faltante</div>
-                    <div style="font-size:26px;font-weight:800;color:#ef4444;margin-top:4px">${conFaltante}</div>
-                </div>
-                <div style="background:var(--bg-card);border-radius:10px;padding:14px;border-left:3px solid #10b981">
-                    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary)">Cumplibles</div>
-                    <div style="font-size:26px;font-weight:800;color:#10b981;margin-top:4px">${cumplibles}</div>
-                </div>
-                <div style="background:var(--bg-card);border-radius:10px;padding:14px;border-left:3px solid #f59e0b">
-                    <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text-tertiary)">Uds. Faltantes</div>
-                    <div style="font-size:26px;font-weight:800;color:#f59e0b;margin-top:4px">${totalFaltante.toFixed(0)}</div>
-                </div>
+            <div class="af-kpis">
+                <div class="af-kpi af-kpi--rojo"><b>${conFaltante}</b><span>Con faltante</span></div>
+                <div class="af-kpi af-kpi--verde"><b>${cumplibles}</b><span>Cumplibles</span></div>
+                <div class="af-kpi af-kpi--ambar"><b>${totalFaltante.toFixed(0)}</b><span>Uds. faltantes</span></div>
             </div>
-            <div style="overflow-x:auto;border-radius:12px;border:1px solid var(--border-color)">
-                <table style="width:100%;border-collapse:collapse;font-size:12px;min-width:560px">
-                    <thead>
-                        <tr style="background:var(--bg-card)">
-                            <th style="padding:10px 8px;text-align:left;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--text-secondary);border-bottom:1px solid var(--border-color)">CÓDIGO</th>
-                            <th style="padding:10px 8px;text-align:left;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--text-secondary);border-bottom:1px solid var(--border-color)">PRODUCTO</th>
-                            <th style="padding:10px 8px;text-align:center;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--text-secondary);border-bottom:1px solid var(--border-color)">UND</th>
-                            <th style="padding:10px 8px;text-align:center;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--text-secondary);border-bottom:1px solid var(--border-color)">REQUERIDO</th>
-                            <th style="padding:10px 8px;text-align:center;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--text-secondary);border-bottom:1px solid var(--border-color)">DISPONIBLE</th>
-                            <th style="padding:10px 8px;text-align:center;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--text-secondary);border-bottom:1px solid var(--border-color)">FALTANTE</th>
-                            <th style="padding:10px 8px;text-align:center;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--text-secondary);border-bottom:1px solid var(--border-color)">ESTADO</th>
-                        </tr>
-                    </thead>
-                    <tbody>${filas}</tbody>
-                </table>
+            <div class="seg-group af-seg">
+                <button id="afBtnFaltan" class="seg-on" onclick="filtrarAnalisis('faltan')">Solo faltantes (${conFaltante})</button>
+                <button id="afBtnTodos" onclick="filtrarAnalisis('todos')">Todos (${analisis.length})</button>
             </div>
+            <div id="afLista" class="af-lista"></div>
         `;
+        pintarAnalisisLista();
     } catch (e) {
         console.error('[ANÁLISIS FALTANTES]', e);
         content.innerHTML = '<div class="empty-state"><div class="empty-icon">❌</div><p>Error cargando análisis</p><p style="font-size:12px;color:var(--text-secondary);margin-top:8px">' + e.message + '</p></div>';
     }
+}
+
+function filtrarAnalisis(modo) {
+    window._afFiltro = modo;
+    document.getElementById('afBtnFaltan').classList.toggle('seg-on', modo === 'faltan');
+    document.getElementById('afBtnTodos').classList.toggle('seg-on', modo === 'todos');
+    pintarAnalisisLista();
+}
+
+function pintarAnalisisLista() {
+    const el = document.getElementById('afLista');
+    const todos = window._analisisFaltantesData || [];
+    const lista = window._afFiltro === 'todos' ? todos : todos.filter(a => !a.ok);
+    if (!lista.length) {
+        el.innerHTML = '<div class="af-vacio">Todo cumplible: no hay faltantes</div>';
+        return;
+    }
+    el.innerHTML = lista.map(i => `
+        <div class="af-item ${i.ok ? 'af-ok' : 'af-falta'}">
+            <div class="af-item-top">
+                <div class="af-nombre">${i.nombre}</div>
+                <span class="af-estado">${i.ok ? 'OK' : 'FALTA'}</span>
+            </div>
+            <div class="af-meta"><span class="af-cod">${i.codigo}</span> · ${i.grupo_nombre} · ${i.und}</div>
+            <div class="af-nums">
+                <div><span>Requerido</span><b>${i.requerido.toFixed(0)}</b></div>
+                <div><span>Disponible</span><b class="${i.disponible > 0 ? 'af-pos' : 'af-cero'}">${i.disponible.toFixed(0)}</b></div>
+                <div><span>Faltante</span><b class="${i.faltante > 0 ? 'af-neg' : 'af-pos'}">${i.faltante > 0 ? i.faltante.toFixed(0) : '✓'}</b></div>
+            </div>
+        </div>
+    `).join('');
 }
 
 function cerrarAnalisisFaltantes() {
