@@ -139,13 +139,13 @@ function renderLista(ordenes) {
 
     el.innerHTML = ordenes.map(o => `
         <div class="orden-card est-${o.estado}" onclick="abrirOrden(${o.id})">
-            <div class="orden-card-header">
-                <div>
-                    <div class="orden-id">#${o.id} · ${fmtFecha(o.fecha)}</div>
-                    <div class="orden-dest"><i data-icono="${o.tipo === 'VENTA' ? 'carrito' : 'almacen'}"></i>${o.destino_nombre || o.cc_destino_nombre || o.cc_destino || o.orden_compra || '—'}</div>
-                    <div class="orden-meta">${o.total_items} productos · ${parseFloat(o.total_unidades||0).toFixed(0)} unidades</div>
-                </div>
+            <div class="orden-top">
+                <div class="orden-id">#${o.id} · ${fmtFecha(o.fecha)}</div>
                 <span class="estado-badge est-${o.estado}">${estadoLabel(o.estado)}</span>
+            </div>
+            <div class="orden-body">
+                <div class="orden-dest"><i data-icono="${o.tipo === 'VENTA' ? 'carrito' : 'almacen'}"></i>${o.destino_nombre || o.cc_destino_nombre || o.cc_destino || o.orden_compra || '—'}</div>
+                <div class="orden-meta"><b>${o.total_items}</b> productos · <b>${parseFloat(o.total_unidades||0).toFixed(0)}</b> unidades</div>
             </div>
         </div>
     `).join('');

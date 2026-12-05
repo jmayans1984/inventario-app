@@ -93,3 +93,29 @@ body.en-escaneo #versionBadge { display: none; }
 
 .det-crumb { font-size: 12px; font-weight: 600; color: var(--text-secondary); letter-spacing: .02em; }
 #screen-lista, #screen-detalle, #screen-confirmacion { padding-left: 12px; padding-right: 12px; }
+
+/* ── Lista de órdenes: estándar negro/amarillo (2026-12-05) ── */
+#screen-lista .seg-group { background: #141414; border: 0; border-bottom: 3px solid #FFB800; border-radius: 12px; padding: 4px; gap: 4px; }
+#screen-lista .seg-group button { color: rgba(255,255,255,.8); border: 0 !important; border-radius: 9px; }
+#screen-lista .seg-group button.seg-on { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900); color: #141414; font-weight: 800; }
+
+#screen-lista .orden-card { background: #fff !important; border: 1px solid rgba(20,20,20,.14); border-radius: 14px; padding: 0; box-shadow: 0 1px 2px rgba(20,20,20,.06), 0 6px 14px -8px rgba(20,20,20,.25); }
+#screen-lista .orden-card::before { display: none; }
+#screen-lista .orden-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px; background: #141414; border-bottom: 3px solid #FFB800; }
+#screen-lista .orden-top .orden-id { color: rgba(255,255,255,.88); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+#screen-lista .orden-body { padding: 10px 14px 12px; }
+#screen-lista .orden-dest { color: #141414; font-size: 18px; font-weight: 800; margin: 0 0 4px; }
+#screen-lista .orden-dest svg { opacity: 1; color: #B37A00; }
+#screen-lista .orden-meta { color: rgba(20,20,20,.65); font-size: 13px; }
+#screen-lista .orden-meta b { color: #141414; font-weight: 800; }
+
+/* Estado sobre la franja negra */
+#screen-lista .orden-top .estado-badge { background: #FFB800; color: #141414; font-weight: 800; }
+#screen-lista .orden-top .estado-badge.est-EN_PICKING { background: #3b82f6; color: #fff; }
+#screen-lista .orden-top .estado-badge.est-EN_PACKING { background: #FFF1C7; color: #141414; }
+#screen-lista .orden-top .estado-badge.est-COMPLETADO { background: #22c55e; color: #fff; }
+#screen-lista .orden-top .estado-badge.est-CANCELADO { background: #52525b; color: #fff; }
+#screen-lista .orden-card.est-PENDIENTE, #screen-lista .orden-card.est-EN_PICKING, #screen-lista .orden-card.est-EN_PACKING, #screen-lista .orden-card.est-COMPLETADO, #screen-lista .orden-card.est-CANCELADO { background: #fff !important; }
+
+#screen-lista .btn-analisis { background: #141414 !important; color: #fff !important; border: 0; border-bottom: 3px solid #FFB800; border-radius: 12px; font-weight: 800; box-shadow: none; }
+#screen-lista .btn-analisis svg { color: #FFB800; }
