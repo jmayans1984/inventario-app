@@ -45,30 +45,34 @@
           </div>
         </div>
 
-        <!-- TIPO DE OPERACIÓN (tarjetas) -->
-        <div class="gi-tipos" :class="{ 'gi-tipos--err': errTipo }">
-          <button
-            v-for="t in TIPOS"
-            :key="t.value"
-            type="button"
-            class="gi-tipo"
-            :class="{ 'gi-tipo--on': tipoOp === t.value }"
-            :style="{ '--tc': t.color }"
-            @click="tipoOp = t.value; ccDestino = null; errTipo = ''"
-          >
-            <span class="gi-tipo-icon"><v-icon size="20">{{ t.icon }}</v-icon></span>
-            <span class="gi-tipo-txt">
-              <span class="gi-tipo-lbl">{{ t.corto }}</span>
-              <span class="gi-tipo-desc">{{ t.desc }}</span>
-            </span>
-            <v-icon v-if="tipoOp === t.value" size="18" class="gi-tipo-check">mdi-check-circle</v-icon>
-          </button>
-        </div>
-        <div v-if="errTipo" class="gi-err-txt">{{ errTipo }}</div>
+        <v-row dense>
+          <!-- TIPO DE OPERACIÓN -->
+          <v-col cols="12" sm="6" md="3">
+            <v-select
+              :model-value="tipoOp"
+              :items="TIPOS"
+              item-title="corto"
+              item-value="value"
+              label="Tipo de operación *"
+              variant="outlined"
+              density="compact"
+              hide-details="auto"
+              :error-messages="errTipo"
+              :prepend-inner-icon="tipoSel ? tipoSel.icon : 'mdi-swap-horizontal'"
+              @update:model-value="v => { tipoOp = v; ccDestino = null; errTipo = '' }"
+            >
+              <template #item="{ props, item }">
+                <v-list-item v-bind="props" :title="item.raw.corto" :subtitle="item.raw.desc">
+                  <template #prepend>
+                    <v-icon :color="item.raw.color" class="mr-2">{{ item.raw.icon }}</v-icon>
+                  </template>
+                </v-list-item>
+              </template>
+            </v-select>
+          </v-col>
 
-        <v-row dense class="mt-3">
           <!-- FECHA -->
-          <v-col cols="12" sm="3" md="2">
+          <v-col cols="12" sm="6" md="2">
             <CampoFecha
               v-model="fecha"
               label="Fecha *"
@@ -80,7 +84,7 @@
           </v-col>
 
           <!-- CC ORIGEN -->
-          <v-col cols="12" sm="4" md="3">
+          <v-col cols="12" sm="6" md="3">
             <v-select
               v-model="ccOrigen"
               :items="ccostos"
@@ -112,7 +116,7 @@
           </v-col>
 
           <!-- OBSERVACIONES -->
-          <v-col cols="12" :sm="tipoOp === 'TRASLADO' ? 12 : 5" :md="tipoOp === 'TRASLADO' ? 4 : 7">
+          <v-col cols="12" :sm="12" :md="tipoOp === 'TRASLADO' ? 12 : 4">
             <v-text-field
               :model-value="observaciones.toUpperCase()"
               @update:model-value="observaciones = $event.toUpperCase()"
