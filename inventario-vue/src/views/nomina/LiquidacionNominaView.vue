@@ -119,8 +119,9 @@
               </tr>
 
               <!-- Fila expandida: deducciones detalladas -->
-              <tr v-if="expandido.has(l.id)" class="expand-row">
+              <tr class="expand-row" :class="{ abierto: expandido.has(l.id) }">
                 <td colspan="12">
+                  <div class="expand-anim"><div class="expand-inner">
                   <div class="expand-grid">
                     <!-- DESGLOSE BRUTO para FIJO+HORAS -->
                     <div class="expand-section" v-if="l.es_monto_fijo && parseFloat(l.horas_regulares)>0">
@@ -210,6 +211,7 @@
                       </div>
                     </div>
                   </div>
+                  </div></div>
                 </td>
               </tr>
             </template>

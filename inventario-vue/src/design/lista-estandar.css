@@ -1249,3 +1249,11 @@
 .liq-std.liq-std .badge-1099 { background: #FFB800 !important; color: #141414 !important; font-weight: 800; }
 .liq-std.liq-std .paso.completado .paso-num, .liq-std.liq-std .paso.actual .paso-num { background: #141414 !important; color: #FFB800 !important; }
 .liq-std.liq-std .paso-linea-ok { background: #FFB800 !important; }
+
+/* Liquidación: despliegue animado (1200 ms) */
+.liq-std.liq-std .expand-row td { border-bottom: 0 !important; transition: border-color 1200ms ease; }
+.liq-std.liq-std .expand-row.abierto td { border-bottom: 2px solid #FFB800 !important; }
+.liq-std.liq-std .expand-anim { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 1200ms cubic-bezier(.4,0,.2,1), opacity 1200ms ease; }
+.liq-std.liq-std .expand-row.abierto .expand-anim { grid-template-rows: 1fr; opacity: 1; }
+.liq-std.liq-std .expand-inner { overflow: hidden; min-height: 0; }
+@media (prefers-reduced-motion: reduce) { .liq-std.liq-std .expand-anim, .liq-std.liq-std .expand-row td { transition: none; } }
