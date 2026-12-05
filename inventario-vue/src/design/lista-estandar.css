@@ -1062,3 +1062,8 @@
 .rcp-std.rcp-std .cant-field .v-field__field { height: 32px; align-items: center; }
 .rcp-std.rcp-std .cant-field .v-field__input { min-height: 0 !important; height: 32px !important; padding: 0 8px !important; display: flex; align-items: center; justify-content: center; }
 .rcp-std.rcp-std .cant-field input { height: 32px !important; min-height: 0 !important; padding: 0 !important; line-height: 32px; text-align: center !important; }
+
+/* botones Artículo / Subreceta más grandes */
+.rcp-std.rcp-std .exp-add-bar .v-btn-toggle { height: 40px !important; padding: 0 !important; }
+.rcp-std.rcp-std .exp-add-bar .v-btn-toggle .v-btn { height: 40px !important; min-width: 130px !important; padding: 0 18px !important; font-size: 14px !important; font-weight: 800 !important; letter-spacing: .02em; }
+.rcp-std.rcp-std .exp-add-bar .v-btn-toggle .v-btn .v-icon { font-size: 18px !important; margin-right: 6px; }
