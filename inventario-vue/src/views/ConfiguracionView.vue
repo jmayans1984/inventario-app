@@ -2,25 +2,12 @@
   <MainLayout>
     <div class="cfg-wrap">
 
-      <!-- BREADCRUMB -->
-      <div class="breadcrumb">
-        <span class="bc-root">CONFIGURACIÓN</span>
-        <v-icon size="13" color="#C88A00">mdi-chevron-right</v-icon>
-        <span class="bc-cat">Configuración</span>
-        <v-icon size="13" color="#C88A00">mdi-chevron-right</v-icon>
-        <span class="bc-cur">Configuración General</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="cfg-header">
-        <div class="cfg-header-icon">
-          <v-icon size="26" color="white">mdi-tune</v-icon>
-        </div>
-        <div>
-          <h1 class="cfg-title">CONFIGURACIÓN GENERAL</h1>
-          <p class="cfg-sub">Parámetros contables, usuarios y logo de la empresa</p>
-        </div>
-      </div>
+      <PageHeader
+        title="Configuración General"
+        description="Parámetros contables, usuarios y logo de la empresa"
+        :crumbs="['Configuración', 'Configuración', 'Configuración General']"
+      >
+      </PageHeader>
 
       <!-- ══════════════════════════════════════════════
            SECCIÓN 1: CONFIGURACIÓN CONTABLE
@@ -34,7 +21,7 @@
         </div>
 
         <div v-if="loadingCfg" class="cfg-loading">
-          <v-progress-circular indeterminate color="#C88A00" size="28" />
+          <v-progress-circular indeterminate color="primary" size="28" />
           <span>Cargando configuración...</span>
         </div>
 
@@ -80,7 +67,7 @@
               </v-autocomplete>
               <v-progress-circular
                 v-if="rowLoading[row.key]"
-                size="14" width="2" indeterminate color="#C88A00"
+                size="14" width="2" indeterminate color="primary"
                 class="cfg-sel-spin"
               />
             </div>
@@ -93,7 +80,7 @@
           </span>
           <span v-if="cfgSaveErr" class="cfg-err-msg">{{ cfgSaveErr }}</span>
           <v-btn
-            color="#C88A00"
+            color="primary"
             variant="flat"
             size="small"
             :loading="savingCfg"
@@ -117,7 +104,7 @@
         </div>
 
         <div v-if="loadingCfgTes" class="cfg-loading">
-          <v-progress-circular indeterminate color="#10b981" size="28" />
+          <v-progress-circular indeterminate color="primary" size="28" />
           <span>Cargando configuración...</span>
         </div>
 
@@ -148,7 +135,7 @@
           </span>
           <span v-if="cfgTesSaveErr" class="cfg-err-msg">{{ cfgTesSaveErr }}</span>
           <v-btn
-            color="#10b981"
+            color="primary"
             variant="flat"
             size="small"
             :loading="savingCfgTes"
@@ -172,7 +159,7 @@
         </div>
 
         <div v-if="loadingCfgMp" class="cfg-loading">
-          <v-progress-circular indeterminate color="#f59e0b" size="28" />
+          <v-progress-circular indeterminate color="primary" size="28" />
           <span>Cargando configuración...</span>
         </div>
 
@@ -216,7 +203,7 @@
           </span>
           <span v-if="cfgMpSaveErr" class="cfg-err-msg">{{ cfgMpSaveErr }}</span>
           <v-btn
-            color="#f59e0b"
+            color="primary"
             variant="flat"
             size="small"
             :loading="savingCfgMp"
@@ -240,7 +227,7 @@
         </div>
 
         <div v-if="loadingCfgInv" class="cfg-loading">
-          <v-progress-circular indeterminate color="#f59e0b" size="28" />
+          <v-progress-circular indeterminate color="primary" size="28" />
           <span>Cargando configuración...</span>
         </div>
 
@@ -271,7 +258,7 @@
           </span>
           <span v-if="cfgInvSaveErr" class="cfg-err-msg">{{ cfgInvSaveErr }}</span>
           <v-btn
-            color="#f59e0b"
+            color="primary"
             variant="flat"
             size="small"
             :loading="savingCfgInv"
@@ -295,7 +282,7 @@
         </div>
 
         <div v-if="loadingCfgInv" class="cfg-loading">
-          <v-progress-circular indeterminate color="#f59e0b" size="28" />
+          <v-progress-circular indeterminate color="primary" size="28" />
           <span>Cargando configuración...</span>
         </div>
 
@@ -327,7 +314,7 @@
           </span>
           <span v-if="cfgInvTolSaveErr" class="cfg-err-msg">{{ cfgInvTolSaveErr }}</span>
           <v-btn
-            color="#f59e0b"
+            color="primary"
             variant="flat"
             size="small"
             :loading="savingCfgInvTol"
@@ -416,7 +403,7 @@
         </div>
 
         <div v-if="loadingCfgProv" class="cfg-loading">
-          <v-progress-circular indeterminate color="#b45309" size="28" />
+          <v-progress-circular indeterminate color="primary" size="28" />
           <span>Cargando configuración...</span>
         </div>
 
@@ -446,7 +433,7 @@
           </span>
           <span v-if="cfgProvSaveErr" class="cfg-err-msg">{{ cfgProvSaveErr }}</span>
           <v-btn
-            color="#b45309"
+            color="primary"
             variant="flat"
             size="small"
             :loading="savingCfgProv"
@@ -498,7 +485,7 @@
 
             <div class="cfg-usr-btns">
               <v-btn
-                color="#C88A00"
+                color="primary"
                 variant="flat"
                 size="small"
                 :loading="savingUsr"
@@ -532,7 +519,7 @@
           <!-- Grid derecha -->
           <div class="cfg-usr-grid-wrap">
             <div v-if="loadingUsrs" class="cfg-loading">
-              <v-progress-circular indeterminate color="#C88A00" size="22" />
+              <v-progress-circular indeterminate color="primary" size="22" />
             </div>
             <table v-else class="cfg-usr-table">
               <thead>
@@ -590,7 +577,7 @@
             <p class="cfg-logo-hint2">Formatos: PNG, JPG, GIF, WEBP · Máx. 2 MB</p>
             <div class="cfg-logo-btns">
               <v-btn
-                color="#10b981"
+                color="primary"
                 variant="flat"
                 size="small"
                 @click="$refs.logoInput.click()"
@@ -633,7 +620,7 @@
           <p class="cfg-logo-hint">Elige el tamaño de etiqueta a imprimir en Almacén › Procesos › Órdenes de Producción</p>
 
           <div v-if="loadingFormatoEtiqueta" class="cfg-loading">
-            <v-progress-circular indeterminate color="#047857" size="24" />
+            <v-progress-circular indeterminate color="primary" size="24" />
           </div>
           <div v-else class="cfg-etiqueta-opts">
             <label class="cfg-etiqueta-opt" :class="{ 'cfg-etiqueta-opt--activa': formatoEtiqueta === '6x4' }">
@@ -649,7 +636,7 @@
           </div>
 
           <span v-if="guardandoFormatoEtiqueta" class="cfg-ok-msg" style="margin-top:10px">
-            <v-progress-circular indeterminate size="13" width="2" color="#047857" /> Guardando...
+            <v-progress-circular indeterminate size="13" width="2" color="primary" /> Guardando...
           </span>
           <span v-else-if="formatoEtiquetaSaveOk" class="cfg-ok-msg" style="margin-top:10px">
             <v-icon size="13" color="#10b981">mdi-check-circle</v-icon> Formato guardado
@@ -676,7 +663,7 @@
           </p>
 
           <div v-if="loadingRecalculoRecetas" class="cfg-loading">
-            <v-progress-circular indeterminate color="#C88A00" size="24" />
+            <v-progress-circular indeterminate color="primary" size="24" />
           </div>
           <div v-else class="cfg-etiqueta-opts">
             <label
@@ -692,7 +679,7 @@
           </div>
 
           <span v-if="guardandoRecalculoRecetas" class="cfg-ok-msg" style="margin-top:10px">
-            <v-progress-circular indeterminate size="13" width="2" color="#C88A00" /> Guardando...
+            <v-progress-circular indeterminate size="13" width="2" color="primary" /> Guardando...
           </span>
           <span v-else-if="recalculoRecetasSaveOk" class="cfg-ok-msg" style="margin-top:10px">
             <v-icon size="13" color="#10b981">mdi-check-circle</v-icon> Guardado
@@ -725,6 +712,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted, watch } from 'vue'
 import MainLayout from '../components/layouts/MainLayout.vue'
+import PageHeader from '../components/common/PageHeader.vue'
 import AdminActualizacionesModal from '../components/AdminActualizacionesModal.vue'
 import api from '../services/api'
 import { useAuthStore } from '../stores/auth'

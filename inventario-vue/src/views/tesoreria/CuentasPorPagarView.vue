@@ -2,54 +2,41 @@
   <MainLayout>
     <div class="cp-wrap">
 
-      <!-- BREADCRUMB -->
-      <div class="cp-breadcrumb">
-        <span class="bc-root">TESORERÍA</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-cat">Procesos</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">Cuentas por Pagar</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="cp-header">
-        <div class="cp-header-left">
-          <div class="cp-icon-wrap">
-            <v-icon size="24" color="white">mdi-cash-clock</v-icon>
-          </div>
-          <div>
-            <h1 class="cp-title">CUENTAS POR PAGAR</h1>
-            <p class="cp-sub">Gastos registrados sin pagar · Abona total o parcialmente y el banco se mueve en la fecha real del pago</p>
-          </div>
-        </div>
-        <div class="cp-header-right">
+      <PageHeader
+        title="Cuentas por Pagar"
+        description="Gastos registrados sin pagar · Abona total o parcialmente y el banco se mueve en la fecha real del pago"
+        :crumbs="['Tesorería', 'Procesos', 'Cuentas por Pagar']"
+      >
+        <template #actions>
+          <div class="cp-header-right">
           <select v-model="filtroEstado" class="cp-select" @change="cargar">
-            <option value="ABIERTAS">Pendientes y parciales</option>
-            <option value="PENDIENTE">Solo pendientes</option>
-            <option value="PARCIAL">Solo parciales</option>
-            <option value="PAGADA">Pagadas</option>
-            <option value="">Todas</option>
+          <option value="ABIERTAS">Pendientes y parciales</option>
+          <option value="PENDIENTE">Solo pendientes</option>
+          <option value="PARCIAL">Solo parciales</option>
+          <option value="PAGADA">Pagadas</option>
+          <option value="">Todas</option>
           </select>
           <select v-model="filtroProveedor" class="cp-select" @change="cargar">
-            <option value="">Todos los proveedores</option>
-            <option v-for="p in proveedoresConSaldo" :key="p.proveedor" :value="p.proveedor">
-              {{ p.proveedor_nombre }}
-            </option>
+          <option value="">Todos los proveedores</option>
+          <option v-for="p in proveedoresConSaldo" :key="p.proveedor" :value="p.proveedor">
+          {{ p.proveedor_nombre }}
+          </option>
           </select>
           <div class="cp-fechas">
-            <CampoFecha v-model="desde" class="cp-date" autocomplete="off" />
-            <span class="cp-date-sep">→</span>
-            <CampoFecha v-model="hasta" class="cp-date" autocomplete="off" />
+          <CampoFecha v-model="desde" class="cp-date" autocomplete="off" />
+          <span class="cp-date-sep">→</span>
+          <CampoFecha v-model="hasta" class="cp-date" autocomplete="off" />
           </div>
-          <v-btn color="#0369a1" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
-            Actualizar
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
+          Actualizar
           </v-btn>
-        </div>
-      </div>
+          </div>
+        </template>
+      </PageHeader>
 
       <!-- LOADING -->
       <div v-if="loading" class="cp-loading">
-        <v-progress-circular indeterminate color="#0369a1" size="48" />
+        <v-progress-circular indeterminate color="primary" size="48" />
         <p>Cargando cuentas por pagar...</p>
       </div>
 
@@ -136,7 +123,7 @@
               · {{ money(totalSeleccion) }}
             </span>
             <v-btn size="small" variant="text" @click="limpiarSeleccion">Quitar selección</v-btn>
-            <v-btn size="small" variant="flat" color="#0369a1" rounded="lg" prepend-icon="mdi-cash-multiple" @click="abrirPagoMultiple">
+            <v-btn size="small" variant="flat" color="primary" rounded="lg" prepend-icon="mdi-cash-multiple" @click="abrirPagoMultiple">
               Pagar seleccionadas
             </v-btn>
           </div>
@@ -201,7 +188,7 @@
                     <td class="td-mini">
                       <v-btn
                         v-if="c.estado !== 'PAGADA'"
-                        size="small" variant="tonal" color="#0369a1" rounded="lg"
+                        size="small" variant="tonal" color="primary" rounded="lg"
                         @click.stop="abrirPago(c)"
                       >
                         Abonar
@@ -213,7 +200,7 @@
                   <tr v-if="expandido === c.grupo" class="cp-tr-detalle">
                     <td colspan="11">
                       <div v-if="loadingDetalle" class="cp-detalle-load">
-                        <v-progress-circular indeterminate color="#0369a1" size="22" />
+                        <v-progress-circular indeterminate color="primary" size="22" />
                         <span>Cargando detalle...</span>
                       </div>
                       <div v-else-if="detalle" class="cp-detalle">
@@ -350,7 +337,7 @@
                 variant="outlined" density="comfortable" hide-details
                 type="text" inputmode="decimal"
               />
-              <v-btn variant="tonal" color="#0369a1" size="small" @click="pagoForm.valor = pagoCuenta.saldo">
+              <v-btn variant="tonal" color="primary" size="small" @click="pagoForm.valor = pagoCuenta.saldo">
                 Todo el saldo
               </v-btn>
             </div>
@@ -385,7 +372,7 @@
 
           <div class="cp-dlg-foot">
             <v-btn variant="text" @click="dlgPago = false">Cancelar</v-btn>
-            <v-btn color="#0369a1" variant="flat" :loading="guardandoPago" @click="guardarPago">
+            <v-btn color="primary" variant="flat" :loading="guardandoPago" @click="guardarPago">
               Registrar abono
             </v-btn>
           </div>
@@ -486,7 +473,7 @@
           <div class="cp-dlg-foot">
             <v-btn variant="text" @click="dlgPagoMultiple = false">Cancelar</v-btn>
             <v-btn
-              color="#0369a1" variant="flat" :loading="guardandoPago"
+              color="primary" variant="flat" :loading="guardandoPago"
               :disabled="!pagoMultipleLineas.length"
               @click="guardarPagoMultiple"
             >
@@ -531,6 +518,7 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
+import PageHeader from '../../components/common/PageHeader.vue'
 import { cuentasPorPagarService } from '../../services/cuentas-por-pagar.service'
 import { cuentasBancariasService } from '../../services/cuentasbancarias.service'
 

@@ -2,30 +2,17 @@
   <MainLayout>
     <div class="pg-container">
 
-      <!-- BREADCRUMB -->
-      <div class="breadcrumb">
-        <span class="bc-root">PROVEEDURÍA</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-cat">Configuración</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">Grupo de Productos</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="page-header">
-        <div class="header-left">
-          <div class="header-icon">
-            <v-icon size="24" color="white">mdi-folder-multiple-outline</v-icon>
-          </div>
-          <div>
-            <h1 class="page-title">GRUPO DE PRODUCTOS</h1>
-            <p class="page-sub">Categorías para organizar el catálogo de productos</p>
-          </div>
-        </div>
-        <v-btn color="primary" variant="flat" prepend-icon="mdi-plus" @click="abrirModal()">
+      <PageHeader
+        title="Grupo de Productos"
+        description="Categorías para organizar el catálogo de productos"
+        :crumbs="['Proveeduría', 'Configuración', 'Grupo de Productos']"
+      >
+        <template #actions>
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-plus" @click="abrirModal()">
           Nuevo Grupo
-        </v-btn>
-      </div>
+          </v-btn>
+        </template>
+      </PageHeader>
 
       <!-- BUSCADOR + CONTADOR -->
       <div class="toolbar">
@@ -249,11 +236,6 @@ onMounted(cargar)
 .bc-sep  { color: rgba(var(--v-theme-on-surface),.25) !important; }
 .bc-current { color: rgba(var(--v-theme-on-surface),.7); }
 
-.page-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-.header-left { display: flex; align-items: center; gap: 14px; }
-.header-icon { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg,#C88A00,#C88A00); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.page-title { font-size: 17px; font-weight: 600; letter-spacing: .5px; margin: 0; color: rgb(var(--v-theme-on-surface)); }
-.page-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 
 .toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 .search-wrap { display: flex; align-items: center; gap: 8px; flex: 1; padding: 8px 12px; background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.1); border-radius: 8px; }

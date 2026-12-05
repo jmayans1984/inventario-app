@@ -1,20 +1,12 @@
 <template>
   <MainLayout>
     <div class="fmt-container">
-      <div class="fmt-breadcrumb">
-        <span class="bc-root">FORMATOS / DOCS</span>
-      </div>
-      <div class="fmt-header">
-        <div class="fmt-header-left">
-          <div class="fmt-icon-wrap">
-            <v-icon size="22" color="white">mdi-file-document-multiple-outline</v-icon>
-          </div>
-          <div>
-            <h1 class="fmt-title">FORMATOS Y DOCUMENTOS</h1>
-            <p class="fmt-sub">Gestión de formatos, plantillas y documentos del sistema</p>
-          </div>
-        </div>
-      </div>
+      <PageHeader
+        title="Formatos y Documentos"
+        description="Gestión de formatos, plantillas y documentos del sistema"
+        :crumbs="['Formatos / Docs', 'Formatos y Documentos']"
+      >
+      </PageHeader>
       <div class="fmt-empty">
         <v-icon size="64" color="rgba(var(--v-theme-on-surface),.15)">mdi-file-document-multiple-outline</v-icon>
         <p>Módulo en construcción</p>
@@ -26,6 +18,7 @@
 
 <script setup>
 import MainLayout from '../components/layouts/MainLayout.vue'
+import PageHeader from '../components/common/PageHeader.vue'
 </script>
 
 <style scoped>

@@ -2,32 +2,19 @@
   <MainLayout>
     <div class="bodega-container">
 
-      <!-- BREADCRUMB -->
-      <div class="bodega-breadcrumb">
-        <span class="bc-root">CONFIGURACIÓN</span>
-        <v-icon size="13" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">Bodega Maestra</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="bodega-header">
-        <div class="bodega-header-left">
-          <div class="bodega-icon-wrap">
-            <v-icon size="22" color="white">mdi-warehouse</v-icon>
-          </div>
-          <div>
-            <h1 class="bodega-title">BODEGA MAESTRA / PROVEEDURÍA</h1>
-            <p class="bodega-sub">Designa qué bodega es la principal para control de stock y operaciones críticas</p>
-          </div>
-        </div>
-      </div>
+      <PageHeader
+        title="Bodega Maestra"
+        description="Designa qué bodega es la principal para control de stock y operaciones críticas"
+        :crumbs="['Configuración', 'Bodega Maestra']"
+      >
+      </PageHeader>
 
       <!-- CONTENIDO -->
       <div class="bodega-content">
         <v-card class="bodega-card">
           <v-card-text class="pt-8">
             <div v-if="loading" class="bodega-loading">
-              <v-progress-circular indeterminate color="#C88A00" size="36" />
+              <v-progress-circular indeterminate color="primary" size="36" />
               <p>Cargando información...</p>
             </div>
 
@@ -139,7 +126,7 @@
                       hide-details
                     />
                     <v-btn
-                      color="#C88A00"
+                      color="primary"
                       variant="flat"
                       size="small"
                       @click="guardarPctImprevisto"
@@ -186,6 +173,7 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 import MainLayout from '../components/layouts/MainLayout.vue'
+import PageHeader from '../components/common/PageHeader.vue'
 import { useAuthStore } from '../stores/auth'
 import { bodegaMaestraService } from '../services/bodega-maestra.service'
 import api from '../services/api'

@@ -2,27 +2,16 @@
   <MainLayout>
     <div class="notif-wrap">
 
-      <!-- BREADCRUMB -->
-      <div class="breadcrumb">
-        <span class="bc-root">CONFIGURACIÓN</span>
-        <v-icon size="13" color="#C88A00">mdi-chevron-right</v-icon>
-        <span class="bc-cur">Preferencias de Notificaciones</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="notif-header">
-        <div class="notif-header-icon">
-          <v-icon size="26" color="white">mdi-bell-cog</v-icon>
-        </div>
-        <div>
-          <h1 class="notif-title">PREFERENCIAS DE NOTIFICACIONES</h1>
-          <p class="notif-sub">Configura qué notificaciones recibir y quién las recibe</p>
-        </div>
-      </div>
+      <PageHeader
+        title="Preferencias de Notificaciones"
+        description="Configura qué notificaciones recibir y quién las recibe"
+        :crumbs="['Configuración', 'Preferencias de Notificaciones']"
+      >
+      </PageHeader>
 
       <!-- LOADING -->
       <div v-if="loading" class="notif-loading">
-        <v-progress-circular indeterminate color="#C88A00" size="32" />
+        <v-progress-circular indeterminate color="primary" size="32" />
         <span>Cargando preferencias...</span>
       </div>
 
@@ -91,7 +80,7 @@
                   <v-btn
                     size="small"
                     variant="text"
-                    color="#C88A00"
+                    color="primary"
                     @click="selectAllUsuarios(tipo.valor)"
                   >
                     Seleccionar todos
@@ -121,7 +110,7 @@
             </span>
             <span v-if="saveErr" class="notif-err-msg">{{ saveErr }}</span>
             <v-btn
-              color="#C88A00"
+              color="primary"
               variant="flat"
               size="small"
               :loading="saving"
@@ -141,6 +130,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
 import MainLayout from '../components/layouts/MainLayout.vue'
+import PageHeader from '../components/common/PageHeader.vue'
 import api from '../services/api'
 import { useAuthStore } from '../stores/auth'
 

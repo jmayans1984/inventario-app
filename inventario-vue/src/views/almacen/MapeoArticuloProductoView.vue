@@ -2,40 +2,27 @@
   <MainLayout>
     <div class="ap-wrap">
 
-      <!-- BREADCRUMB -->
-      <div class="ap-breadcrumb">
-        <span class="bc-root">ALMACÉN</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-cat">Configuración</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">Artículos ↔ Productos</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="ap-header">
-        <div class="ap-header-left">
-          <div class="ap-icon-wrap">
-            <v-icon size="24" color="white">mdi-link-variant</v-icon>
-          </div>
-          <div>
-            <h1 class="ap-title">ARTÍCULOS ↔ PRODUCTOS</h1>
-            <p class="ap-sub">Declara qué artículo de receta y qué producto de bodega son el mismo ítem, para que el costo de compra llegue a las recetas</p>
-          </div>
-        </div>
-        <div class="ap-header-right">
+      <PageHeader
+        title="Artículos ↔ Productos"
+        description="Declara qué artículo de receta y qué producto de bodega son el mismo ítem, para que el costo de compra llegue a las recetas"
+        :crumbs="['Almacén', 'Configuración', 'Artículos ↔ Productos']"
+      >
+        <template #actions>
+          <div class="ap-header-right">
           <v-btn
-            variant="tonal" color="#047857" rounded="lg"
-            prepend-icon="mdi-sync" :loading="sincronizando"
-            :disabled="!mapeos.length"
-            @click="sincronizarTodos"
+          variant="tonal" color="primary" rounded="lg"
+          prepend-icon="mdi-sync" :loading="sincronizando"
+          :disabled="!mapeos.length"
+          @click="sincronizarTodos"
           >
-            Sincronizar costos
+          Sincronizar costos
           </v-btn>
-          <v-btn color="#047857" variant="flat" rounded="lg" prepend-icon="mdi-plus" @click="abrirNuevo">
-            Vincular manualmente
+          <v-btn color="primary" variant="flat" rounded="lg" prepend-icon="mdi-plus" @click="abrirNuevo">
+          Vincular manualmente
           </v-btn>
-        </div>
-      </div>
+          </div>
+        </template>
+      </PageHeader>
 
       <!-- EXPLICACIÓN -->
       <div class="ap-explica">
@@ -57,7 +44,7 @@
 
       <!-- LOADING -->
       <div v-if="loading" class="ap-loading">
-        <v-progress-circular indeterminate color="#047857" size="44" />
+        <v-progress-circular indeterminate color="primary" size="44" />
         <p>Cargando mapeos...</p>
       </div>
 
@@ -198,7 +185,7 @@
                     </span>
                   </div>
                   <v-btn
-                    size="small" variant="tonal" color="#047857" rounded="lg"
+                    size="small" variant="tonal" color="primary" rounded="lg"
                     :loading="vinculando === `${s.articulo}::${c.codigo}`"
                     @click="pedirVincular(s, c)"
                   >
@@ -273,7 +260,7 @@
           <div class="ap-dlg-foot">
             <v-btn variant="text" @click="dlgNuevo = false">Cancelar</v-btn>
             <v-btn
-              color="#047857" variant="flat"
+              color="primary" variant="flat"
               :loading="guardandoNuevo"
               :disabled="!nuevoArticulo || !nuevoProducto || !nuevoFactorOk"
               @click="guardarNuevo"
@@ -398,7 +385,7 @@
           </div>
           <div class="ap-dlg-foot">
             <v-btn variant="text" @click="dlgFactor = false">Cancelar</v-btn>
-            <v-btn color="#047857" variant="flat" :loading="guardandoFactor" :disabled="!factorOk" @click="guardarFactor">
+            <v-btn color="primary" variant="flat" :loading="guardandoFactor" :disabled="!factorOk" @click="guardarFactor">
               {{ conv.modo === 'crear' ? 'Vincular' : 'Guardar y recalcular' }}
             </v-btn>
           </div>
@@ -435,6 +422,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
+import PageHeader from '../../components/common/PageHeader.vue'
 import api from '../../services/api'
 import { articuloProductoService } from '../../services/articulo-producto.service'
 import { presentacionesCompraService } from '../../services/presentaciones-compra.service'

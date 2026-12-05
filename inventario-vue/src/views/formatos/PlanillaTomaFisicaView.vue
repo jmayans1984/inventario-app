@@ -2,38 +2,27 @@
   <MainLayout>
     <div class="ptf-container">
 
-      <!-- BREADCRUMB -->
-      <div class="ptf-breadcrumb no-print">
-        <span class="bc-root">FORMATOS / DOCS</span>
-        <v-icon size="13" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">Planilla Toma Física</span>
-      </div>
-
-      <!-- CONTROLES -->
-      <div class="ptf-controls no-print">
-        <div class="ptf-controls-left">
-          <div class="ptf-icon-wrap">
-            <v-icon size="22" color="white">mdi-clipboard-list-outline</v-icon>
-          </div>
-          <div>
-            <h1 class="ptf-title">PLANILLA TOMA FÍSICA</h1>
-            <p class="ptf-sub">Control de inventario físico — Bodega Maestra</p>
-          </div>
-        </div>
-        <v-btn
+      <PageHeader class="no-print"
+        title="Planilla Toma Física"
+        description="Control de inventario físico — Bodega Maestra"
+        :crumbs="['Formatos / Docs', 'Planilla Toma Física']"
+      >
+        <template #actions>
+          <v-btn
           v-if="!loading && productosAgrupados.length > 0"
           color="#C88A00"
           variant="elevated"
           prepend-icon="mdi-printer"
           @click="imprimir"
-        >
+          >
           Imprimir / PDF
-        </v-btn>
-      </div>
+          </v-btn>
+        </template>
+      </PageHeader>
 
       <!-- CARGANDO -->
       <div v-if="loading" class="ptf-loading no-print">
-        <v-progress-circular indeterminate color="#C88A00" size="36" />
+        <v-progress-circular indeterminate color="primary" size="36" />
         <span>Cargando planilla...</span>
       </div>
 
@@ -96,6 +85,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
+import PageHeader from '../../components/common/PageHeader.vue'
 import { useAuthStore } from '../../stores/auth'
 import api from '../../services/api'
 import jsPDF from 'jspdf'
