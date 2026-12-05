@@ -1273,7 +1273,7 @@
 .prp-std.prp-std .nom-row td { padding-top: 7px !important; padding-bottom: 7px !important; }
 .prp-std.prp-std .nom-row:hover td { background: rgba(255,184,0,.09) !important; }
 .prp-std.prp-std .nom-row .v-icon { color: #141414 !important; }
-.prp-std.prp-std .expand-row td { background: #fffaf0 !important; border-bottom: 2px solid #FFB800 !important; }
+.prp-std.prp-std .expand-row > td { background: #fffaf0 !important; border-bottom: 2px solid #FFB800 !important; }
 .prp-std.prp-std .footer-row td { background: #FFF1C7 !important; border-top: 2px solid #141414 !important; font-weight: 800; color: #141414; }
 .prp-std.prp-std .aviso-sin-repartir { background: rgba(255,184,0,.14) !important; border-left: 4px solid #141414 !important; border-radius: 10px !important; color: #141414 !important; }
 .prp-std.prp-std .aviso-sin-repartir .v-icon { color: #141414 !important; }
@@ -1281,3 +1281,10 @@
 .prp-std.prp-std .historial-chip:hover { background: rgba(255,184,0,.14) !important; }
 .prp-std.prp-std .historial-chip.activo { background: #141414 !important; border-color: #141414 !important; color: #FFB800 !important; }
 .prp-std.prp-std .v-btn.bg-secondary { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; }
+
+/* Propinas: tabla interna del centro de costo, filas pegadas y sin líneas amarillas */
+.prp-std.prp-std .expand-row .nom-table td { background: transparent !important; border-bottom: 1px solid rgba(0,0,0,.08) !important; border-top: 0 !important; padding-top: 2px !important; padding-bottom: 2px !important; line-height: 1.2; }
+.prp-std.prp-std .expand-row .nom-table tr:last-child td { border-bottom: 0 !important; }
+.prp-std.prp-std .expand-row .nom-table th { padding-top: 6px !important; padding-bottom: 6px !important; border-bottom: 0 !important; }
+.prp-std.prp-std .expand-row .nom-table tbody tr:hover td { background: rgba(255,184,0,.14) !important; }
+.prp-std.prp-std .expand-row > td > div { padding-top: 6px !important; padding-bottom: 8px !important; }
