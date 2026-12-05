@@ -197,3 +197,44 @@
   box-shadow: 0 -6px 0 #fff;
 }
 .ivc-std.ivc-std .ivc-tabla tfoot td * { color: inherit; }
+
+/* ── Ventas en Vivo ──────────────────────────────────────────── */
+.vv-std.vv-std .vv-estado-vivo { background: #141414 !important; color: #FFB800 !important; }
+.vv-std.vv-std .vv-estado-vivo .vv-punto { background: #FFB800 !important; }
+/* KPIs compactos horizontales */
+.vv-std.vv-std .vv-kpis { gap: 12px !important; margin-bottom: 14px !important; }
+.vv-std.vv-std .vv-kpis .kpi-card { display: grid !important; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; padding: 10px 14px !important; }
+.vv-std.vv-std .vv-kpis .kpi-top { grid-row: 1 / span 3; margin: 0 !important; }
+.vv-std.vv-std .vv-kpis .kpi-icon-wrap { width: 40px !important; height: 40px !important; }
+.vv-std.vv-std .vv-kpis .kpi-label { margin: 0 !important; }
+.vv-std.vv-std .vv-kpis .kpi-value, .vv-std.vv-std .vv-kpis .kpi-value * { margin: 0 !important; font-size: 21px !important; color: #141414 !important; }
+.vv-std.vv-std .vv-kpis .kpi-hint { margin: 0 !important; font-size: 11px; }
+/* Panel por sede: encabezado amarillo degradado */
+.vv-std.vv-std .vv-panel { border-left: 0 !important; padding: 0 0 14px !important; overflow: hidden; border-radius: 12px; }
+.vv-std.vv-std .vv-panel > * { margin-left: 16px; margin-right: 16px; }
+.vv-std.vv-std .vv-panel > .vv-panel-hdr { margin: 0 !important; padding: 11px 16px; background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900); align-items: center; }
+.vv-std.vv-std .vv-panel-nom { text-transform: uppercase; letter-spacing: .05em; font-weight: 800 !important; color: #141414 !important; }
+.vv-std.vv-std .vv-panel-total { color: #141414 !important; font-weight: 800 !important; font-size: 21px !important; }
+.vv-std.vv-std .vv-panel-meta { margin-top: 8px !important; }
+.vv-std.vv-std .vv-panel > .vv-critico-banner { margin: 0 !important; border-radius: 0 !important; }
+.vv-std.vv-std .vv-metricas b { font-weight: 800 !important; }
+/* Pestañas y filtros: activo en negro con texto dorado */
+.vv-std.vv-std .vv-tab { border-radius: 8px; }
+.vv-std.vv-std .vv-tab:hover { border-color: #141414 !important; color: #141414 !important; }
+.vv-std.vv-std .vv-tab-on { background: #141414 !important; border-color: #141414 !important; color: #FFB800 !important; }
+.vv-std.vv-std .vv-tab-on .vv-tab-n { background: #FFB800; color: #141414; }
+.vv-std.vv-std .vv-filtro:not(.vv-filtro-critico):not(.vv-filtro-bajo):not(.vv-filtro-normal).vv-filtro-on { background: #141414 !important; color: #FFB800 !important; }
+/* Tablas: encabezado negro */
+.vv-std.vv-std .vv-tabla thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .08em !important; padding: 7px 8px !important; border-bottom: 3px solid #FFB800 !important; }
+.vv-std.vv-std .vv-th:hover, .vv-std.vv-std .vv-th-i { color: #FFB800 !important; }
+.vv-std.vv-std .vv-tabla tbody td { padding: 3px 8px !important; }
+.vv-std.vv-std .vv-tabla tbody tr:hover td { background: rgba(255,184,0,.09); }
+/* Órdenes y barras de pago con la paleta base */
+.vv-std.vv-std .vv-orden-total { color: #141414 !important; font-weight: 800 !important; }
+.vv-std.vv-std .vv-orden { border-left-color: #FFB800; }
+.vv-std.vv-std .vv-pb-tarjeta { background: #141414 !important; }
+.vv-std.vv-std .vv-pb-efectivo { background: #FFB800 !important; }
+.vv-std.vv-std .vv-pb-otros { background: #9a9a9a !important; }
+.vv-std.vv-std .vv-pl-tarjeta { color: #141414 !important; }
+.vv-std.vv-std .vv-pl-efectivo { color: #b57f00 !important; }
+.vv-std.vv-std .vv-pl-otros { color: #777 !important; }

@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="vv-wrap">
+    <div class="vv-wrap lista-std vv-std">
 
       <PageHeader
         title="Ventas en Vivo"
