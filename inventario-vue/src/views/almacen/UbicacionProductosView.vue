@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="pg-container">
+    <div class="pg-container lista-std pgp-std ubp-std">
 
       <PageHeader
         title="Ubicación de Productos en Bodega"

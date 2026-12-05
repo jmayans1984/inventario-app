@@ -581,3 +581,10 @@
 .pgp-std.pgp-std .crud-table td { padding-top: 5px !important; padding-bottom: 5px !important; }
 .pgp-std.pgp-std .data-row:hover td { background: rgba(255,184,0,.09) !important; }
 .pgp-std.pgp-std .cod-badge { background: none !important; border: 0 !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; }
+.ubp-std.ubp-std .grupo-header { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; border-radius: 10px 10px 0 0 !important; padding: 6px 14px !important; margin: 0 !important; color: #141414 !important; font-weight: 800 !important; letter-spacing: .08em; }
+.ubp-std.ubp-std .grupo-header .v-icon { color: #141414 !important; }
+.ubp-std.ubp-std .grupo-cnt { background: #141414 !important; color: #FFB800 !important; font-weight: 700 !important; padding: 1px 10px !important; border-radius: 999px !important; }
+.ubp-std.ubp-std .tabla-card { border-radius: 0 0 12px 12px !important; }
+.ubp-std.ubp-std .data-row td { padding-top: 4px !important; padding-bottom: 4px !important; }
+.ubp-std.ubp-std .ub-input { background: #fff !important; border-radius: 8px !important; }
+.ubp-std.ubp-std .ub-input:focus { border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3) !important; background: #fff !important; }
