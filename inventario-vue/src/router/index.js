@@ -65,7 +65,6 @@ const routes = [
   { path: '/almacen/procesos/lotes-fabricacion',       component: () => import('../views/almacen/LotesFabricacionView.vue'),   meta: { requiresAuth: true } },
   { path: '/almacen/reportes/kardex',                  component: () => import('../views/almacen/ReporteKardexView.vue'),     meta: { requiresAuth: true } },
   { path: '/almacen/reportes/consumos',                component: () => import('../views/almacen/ReporteConsumosView.vue'),   meta: { requiresAuth: true } },
-  { path: '/almacen/reportes/consumo-insumos',         component: () => import('../views/almacen/ReporteConsumoInsumosView.vue'), meta: { requiresAuth: true } },
   { path: '/almacen/reportes/alertas-stock',            component: () => import('../views/almacen/ReporteAlertasStockView.vue'),        meta: { requiresAuth: true, requiredTipo: 'PROVEEDOR' } },
   { path: '/almacen/reportes/movimiento-producto',      component: () => import('../views/almacen/ReporteMovimientoProductoView.vue'),   meta: { requiresAuth: true } },
   { path: '/almacen/reportes/kardex-consolidado',       component: () => import('../views/almacen/KardexConsolidadoView.vue'),            meta: { requiresAuth: true } },
