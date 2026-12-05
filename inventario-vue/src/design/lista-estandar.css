@@ -894,3 +894,10 @@
 .eal-std.eal-std .ea-table thead th { background: #141414 !important; border-bottom: 3px solid #FFB800 !important; letter-spacing: .09em !important; }
 .eal-std.eal-std .ea-row:hover td { background: rgba(255,184,0,.09) !important; }
 .eal-std.eal-std .badge-entrada, .eal-std.eal-std .badge-cod, .eal-std.eal-std .badge-und { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; }
+.kcd-std.kcd-std .doc-tabla thead th,
+.kcd-std.kcd-std .doc-tabla thead th.col-cod, .kcd-std.kcd-std .doc-tabla thead th.col-nom,
+.kcd-std.kcd-std .doc-tabla thead th.col-desc, .kcd-std.kcd-std .doc-tabla thead th.col-und,
+.kcd-std.kcd-std .doc-tabla thead th.col-cc-header { background: #141414 !important; color: rgba(255,255,255,.95) !important; border-bottom: 1px solid rgba(255,255,255,.18) !important; }
+.kcd-std.kcd-std .doc-tabla thead tr:nth-child(2) th,
+.kcd-std.kcd-std .doc-tabla thead th.col-stock, .kcd-std.kcd-std .doc-tabla thead th.col-blank, .kcd-std.kcd-std .doc-tabla thead th.col-nivel { background: #2a2a2a !important; color: #FFB800 !important; border-bottom: 3px solid #FFB800 !important; }
+.kcd-std.kcd-std .doc-tabla thead tr:first-child th[rowspan] { border-bottom: 3px solid #FFB800 !important; }
