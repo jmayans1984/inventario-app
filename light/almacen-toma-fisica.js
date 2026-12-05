@@ -194,8 +194,8 @@ function renderProductos() {
     const gruposOrdenados = Object.entries(grupos).sort(([ka], [kb]) => ka.localeCompare(kb));
     gruposOrdenados.forEach(([, grupo]) => {
         html += `<tr>
-            <td colspan="6" style="background:var(--bg-secondary);padding:10px;font-weight:600;font-size:12px;border-bottom:2px solid var(--border)">
-                📁 ${grupo.nombre}
+            <td colspan="6" class="tf-grupo">
+                ${grupo.nombre}
             </td>
         </tr>`;
 
@@ -307,7 +307,7 @@ function limpiarProductos() {
 // ── Render formulario ─────────────────────────────────────────────
 function renderFormulario() {
     document.getElementById('gestionContent').innerHTML = `
-        <div class="filters-container">
+        <div class="filters-container tf-form">
             <div class="filter-group">
                 <label class="filter-label">Fecha *</label>
                 <input type="date" id="fecha" class="filter-input"
@@ -343,13 +343,12 @@ function renderFormulario() {
         </div>
 
         <div class="table-container" style="margin-top:20px">
-            <div style="padding:16px;border-bottom:1px solid var(--border);font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-                <span>📦 Productos</span>
-                <div style="display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;flex-wrap:wrap">
-                    <input type="text" id="buscarProducto" placeholder="🔍 Buscar producto..."
-                        oninput="filtrarProductos(this.value)"
-                        style="flex:1;max-width:220px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-primary);color:var(--text-primary)">
-                    <button class="btn btn-secondary" style="font-size:12px;padding:6px 12px" onclick="limpiarProductos()">Limpiar</button>
+            <div class="tf-prodbar">
+                <span class="tf-prodtit">Productos</span>
+                <div class="tf-prodtools">
+                    <input type="text" id="buscarProducto" placeholder="Buscar producto..."
+                        oninput="filtrarProductos(this.value)">
+                    <button class="btn btn-secondary tf-limpiar" onclick="limpiarProductos()">Limpiar</button>
                 </div>
             </div>
             <div id="gridProductos" style="overflow-x:auto">
@@ -357,13 +356,12 @@ function renderFormulario() {
             </div>
         </div>
 
-        <div style="margin-top:20px;padding:16px;background:var(--bg-secondary);border-radius:var(--radius-md);display:flex;justify-content:space-between;align-items:center">
-            <span style="font-size:13px;color:var(--text-secondary)">
-                <span id="productosContados">0</span> producto(s) contados
+        <div class="tf-footer">
+            <span class="tf-contados">
+                <b id="productosContados">0</b> producto(s) contados
             </span>
-            <button id="btnGuardar" class="btn btn-primary" disabled onclick="guardarTomaFisica()"
-                style="padding:8px 16px;font-size:13px">
-                💾 Guardar Toma Física
+            <button id="btnGuardar" class="btn btn-primary tf-guardar" disabled onclick="guardarTomaFisica()">
+                Guardar Toma Física
             </button>
         </div>
     `;

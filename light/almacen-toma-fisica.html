@@ -123,6 +123,42 @@
             #gridProductos .tf-und-mini { display: none; }
             #gridProductos .grid-table { table-layout: auto; }
         }
+
+        /* ── Estándar negro/amarillo (2026-12-05) ── */
+        #gestionContent .tf-form { background: #141414 !important; border: 0 !important; border-bottom: 3px solid #FFB800 !important; border-radius: 14px !important; padding: 12px 14px !important; gap: 10px; }
+        #gestionContent .tf-form .filter-label { color: rgba(255,255,255,.8); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        #gestionContent .tf-form .filter-input, #gestionContent .tf-form .filter-select { height: 42px; background: #fff !important; color: #141414 !important; border: 0 !important; border-radius: 10px !important; }
+        #gestionContent .tf-form .filter-input:focus, #gestionContent .tf-form .filter-select:focus { outline: 0; box-shadow: 0 0 0 3px rgba(255,184,0,.5) !important; }
+        #gestionContent .tf-form span, #gestionContent .tf-form strong { color: #fff; }
+        #gestionContent .tf-form input[type="checkbox"] { accent-color: #FFB800; }
+        #gestionContent .tf-form #avisoCierre { background: rgba(255,184,0,.16) !important; border-left: 4px solid #FFB800; color: #fff !important; }
+
+        #gestionContent .table-container { border-radius: 14px; overflow: hidden; border: 1px solid rgba(20,20,20,.14); }
+        .tf-prodbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: #141414; border-bottom: 3px solid #FFB800; }
+        .tf-prodtit { color: #fff; font-weight: 800; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
+        .tf-prodtools { display: flex; gap: 6px; align-items: center; flex: 1; justify-content: flex-end; }
+        .tf-prodtools input { flex: 1; min-width: 0; max-width: 220px; height: 36px; padding: 0 10px; border: 0; border-radius: 9px; background: #fff; color: #141414; }
+        .tf-prodtools input:focus { outline: 0; box-shadow: 0 0 0 3px rgba(255,184,0,.5); }
+        .tf-limpiar { height: 36px; min-height: 0 !important; padding: 0 12px !important; font-size: 12px; font-weight: 800; border: 0; border-radius: 9px; background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; }
+
+        #gridProductos .grid-table thead { background: #141414; }
+        #gridProductos .grid-table th { background: #141414; color: rgba(255,255,255,.9); border-bottom: 3px solid #FFB800; padding: 7px 6px; letter-spacing: .06em; }
+        #gridProductos .grid-table td { padding: 5px 6px !important; border-bottom: 1px solid rgba(20,20,20,.08); }
+        #gridProductos .tf-grupo { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414; padding: 5px 10px !important; font-weight: 800; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; border-bottom: 0 !important; }
+        #gridProductos .tf-nom { font-size: 13px; font-weight: 700; line-height: 1.15; color: #141414; }
+        #gridProductos .tf-und-mini { color: #B37A00 !important; font-weight: 800 !important; font-size: 10px !important; margin-top: 1px !important; }
+        #gridProductos .tf-stk { width: 54px; font-size: 12.5px; }
+        #gridProductos .tf-fis { width: 80px; min-width: 80px; }
+        #gridProductos .fisico-input { min-width: 64px; height: 34px !important; border: 1.5px solid rgba(20,20,20,.2) !important; border-radius: 9px !important; background: #fff !important; font-weight: 800; }
+        #gridProductos .fisico-input:focus { outline: 0; border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3); }
+        #gridProductos .tf-dif { width: 46px; font-size: 12.5px; }
+        #gridProductos .grid-table tbody tr:hover td { background: rgba(255,184,0,.09); }
+
+        .tf-footer { margin-top: 14px; padding: 10px 12px; background: #141414; border-bottom: 3px solid #FFB800; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .tf-contados { font-size: 12.5px; color: rgba(255,255,255,.75); line-height: 1.2; }
+        .tf-contados b { color: #FFB800; font-size: 18px; margin-right: 3px; }
+        .tf-guardar { padding: 0 14px !important; height: 42px; min-height: 0 !important; font-size: 13px !important; font-weight: 800; border: 0; border-radius: 11px; background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; white-space: nowrap; }
+        .tf-guardar:disabled { opacity: .45; filter: grayscale(.4); }
     </style>
     <meta name="permiso" content="/almacen/procesos/toma-fisica">
 </head>
