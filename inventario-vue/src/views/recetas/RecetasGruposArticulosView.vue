@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="ga-container">
+    <div class="ga-container lista-std rcp-std">
 
       <PageHeader
         title="Grupos de Artículos"

@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="rp-container">
+    <div class="rp-container lista-std rcp-std">
 
       <PageHeader
         title="Precios de Venta"

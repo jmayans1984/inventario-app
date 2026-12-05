@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="pcv-container">
+    <div class="pcv-container lista-std rcp-std">
 
       <PageHeader
         title="Precios Compra/Venta"

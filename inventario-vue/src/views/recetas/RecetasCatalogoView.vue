@@ -1,6 +1,6 @@
 ﻿<template>
   <MainLayout>
-    <div class="rc-container">
+    <div class="rc-container lista-std rcp-std">
 
       <PageHeader
         title="Catálogo de Recetas"

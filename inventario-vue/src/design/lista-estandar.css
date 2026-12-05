@@ -926,3 +926,53 @@
 .ocr-std.ocr-std .toolbar .count-badge { background: #FFB800 !important; color: #141414 !important; }
 .ocr-std.ocr-std .crud-table thead th { background: #141414 !important; color: rgba(255,255,255,.95) !important; border-bottom: 3px solid #FFB800 !important; }
 .ocr-std.ocr-std .data-row:hover td { background: rgba(255,184,0,.09) !important; }
+
+/* ===== Recetas: Artículos, Precios, Grupos, Catálogo, Costos (.rcp-std) ===== */
+/* bandas negras de filtros */
+.rcp-std.rcp-std :is(.ra-filters,.rp-filters,.pcv-filters,.ga-filters,.rc-filters,.rcv-toolbar) { background: #141414 !important; border: 0 !important; border-bottom: 3px solid #FFB800 !important; border-radius: 12px; padding: 10px 16px !important; margin-bottom: 14px; }
+.rcp-std.rcp-std .rcv-toolbar { border-radius: 12px 12px 0 0; margin-bottom: 0; }
+.rcp-std.rcp-std :is(.ra-filters,.rp-filters,.pcv-filters,.ga-filters,.rc-filters,.rcv-toolbar) .v-field { background: #fff !important; border-radius: 10px !important; overflow: hidden; }
+.rcp-std.rcp-std :is(.ra-filters,.rp-filters,.pcv-filters,.ga-filters,.rc-filters,.rcv-toolbar) .v-field .v-field__outline { display: none !important; }
+.rcp-std.rcp-std :is(.ra-filters,.rp-filters,.pcv-filters,.ga-filters,.rc-filters,.rcv-toolbar) .v-field, .rcp-std.rcp-std :is(.ra-filters,.rp-filters,.pcv-filters,.ga-filters,.rc-filters,.rcv-toolbar) .v-field * { color: #141414 !important; }
+.rcp-std.rcp-std :is(.rp-hint,.ga-hint,.rcv-count), .rcp-std.rcp-std :is(.rp-hint,.ga-hint) .v-icon { color: rgba(255,255,255,.8) !important; }
+.rcp-std.rcp-std .rcv-count { background: #FFB800 !important; color: #141414 !important; padding: 3px 12px; border-radius: 999px; font-weight: 800; font-size: 12px; }
+/* toggle Todas / Recetas / Subproductos */
+.rcp-std.rcp-std .v-btn-toggle { background: transparent !important; border: 0 !important; gap: 6px; height: auto !important; }
+.rcp-std.rcp-std .v-btn-toggle .v-btn { background: #fff !important; color: #141414 !important; border-radius: 8px !important; border: 0 !important; font-weight: 600; }
+.rcp-std.rcp-std .v-btn-toggle .v-btn.v-btn--active { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; }
+.rcp-std.rcp-std .v-btn-toggle .v-btn .v-btn__overlay { display: none; }
+/* aviso */
+.rcp-std.rcp-std .v-alert.rm-info { background: rgba(255,184,0,.14) !important; border: 0 !important; border-left: 3px solid #141414 !important; color: #141414 !important; }
+.rcp-std.rcp-std .v-alert.rm-info .v-icon { color: #141414 !important; }
+/* pestañas */
+.rcp-std.rcp-std .v-tab { font-weight: 700 !important; color: #141414 !important; }
+.rcp-std.rcp-std .v-tab.v-tab--selected { color: #141414 !important; }
+.rcp-std.rcp-std .v-tabs .v-tab__slider { background: #FFB800 !important; height: 4px !important; }
+.rcp-std.rcp-std .v-tab--selected .v-icon { color: #FFB800 !important; }
+/* KPIs */
+.rcp-std.rcp-std .kpi-grid { gap: 12px !important; margin-bottom: 14px !important; }
+.rcp-std.rcp-std .kpi-grid .kpi-card { display: grid !important; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; padding: 10px 14px !important; }
+.rcp-std.rcp-std .kpi-grid .kpi-top { grid-row: 1 / span 3; margin: 0 !important; }
+.rcp-std.rcp-std .kpi-grid .kpi-icon-wrap { background: #141414 !important; border-radius: 12px !important; width: 40px !important; height: 40px !important; box-shadow: none !important; border: 0 !important; }
+.rcp-std.rcp-std .kpi-grid .kpi-icon-wrap .v-icon { color: #FFB800 !important; }
+.rcp-std.rcp-std .kpi-grid .kpi-card::before, .rcp-std.rcp-std .kpi-grid .kpi-card::after { display: none !important; }
+.rcp-std.rcp-std .kpi-grid .kpi-value { color: #141414 !important; font-weight: 700 !important; }
+/* encabezados de tabla */
+.rcp-std.rcp-std :is(.ra-table thead th,.ga-table thead th,.pcv-grid thead th,.rp-grid thead th,.rc-table thead th,.rcv-table thead th,.rc-table .v-data-table__th,.rcv-table .v-data-table__th) { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding-top: 9px !important; padding-bottom: 9px !important; border-bottom: 3px solid #FFB800 !important; }
+.rcp-std.rcp-std :is(.ra-table thead,.ga-table thead,.pcv-grid thead,.rp-grid thead) tr { background: #141414 !important; }
+.rcp-std.rcp-std :is(.rc-table,.rcv-table) .v-data-table__th .v-icon, .rcp-std.rcp-std :is(.rc-table,.rcv-table) thead .v-icon { color: #FFB800 !important; }
+.rcp-std.rcp-std :is(.ra-table-card,.ga-card,.pcv-grid-card,.rp-grid-card,.rc-table-card,.rcv-table-card) { border-radius: 12px; overflow: hidden; }
+/* bandas de grupo */
+.rcp-std.rcp-std .group-header-tr td { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; padding: 6px 12px !important; border: 0 !important; }
+.rcp-std.rcp-std .group-header-tr .v-icon, .rcp-std.rcp-std .group-nombre { color: #141414 !important; font-weight: 800 !important; letter-spacing: .08em; }
+.rcp-std.rcp-std .group-header-tr .v-chip, .rcp-std.rcp-std .group-header-tr .grupo-count { background: #141414 !important; color: #FFB800 !important; font-weight: 700; }
+/* filas compactas y hover dorado */
+.rcp-std.rcp-std :is(.ra-row,.ga-row,.pcv-row,.rp-row) td { padding-top: 4px !important; padding-bottom: 4px !important; }
+.rcp-std.rcp-std :is(.ra-row,.ga-row,.pcv-row,.rp-row):hover td, .rcp-std.rcp-std :is(.rc-table,.rcv-table) tbody tr:hover td { background: rgba(255,184,0,.09) !important; }
+.rcp-std.rcp-std :is(.rc-table,.rcv-table) tbody td { padding-top: 3px !important; padding-bottom: 3px !important; }
+/* códigos sin recuadro */
+.rcp-std.rcp-std :is(.cod-chip,.rcv-cod) { background: none !important; border: 0 !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; }
+/* campos de precio: foco solo en el contenedor */
+.rcp-std.rcp-std :is(.precio-inline-wrap,.pv-input-wrap) { background: #fff !important; border: 1px solid rgba(0,0,0,.18) !important; border-radius: 8px !important; }
+.rcp-std.rcp-std :is(.precio-inline,.pv-input,.pv-input:focus,.precio-inline:focus) { border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important; }
+.rcp-std.rcp-std :is(.precio-inline-wrap,.pv-input-wrap):focus-within { border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3) !important; }

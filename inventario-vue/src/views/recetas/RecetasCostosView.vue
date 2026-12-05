@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="rcv-container">
+    <div class="rcv-container lista-std rcp-std">
 
       <PageHeader
         title="Resumen de Costos"

@@ -1,6 +1,6 @@
 ﻿<template>
   <MainLayout>
-    <div class="ra-container">
+    <div class="ra-container lista-std rcp-std">
 
       <PageHeader
         title="Artículos e Insumos"
