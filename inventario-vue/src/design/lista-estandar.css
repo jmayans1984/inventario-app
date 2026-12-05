@@ -358,3 +358,10 @@
 .rcb-std.rcb-std .rc-tabla thead th { background: rgba(255,184,0,.16) !important; color: #141414 !important; font-weight: 800 !important; letter-spacing: .09em !important; padding: 8px 12px !important; border-bottom: 2px solid #141414 !important; }
 .rcb-std.rcb-std .rc-tabla tbody td { padding: 4px 12px !important; }
 .rcb-std.rcb-std .rc-tabla tbody tr:hover td { background: rgba(255,184,0,.09) !important; }
+/* Reporte conciliación: encabezado de columnas opaco y chips legibles sobre negro */
+.rcb-std.rcb-std .rc-tabla thead th { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; border-bottom: 2px solid #141414 !important; }
+.rcb-std.rcb-std .rc-table-chips .chip { border: 0 !important; font-weight: 800 !important; }
+.rcb-std.rcb-std .rc-table-chips .chip-green { background: #d9f2e1 !important; color: #14632d !important; }
+.rcb-std.rcb-std .rc-table-chips .chip-red { background: #fbdcdc !important; color: #a31b1b !important; }
+.rcb-std.rcb-std .rc-table-chips .chip-gray { background: #e8e8e8 !important; color: #141414 !important; }
+.rcb-std.rcb-std .rc-table-chips .chip .v-icon { color: inherit !important; }
