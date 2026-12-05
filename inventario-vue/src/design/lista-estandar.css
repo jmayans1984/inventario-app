@@ -1340,3 +1340,29 @@
   .rcb-std.rcb-std .rec-table thead th { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; border-bottom: 0 !important; }
   .rcb-std.rcb-std .rec-badge { font-weight: 800; }
 }
+
+/* ===== Reporte de Nómina (.rnm-std) ===== */
+.rnm-std.rnm-std .rn-filters-card { background: #141414 !important; border: 0 !important; border-bottom: 3px solid #FFB800 !important; border-radius: 12px !important; padding: 10px 16px !important; }
+.rnm-std.rnm-std .filter-label { color: rgba(255,255,255,.8) !important; font-weight: 700 !important; }
+.rnm-std.rnm-std .rn-filters-card .v-field, .rnm-std.rnm-std .rn-filters-card input { background: #fff !important; color: #141414 !important; border-radius: 10px !important; }
+.rnm-std.rnm-std .rn-filters-card .v-field .v-field__outline { display: none !important; }
+.rnm-std.rnm-std .rn-filters-card .v-field *, .rnm-std.rnm-std .rn-filters-card .v-field .v-icon { color: #141414 !important; }
+.rnm-std.rnm-std .rn-filters-card .v-btn.bg-secondary, .rnm-std.rnm-std .rn-filters-card .v-btn { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; }
+.rnm-std.rnm-std .rn-filters-card .v-btn .v-icon { color: #141414 !important; }
+.rnm-std.rnm-std .kpi-grid { gap: 12px !important; margin-bottom: 14px !important; }
+.rnm-std.rnm-std .kpi-grid .kpi-card { display: grid !important; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; padding: 10px 14px !important; }
+.rnm-std.rnm-std .kpi-grid .kpi-top { grid-row: 1 / span 3; margin: 0 !important; }
+.rnm-std.rnm-std .kpi-grid .kpi-icon-wrap { background: #141414 !important; border-radius: 12px !important; width: 40px !important; height: 40px !important; box-shadow: none !important; border: 0 !important; }
+.rnm-std.rnm-std .kpi-grid .kpi-icon-wrap .v-icon { color: #FFB800 !important; }
+.rnm-std.rnm-std .kpi-grid .kpi-card::before, .rnm-std.rnm-std .kpi-grid .kpi-card::after { display: none !important; }
+.rnm-std.rnm-std .rn-tabs-card { border-radius: 12px; overflow: hidden; }
+.rnm-std.rnm-std .rn-tabs-header { background: #141414 !important; border-bottom: 0 !important; }
+.rnm-std.rnm-std .rn-tab { color: rgba(255,255,255,.75) !important; font-weight: 700 !important; border-bottom: 3px solid transparent !important; }
+.rnm-std.rnm-std .rn-tab:hover { color: #fff !important; background: rgba(255,255,255,.06) !important; }
+.rnm-std.rnm-std .rn-tab--active { color: #FFB800 !important; border-bottom-color: #FFB800 !important; background: rgba(255,184,0,.08) !important; }
+.rnm-std.rnm-std .rn-tab .v-icon { color: inherit !important; }
+.rnm-std.rnm-std .rn-table thead, .rnm-std.rnm-std .rn-table thead tr { background: #2a2a2a !important; }
+.rnm-std.rnm-std .rn-table th { background: #2a2a2a !important; color: #FFB800 !important; font-weight: 700 !important; letter-spacing: .09em !important; padding-top: 9px !important; padding-bottom: 9px !important; border-bottom: 0 !important; }
+.rnm-std.rnm-std .rn-table tbody td { padding-top: 7px !important; padding-bottom: 7px !important; }
+.rnm-std.rnm-std .rn-table tbody tr:hover td { background: rgba(255,184,0,.09) !important; }
+.rnm-std.rnm-std .periodo-label, .rnm-std.rnm-std .periodo-linea { color: #141414; font-weight: 800; }

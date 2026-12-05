@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="rn-container">
+    <div class="rn-container lista-std rnm-std">
 
       <PageHeader
         title="Reporte de Nómina"
