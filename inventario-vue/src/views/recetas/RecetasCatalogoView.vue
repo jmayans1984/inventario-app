@@ -124,7 +124,7 @@
 
                 <!-- ══ MODO: INGREDIENTES ══ -->
                 <template v-if="rowMode[item.codigo] === 'ingredientes'">
-                  <div style="border-bottom:2px solid rgba(245,158,11,.25); background:rgba(245,158,11,.03)">
+                  <div class="exp-wrap">
 
                     <!-- Barra superior -->
                     <div class="exp-ing-topbar">
@@ -154,7 +154,7 @@
                           ref="refArticuloAC"
                           v-model="articuloSeleccionado" :items="articulos"
                           item-title="nombre" return-object
-                          :label="'Artículo... (' + articulos.length + ')'"
+                          :placeholder="'Artículo... (' + articulos.length + ')'"
                           variant="outlined" density="compact" hide-details clearable style="flex:1;min-width:200px"
                           @update:modelValue="val => val && $nextTick(() => refCantidadAdd?.focus())">
                           <template #item="{ props, item: ai }">
@@ -165,14 +165,14 @@
                           ref="refSubrecetaAC"
                           v-model="recetaSeleccionada" :items="subrecetas"
                           item-title="nombre" return-object
-                          :label="'Subreceta... (' + subrecetas.length + ')'"
+                          :placeholder="'Subreceta... (' + subrecetas.length + ')'"
                           variant="outlined" density="compact" hide-details clearable style="flex:1;min-width:200px"
                           @update:modelValue="val => val && $nextTick(() => refCantidadAdd?.focus())">
                           <template #item="{ props, item: ri }">
                             <v-list-item v-bind="props" :subtitle="ri.raw.und + ' · ' + fmt(ri.raw.valor)" />
                           </template>
                         </v-autocomplete>
-                        <v-text-field ref="refCantidadAdd" v-model="ingNuevo.cantidad" label="Cant." type="number" min="0.001"
+                        <v-text-field ref="refCantidadAdd" v-model="ingNuevo.cantidad" placeholder="Cant." type="number" min="0.001"
                           variant="outlined" density="compact" hide-details style="width:90px;flex-shrink:0"
                           @keydown.enter.prevent="onCantidadEnterAdd" />
                         <v-btn ref="refAgregarBtn" color="primary" variant="flat" size="small" height="36"
@@ -277,7 +277,7 @@
 
                 <!-- ══ MODO: PRODUCTOS ══ -->
                 <template v-else>
-                  <div style="border-bottom:2px solid rgba(13,148,136,.18); background:rgba(13,148,136,.04)">
+                  <div class="exp-wrap exp-wrap-prod">
                     <div class="exp-panel">
                       <v-progress-linear v-if="rowLoading[item.codigo]" indeterminate color="teal" height="2" />
                       <div class="exp-add-bar">
