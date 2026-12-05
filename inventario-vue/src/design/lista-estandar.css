@@ -571,3 +571,13 @@
 .bcv-std.bcv-std .bcv-grupo-fila { display: flex; gap: 10px; }
 .bcv-std.bcv-std .bcv-search, .bcv-std.bcv-std .bcv-opciones .v-field { height: 40px; min-height: 40px; box-sizing: border-box; }
 .bcv-std.bcv-std .bcv-opciones .v-field__prefix { color: #666 !important; font-size: 12px; padding-right: 6px; opacity: 1 !important; }
+
+/* ===== Grupo de Productos (.pgp-std) ===== */
+.pgp-std.pgp-std .toolbar { background: #141414 !important; border-bottom: 3px solid #FFB800 !important; border-radius: 12px; padding: 10px 16px !important; }
+.pgp-std.pgp-std .search-wrap { background: #fff !important; border: 0 !important; border-radius: 10px !important; }
+.pgp-std.pgp-std .search-input, .pgp-std.pgp-std .search-wrap .v-icon { color: #141414 !important; }
+.pgp-std.pgp-std .count-badge { background: #FFB800 !important; color: #141414 !important; padding: 3px 12px !important; border-radius: 999px !important; font-weight: 800 !important; }
+.pgp-std.pgp-std .crud-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 9px 12px !important; border-bottom: 3px solid #FFB800 !important; }
+.pgp-std.pgp-std .crud-table td { padding-top: 5px !important; padding-bottom: 5px !important; }
+.pgp-std.pgp-std .data-row:hover td { background: rgba(255,184,0,.09) !important; }
+.pgp-std.pgp-std .cod-badge { background: none !important; border: 0 !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; }
