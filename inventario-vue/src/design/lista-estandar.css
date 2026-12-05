@@ -307,3 +307,8 @@
 .cp-std.cp-std .cp-checkbox { accent-color: #FFB800; }
 .cp-std.cp-std .cp-tfoot td { background: #FFF1C7 !important; color: #141414 !important; border-top: 2px solid #141414 !important; font-weight: 800 !important; }
 .cp-std.cp-std .cp-selbar .v-btn.bg-primary { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; }
+
+/* Facturas de Venta (reutiliza cnc-std) */
+.cnc-std.cnc-std .tab-badge { background: #FFB800 !important; color: #141414 !important; }
+.cnc-std.cnc-std .data-table tbody tr.tabla-row td { padding-top: 4px !important; padding-bottom: 4px !important; }
+.cnc-std.cnc-std .kpi-grid .kpi-card:nth-child(4) .kpi-value, .cnc-std.cnc-std .kpi-grid .kpi-card:nth-child(4) .kpi-value * { color: #141414 !important; }

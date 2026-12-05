@@ -1,6 +1,6 @@
 ﻿<template>
   <MainLayout>
-    <div class="view-container">
+    <div class="view-container lista-std cnc-std">
       <PageHeader
         title="Facturas de Venta"
         description="Revisión y aprobación de pagos recibidos de clientes"
