@@ -291,8 +291,8 @@ const KPIS = [
 
 // Paleta por sede: se reparte por índice y se reutiliza en todas las gráficas
 // y en la tabla, para que un color signifique siempre la misma sede.
-const PALETA = ['#C88A00', '#3F3F46', '#b8720b', '#15803d', '#dc2626',
-                '#C88A00', '#db2777', '#0284c7', '#65a30d', '#ea580c']
+const PALETA = ['#FFB800', '#141414', '#3b82f6', '#22c55e', '#ef4444',
+                '#a855f7', '#ec4899', '#0ea5e9', '#84cc16', '#f97316']
 
 // ── Fechas ────────────────────────────────────────────────────────
 function primerDiaMes() {
