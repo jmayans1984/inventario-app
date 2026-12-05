@@ -21,7 +21,7 @@
             <CampoFecha v-model="filtros.fechaFin" variant="outlined" density="compact"
               hide-details style="min-width:160px" />
           </div>
-          <v-btn color="secondary" variant="flat" rounded="lg" :loading="cargando" @click="cargar" height="40">
+          <v-btn color="primary" variant="flat" rounded="lg" :loading="cargando" @click="cargar" height="40">
             <v-icon start>mdi-magnify</v-icon>Generar Reporte
           </v-btn>
           <v-spacer />
@@ -79,8 +79,11 @@
             <tbody>
               <tr v-for="r in datos" :key="r.id">
                 <td>
-                  <div class="periodo-label">{{ fmtFecha(r.semana_inicio) }}</div>
-                  <div class="periodo-sub">al {{ fmtFecha(r.semana_fin) }}</div>
+                  <span class="periodo-linea">
+                    <span class="periodo-label">{{ fmtFecha(r.semana_inicio) }}</span>
+                    <span class="periodo-sep">→</span>
+                    <span class="periodo-label">{{ fmtFecha(r.semana_fin) }}</span>
+                  </span>
                 </td>
                 <td class="ta-r">{{ r.empleados }}</td>
                 <td class="ta-r font-mono">{{ fmt(r.total_bruto) }}</td>
@@ -325,8 +328,11 @@
             <tbody>
               <tr v-for="r in datos" :key="r.semana_inicio">
                 <td>
-                  <div class="periodo-label">{{ fmtFecha(r.semana_inicio) }}</div>
-                  <div class="periodo-sub">al {{ fmtFecha(r.semana_fin) }}</div>
+                  <span class="periodo-linea">
+                    <span class="periodo-label">{{ fmtFecha(r.semana_inicio) }}</span>
+                    <span class="periodo-sep">→</span>
+                    <span class="periodo-label">{{ fmtFecha(r.semana_fin) }}</span>
+                  </span>
                 </td>
                 <td class="ta-r font-mono">{{ fmt(r.federal_income_tax) }}</td>
                 <td class="ta-r font-mono">{{ fmt(r.ss_emp) }}</td>
@@ -1005,6 +1011,8 @@ onMounted(cargar)
 
 .periodo-label { font-weight: 600; font-size: 12px; }
 .periodo-sub { font-size: 11px; color: rgba(var(--v-theme-on-surface),.45); }
+.periodo-linea { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.periodo-sep { color: #C88A00; font-weight: 600; font-size: 12px; }
 
 /* Vista por mes */
 .rn-nota {
