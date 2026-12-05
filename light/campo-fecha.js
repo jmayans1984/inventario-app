@@ -127,17 +127,27 @@
                 NATIVO.set.call(input, iso || '');
                 try { input.showPicker(); } catch (e) { /* el navegador puede negarse */ }
             });
-            // Al elegir una fecha o al salir se vuelve a texto. El evento
-            // 'change' original sigue su curso solo: no se relanza, o el código
-            // que escucha el filtro lo recibiría dos veces.
-            var aTexto = function () {
+            // La rueda de iOS dispara 'change' en cada giro y, al pasar por un mes sin
+            // ese día (31 de diciembre → 31 de noviembre), entrega un valor VACÍO
+            // intermedio. Convertir a texto en 'change' cerraba el selector a medias y
+            // dejaba el campo en blanco. Ahora solo se vuelve a texto al salir del
+            // campo, y se recuerda la última fecha válida para no perderla.
+            var ultimaIso = '';
+            input.addEventListener('focus', function () { ultimaIso = input.value || ultimaIso; });
+            input.addEventListener('change', function () {
                 if (input.type !== 'date') return;
-                var iso = NATIVO.get.call(input);
+                var v = NATIVO.get.call(input);
+                if (v) ultimaIso = v;
+            });
+            input.addEventListener('blur', function () {
+                if (input.type !== 'date') return;
+                var iso = NATIVO.get.call(input) || ultimaIso;
                 input.type = 'text';
                 NATIVO.set.call(input, isoAUsuario(iso));
-            };
-            input.addEventListener('change', aTexto);
-            input.addEventListener('blur', aTexto);
+                if (iso && iso !== ultimaIso) ultimaIso = iso;
+                // El valor puede haber cambiado sin que el código de la pantalla lo viera
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+            });
         }
     }
 
