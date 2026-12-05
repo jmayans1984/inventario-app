@@ -119,13 +119,20 @@
             if (t && !usuarioAIso(t)) NATIVO.set.call(input, '');
         });
 
-        if (HAY_PICKER && ES_TACTIL) {
-            input.addEventListener('focus', function () {
+        if (ES_TACTIL) {
+            // Se cambia a type=date ANTES de que el toque enfoque el campo: así iOS/Android
+            // abren su selector (rueda) por sí solos, sin depender de showPicker().
+            var aFecha = function () {
                 if (input.type === 'date') return;
                 var iso = input.value;                 // por el getter: ISO
                 input.type = 'date';
                 NATIVO.set.call(input, iso || '');
-                try { input.showPicker(); } catch (e) { /* el navegador puede negarse */ }
+            };
+            input.addEventListener('pointerdown', aFecha);
+            input.addEventListener('touchstart', aFecha, { passive: true });
+            input.addEventListener('focus', function () {
+                aFecha();                               // teclado físico / enfoque sin toque
+                if (HAY_PICKER) { try { input.showPicker(); } catch (e) {} }
             });
             // La rueda de iOS dispara 'change' en cada giro y, al pasar por un mes sin
             // ese día (31 de diciembre → 31 de noviembre), entrega un valor VACÍO
