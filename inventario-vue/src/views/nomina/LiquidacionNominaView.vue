@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="nom-wrap">
+    <div class="nom-wrap lista-std liq-std">
 
       <PageHeader
         title="Liquidación de Nómina"
