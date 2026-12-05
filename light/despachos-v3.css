@@ -117,8 +117,8 @@ body.en-escaneo #versionBadge { display: none; }
 #screen-lista .orden-top .estado-badge.est-CANCELADO { background: #52525b; color: #fff; }
 #screen-lista .orden-card.est-PENDIENTE, #screen-lista .orden-card.est-EN_PICKING, #screen-lista .orden-card.est-EN_PACKING, #screen-lista .orden-card.est-COMPLETADO, #screen-lista .orden-card.est-CANCELADO { background: #fff !important; }
 
-#screen-lista .btn-analisis { background: #141414 !important; color: #fff !important; border: 0; border-bottom: 3px solid #FFB800; border-radius: 12px; font-weight: 800; box-shadow: none; }
-#screen-lista .btn-analisis svg { color: #FFB800; }
+#screen-lista .btn-analisis { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; border: 0; border-radius: 12px; font-weight: 800; box-shadow: 0 1px 2px rgba(120,80,0,.25), 0 6px 14px -8px rgba(200,138,0,.7); }
+#screen-lista .btn-analisis svg { color: #141414; }
 
 /* ── Detalle de orden: estándar negro/amarillo ── */
 #screen-detalle .det-top .det-crumb { color: rgba(20,20,20,.6); font-weight: 700; }
