@@ -101,3 +101,6 @@ body.ge-escaneando .ge-cam { height: min(42vh, 330px); }
 body.ge-restando .ge-reticle span { border-color: #ef4444; }
 body.ge-restando .ge-scan { border-bottom-color: #dc2626; }
 .ge-mas.neg { color: #ff6b6b; }
+.ge-btns { margin-left: auto; display: flex; gap: 6px; }
+.ge-btns .ge-undo { margin-left: 0; }
+.ge-reset { border-color: #ef4444; color: #ff8a8a; }

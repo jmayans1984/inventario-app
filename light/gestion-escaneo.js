@@ -21,6 +21,7 @@
     let historial = [];          // [{codigo, n}] para deshacer
     let pendiente = null;        // barcode sin asociar
     let procesando = false;
+    let ultimoCodigo = null;     // último producto escaneado (para Reiniciar)
     let restar = false;          // modo descontar
 
     const $ = (id) => document.getElementById(id);
@@ -148,19 +149,39 @@
             const n = restar ? -Math.min(f, actual) : f;
             const total = sumar(r.codigo, n);
             historial.push({ codigo: r.codigo, n });
+            ultimoCodigo = r.codigo;
             if (historial.length > 60) historial.shift();
             pitido(); vibra(restar ? [40, 30, 40] : 45);
             aviso(`<b>${esc(prod.nombre)}</b><span class="ge-mas ${restar ? 'neg' : ''}">${n > 0 ? '+' : '−'}${Math.abs(n)}</span><span class="ge-tot">= ${total} ${esc(prod.und || '')}</span>
-                <button type="button" class="ge-undo" onclick="gesDeshacer()">Deshacer</button>`, 'ok');
+                <span class="ge-btns"><button type="button" class="ge-undo" onclick="gesDeshacer()">Deshacer</button><button type="button" class="ge-undo ge-reset" onclick="gesReiniciar()">Reiniciar</button></span>`, 'ok');
             camMsg(`${n > 0 ? '+' : '−'}${Math.abs(n)} · ${prod.nombre}`, true);
         } finally { procesando = false; }
     }
 
+    // Vuelve a dibujar la grilla con las cantidades reales y marca la fila
+    function refrescarGrilla(codigo) {
+        if (typeof renderProductos === 'function') renderProductos();
+        const inp = document.querySelector(`.cant-input[data-codigo="${(window.CSS && CSS.escape) ? CSS.escape(codigo) : codigo}"]`);
+        const tr = inp && inp.closest('tr'); if (tr) tr.classList.add('ge-flash');
+    }
     window.gesDeshacer = function () {
-        const u = historial.pop(); if (!u) return;
+        const u = historial.pop(); if (!u) { aviso('No hay nada que deshacer.', ''); return; }
         sumar(u.codigo, -u.n);
+        refrescarGrilla(u.codigo);
+        ultimoCodigo = u.codigo;
         const p = productoPorCodigo(u.codigo);
         aviso(`Se deshizo ${u.n > 0 ? '+' : '−'}${Math.abs(u.n)} de <b>${esc(p ? p.nombre : u.codigo)}</b>`, '');
+    };
+
+    window.gesReiniciar = function () {
+        if (!ultimoCodigo) { aviso('Todavía no has escaneado ningún producto.', ''); return; }
+        const cod = ultimoCodigo, p = productoPorCodigo(cod);
+        delete cantidades[cod];
+        historial = historial.filter((h) => h.codigo !== cod);
+        actualizarFooter();
+        refrescarGrilla(cod);
+        aviso(`<b>${esc(p ? p.nombre : cod)}</b> reiniciado a <b>0</b>`, '');
+        pitido(true); vibra(40);
     };
 
     // ── Campo de código (lector Bluetooth / manual) ──────────
