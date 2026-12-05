@@ -123,8 +123,8 @@
               </div>
 
               <div class="ivc-sede-total">
-                <div class="ivc-sede-total-lbl">TOTAL RECIBIDO</div>
-                <div class="ivc-sede-total-val">{{ fmt(s.pagos.totalRecibido) }}</div>
+                <div class="ivc-sede-total-lbl">VENTAS NETAS</div>
+                <div class="ivc-sede-total-val">{{ fmt(s.ventas.ventasNetas) }}</div>
               </div>
             </div>
 
@@ -521,6 +521,12 @@
                resto normal; sin este detalle no se distingue. -->
           <div v-if="hayBase" class="ivc-res-sedes">
             <div class="ivc-res-sedes-ttl">TOTAL RECIBIDO POR SEDE</div>
+            <div class="ivc-res-sede ivc-res-sede-cols">
+              <span>SEDE</span>
+              <span>{{ fmtFechaColumna(configFecha) }}</span>
+              <span>{{ comparativo ? fmtFechaColumna(comparativo.fechaAnterior) : 'SEM. ANTERIOR' }}</span>
+              <span>% VS ANTERIOR</span>
+            </div>
             <div v-for="s in resumenPorSede" :key="s.ccosto" class="ivc-res-sede">
               <span class="ivc-res-sede-nom">{{ s.nombre }}</span>
               <span class="ivc-res-num">{{ fmt(s.hoy) }}</span>
