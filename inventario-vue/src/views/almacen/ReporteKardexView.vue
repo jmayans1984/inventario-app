@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="kx-container">
+    <div class="kx-container lista-std kxs-std">
 
       <PageHeader
         title="Kardex por Período"
@@ -96,13 +96,12 @@
                 <th class="th-num th-salida">SALIDAS</th>
                 <th class="th-num th-venta">VENTAS</th>
                 <th class="th-num th-stock">STOCK FINAL</th>
-                <th class="th-cantidad">CANTIDAD</th>
               </tr>
             </thead>
             <tbody>
               <template v-for="grupo in productosAgrupados" :key="grupo.key">
                 <tr class="kx-grupo-row">
-                  <td colspan="9">
+                  <td colspan="8">
                     <span class="kx-grupo-bar" />{{ grupo.nombre }}<span class="kx-grupo-n">{{ grupo.items.length }}</span>
                   </td>
                 </tr>
@@ -128,7 +127,6 @@
                   <td class="td-num">
                     <strong :class="p.stock_final < 0 ? 'num-neg' : 'num-stock'">{{ formatNum(p.stock_final) }}</strong>
                   </td>
-                  <td class="td-cantidad">__________</td>
                 </tr>
               </template>
 
