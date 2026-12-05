@@ -611,3 +611,15 @@
 .apm-std.apm-std .ap-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 9px 13px !important; border-bottom: 3px solid #FFB800 !important; }
 .apm-std.apm-std .ap-table td { padding-top: 6px !important; padding-bottom: 6px !important; }
 .apm-std.apm-std .ap-tr:hover td { background: rgba(255,184,0,.09) !important; }
+
+/* ===== Gestion de Inventario (.gi-std) ===== */
+.gi-std.gi-std .gi-form-card { overflow: hidden; }
+.gi-std.gi-std .gi-form-card > .gi-sec-head { background: #141414; border-bottom: 3px solid #FFB800; margin: -18px -20px 14px !important; padding: 10px 20px; }
+.gi-std.gi-std .gi-grid-header { background: #141414 !important; border-bottom: 3px solid #FFB800 !important; }
+.gi-std.gi-std .gi-sec-head .gi-sec-title { color: #fff !important; }
+.gi-std.gi-std .gi-sec-head .gi-sec-sub { color: rgba(255,255,255,.6) !important; }
+.gi-std.gi-std .gi-sec-head .gi-sec-num { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; border: 0 !important; }
+.gi-std.gi-std .gi-grid-tools .v-field { background: #fff !important; border-radius: 10px !important; overflow: hidden; }
+.gi-std.gi-std .gi-grid-tools .v-field .v-field__outline { display: none !important; }
+.gi-std.gi-std .gi-grid-tools .v-field, .gi-std.gi-std .gi-grid-tools .v-field * { color: #141414 !important; }
+.gi-std.gi-std .gi-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; border-bottom: 3px solid #FFB800 !important; }

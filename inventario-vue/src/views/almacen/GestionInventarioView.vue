@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="gi-container">
+    <div class="gi-container lista-std gi-std">
 
       <PageHeader
         title="Gestión de Inventario"
