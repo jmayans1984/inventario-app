@@ -218,7 +218,7 @@ function obtenerColorStock(p) {
 function obtenerEstado(p) {
   const actual = p.stock_actual || 0
   const minimo = p.stock_minimo || 0
-  if (actual <= 0) return 'FUERA'
+  if (actual <= 0) return 'AGOTADO'
   if (actual < minimo) return 'BAJO'
   return 'NORMAL'
 }
