@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="prd-container">
+    <div class="prd-container lista-std prd-std">
 
       <PageHeader
         title="Gestión de Productos"

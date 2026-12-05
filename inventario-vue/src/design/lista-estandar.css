@@ -436,3 +436,22 @@
 .rvp-std.rvp-std .filters-panel .v-field__outline__start, .cnc-std.cnc-std .cuenta-select .v-field__outline__start { border-radius: 10px 0 0 10px !important; }
 .rvp-std.rvp-std .filters-panel .v-field__outline__end, .cnc-std.cnc-std .cuenta-select .v-field__outline__end { border-radius: 0 10px 10px 0 !important; }
 .rvp-std.rvp-std .filters-panel .v-field__outline { color: transparent !important; }
+
+/* ── Gestión de Productos (Almacén) ──────────────────────────── */
+.prd-std.prd-std .kpi-grid { gap: 12px !important; margin-bottom: 14px !important; }
+.prd-std.prd-std .kpi-grid .kpi-card { display: grid !important; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; padding: 10px 14px !important; }
+.prd-std.prd-std .kpi-grid .kpi-top { grid-row: 1 / span 3; margin: 0 !important; }
+.prd-std.prd-std .kpi-grid .kpi-icon-wrap { width: 40px !important; height: 40px !important; }
+.prd-std.prd-std .kpi-grid .kpi-label, .prd-std.prd-std .kpi-grid .kpi-hint { margin: 0 !important; }
+.prd-std.prd-std .kpi-grid .kpi-value, .prd-std.prd-std .kpi-grid .kpi-value * { margin: 0 !important; font-size: 21px !important; color: #141414 !important; }
+.prd-std.prd-std .prd-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 9px 10px !important; border-bottom: 3px solid #FFB800 !important; }
+.prd-std.prd-std .prd-table thead th * { color: inherit !important; }
+/* Banda de grupo: amarillo degradado, separada del grupo anterior */
+.prd-std.prd-std .grupo-header-cell { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; padding: 6px 12px !important; border-top: 14px solid var(--rm-surface, #fff) !important; border-bottom: 0 !important; }
+.prd-std.prd-std .grupo-header-name { color: #141414 !important; font-weight: 800 !important; letter-spacing: .08em; }
+.prd-std.prd-std .grupo-header-count { color: rgba(20,20,20,.7) !important; }
+.prd-std.prd-std .grupo-header-cell .v-icon { color: #141414 !important; }
+.prd-std.prd-std .prd-row td { padding-top: 3px !important; padding-bottom: 3px !important; }
+.prd-std.prd-std .prd-row:hover td { background: rgba(255,184,0,.09) !important; }
+.prd-std.prd-std .badge-cod { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; }
+.prd-std.prd-std .badge-und { background: none !important; padding: 0 !important; }
