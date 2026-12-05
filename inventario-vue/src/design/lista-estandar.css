@@ -176,3 +176,14 @@
 .ivc-std.ivc-std .ivc-footer-val-big { color: #FFB800 !important; }
 .ivc-std.ivc-std .ivc-footer .v-btn--variant-flat:not(.v-btn--disabled) { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; font-weight: 800; }
 .ivc-std.ivc-std .ivc-footer .v-btn--disabled { opacity: .45 !important; }
+
+/* Importar ventas: encabezado de cada sede en amarillo y botón Importar amarillo */
+.ivc-std.ivc-std .ivc-sede { overflow: hidden; }
+.ivc-std.ivc-std .ivc-sede-hdr { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900); margin: -14px -16px 12px !important; padding: 10px 16px !important; }
+.ivc-std.ivc-std .ivc-sede-hdr, .ivc-std.ivc-std .ivc-sede-hdr .ivc-sede-loc, .ivc-std.ivc-std .ivc-sede-hdr .ivc-sede-meta, .ivc-std.ivc-std .ivc-sede-hdr .ivc-label-sm, .ivc-std.ivc-std .ivc-sede-hdr .ivc-sede-total-lbl { color: #141414 !important; }
+.ivc-std.ivc-std .ivc-sede-hdr .ivc-sede-meta, .ivc-std.ivc-std .ivc-sede-hdr .ivc-label-sm, .ivc-std.ivc-std .ivc-sede-hdr .ivc-sede-total-lbl { opacity: .75; }
+.ivc-std.ivc-std .ivc-sede-hdr .ivc-sede-total-val { border-bottom: 0 !important; color: #141414 !important; }
+.ivc-std.ivc-std .ivc-sede-hdr .ivc-check input { accent-color: #141414 !important; }
+.ivc-std.ivc-std .ivc-sede-hdr select, .ivc-std.ivc-std .ivc-sede-hdr .v-field { background: #fff !important; }
+.ivc-std.ivc-std .ivc-footer .v-btn.bg-success, .ivc-std.ivc-std .ivc-footer .v-btn--variant-elevated { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; font-weight: 800; }
+.ivc-std.ivc-std .ivc-footer .v-btn.v-btn--disabled { background: rgba(255,184,0,.35) !important; color: rgba(20,20,20,.5) !important; }

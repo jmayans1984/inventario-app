@@ -133,16 +133,6 @@
               <v-icon size="14" color="var(--error)">mdi-alert-circle-outline</v-icon>
               No se pudo asociar “{{ s.location }}” a un centro de costo. Selecciónalo arriba.
             </div>
-            <div v-else-if="s.autoAsignado || s.ctaSquareAuto" class="ivc-sede-aviso ivc-sede-aviso-info">
-              <v-icon size="14" color="var(--info)">mdi-information-outline</v-icon>
-              <div>
-                Asignado automáticamente:
-                <template v-if="s.autoAsignado">centro de costo <strong>{{ nombreCcosto(s.ccosto) }}</strong></template>
-                <template v-if="s.autoAsignado && s.ctaSquareAuto"> · </template>
-                <template v-if="s.ctaSquareAuto">cuenta <strong>{{ nombreCuenta(s.ctaSquare) }}</strong></template>.
-                Cámbialo si no corresponde; se guarda para la próxima vez.
-              </div>
-            </div>
 
             <div v-if="!s.ctaSquare && s.ccosto" class="ivc-sede-aviso ivc-sede-aviso-err">
               <v-icon size="14" color="var(--error)">mdi-bank-off-outline</v-icon>
