@@ -313,10 +313,10 @@
                   <span class="dx-deduc-nom">{{ d.label }}</span>
                   <span class="dx-deduc-bar"><i :style="{ width: d.pct + '%', background: colorDeduc(i) }"></i></span>
                   <span class="dx-deduc-val">{{ fmt(d.valor) }}</span>
-                  <span v-if="d.cambio !== null" class="dx-deduc-cambio" :class="d.cambio > 0 ? 'dx-trend-down' : 'dx-trend-up'">
-                    {{ d.cambio > 0 ? '▲' : '▼' }} {{ Math.abs(d.cambio).toFixed(0) }}%
+                  <span v-if="d.indicador" class="dx-deduc-cambio" :class="d.indicador.clase">
+                    {{ d.indicador.texto }}
                   </span>
-                  <span v-else class="dx-deduc-cambio dx-trend-neutral">nuevo</span>
+                  <span v-else class="dx-deduc-cambio"></span>
                 </div>
               </div>
             </div>
@@ -811,6 +811,22 @@ const statsVentas = computed(() => {
 const COLORES_DEDUC = ['#ea580c', '#C88A00', '#db2777', '#15803d', '#6366f1', '#0ea5e9', '#a855f7']
 const colorDeduc = (i) => COLORES_DEDUC[i % COLORES_DEDUC.length]
 
+// Solo propinas y descuentos llevan indicador: el resto (impuestos, comisiones) es un
+// porcentaje fijo de las ventas y subir o bajar no significa nada por sí solo.
+// Propinas que suben = bueno (verde); descuentos que suben = malo (rojo).
+function indicadorDeduc(x) {
+  if (x.clave !== 'propinas' && x.clave !== 'descuentos') return null
+  if (!(x.antes > 0)) return null
+  const cambio = ((x.valor - x.antes) / x.antes) * 100
+  if (Math.abs(cambio) < 0.5) return null
+  const sube = cambio > 0
+  const bueno = x.clave === 'propinas' ? sube : !sube
+  return {
+    texto: `${sube ? '▲' : '▼'} ${Math.abs(cambio).toFixed(0)}%`,
+    clase: bueno ? 'dx-trend-up' : 'dx-trend-down',
+  }
+}
+
 const listaDeduc = computed(() => {
   const c = comparativo.value
   if (!c?.conceptos?.length) return []
@@ -823,6 +839,7 @@ const listaDeduc = computed(() => {
     ...x,
     pct: Math.max(4, (x.valor / max) * 100),
     cambio: x.antes > 0 ? ((x.valor - x.antes) / x.antes) * 100 : null,
+    indicador: indicadorDeduc(x),
   }))
 })
 const totalDeduc = computed(() => listaDeduc.value.reduce((t, x) => t + x.valor, 0))
