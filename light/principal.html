@@ -192,7 +192,8 @@
             recientes();
             const t = [...document.querySelectorAll('#modulesGrid .hm-t')];
             t.forEach(x => x.classList.remove('wide'));
-            if (t.length % 2 === 1) t[0].classList.add('wide');
+            if (t.length) t[0].classList.add('wide');
+            if (t.length > 1 && (t.length - 1) % 2 === 1) t[t.length - 1].classList.add('wide');
         });
 
         const h = new Date().getHours();
