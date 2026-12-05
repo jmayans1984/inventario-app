@@ -312,3 +312,11 @@
 .cnc-std.cnc-std .tab-badge { background: #FFB800 !important; color: #141414 !important; }
 .cnc-std.cnc-std .data-table tbody tr.tabla-row td { padding-top: 4px !important; padding-bottom: 4px !important; }
 .cnc-std.cnc-std .kpi-grid .kpi-card:nth-child(4) .kpi-value, .cnc-std.cnc-std .kpi-grid .kpi-card:nth-child(4) .kpi-value * { color: #141414 !important; }
+/* KPIs de Cuentas por Pagar: icono negro/amarillo a la izquierda, compactos */
+.cp-std.cp-std .cp-kpi { display: flex !important; align-items: center; gap: 12px; padding: 10px 14px !important; }
+.cp-std.cp-std .cp-kpi-ico { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px; background: #141414; color: #FFB800; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 18px -10px rgba(0,0,0,.6); }
+.cp-std.cp-std .cp-kpi-ico .v-icon { color: #FFB800 !important; }
+.cp-std.cp-std .cp-kpi-accent { display: none !important; }
+.cp-std.cp-std .cp-kpi-body { min-width: 0; }
+.cp-std.cp-std .cp-kpi-val { font-size: 21px !important; margin-top: 1px !important; }
+.cp-std.cp-std .cp-kpi-foot { margin-top: 0 !important; }

@@ -45,32 +45,32 @@
         <!-- KPIs -->
         <div class="cp-kpis">
           <div class="cp-kpi">
-            <div class="cp-kpi-accent" style="background:#ef4444"></div>
-            <div class="cp-kpi-body">
+            <div class="cp-kpi-ico"><v-icon size="20">mdi-cash-clock</v-icon></div>
+                        <div class="cp-kpi-body">
               <div class="cp-kpi-lbl">Total por Pagar</div>
               <div class="cp-kpi-val" style="color:#ef4444">{{ money(k.total_por_pagar) }}</div>
               <div class="cp-kpi-foot">{{ k.num_cuentas }} cuenta(s) abiertas</div>
             </div>
           </div>
           <div class="cp-kpi">
-            <div class="cp-kpi-accent" style="background:#0369a1"></div>
-            <div class="cp-kpi-body">
+            <div class="cp-kpi-ico"><v-icon size="20">mdi-truck-outline</v-icon></div>
+                        <div class="cp-kpi-body">
               <div class="cp-kpi-lbl">Proveedores</div>
               <div class="cp-kpi-val">{{ k.num_proveedores }}</div>
               <div class="cp-kpi-foot">con saldo pendiente</div>
             </div>
           </div>
           <div class="cp-kpi">
-            <div class="cp-kpi-accent" style="background:#22c55e"></div>
-            <div class="cp-kpi-body">
+            <div class="cp-kpi-ico"><v-icon size="20">mdi-cash-check</v-icon></div>
+                        <div class="cp-kpi-body">
               <div class="cp-kpi-lbl">Abonado</div>
               <div class="cp-kpi-val" style="color:#22c55e">{{ money(k.total_abonado) }}</div>
               <div class="cp-kpi-foot">de {{ money(k.total_facturado) }} facturado</div>
             </div>
           </div>
           <div class="cp-kpi">
-            <div class="cp-kpi-accent" style="background:#f0a83c"></div>
-            <div class="cp-kpi-body">
+            <div class="cp-kpi-ico"><v-icon size="20">mdi-account-alert-outline</v-icon></div>
+                        <div class="cp-kpi-body">
               <div class="cp-kpi-lbl">Mayor Acreedor</div>
               <div class="cp-kpi-val" style="font-size:15px">
                 {{ k.mayor_saldo ? money(k.mayor_saldo.saldo) : '—' }}
