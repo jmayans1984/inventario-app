@@ -8,7 +8,7 @@
         :crumbs="['Almacén', 'Procesos', 'Lotes de Fabricación']"
       >
         <template #actions>
-          <v-btn color="success" variant="flat" prepend-icon="mdi-plus" @click="abrirModal()">
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-plus" @click="abrirModal()">
             Nuevo Lote
           </v-btn>
         </template>
@@ -24,7 +24,7 @@
 
       <div class="tabla-card">
         <div v-if="loading" class="loading-wrap">
-          <v-progress-circular indeterminate color="success" size="36" />
+          <v-progress-circular indeterminate color="primary" size="36" />
         </div>
         <table v-else class="crud-table">
           <thead>
@@ -55,7 +55,7 @@
               </td>
               <td>{{ l.responsable || '—' }}</td>
               <td class="col-acc">
-                <v-btn icon="mdi-printer-outline" size="x-small" variant="text" color="success" @click="imprimirEtiqueta(l)" />
+                <v-btn icon="mdi-printer-outline" size="x-small" variant="text" color="primary" @click="imprimirEtiqueta(l)" />
                 <v-btn icon="mdi-pencil-outline" size="x-small" variant="text" color="primary" @click="abrirModal(l)" />
                 <v-btn icon="mdi-delete-outline" size="x-small" variant="text" color="error"
                   :loading="eliminando === l.codigo" @click="eliminar(l)" />
@@ -69,7 +69,7 @@
       <v-dialog transition="rm-dialog" v-model="modal" max-width="560">
         <v-card class="modal-card">
           <div class="modal-header">
-            <v-icon color="success" class="mr-2">mdi-factory</v-icon>
+            <v-icon color="primary" class="mr-2">mdi-factory</v-icon>
             <span>{{ editando ? 'Editar Lote' : 'Nuevo Lote de Fabricación' }}</span>
             <v-spacer />
             <v-btn icon="mdi-close" size="small" variant="text" @click="modal = false" />
@@ -133,7 +133,7 @@
           </div>
           <div class="modal-footer">
             <v-btn variant="text" @click="modal = false">Cancelar</v-btn>
-            <v-btn color="success" variant="flat" :loading="guardando" @click="guardar">
+            <v-btn color="primary" variant="flat" :loading="guardando" @click="guardar">
               {{ editando ? 'Guardar Cambios' : 'Crear Lote' }}
             </v-btn>
           </div>
@@ -571,7 +571,7 @@ onMounted(cargar)
 </script>
 
 <style scoped>
-.pg-container { padding: 24px; max-width: 1200px; margin: 0 auto; }
+.pg-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 
 
@@ -606,7 +606,7 @@ onMounted(cargar)
 .field-group { margin-bottom: 14px; }
 .field-label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.5); margin-bottom: 6px; }
 .field-input { width: 100%; padding: 9px 12px; border: 1px solid rgba(var(--v-theme-on-surface),.15); border-radius: 8px; font-size: 13px; background: rgba(var(--v-theme-on-surface),.03); color: rgb(var(--v-theme-on-surface)); outline: none; transition: border-color .2s; box-sizing: border-box; }
-.field-input:focus { border-color: var(--success); }
+.field-input:focus { border-color: var(--rm-accent, #FFB800); }
 .field-input.field-error { border-color: var(--error); }
 .field-input:disabled { opacity: .55; cursor: not-allowed; }
 .field-select { appearance: auto; cursor: pointer; background: rgb(var(--v-theme-surface)); color: rgb(var(--v-theme-on-surface)); }
@@ -615,6 +615,6 @@ onMounted(cargar)
 .cod-wrap { position: relative; }
 .cod-hint { font-size: 11px; color: rgba(var(--v-theme-on-surface),.4); margin-top: 3px; display: block; }
 .error-txt { font-size: 11px; color: var(--error); margin-top: 3px; display: block; }
-.hint-txt { font-size: 11px; color: var(--success); margin-top: 3px; display: block; font-weight: 600; }
+.hint-txt { font-size: 11px; color: #C88A00; margin-top: 3px; display: block; font-weight: 600; }
 .api-error { background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.2); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: var(--error); margin-top: 8px; }
 </style>

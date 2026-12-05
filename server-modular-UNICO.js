@@ -2392,23 +2392,24 @@ app.get('/api/almacen/entradas-almacen', async (req, res) => {
 
         const rows = await pool.query(
             `SELECT ea.codigo AS entrada_codigo,
-                    ea.fecha::date AS fecha,
+                    to_char(ea.fecha::date, 'YYYY-MM-DD') AS fecha,
                     ea.gasto,
                     ea.proveedor,
                     COALESCE(prov.nombre, ea.proveedor) AS proveedor_nombre,
                     ea.total AS total_entrada,
                     dea.articulo AS producto_codigo,
-                    COALESCE(p.nombre, dea.articulo) AS producto_nombre,
-                    p.und,
+                    COALESCE(p.nombre, p.descripcion, a.nombre, dea.articulo) AS producto_nombre,
+                    COALESCE(p.und, a.und, '-') AS und,
                     dea.cantidad,
                     dea.vr_unitario AS precio_unitario,
                     dea.subtotal
              FROM entrada_almacen ea
-             JOIN detalle_entrada_almacen dea ON dea.codigo = ea.codigo
-             LEFT JOIN productos p ON p.codigo = dea.articulo
+             JOIN detalle_entrada_almacen dea ON dea.codigo = ea.codigo AND dea.empresa::text = ea.empresa::text
+             LEFT JOIN productos p ON TRIM(p.codigo::text) = TRIM(dea.articulo::text)
+             LEFT JOIN articulos a ON TRIM(a.codigo::text) = TRIM(dea.articulo::text)
              LEFT JOIN proveedores prov ON prov.codigo = ea.proveedor AND prov.empresa::text = $1
              WHERE ${conditions.join(' AND ')}
-             ORDER BY ea.fecha DESC, ea.codigo, p.nombre`,
+             ORDER BY ea.fecha DESC, ea.codigo, COALESCE(p.nombre, p.descripcion, a.nombre, dea.articulo)`,
             params
         );
         res.json({ success: true, data: rows.rows, total: rows.rowCount });

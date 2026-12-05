@@ -12,7 +12,7 @@
             {{ seleccionadas.length === recetasFiltradas.length && recetasFiltradas.length > 0
                ? 'Deseleccionar todo' : 'Seleccionar todo' }}
           </v-btn>
-          <v-btn color="warning" variant="flat" rounded="lg"
+          <v-btn color="primary" variant="flat" rounded="lg"
             :disabled="seleccionadas.length === 0" :loading="generando" @click="exportarPDF">
             <v-icon start>mdi-file-pdf-box</v-icon>
             Generar PDF ({{ seleccionadas.length }})
@@ -34,7 +34,7 @@
       </div>
 
       <!-- TABLA -->
-      <v-progress-linear v-if="loading" indeterminate color="#f59e0b" height="3" class="mb-2" />
+      <v-progress-linear v-if="loading" indeterminate color="primary" height="3" class="mb-2" />
 
       <div v-if="recetasFiltradas.length === 0 && !loading" class="rf-empty">
         <v-icon size="48" color="rgba(var(--v-theme-on-surface),.2)" class="mb-3">mdi-chef-hat</v-icon>
@@ -98,7 +98,7 @@
               <span v-if="detalles[receta.codigo]" class="ings-count">
                 {{ detalles[receta.codigo].length }}
               </span>
-              <v-progress-circular v-else-if="loadingDetalle[receta.codigo]" size="12" width="2" indeterminate color="#f59e0b" />
+              <v-progress-circular v-else-if="loadingDetalle[receta.codigo]" size="12" width="2" indeterminate color="primary" />
               <span v-else class="text-muted">—</span>
             </div>
 

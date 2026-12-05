@@ -2,7 +2,7 @@
   <div class="mk-screen">
     <div class="mk-card">
       <div class="mk-logo">
-        <v-icon size="26" color="white">mdi-nfc-variant</v-icon>
+        <v-icon size="26" color="#171717">mdi-nfc-variant</v-icon>
       </div>
 
       <!-- CARGANDO ESTADO INICIAL -->
@@ -211,7 +211,7 @@ onMounted(cargarEstado)
   min-height: 100vh;
   display: flex; align-items: center; justify-content: center;
   padding: 24px;
-  background: radial-gradient(circle at 30% 20%, #312e81 0%, #0f0f23 60%);
+  background: radial-gradient(circle at 30% 20%, #3a2c0e 0%, #141210 60%);
 }
 .mk-card {
   width: 100%; max-width: 380px;
@@ -225,7 +225,7 @@ onMounted(cargarEstado)
 }
 .mk-logo {
   width: 52px; height: 52px; border-radius: 16px;
-  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  background: linear-gradient(135deg, #FFB800, #C88A00);
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 4px;
 }
@@ -243,13 +243,13 @@ onMounted(cargarEstado)
   letter-spacing: 1px;
   outline: none;
 }
-.mk-input:focus { border-color: #6366f1; background: rgba(255,255,255,0.09); }
+.mk-input:focus { border-color: #FFB800; background: rgba(255,255,255,0.09); }
 .mk-input::placeholder { color: rgba(255,255,255,0.35); }
 
 .mk-btn {
   width: 100%; height: 46px; border: none; border-radius: 10px;
-  background: linear-gradient(135deg, #4f46e5, #6366f1);
-  color: #fff; font-size: 14px; font-weight: 600;
+  background: linear-gradient(135deg, #FFB800, #C88A00);
+  color: #171717; font-size: 14px; font-weight: 600;
   display: flex; align-items: center; justify-content: center; gap: 8px;
   cursor: pointer; transition: transform 0.15s, opacity 0.15s;
 }
@@ -257,8 +257,8 @@ onMounted(cargarEstado)
 .mk-btn:disabled { opacity: 0.6; cursor: default; }
 
 .mk-btn-grande { height: 96px; border-radius: 18px; font-size: 17px; letter-spacing: 0.5px; }
-.btn-entrada { background: linear-gradient(135deg, #16a34a, #22c55e); }
-.btn-salida { background: linear-gradient(135deg, #dc2626, #ef4444); }
+.btn-entrada { background: linear-gradient(135deg, #16a34a, #22c55e); color: #fff; }
+.btn-salida { background: linear-gradient(135deg, #dc2626, #ef4444); color: #fff; }
 
 .mk-btn-texto {
   border: none; background: none; color: rgba(255,255,255,0.45);

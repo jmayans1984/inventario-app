@@ -9,7 +9,7 @@
       <template #actions>
         <v-btn
           v-if="rows.length > 0"
-          color="error"
+          color="primary"
           variant="flat"
           size="small"
           prepend-icon="mdi-file-pdf-box"
@@ -381,22 +381,7 @@ onMounted(() => {
 .bc-sep    { color: rgba(var(--v-theme-on-surface), 0.25) !important; }
 .bc-item   { color: rgba(var(--v-theme-on-surface), 0.7); }
 
-.page-header {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; margin-bottom: 20px;
-}
 .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.header-left    { display: flex; align-items: center; gap: 14px; }
-.header-icon {
-  width: 48px; height: 48px; border-radius: 14px;
-  background: linear-gradient(135deg, var(--indigo), var(--indigo));
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
-.page-title {
-  font-size: 18px; font-weight: 600;
-  color: rgb(var(--v-theme-on-surface)); margin: 0; letter-spacing: 0.5px;
-}
-.page-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.5); margin: 2px 0 0; }
 
 /* ── Filtros ──────────────────────────────────────────────────── */
 .filters-panel {

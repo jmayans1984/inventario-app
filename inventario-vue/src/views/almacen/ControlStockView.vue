@@ -60,7 +60,7 @@
               Debes asignar un Centro de Costo como Bodega Maestra en <strong>CONFIGURACIÓN > Bodega Maestra / Proveeduría</strong> para poder gestionar el control de stock.
             </p>
             <router-link to="/configuracion/bodega-maestra" style="text-decoration:none">
-              <v-btn color="var(--indigo)" variant="elevated" size="small" prepend-icon="mdi-warehouse">
+              <v-btn color="primary" variant="elevated" size="small" prepend-icon="mdi-warehouse">
                 Ir a Bodega Maestra
               </v-btn>
             </router-link>

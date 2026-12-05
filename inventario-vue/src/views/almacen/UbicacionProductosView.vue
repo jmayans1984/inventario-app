@@ -17,13 +17,13 @@
       </div>
 
       <div v-if="loading" class="loading-wrap">
-        <v-progress-circular indeterminate color="success" size="36" />
+        <v-progress-circular indeterminate color="primary" size="36" />
       </div>
 
       <template v-else>
         <div v-for="grupo in gruposFiltrados" :key="grupo.key" class="grupo-block">
           <div class="grupo-header">
-            <v-icon size="15" color="success" class="mr-1">mdi-folder-outline</v-icon>
+            <v-icon size="15" color="primary" class="mr-1">mdi-folder-outline</v-icon>
             {{ grupo.nombre }}
             <span class="grupo-cnt">{{ grupo.items.length }}</span>
           </div>
@@ -57,7 +57,7 @@
                   </td>
                   <td class="col-center">
                     <span v-if="guardando[item.codigo]" class="est-saving">
-                      <v-progress-circular indeterminate size="14" width="2" color="success" />
+                      <v-progress-circular indeterminate size="14" width="2" color="primary" />
                     </span>
                     <span v-else-if="guardado[item.codigo]" class="est-ok">✓</span>
                     <span v-else-if="error[item.codigo]" class="est-err" :title="error[item.codigo]">!</span>
@@ -174,18 +174,13 @@ onMounted(cargar)
 </script>
 
 <style scoped>
-.pg-container { padding: 24px; max-width: 1100px; margin: 0 auto; }
+.pg-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 .breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface),.45); }
 .bc-root { color: var(--success); }
 .bc-sep  { color: rgba(var(--v-theme-on-surface),.25) !important; }
 .bc-current { color: rgba(var(--v-theme-on-surface),.7); }
 
-.page-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-.header-left { display: flex; align-items: center; gap: 14px; }
-.header-icon { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg,var(--success),var(--success)); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.page-title { font-size: 17px; font-weight: 600; letter-spacing: .5px; margin: 0; color: rgb(var(--v-theme-on-surface)); }
-.page-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 
 .toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 .search-wrap { display: flex; align-items: center; gap: 8px; flex: 1; padding: 8px 12px; background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.1); border-radius: 8px; }
@@ -210,7 +205,7 @@ onMounted(cargar)
 .fw500 { font-weight: 500; }
 
 .ub-input { width: 100%; padding: 7px 10px; border: 1px solid rgba(var(--v-theme-on-surface),.15); border-radius: 7px; font-size: 13px; background: rgba(var(--v-theme-on-surface),.03); color: rgb(var(--v-theme-on-surface)); outline: none; transition: border-color .2s; box-sizing: border-box; }
-.ub-input:focus { border-color: var(--success); background: rgba(16,185,129,.04); }
+.ub-input:focus { border-color: var(--rm-accent, #FFB800); background: rgba(16,185,129,.04); }
 .ub-input::placeholder { color: rgba(var(--v-theme-on-surface),.3); font-style: italic; }
 
 .est-ok   { color: var(--success); font-size: 16px; font-weight: 600; }

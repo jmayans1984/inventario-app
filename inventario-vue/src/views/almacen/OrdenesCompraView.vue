@@ -8,7 +8,7 @@
         :crumbs="['Almacén', 'Procesos', 'Órdenes de Compra']"
       >
         <template #actions>
-          <v-btn color="success" variant="flat" rounded="lg" @click="abrirNuevoPedido">
+          <v-btn color="primary" variant="flat" rounded="lg" @click="abrirNuevoPedido">
             <v-icon start>mdi-plus</v-icon>Nueva Orden
           </v-btn>
         </template>
@@ -45,7 +45,7 @@
           </div>
         </div>
 
-        <v-progress-linear v-if="loading" indeterminate color="#10b981" height="3" />
+        <v-progress-linear v-if="loading" indeterminate color="primary" height="3" />
 
         <div v-if="!loading && ordenesFiltradas.length === 0" class="oc-empty">
           <v-icon size="48" color="rgba(var(--v-theme-on-surface),.12)" class="mb-2">mdi-clipboard-text-off-outline</v-icon>
@@ -84,7 +84,7 @@
                 <div class="d-flex gap-1 justify-center">
                   <v-tooltip text="Ver detalle">
                     <template #activator="{ props }">
-                      <v-btn v-bind="props" icon="mdi-eye-outline" size="x-small" variant="tonal" color="#10b981"
+                      <v-btn v-bind="props" icon="mdi-eye-outline" size="x-small" variant="tonal" color="primary"
                         @click="verDetalle(o)" />
                     </template>
                   </v-tooltip>
@@ -186,7 +186,7 @@
           <!-- Grupos con productos -->
           <template v-for="([grupo, items]) in productosAgrupados" :key="grupo">
             <div class="prod-grupo-header">
-              <v-icon size="13" color="#10b981" class="mr-1">mdi-folder-outline</v-icon>
+              <v-icon size="13" color="primary" class="mr-1">mdi-folder-outline</v-icon>
               {{ grupo }}
               <span class="prod-grupo-count">{{ items.length }} ítem{{ items.length !== 1 ? 's' : '' }}</span>
             </div>
@@ -264,7 +264,7 @@
             <v-btn color="error" variant="tonal" rounded="lg" @click="dlgNueva=false">
               <v-icon start size="16">mdi-close</v-icon>Cancelar
             </v-btn>
-            <v-btn color="#10b981" variant="flat" rounded="lg"
+            <v-btn color="primary" variant="flat" rounded="lg"
               :disabled="itemsPedido === 0"
               :loading="enviando"
               @click="enviarOrden">
@@ -294,11 +294,11 @@
           </div>
         </div>
         <v-card-text class="pa-4" style="flex:1;overflow-y:auto">
-          <v-progress-linear v-if="loadingDetalle" indeterminate color="#10b981" height="3" class="mb-3" />
+          <v-progress-linear v-if="loadingDetalle" indeterminate color="primary" height="3" class="mb-3" />
           <div v-if="detalleLineas.length">
             <template v-for="(grupo, nombre) in detalleAgrupado" :key="nombre">
               <div class="det-grupo-header">
-                <v-icon size="13" color="#10b981" class="mr-1">mdi-folder-outline</v-icon>
+                <v-icon size="13" color="primary" class="mr-1">mdi-folder-outline</v-icon>
                 {{ nombre }}
               </div>
               <table class="det-table">
@@ -440,7 +440,7 @@
 
           <template v-for="([grupo, items]) in productosAgrupadosEdicion" :key="grupo">
             <div class="prod-grupo-header">
-              <v-icon size="13" color="#10b981" class="mr-1">mdi-folder-outline</v-icon>
+              <v-icon size="13" color="primary" class="mr-1">mdi-folder-outline</v-icon>
               {{ grupo }}
               <span class="prod-grupo-count">{{ items.length }} ítem{{ items.length !== 1 ? 's' : '' }}</span>
             </div>
@@ -570,6 +570,7 @@
 </template>
 
 <script setup>
+import PageHeader from '../../components/common/PageHeader.vue'
 import { ref, computed, reactive, onMounted } from 'vue'
 import { useTheme } from 'vuetify'
 import MainLayout from '../../components/layouts/MainLayout.vue'
@@ -1322,7 +1323,7 @@ onMounted(cargar)
 </script>
 
 <style scoped>
-.oc-container { padding: 24px; max-width: 1300px; margin: 0 auto; }
+.oc-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 .oc-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
 .oc-title { font-size: 20px; font-weight: 600; margin: 0; }
 .oc-sub { font-size: 13px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; display: flex; align-items: center; gap: 6px; }
@@ -1424,7 +1425,7 @@ onMounted(cargar)
 /* Control de cantidad */
 .cant-input { width: 100px; height: 28px; border: 1px solid rgba(var(--v-theme-on-surface),.15); border-radius: 6px; text-align: center; font-size: 12px; font-weight: 600; padding: 0 8px; background: rgb(var(--v-theme-surface)); color: rgb(var(--v-theme-on-surface)); outline: none; display: block; margin: 0 auto; }
 .cant-input--active { border-color: var(--success); background: rgba(16,185,129,.06); color: var(--success); }
-.cant-input:focus { border-color: var(--success); }
+.cant-input:focus { border-color: var(--rm-accent, #FFB800); }
 
 /* Footer */
 .nueva-footer { display: flex; flex-direction: column; gap: 10px; padding: 14px 20px; border-top: 1px solid rgba(var(--v-theme-on-surface),.1); background: rgba(var(--v-theme-on-surface),.02); flex-shrink: 0; }

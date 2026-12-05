@@ -14,7 +14,7 @@
           <v-icon size="24" color="white">mdi-receipt-text-outline</v-icon>
         </div>
         <div class="wiz-header-text">
-          <p class="wiz-header-title">{{ esEdicion ? 'Editar Gasto' : 'Nuevo Gasto' }}</p>
+          <p class="gst-title">{{ esEdicion ? 'Editar Gasto' : 'Nuevo Gasto' }}</p>
           <p class="wiz-header-sub">
             {{ esEdicion
               ? `Modificando comprobante #${form.codigo}`
@@ -61,7 +61,7 @@
           <!-- ═══ PASO 1: COMPROBANTE ═══ -->
           <div v-show="step === 0" class="wiz-pane">
             <div class="wiz-pane-title">
-              <v-icon size="17" color="var(--indigo)">mdi-file-document-outline</v-icon>
+              <v-icon size="17" color="#C88A00">mdi-file-document-outline</v-icon>
               Datos de la Factura
             </div>
 
@@ -239,7 +239,7 @@
           <!-- ═══ PASO 2: DISTRIBUCIÓN ═══ -->
           <div v-show="step === 1" class="wiz-pane">
             <div class="wiz-pane-title">
-              <v-icon size="17" color="#0ea5e9">mdi-call-split</v-icon>
+              <v-icon size="17" color="#C88A00">mdi-call-split</v-icon>
               Distribución del Gasto
               <span class="wiz-pane-hint">divide la factura entre centros de costo y cuentas contables</span>
             </div>
@@ -1879,9 +1879,11 @@ watch(() => props.open, async (val) => {
 
 // ─── Verificación de factura duplicada ────────────────
 const dlgFacturaDuplicada = ref(false)
+const verificando = ref(false)
 const facturasDuplicadas  = ref([])
 
 async function handleSubmit() {
+  if (guardando.value || verificando.value) return   // evita guardar dos veces por doble clic/toque
   const err = validarPaso(0) || validarPaso(1)
   if (err) { errorMsg.value = err; return }
 
@@ -1900,6 +1902,7 @@ async function handleSubmit() {
 
   const factura = form.value.factura.trim()
   if (factura && form.value.proveedor) {
+    verificando.value = true
     try {
       const chk = await gestionGastosService.verificarFactura({
         proveedor: form.value.proveedor,
@@ -1913,6 +1916,8 @@ async function handleSubmit() {
       }
     } catch (e) {
       console.error('Error verificando factura duplicada:', e)
+    } finally {
+      verificando.value = false
     }
   }
 
@@ -1920,12 +1925,14 @@ async function handleSubmit() {
 }
 
 async function continuarGuardarDeTodosModos() {
+  if (guardando.value) return
   dlgFacturaDuplicada.value = false
   await guardarGasto()
 }
 
 // ─── Guardar ─────────────────────────────────────────
 async function guardarGasto() {
+  if (guardando.value) return
   guardando.value = true
   try {
     let resultado
@@ -2784,4 +2791,50 @@ function fmtFecha(f) {
 }
 .wiz-content[data-dir="atras"] .wiz-pane { animation-name: rm-slide-right; }
 .wiz-step-active .wiz-step-num { color: #171717 !important; }
+
+/* ═══════════ Tema negro + panel dorado (igual que Nuevo Empleado) ═══════════ */
+.wiz-header {
+  background: #141414 !important;
+  box-shadow: none !important;
+  padding: 16px 20px !important;
+}
+.wiz-header::before {
+  inset: auto !important; width: 260px !important; height: 260px !important;
+  right: -70px !important; top: -150px !important; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,184,0,.5), rgba(255,184,0,0) 70%) !important;
+}
+.wiz-header-icon { display: none !important; }
+.gst-title {
+  margin: 0;
+  color: #fff !important; font-size: 15px !important; font-weight: 700 !important;
+  letter-spacing: .04em !important; text-transform: uppercase !important;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.gst-title::before { content: ''; width: 4px; height: 18px; border-radius: 3px; background: #FFB800; }
+.wiz-header-sub { color: rgba(255,255,255,.55) !important; padding-left: 14px; }
+.wiz-header :deep(.v-btn) { color: #fff !important; }
+.wiz-card .wiz-header .codigo-badge {
+  background: rgba(255,255,255,.08) !important; color: #FFB800 !important; font-style: normal !important;
+  box-shadow: inset 0 0 0 1px rgba(255,184,0,.35) !important;
+}
+
+.wiz-sidebar {
+  background: color-mix(in srgb, #FFB800 5%, var(--rm-surface-sunken, #F6F7F9)) !important;
+  border-right: 1px solid color-mix(in srgb, #171717 8%, transparent) !important;
+}
+.wiz-step:hover { background: rgba(255,184,0,.14) !important; }
+.wiz-step-active {
+  background: linear-gradient(180deg, #FFCB3D, #FFB800 65%, #F2AE00) !important;
+  box-shadow: 0 8px 16px -10px rgba(255,184,0,.9) !important;
+}
+.wiz-step-active .wiz-step-num { background: #171717 !important; color: #FFB800 !important; box-shadow: none !important; }
+.wiz-step-active .wiz-step-title { color: #171717 !important; font-weight: 700; }
+.wiz-step-active .wiz-step-sub { color: rgba(23,23,23,.65) !important; }
+.wiz-step-active::after { display: none; }
+
+.wiz-footer { background: var(--rm-surface, #fff) !important; }
+.btn-save {
+  background: #171717 !important; color: #fff !important;
+  box-shadow: 0 8px 18px -10px rgba(0,0,0,.6) !important;
+}
 </style>

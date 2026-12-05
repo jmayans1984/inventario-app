@@ -3,38 +3,67 @@
     <div class="mod-container">
 
       <!-- HERO -->
-      <div class="mod-hero" style="background: linear-gradient(135deg, var(--gold), color-mix(in srgb, var(--gold) 60%, black))">
-        <div class="mod-hero-left">
-          <div class="mod-hero-icon"><v-icon size="28" color="white">mdi-factory</v-icon></div>
-          <div>
-            <div class="mod-hero-title">PROVEEDURÍA</div>
-            <div class="mod-hero-sub">Productos de venta, listas de precios y órdenes de compra</div>
+      <section class="cbl-hero" data-rm-spot>
+        <div class="cbl-hero-mesh" aria-hidden="true"></div>
+        <div class="cbl-hero-grid" aria-hidden="true"></div>
+
+        <div class="cbl-hero-top" style="margin-bottom:0">
+          <div class="cbl-hero-left">
+            <div class="cbl-hero-icon"><v-icon size="24" color="#171717">mdi-factory</v-icon></div>
+            <div>
+              <div class="cbl-hero-eyebrow"><span class="rm-live-dot"></span> Productos y compras</div>
+              <h1 class="cbl-hero-title">Proveeduría</h1>
+              <p class="cbl-hero-sub">Productos de venta, listas de precios y órdenes de compra</p>
+            </div>
+          </div>
+          <div class="cbl-hero-right">
+            <div class="cbl-hero-fecha">
+              <v-icon size="13">mdi-calendar-outline</v-icon>
+              {{ fechaHoy }}
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="mod-nav-top">
-        <button class="mod-personalizar" @click="dialogAbierto = true">
-          <v-icon size="14">mdi-tune-variant</v-icon>
-          Personalizar accesos
-        </button>
-      </div>
-
-      <template v-for="sec in secciones" :key="sec.label">
-        <div class="mod-section-label">{{ sec.label }}</div>
-        <div class="mod-grid">
-          <div v-for="item in sec.items" :key="item.path" class="mod-card" @click="go(item.path)">
-            <div class="mod-card-icon" style="background:var(--gold-wash)">
-              <v-icon size="22" color="warning">{{ item.icon }}</v-icon>
-            </div>
-            <div class="mod-card-body">
-              <div class="mod-card-title">{{ item.title }}</div>
-              <div class="mod-card-desc">{{ item.desc }}</div>
-            </div>
-            <v-icon size="16" color="warning" class="mod-card-arrow">mdi-arrow-right</v-icon>
+        <nav class="cbl-nav" aria-label="Secciones de Proveeduría">
+          <div class="mod-nav-top">
+            <span class="cbl-nav-title">Accesos</span>
+            <button class="mod-personalizar" @click="dialogAbierto = true">
+              <v-icon size="14">mdi-tune-variant</v-icon>
+              Personalizar accesos
+            </button>
           </div>
-        </div>
-      </template>
+          <div v-for="(sec, si) in secciones" :key="sec.label" class="cbl-sec">
+            <div class="cbl-sec-label" :style="{ '--ac': secColor(sec) }">
+              <span class="cbl-sec-dot"></span>
+              {{ sec.label }}
+              <span class="cbl-sec-count">{{ sec.items.length }}</span>
+            </div>
+            <div class="cbl-grid">
+              <div
+                v-for="(item, ii) in sec.items"
+                :key="item.path"
+                class="cbl-card"
+                role="link"
+                tabindex="0"
+                data-rm-spot
+                :style="{ '--ac': secColor(sec), '--i': si * 2 + ii }"
+                @click="go(item.path)"
+                @keydown.enter.prevent="go(item.path)"
+                @keydown.space.prevent="go(item.path)"
+              >
+                <div class="cbl-card-icon">
+                  <v-icon size="20">{{ item.icon }}</v-icon>
+                </div>
+                <div class="cbl-card-body">
+                  <div class="cbl-card-title">{{ item.title }}</div>
+                  <div class="cbl-card-desc">{{ item.desc }}</div>
+                </div>
+                <span class="cbl-card-arrow"><v-icon size="16">mdi-arrow-right</v-icon></span>
+              </div>
+            </div>
+          </div>
+        </nav>
 
       <PersonalizarAtajosDialog
         v-model="dialogAbierto"
@@ -53,6 +82,7 @@ import MainLayout from '../components/layouts/MainLayout.vue'
 import PersonalizarAtajosDialog from '../components/common/PersonalizarAtajosDialog.vue'
 import { useAtajosModulo } from '../composables/useAtajosModulo'
 const router = useRouter()
+const fechaHoy = new Date().toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(/^./, c => c.toUpperCase())
 const go = (path) => router.push(path)
 
 const seccionesBase = [
@@ -81,23 +111,38 @@ const seccionesBase = [
 
 const { secciones, seccionesTodas, dialogAbierto, guardar, restablecer } =
   useAtajosModulo('produccion', seccionesBase)
+
+// Colores de sección iguales a la portada de Contabilidad
+const SEC_COLOR = { 'CONFIGURACIÓN': '#171717', 'PROCESOS': '#C88A00', 'REPORTES': '#52525B', 'INFORMES': '#52525B' }
+const secColor = (sec) => SEC_COLOR[(sec.label || '').toUpperCase()] || '#C88A00'
 </script>
 
 <style scoped>
-.mod-container { padding: 24px; max-width: 1200px; margin: 0 auto; }
-.mod-hero { border-radius: 16px; padding: 24px 28px; margin-bottom: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-.mod-hero-left { display: flex; align-items: center; gap: 16px; }
-.mod-hero-icon { width: 52px; height: 52px; border-radius: 13px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.mod-hero-title { font-size: 22px; font-weight: 600; color: white; letter-spacing: .5px; }
-.mod-hero-sub { font-size: 13px; color: rgba(255,255,255,.7); margin-top: 3px; }
-.mod-section-label { font-size: 10px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface),.35); margin: 20px 0 10px; }
-.mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-bottom: 4px; }
-.mod-card { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 12px; background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.07); cursor: pointer; transition: all .15s; }
-.mod-card:hover { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 4%, transparent); transform: translateX(3px); }
-.mod-card-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.mod-card-body { flex: 1; min-width: 0; }
-.mod-card-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
-.mod-card-desc { font-size: 11px; color: rgba(var(--v-theme-on-surface),.5); line-height: 1.4; }
-.mod-card-arrow { flex-shrink: 0; opacity: .5; transition: opacity .15s; }
-.mod-card:hover .mod-card-arrow { opacity: 1; }
+.mod-container { padding: 28px 28px 40px; max-width: 1320px; margin: 0 auto; }
+.ger-hero { position: relative; overflow: hidden; border-radius: 18px; padding: 26px 28px; margin-bottom: 24px;
+  background: linear-gradient(130deg, var(--sidebar-bg) 0%, #241d13 55%, #1c1710 100%); box-shadow: var(--shadow-lg); }
+.ger-hero-glow { position: absolute; top: -60px; right: -40px; width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(240,168,60,.18), transparent 70%); pointer-events: none; }
+.ger-hero-top { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.ger-hero-left { display: flex; align-items: center; gap: 16px; }
+.ger-hero-icon { width: 56px; height: 56px; border-radius: 15px; background: rgba(255,255,255,.14); backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ger-hero-title { font-size: 24px; font-weight: 600; color: white; letter-spacing: 1px; }
+.ger-hero-sub { font-size: 13px; color: rgba(255,255,255,.65); margin-top: 3px; }
+.ger-hero-fecha { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,.6); font-weight: 500;
+  background: rgba(255,255,255,.08); padding: 6px 12px; border-radius: 20px; }
+.ger-sec-label { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase;
+  color: rgba(var(--v-theme-on-surface), .45); margin: 8px 0 10px; }
+.ger-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.ger-card { display: flex; align-items: center; gap: 13px; padding: 14px 15px; border-radius: 13px; background: rgb(var(--v-theme-surface));
+  border: 1px solid rgba(var(--v-theme-on-surface), .07); cursor: pointer;
+  transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out), transform 180ms var(--ease-out); }
+.ger-card:hover { border-color: var(--rm-accent); box-shadow: 0 6px 18px rgba(0,0,0,.07); transform: translateY(-2px); }
+.ger-card-icon { width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--rm-accent), #C88A00); box-shadow: 0 3px 8px rgba(0,0,0,.15); }
+.ger-card-body { flex: 1; min-width: 0; }
+.ger-card-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.ger-card-desc { font-size: 11px; color: rgba(var(--v-theme-on-surface), .5); line-height: 1.35; }
+.ger-card-arrow { flex-shrink: 0; opacity: 0; transform: translateX(-4px); transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out); }
+.ger-card:hover .ger-card-arrow { opacity: 1; transform: translateX(0); }
 </style>

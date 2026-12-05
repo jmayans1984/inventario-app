@@ -2,47 +2,34 @@
   <MainLayout>
     <div class="an-wrap">
 
-      <!-- BREADCRUMB -->
-      <div class="an-breadcrumb">
-        <span class="bc-root">GERENCIA</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-cat">Reportes</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">Análisis de Nómina</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="an-header">
-        <div class="an-header-left">
-          <div class="an-icon-wrap">
-            <v-icon size="24" color="white">mdi-account-cash-outline</v-icon>
-          </div>
-          <div>
-            <h1 class="an-title">ANÁLISIS DE NÓMINA</h1>
-            <p class="an-sub">Evolución del gasto de nómina · Distribución por local · Overtime · Top empleados</p>
-          </div>
-        </div>
-        <div class="an-header-right">
+      <PageHeader
+        title="Análisis de Nómina"
+        description="Evolución del gasto de nómina · Distribución por local · Overtime · Top empleados"
+        :crumbs="['Gerencia', 'Reportes', 'Análisis de Nómina']"
+      >
+        <template #actions>
+          <div class="an-header-right">
           <!-- Toggle agrupación -->
           <div class="agrup-toggle">
-            <button v-for="a in AGRUPACIONES" :key="a.value"
-              :class="['agrup-btn', { active: agrupacion === a.value }]"
-              @click="cambiarAgrupacion(a.value)">
-              {{ a.label }}
-            </button>
+          <button v-for="a in AGRUPACIONES" :key="a.value"
+          :class="['agrup-btn', { active: agrupacion === a.value }]"
+          @click="cambiarAgrupacion(a.value)">
+          {{ a.label }}
+          </button>
           </div>
-          <v-btn color="#0ea5e9" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
-            Informe PDF
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
+          Informe PDF
           </v-btn>
-          <v-btn color="#0ea5e9" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
-            Actualizar
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
+          Actualizar
           </v-btn>
-        </div>
-      </div>
+          </div>
+        </template>
+      </PageHeader>
 
       <!-- LOADING -->
       <div v-if="loading" class="an-loading">
-        <v-progress-circular indeterminate color="#0ea5e9" size="48" />
+        <v-progress-circular indeterminate color="primary" size="48" />
         <p>Analizando nóminas...</p>
       </div>
 
@@ -206,6 +193,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
+import PageHeader from '../../components/common/PageHeader.vue'
 import { API_BASE } from '../../utils/constants.js'
 import { useAuthStore } from '../../stores/auth'
 import { pdfAnalisisNomina } from '../../utils/pdfModulosGerencia'
@@ -535,7 +523,7 @@ onBeforeUnmount(destroyAll)
 }
 .an-title { font-size: 22px; font-weight: 600; margin: 0 0 2px; color: rgb(var(--v-theme-on-surface)); }
 .an-sub { font-size: 13px; color: rgba(var(--v-theme-on-surface), 0.5); margin: 0; }
-.an-header-right { display: flex; align-items: center; gap: 12px; }
+.an-header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
 /* TOGGLE AGRUPACIÓN */
 .agrup-toggle {
@@ -551,7 +539,7 @@ onBeforeUnmount(destroyAll)
 }
 .agrup-btn + .agrup-btn { border-left: 1px solid rgba(var(--v-theme-on-surface), 0.08); }
 .agrup-btn:hover { color: rgb(var(--v-theme-on-surface)); }
-.agrup-btn.active { background: #0ea5e9; color: white; }
+.agrup-btn.active { background: #C88A00; color: white; }
 
 /* LOADING / EMPTY */
 .an-loading, .an-empty {

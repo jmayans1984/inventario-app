@@ -8,7 +8,7 @@
         :crumbs="['Recetas', 'Procesos', 'Gestión de Costos']"
       >
         <template #actions>
-          <v-btn color="warning" variant="flat" rounded="lg" :loading="recalculandoTodos"
+          <v-btn color="primary" variant="flat" rounded="lg" :loading="recalculandoTodos"
             @click="recalcularTodos">
             <v-icon start>mdi-refresh</v-icon> Recalcular TODOS
           </v-btn>
@@ -16,7 +16,7 @@
       </PageHeader>
 
       <!-- EXPLICACIÓN -->
-      <v-alert type="warning" variant="tonal" density="compact" class="mb-4" icon="mdi-information-outline">
+      <v-alert color="primary" variant="tonal" density="compact" class="mb-4 rm-info" icon="mdi-information-outline">
         <strong>¿Cómo funciona?</strong> El sistema recalcula primero las <strong>subrecetas</strong> y artículos de
         tipo <strong>PRODUCTO PROPIO</strong> (actualizando su precio en la tabla de artículos),
         y luego recalcula los platos principales que las usan. Así se evita el caos de precios.
@@ -50,7 +50,7 @@
           </div>
         </div>
 
-        <v-progress-linear v-if="loading || recalculandoTodos" indeterminate color="#f59e0b" height="3" />
+        <v-progress-linear v-if="loading || recalculandoTodos" indeterminate color="primary" height="3" />
 
         <v-data-table
           :headers="headers"
@@ -97,7 +97,7 @@
           <template #item.acciones="{ item }">
             <v-tooltip text="Recalcular costo de esta receta">
               <template #activator="{ props }">
-                <v-btn v-bind="props" icon size="x-small" variant="tonal" color="warning"
+                <v-btn v-bind="props" icon size="x-small" variant="tonal" color="primary"
                   :loading="recalculando[item.codigo]"
                   @click="recalcularUna(item)">
                   <v-icon size="16">mdi-refresh</v-icon>
@@ -137,7 +137,7 @@
           </div>
         </v-card-text>
         <v-card-actions v-if="recalcDone" class="pa-4 justify-end">
-          <v-btn color="warning" variant="flat" rounded="lg" @click="dlgRecalcular=false">
+          <v-btn color="primary" variant="flat" rounded="lg" @click="dlgRecalcular=false">
             <v-icon start>mdi-check</v-icon>Cerrar
           </v-btn>
         </v-card-actions>

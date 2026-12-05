@@ -11,7 +11,7 @@
           <v-btn color="primary" variant="flat" rounded="lg" :loading="recalculando" @click="recalcularTodos">
             <v-icon start>mdi-refresh</v-icon> Recalcular Costos
           </v-btn>
-          <v-btn color="warning" variant="flat" rounded="lg" @click="abrirNuevaReceta">
+          <v-btn color="primary" variant="flat" rounded="lg" @click="abrirNuevaReceta">
             <v-icon start>mdi-plus</v-icon> Nueva Receta
           </v-btn>
         </template>
@@ -23,7 +23,7 @@
           variant="outlined" density="compact" hide-details clearable style="max-width:320px" />
         <v-select v-model="filtroGrupo" :items="gruposFilter" item-title="label" item-value="val"
           variant="outlined" density="compact" hide-details style="max-width:200px" />
-        <v-btn-toggle v-model="filtroSubprod" density="compact" rounded="lg" color="warning">
+        <v-btn-toggle v-model="filtroSubprod" density="compact" rounded="lg" color="primary">
           <v-btn value="TODOS" size="small">Todas</v-btn>
           <v-btn value="NO" size="small">Recetas</v-btn>
           <v-btn value="SI" size="small">Subproductos</v-btn>
@@ -37,7 +37,7 @@
 
       <!-- TABLA -->
       <div class="rc-table-card">
-        <v-progress-linear v-if="loading" indeterminate color="#f59e0b" height="3" />
+        <v-progress-linear v-if="loading" indeterminate color="primary" height="3" />
         <v-data-table :headers="headers" :items="recetasFiltradas" :search="busqueda"
           density="compact" hover :items-per-page="20" class="rc-table"
           v-model:expanded="expandedRows" item-value="codigo" show-expand>
@@ -138,7 +138,7 @@
                           {{ ingredientes.length }} ingrediente{{ ingredientes.length !== 1 ? 's' : '' }}
                         </v-chip>
                       </div>
-                      <v-btn icon size="x-small" variant="text" color="warning" title="Imprimir receta" @click="imprimirReceta">
+                      <v-btn icon size="x-small" variant="text" color="primary" title="Imprimir receta" @click="imprimirReceta">
                         <v-icon size="16">mdi-printer-outline</v-icon>
                       </v-btn>
                     </div>
@@ -146,7 +146,7 @@
                     <!-- Agregar ingrediente -->
                     <div class="exp-panel" style="padding-bottom:8px">
                       <div class="exp-add-bar">
-                        <v-btn-toggle v-model="tipoIngredienteNuevo" rounded="lg" density="compact" color="warning" style="flex-shrink:0">
+                        <v-btn-toggle v-model="tipoIngredienteNuevo" rounded="lg" density="compact" color="primary" style="flex-shrink:0">
                           <v-btn value="ARTICULO" size="small"><v-icon size="14" class="mr-1">mdi-food-apple-outline</v-icon>Artículo</v-btn>
                           <v-btn value="RECETA"   size="small"><v-icon size="14" class="mr-1">mdi-link-variant</v-icon>Subreceta</v-btn>
                         </v-btn-toggle>
@@ -175,7 +175,7 @@
                         <v-text-field ref="refCantidadAdd" v-model="ingNuevo.cantidad" label="Cant." type="number" min="0.001"
                           variant="outlined" density="compact" hide-details style="width:90px;flex-shrink:0"
                           @keydown.enter.prevent="onCantidadEnterAdd" />
-                        <v-btn ref="refAgregarBtn" color="warning" variant="flat" size="small" height="36"
+                        <v-btn ref="refAgregarBtn" color="primary" variant="flat" size="small" height="36"
                           :disabled="(tipoIngredienteNuevo==='ARTICULO' && !articuloSeleccionado)||(tipoIngredienteNuevo==='RECETA' && !recetaSeleccionada)||!ingNuevo.cantidad"
                           @click="agregarIngrediente">
                           <v-icon size="15" class="mr-1">mdi-plus</v-icon>Agregar
@@ -267,7 +267,7 @@
                       <div class="resumen-item"><span class="resumen-lbl">% COSTO</span><span class="resumen-val" :style="{ color: colorPctStr(pctCosto) }">{{ pctCosto.toFixed(1) }}%</span></div>
                     </div>
                     <div class="ing-dlg-footer">
-                      <v-btn color="warning" variant="flat" rounded="lg" :loading="guardandoIng" @click="guardarIngredientes">
+                      <v-btn color="primary" variant="flat" rounded="lg" :loading="guardandoIng" @click="guardarIngredientes">
                         <v-icon start size="16">mdi-content-save-outline</v-icon>Guardar Ingredientes
                       </v-btn>
                     </div>
@@ -290,7 +290,7 @@
                           min="0.01" step="0.01" density="compact" variant="outlined" hide-details
                           style="width:90px;flex-shrink:0"
                           @blur="rowProdCant[item.codigo]=parseFloat(parseFloat(rowProdCant[item.codigo]||0).toFixed(2))" />
-                        <v-btn color="teal" variant="flat" size="small" height="36"
+                        <v-btn color="primary" variant="flat" size="small" height="36"
                           :disabled="!rowProdSel[item.codigo]||!rowProdCant[item.codigo]"
                           :loading="rowGuardando[item.codigo]"
                           @click="agregarProductoFila(item.codigo)">
@@ -420,10 +420,10 @@
 
         <!-- Footer -->
         <div class="form-dlg-footer">
-          <v-btn variant="flat" color="#ef4444" @click="dlgReceta=false">
+          <v-btn variant="text" @click="dlgReceta=false">
             <v-icon start size="16">mdi-close</v-icon>Cancelar
           </v-btn>
-          <v-btn color="warning" variant="flat" rounded="lg" :loading="guardando" @click="guardarReceta">
+          <v-btn color="primary" variant="flat" rounded="lg" :loading="guardando" @click="guardarReceta">
             <v-icon start size="16">mdi-content-save-outline</v-icon>
             {{ editando ? 'Guardar Cambios' : 'Crear Receta' }}
           </v-btn>
@@ -460,7 +460,7 @@
           </div>
         </v-card-text>
         <v-card-actions v-if="recalcDone" class="pa-4 justify-end">
-          <v-btn color="teal" variant="flat" rounded="lg" @click="dlgRecalcular=false">
+          <v-btn color="primary" variant="flat" rounded="lg" @click="dlgRecalcular=false">
             <v-icon start>mdi-check</v-icon>Cerrar
           </v-btn>
         </v-card-actions>

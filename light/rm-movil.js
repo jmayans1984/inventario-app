@@ -1,6 +1,6 @@
 // ================================================================
 // RM-MOVIL.JS — comportamiento del sistema "premium" de la versión móvil
-//   · Logo 3D de El Barranquitruck (rmBrand)
+//   · Marca RM PRO (rmBrand)
 //   · Navegación inferior con indicador dorado que se desliza
 //   · Avisos animados (rmToast)
 //   · Cifras: Inter tabular, columnas de importes a la derecha y
@@ -11,7 +11,7 @@
     'use strict';
 
     var REDUCIR = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var pagina = (location.pathname.split('/').pop() || 'principal.html').toLowerCase();
+    var pagina = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
 
     // ── Tema: color de la barra del navegador ────────────────────
     function colorDeTema() {
@@ -21,42 +21,9 @@
         m.content = dark ? '#12100D' : '#FFFFFF';
     }
 
-    // ── Logo 3D ───────────────────────────────────────────────────
-    function definiciones() {
-        if (document.getElementById('rmb-defs')) return;
-        var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        s.id = 'rmb-defs'; s.setAttribute('width', '0'); s.setAttribute('height', '0'); s.setAttribute('aria-hidden', 'true');
-        s.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
-        s.innerHTML =
-            '<defs>' +
-            '<radialGradient id="rmb-oro" cx="38%" cy="30%" r="80%"><stop offset="0%" stop-color="#FFE08A"/><stop offset="45%" stop-color="#FFB800"/><stop offset="100%" stop-color="#B07600"/></radialGradient>' +
-            '<linearGradient id="rmb-aro" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2B2B2B"/><stop offset="55%" stop-color="#171717"/><stop offset="100%" stop-color="#0B0B0B"/></linearGradient>' +
-            '<linearGradient id="rmb-filo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFD15C"/><stop offset="100%" stop-color="#C88A00"/></linearGradient>' +
-            '<path id="rmb-sup" d="M 30 100 A 70 70 0 0 1 170 100"/><path id="rmb-inf" d="M 24 100 A 76 76 0 0 0 176 100"/>' +
-            '<filter id="rmb-rel" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.6" stdDeviation="0.8" flood-color="#000" flood-opacity="0.45"/></filter>' +
-            '<g id="rmb-cara" font-family="Poppins,Segoe UI,sans-serif">' +
-            '<circle cx="100" cy="100" r="98" fill="url(#rmb-filo)"/><circle cx="100" cy="100" r="95" fill="url(#rmb-aro)"/>' +
-            '<circle cx="100" cy="100" r="88" fill="none" stroke="#FFB800" stroke-width="1" stroke-opacity="0.55" stroke-dasharray="1.6 3.2"/>' +
-            '<text fill="#FFB800" font-size="14.5" font-weight="600" letter-spacing="1.5"><textPath href="#rmb-sup" startOffset="50%" text-anchor="middle">EL BARRANQUITRUCK</textPath></text>' +
-            '<text fill="#FFB800" font-size="10.5" font-weight="500" letter-spacing="1.6"><textPath href="#rmb-inf" startOffset="50%" text-anchor="middle">COLOMBIAN FOOD TRUCK</textPath></text>' +
-            '<g fill="#FFB800"><path d="M24 100 l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" transform="translate(-2 -9) scale(.8)"/><path d="M176 100 l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" transform="translate(2 -9) scale(.8)"/></g>' +
-            '<circle cx="100" cy="100" r="62" fill="#0B0B0B" opacity="0.5"/><circle cx="100" cy="100" r="60" fill="url(#rmb-oro)"/>' +
-            '<circle cx="100" cy="100" r="54" fill="none" stroke="#171717" stroke-width="1.4" stroke-opacity="0.35"/>' +
-            '<text x="72" y="124" font-size="11" font-weight="600" fill="#171717" fill-opacity="0.55" text-anchor="middle">20</text><text x="128" y="124" font-size="11" font-weight="600" fill="#171717" fill-opacity="0.55" text-anchor="middle">15</text>' +
-            '<g filter="url(#rmb-rel)"><text x="100" y="112" text-anchor="middle" font-size="50" font-weight="600" letter-spacing="-3" fill="#171717">BT</text></g>' +
-            '<path d="M70 128 h60" stroke="#171717" stroke-width="2" stroke-linecap="round" stroke-opacity="0.6"/></g>' +
-            '</defs>';
-        document.body.insertBefore(s, document.body.firstChild);
-    }
-
-    // Devuelve el HTML de la moneda 3D (tamaño en px)
+    // ── Marca: insignia RM PRO (devuelve el HTML; tamaño = alto en px) ──
     window.rmBrand = function (size) {
-        return '<span class="rm-coin" style="--s:' + (size || 40) + 'px" role="img" aria-label="El Barranquitruck" onclick="this.classList.add(\'rm-coin--spin\');var c=this;setTimeout(function(){c.classList.remove(\'rm-coin--spin\')},1100)">' +
-            '<span class="rm-coin__tilt"><span class="rm-coin__body">' +
-            '<span class="rm-coin__edge"></span><span class="rm-coin__edge"></span><span class="rm-coin__edge"></span>' +
-            '<svg class="rm-coin__face" viewBox="0 0 200 200" aria-hidden="true"><use href="#rmb-cara"/></svg>' +
-            '<span class="rm-coin__back"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#C88A00"/><circle cx="100" cy="100" r="92" fill="url(#rmb-aro)"/><circle cx="100" cy="100" r="60" fill="url(#rmb-oro)"/><text x="100" y="114" text-anchor="middle" font-size="46" font-weight="600" letter-spacing="-3" fill="#171717" font-family="Poppins,sans-serif">BT</text></svg></span>' +
-            '<span class="rm-coin__sheen"></span></span></span><span class="rm-coin__shadow"></span></span>';
+        return '<img src="../assets/insignia.png" alt="RestManager Pro" style="height:' + (size || 40) + 'px;width:auto;display:block">';
     };
 
     // Sustituye el logo antiguo de las pantallas que lo traen como <img>
@@ -234,7 +201,6 @@
     // ── Arranque ──────────────────────────────────────────────────
     function iniciar() {
         colorDeTema();
-        definiciones();
         sustituirLogos();
         navegacion();
         observar();

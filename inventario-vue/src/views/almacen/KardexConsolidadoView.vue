@@ -11,8 +11,8 @@
           <template #actions>
             <v-btn
               v-if="!loading && productosAgrupados.length > 0"
-              color="var(--success)"
-              variant="elevated"
+              color="secondary"
+              variant="flat"
               prepend-icon="mdi-printer"
               @click="imprimir"
             >
@@ -24,7 +24,7 @@
 
       <!-- CARGANDO -->
       <div v-if="loading" class="kc-loading no-print">
-        <v-progress-circular indeterminate color="var(--success)" size="36" />
+        <v-progress-circular indeterminate color="primary" size="36" />
         <span>Cargando kardex...</span>
       </div>
 
@@ -58,7 +58,6 @@
                   <th class="col-und" rowspan="2">UND</th>
                   <th v-for="cc in ccostos" :key="cc.codigo" colspan="2" class="col-cc-header">
                     {{ cc.nombre }}
-                    <span v-if="cc.venta_ayer > 0" class="cc-venta-ayer">{{ Math.round(cc.venta_ayer * 100) }}</span>
                   </th>
                 </tr>
                 <tr>
@@ -303,37 +302,42 @@ onMounted(cargar)
 </script>
 
 <style scoped>
-.kc-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
+.kc-container { padding: 24px; width: 100%; max-width: none; margin: 0 auto; }
 .kc-loading { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 80px; font-size: 13px; color: rgba(var(--v-theme-on-surface),.5); }
 .kc-empty { text-align: center; padding: 80px 20px; color: rgba(var(--v-theme-on-surface),.4); }
 .kc-empty p { font-size: 16px; font-weight: 600; margin: 12px 0 6px; }
 
-/* DOCUMENTO */
-.doc-wrapper { background: white; color: #000; padding: 24px; border-radius: 8px; box-shadow: 0 2px 16px rgba(0,0,0,.1); font-family: var(--font-ui); overflow-x: auto; }
-.doc-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4px; }
-.doc-empresa-nombre { font-size: 16px; font-weight: 600; text-transform: uppercase; color: #000; }
-.doc-header-fecha { display: flex; align-items: center; gap: 8px; }
-.doc-fecha-label { font-size: 11px; font-weight: 600; color: #000; white-space: nowrap; }
-.doc-fecha-valor { font-size: 11px; font-weight: 600; color: #000; }
-.doc-titulo { font-size: 9px; font-weight: 600; color: #555; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 6px; }
-.doc-divider { height: 1.5px; background: #000; margin-bottom: 8px; }
-.doc-grupo { margin-bottom: 6px; }
-.doc-grupo-header { background: #000; color: #fff; padding: 3px 8px; display: flex; justify-content: space-between; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
-.doc-grupo-count { opacity: .7; font-weight: 400; }
+/* DOCUMENTO (pantalla) */
+.doc-wrapper { font-family: var(--font-ui); color: rgb(var(--v-theme-on-surface)); }
+.doc-header { display: flex; justify-content: space-between; min-height: 56px; align-items: center; gap: 12px; padding: 14px 18px; margin-bottom: 14px; background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 16px; box-shadow: var(--rm-e1, 0 1px 3px rgba(0,0,0,.06)); }
+.doc-empresa-nombre { font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
+.doc-header-fecha { display: flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: #FFB800; }
+.doc-fecha-label { font-size: 11px; font-weight: 600; color: rgba(20,20,20,.65); }
+.doc-fecha-valor { font-size: 12px; font-weight: 700; color: #141414; }
+.doc-titulo { display: none; }
+.doc-divider { display: none; }
+
+.doc-grupo { margin-bottom: 16px; background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 16px; box-shadow: var(--rm-e1, 0 1px 3px rgba(0,0,0,.06)); overflow: hidden; }
+.doc-grupo-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: rgba(255,184,0,.1); border-bottom: 1px solid rgba(255,184,0,.25); border-left: 4px solid #FFB800; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
+.doc-grupo-count { font-size: 11px; font-weight: 600; padding: 1px 9px; border-radius: 999px; background: rgba(var(--v-theme-on-surface),.08); color: rgba(var(--v-theme-on-surface),.6); letter-spacing: 0; text-transform: none; }
 .doc-tabla-wrap { overflow-x: auto; }
-.doc-tabla { width: 100%; border-collapse: collapse; font-size: 9px; }
-.doc-tabla thead th { background: #f0f0f0; color: #000; padding: 3px 4px; text-align: center; font-size: 8px; font-weight: 600; text-transform: uppercase; border: 1px solid #aaa; white-space: nowrap; }
-.doc-tabla tbody td { padding: 3px 4px; border: 1px solid #ccc; color: #000; vertical-align: middle; white-space: nowrap; height: 18px; }
-.col-cod  { width: 40px; text-align: center; }
-.col-nom  { width: 130px; font-weight: 500; }
-.col-desc { width: 110px; font-size: 8px; color: #444; }
-.col-und  { width: 30px; text-align: center; }
-.col-cc-header { text-align: center; border: 1px solid #aaa; background: #e8f5e9; font-size: 7px; font-weight: 600; padding: 2px 4px; }
-.cc-venta-ayer { display: block; font-size: 9px; font-weight: 600; color: #1d4ed8; letter-spacing: 0.5px; margin-top: 1px; }
-.col-stock { width: 50px; text-align: center; font-weight: 600; background: #fafafa; }
-.col-blank  { width: 50px; text-align: center; background: #fff; }
-.col-nivel  { width: 28px; text-align: center; background: #fff8f8; white-space: nowrap; }
-.nivel-bajo { color: #dc2626; font-size: 8px; font-weight: 600; line-height: 1; }
-.stock-pos { color: #047857; }
-.stock-neg { color: #dc2626; }
+.doc-tabla { width: 100%; border-collapse: collapse; font-size: 13px; }
+.doc-tabla thead th, .doc-tabla thead th.col-nom, .doc-tabla thead th.col-desc, .doc-tabla thead th.col-cod, .doc-tabla thead th.col-und { background: linear-gradient(180deg,#FFCB3D,#FFB800 60%,#F2AE00) !important; color: #141414 !important; padding: 4px 10px !important; line-height: 1.2 !important; height: auto !important; text-align: center; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; border: none; border-left: 1px solid rgba(20,20,20,.12); white-space: nowrap; }
+.doc-tabla thead th:first-child { border-left: none; }
+.doc-tabla thead tr:first-child th { border-bottom: 1px solid rgba(20,20,20,.15); }
+.doc-tabla tbody td { padding: 6px 10px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.06); color: rgb(var(--v-theme-on-surface)); vertical-align: middle; white-space: nowrap; }
+.col-cod  { width: 64px; text-align: center; font-family: var(--font-numeric); font-weight: 600; }
+.col-nom  { min-width: 150px; text-align: left !important; font-weight: 600; }
+.col-desc { min-width: 100px; text-align: left !important; font-size: 12px; color: rgba(var(--v-theme-on-surface),.55) !important; }
+.col-und  { width: 50px; text-align: center; font-size: 12px; font-weight: 600; }
+tbody .col-cod { color: rgb(var(--v-theme-on-surface)); }
+.col-cc-header { text-align: center; color: #141414 !important; font-size: 11.5px !important; }
+.cc-venta-ayer { display: block; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.55); letter-spacing: .3px; margin-top: 1px; }
+.doc-tabla thead th.col-stock, .doc-tabla thead th.col-blank, .doc-tabla thead th.col-nivel { background: #FFD966 !important; color: #141414 !important; font-size: 9.5px; padding: 3px 8px !important; }
+tbody .col-stock { width: 66px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; border-left: 1px solid rgba(var(--v-theme-on-surface),.06); }
+tbody .col-blank { width: 52px; text-align: center; background: rgba(var(--v-theme-on-surface),.02); }
+tbody .col-nivel { width: 70px; text-align: center; white-space: nowrap; }
+.nivel-bajo { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--error); background: color-mix(in srgb, var(--error) 12%, transparent); }
+.stock-pos { color: rgb(var(--v-theme-on-surface)); }
+.stock-neg { color: var(--error); }
 </style>

@@ -2,35 +2,22 @@
   <MainLayout>
     <div class="dash-container">
 
-      <!-- BREADCRUMB -->
-      <div class="breadcrumb">
-        <span class="bc-root">GERENCIA</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-cat">Reportes</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">Dashboard Ejecutivo</span>
-      </div>
-
-      <!-- HEADER + FILTROS -->
-      <div class="page-header">
-        <div class="header-left">
-          <div class="header-icon">
-            <v-icon size="24" color="white">mdi-view-dashboard-outline</v-icon>
-          </div>
-          <div>
-            <h1 class="page-title">DASHBOARD EJECUTIVO</h1>
-            <p class="page-sub">Resumen financiero y operativo del negocio</p>
-          </div>
-        </div>
-        <div class="pdf-acciones">
-          <v-btn color="#0f172a" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
-            Informe PDF
+      <PageHeader
+        title="Dashboard Ejecutivo"
+        description="Resumen financiero y operativo del negocio"
+        :crumbs="['Gerencia', 'Reportes', 'Dashboard Ejecutivo']"
+      >
+        <template #actions>
+          <div class="pdf-acciones">
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
+          Informe PDF
           </v-btn>
-          <v-btn color="#C88A00" variant="flat" prepend-icon="mdi-refresh" :loading="loading" @click="cargar">
-            Actualizar
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-refresh" :loading="loading" @click="cargar">
+          Actualizar
           </v-btn>
-        </div>
-      </div>
+          </div>
+        </template>
+      </PageHeader>
 
       <!-- FILTRO PERÍODO -->
       <div class="filtro-card">
@@ -51,12 +38,12 @@
             <label>Hasta</label>
             <CampoFecha v-model="fechaFin" class="date-input" @change="quickActivo=''" />
           </div>
-          <v-btn color="#C88A00" variant="flat" size="small" @click="cargar">Aplicar</v-btn>
+          <v-btn color="primary" variant="flat" size="small" @click="cargar">Aplicar</v-btn>
         </div>
       </div>
 
       <div v-if="loading" class="loading-full">
-        <v-progress-circular indeterminate color="#C88A00" size="48" />
+        <v-progress-circular indeterminate color="primary" size="48" />
         <p>Cargando datos...</p>
       </div>
 
@@ -266,6 +253,7 @@ import { ref, computed, onMounted } from 'vue'
 import { fechaInputLocal } from '../../utils/formatters'
 import { pdfDashboardEjecutivo } from '../../utils/pdfModulosGerencia'
 import MainLayout from '../../components/layouts/MainLayout.vue'
+import PageHeader from '../../components/common/PageHeader.vue'
 import api from '../../services/api'
 import { useAuthStore } from '../../stores/auth'
 
@@ -421,11 +409,6 @@ onMounted(() => {
 .bc-current { color: rgba(var(--v-theme-on-surface),.7); }
 
 /* Header */
-.page-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-.header-left { display: flex; align-items: center; gap: 14px; }
-.header-icon { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg,#C88A00,#C88A00); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.page-title { font-size: 17px; font-weight: 600; letter-spacing: .5px; margin: 0; }
-.page-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 
 /* Filtro */
 .filtro-card { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }

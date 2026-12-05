@@ -3,121 +3,136 @@
     <div class="mod-container">
 
       <!-- ═══════════ HERO CON KPIs EN VIVO ═══════════ -->
-      <div class="tes-hero">
-        <div class="tes-hero-glow"></div>
-        <div class="tes-hero-top">
-          <div class="tes-hero-left">
-            <div class="tes-hero-icon"><v-icon size="30" color="white">mdi-bank-transfer</v-icon></div>
+      <section class="cbl-hero" data-rm-spot>
+        <div class="cbl-hero-mesh" aria-hidden="true"></div>
+        <div class="cbl-hero-grid" aria-hidden="true"></div>
+
+        <div class="cbl-hero-top">
+          <div class="cbl-hero-left">
+            <div class="cbl-hero-icon"><v-icon size="24" color="#171717">mdi-bank-transfer</v-icon></div>
             <div>
-              <div class="tes-hero-title">TESORERÍA</div>
-              <div class="tes-hero-sub">Movimientos bancarios, conciliación, ventas y facturas</div>
+              <div class="cbl-hero-eyebrow"><span class="rm-live-dot"></span> Mes en curso · {{ mesActual }}</div>
+              <h1 class="cbl-hero-title">Tesorería</h1>
+              <p class="cbl-hero-sub">Movimientos bancarios, conciliación, ventas y facturas</p>
             </div>
           </div>
-          <div class="tes-hero-fecha">
-            <v-icon size="13" color="rgba(255,255,255,.55)">mdi-calendar-outline</v-icon>
-            {{ fechaHoy }}
+          <div class="cbl-hero-right">
+            <div class="cbl-hero-fecha">
+              <v-icon size="13">mdi-calendar-outline</v-icon>
+              {{ fechaHoy }}
+            </div>
           </div>
         </div>
 
-        <!-- KPIs -->
-        <div class="tes-kpi-row">
-          <div class="tes-kpi" @click="go('/tesoreria/procesos/movimientos-bancarios')">
-            <div class="tes-kpi-icon"><v-icon size="18" color="var(--info)">mdi-bank-outline</v-icon></div>
-            <div>
-              <div class="tes-kpi-val">
-                <RmMoney v-if="!saldosLoading" :texto="fmt(saldoBancos)" />
-                <span v-else class="tes-kpi-skel"></span>
-              </div>
-              <div class="tes-kpi-lbl">Saldo en bancos</div>
-            </div>
-          </div>
-          <div class="tes-kpi tes-kpi-danger" @click="go('/tesoreria/procesos/movimientos-bancarios')">
-            <div class="tes-kpi-icon"><v-icon size="18" color="var(--error)">mdi-credit-card-outline</v-icon></div>
-            <div>
-              <div class="tes-kpi-val">
-                <RmMoney v-if="!saldosLoading" :texto="fmt(deudaTarjetas)" />
-                <span v-else class="tes-kpi-skel"></span>
-              </div>
-              <div class="tes-kpi-lbl">Deuda tarjetas</div>
-            </div>
-          </div>
-          <div class="tes-kpi" @click="go('/tesoreria/reportes/ventas-periodo')">
-            <div class="tes-kpi-icon"><v-icon size="18" color="var(--success)">mdi-cash-register</v-icon></div>
-            <div>
-              <div class="tes-kpi-val">
-                <RmMoney v-if="!ventasLoading" :texto="fmt(ventasMes.ventas_netas)" />
-                <span v-else class="tes-kpi-skel"></span>
-              </div>
-              <div class="tes-kpi-lbl">Ventas netas del mes</div>
-            </div>
-          </div>
-          <div class="tes-kpi tes-kpi-warn" @click="go('/tesoreria/reportes/ventas-periodo')">
-            <div class="tes-kpi-icon"><v-icon size="18" color="var(--gold)">mdi-percent-outline</v-icon></div>
-            <div>
-              <div class="tes-kpi-val">
-                <RmMoney v-if="!ventasLoading" :texto="fmt(ventasMes.comisiones)" />
-                <span v-else class="tes-kpi-skel"></span>
-              </div>
-              <div class="tes-kpi-lbl">Comisiones del mes</div>
-            </div>
-          </div>
+        <div class="cbl-kpi-row">
+          <button type="button" class="cbl-kpi" :style="{ '--kc': '#C88A00', '--i': 0 }" @click="go('/tesoreria/procesos/movimientos-bancarios')">
+            <span class="cbl-kpi-head">
+              <span class="cbl-kpi-icon"><v-icon size="16">mdi-bank-outline</v-icon></span>
+              <span class="cbl-kpi-lbl">Saldo en bancos</span>
+            </span>
+            <span class="cbl-kpi-val">
+              <RmMoney v-if="!saldosLoading" :texto="fmt(saldoBancos)" />
+                <span v-else class="cbl-kpi-skel rm-skel"></span>
+            </span>
+            <span class="cbl-kpi-foot"><span class="cbl-kpi-share">Cuentas bancarias activas</span></span>
+          </button>
+          <button type="button" class="cbl-kpi" :style="{ '--kc': '#DC2626', '--i': 1 }" @click="go('/tesoreria/procesos/movimientos-bancarios')">
+            <span class="cbl-kpi-head">
+              <span class="cbl-kpi-icon"><v-icon size="16">mdi-credit-card-outline</v-icon></span>
+              <span class="cbl-kpi-lbl">Deuda tarjetas</span>
+            </span>
+            <span class="cbl-kpi-val">
+              <RmMoney v-if="!saldosLoading" :texto="fmt(deudaTarjetas)" />
+                <span v-else class="cbl-kpi-skel rm-skel"></span>
+            </span>
+            <span class="cbl-kpi-foot"><span class="cbl-kpi-share">Tarjetas de crédito</span></span>
+          </button>
+          <button type="button" class="cbl-kpi" :style="{ '--kc': '#15803D', '--i': 2 }" @click="go('/tesoreria/reportes/ventas-periodo')">
+            <span class="cbl-kpi-head">
+              <span class="cbl-kpi-icon"><v-icon size="16">mdi-cash-register</v-icon></span>
+              <span class="cbl-kpi-lbl">Ventas netas del mes</span>
+            </span>
+            <span class="cbl-kpi-val">
+              <RmMoney v-if="!ventasLoading" :texto="fmt(ventasMes.ventas_netas)" />
+                <span v-else class="cbl-kpi-skel rm-skel"></span>
+            </span>
+            <span class="cbl-kpi-foot"><span class="cbl-kpi-share">Consolidado de todas las sedes</span></span>
+          </button>
+          <button type="button" class="cbl-kpi" :style="{ '--kc': '#C88A00', '--i': 3 }" @click="go('/tesoreria/reportes/ventas-periodo')">
+            <span class="cbl-kpi-head">
+              <span class="cbl-kpi-icon"><v-icon size="16">mdi-percent-outline</v-icon></span>
+              <span class="cbl-kpi-lbl">Comisiones del mes</span>
+            </span>
+            <span class="cbl-kpi-val">
+              <RmMoney v-if="!ventasLoading" :texto="fmt(ventasMes.comisiones)" />
+                <span v-else class="cbl-kpi-skel rm-skel"></span>
+            </span>
+            <span class="cbl-kpi-foot"><span class="cbl-kpi-share">Comisiones de procesadores</span></span>
+          </button>
         </div>
-      </div>
+      </section>
 
       <!-- ═══════════ CUERPO: NAVEGACIÓN + PANELES ═══════════ -->
-      <div class="tes-body">
+      <div class="cbl-body">
 
         <!-- ── Columna izquierda: navegación ── -->
-        <div class="tes-nav">
+        <nav class="cbl-nav" aria-label="Secciones de Tesorería">
           <div class="mod-nav-top">
+            <span class="cbl-nav-title">Accesos</span>
             <button class="mod-personalizar" @click="dialogAbierto = true">
               <v-icon size="14">mdi-tune-variant</v-icon>
               Personalizar accesos
             </button>
           </div>
-          <div v-for="sec in secciones" :key="sec.label" class="tes-sec">
-            <div class="tes-sec-label">
-              <v-icon size="13" :color="sec.color">{{ sec.icon }}</v-icon>
+          <div v-for="(sec, si) in secciones" :key="sec.label" class="cbl-sec">
+            <div class="cbl-sec-label" :style="{ '--ac': secColor(sec) }">
+              <span class="cbl-sec-dot"></span>
               {{ sec.label }}
+              <span class="cbl-sec-count">{{ sec.items.length }}</span>
             </div>
-            <div class="tes-grid">
+            <div class="cbl-grid">
               <div
-                v-for="item in sec.items"
+                v-for="(item, ii) in sec.items"
                 :key="item.path"
-                class="tes-card"
-                :style="{ '--ac': sec.color }"
+                class="cbl-card"
+                role="link"
+                tabindex="0"
+                data-rm-spot
+                :style="{ '--ac': secColor(sec), '--i': si * 2 + ii }"
                 @click="go(item.path)"
+                @keydown.enter.prevent="go(item.path)"
+                @keydown.space.prevent="go(item.path)"
               >
-                <div class="tes-card-icon" :style="{ background: sec.iconBg }">
-                  <v-icon size="20" color="white">{{ item.icon }}</v-icon>
+                <div class="cbl-card-icon">
+                  <v-icon size="20">{{ item.icon }}</v-icon>
                 </div>
-                <div class="tes-card-body">
-                  <div class="tes-card-title">{{ item.title }}</div>
-                  <div class="tes-card-desc">{{ item.desc }}</div>
+                <div class="cbl-card-body">
+                  <div class="cbl-card-title">{{ item.title }}</div>
+                  <div class="cbl-card-desc">{{ item.desc }}</div>
                 </div>
-                <v-icon size="15" :color="sec.color" class="tes-card-arrow">mdi-arrow-right</v-icon>
+                <span class="cbl-card-arrow"><v-icon size="16">mdi-arrow-right</v-icon></span>
               </div>
             </div>
           </div>
-        </div>
+        </nav>
 
         <!-- ── Columna derecha: paneles en vivo ── -->
-        <div class="tes-side">
+        <div class="cbl-side">
 
           <!-- Saldos de cuentas bancarias -->
-          <div class="tes-panel">
-            <div class="tes-panel-header">
-              <div class="tes-panel-title">
+          <div class="cbl-panel">
+            <div class="cbl-panel-header">
+              <div class="cbl-panel-title">
                 <v-icon size="14" color="var(--indigo)">mdi-bank-outline</v-icon>
                 CUENTAS BANCARIAS
               </div>
-              <button class="tes-panel-link" @click="go('/tesoreria/procesos/movimientos-bancarios')">Ver movimientos</button>
+              <button class="cbl-panel-link" @click="go('/tesoreria/procesos/movimientos-bancarios')">Ver movimientos</button>
             </div>
             <div v-if="saldosLoading" class="tes-panel-loading">
               <v-progress-circular indeterminate size="20" width="2" color="var(--indigo)" />
             </div>
             <template v-else>
-              <div v-if="cuentasBanco.length === 0 && cuentasTarjeta.length === 0" class="tes-panel-empty">
+              <div v-if="cuentasBanco.length === 0 && cuentasTarjeta.length === 0" class="cbl-panel-empty">
                 <v-icon size="22" color="rgba(var(--v-theme-on-surface),.3)">mdi-bank-off-outline</v-icon>
                 <span>Sin cuentas bancarias activas</span>
               </div>
@@ -165,13 +180,13 @@
           </div>
 
           <!-- Ventas del mes -->
-          <div class="tes-panel">
-            <div class="tes-panel-header">
-              <div class="tes-panel-title">
+          <div class="cbl-panel">
+            <div class="cbl-panel-header">
+              <div class="cbl-panel-title">
                 <v-icon size="14" color="var(--success)">mdi-cash-register</v-icon>
                 VENTAS DE {{ mesActual }}
               </div>
-              <button class="tes-panel-link" @click="go('/tesoreria/reportes/ventas-periodo')">Ver reporte</button>
+              <button class="cbl-panel-link" @click="go('/tesoreria/reportes/ventas-periodo')">Ver reporte</button>
             </div>
             <div v-if="ventasLoading" class="tes-panel-loading">
               <v-progress-circular indeterminate size="20" width="2" color="var(--success)" />
@@ -370,10 +385,14 @@ onMounted(() => {
   cargarSaldos()
   cargarVentasMes()
 })
+
+// Colores de sección iguales a la portada de Contabilidad
+const SEC_COLOR = { 'CONFIGURACIÓN': '#171717', 'PROCESOS': '#C88A00', 'REPORTES': '#52525B', 'INFORMES': '#52525B' }
+const secColor = (sec) => SEC_COLOR[(sec.label || '').toUpperCase()] || '#C88A00'
 </script>
 
 <style scoped>
-.mod-container { padding: 24px; max-width: 1280px; margin: 0 auto; }
+.mod-container { padding: 28px 28px 40px; max-width: 1320px; margin: 0 auto; }
 
 /* ═══ HERO ═══ */
 .tes-hero {
@@ -465,24 +484,7 @@ onMounted(() => {
 
 /* ═══ Paneles laterales ═══ */
 .tes-side { display: flex; flex-direction: column; gap: 16px; }
-.tes-panel {
-  background: rgb(var(--v-theme-surface));
-  border: 1px solid rgba(var(--v-theme-on-surface), .07);
-  border-radius: 14px; padding: 16px;
-}
-.tes-panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.tes-panel-title { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .8px; color: rgba(var(--v-theme-on-surface), .6); }
-.tes-panel-link {
-  border: none; background: transparent; cursor: pointer;
-  font-size: 11px; font-weight: 600; color: var(--indigo);
-  padding: 2px 6px; border-radius: 6px; transition: background-color 150ms var(--ease-out);
-}
-.tes-panel-link:hover { background: var(--indigo-wash); }
 .tes-panel-loading { display: flex; justify-content: center; padding: 20px; }
-.tes-panel-empty {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  padding: 18px 0; font-size: 12px; color: rgba(var(--v-theme-on-surface), .45);
-}
 
 /* Filas: saldos de cuentas */
 .tes-cta-row {

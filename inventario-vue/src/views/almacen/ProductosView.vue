@@ -308,7 +308,7 @@
             <!-- SECCIÓN 2: CONFIGURACIÓN -->
             <v-sheet class="dlg-sheet mt-5">
               <div class="sheet-header">
-                <v-icon size="20" color="success">mdi-tune-outline</v-icon>
+                <v-icon size="20" color="primary">mdi-tune-outline</v-icon>
                 <span class="sheet-title">Configuración</span>
               </div>
               <v-divider class="my-3" />
@@ -318,7 +318,7 @@
                 <v-col cols="12" md="6">
                   <div class="config-box">
                     <div class="config-label">
-                      <v-icon size="18" color="success">mdi-warehouse</v-icon>
+                      <v-icon size="18" color="primary">mdi-warehouse</v-icon>
                       Bodega Maestra
                     </div>
                     <v-select
@@ -857,7 +857,7 @@ onMounted(() => {
 <style scoped>
 .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
 
-.prd-container { padding: 24px; max-width: 1200px; margin: 0 auto; }
+.prd-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 /* Breadcrumb */
 .prd-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }

@@ -246,7 +246,7 @@ a { -webkit-tap-highlight-color: transparent; }
 }
 
 /* =================================================================
-   LOGO 3D (El Barranquitruck) — dibujado en SVG + CSS 3D, sin WebGL
+   LOGO 3D (obsoleto) — dibujado en SVG + CSS 3D, sin WebGL
    ================================================================= */
 .rm-coin { --s: 40px; position: relative; width: var(--s); height: var(--s); flex-shrink: 0; perspective: 360px; display: inline-block; }
 .rm-coin__tilt, .rm-coin__body, .rm-coin__edge, .rm-coin__back, .rm-coin__sheen, .rm-coin__shadow { display: block; }

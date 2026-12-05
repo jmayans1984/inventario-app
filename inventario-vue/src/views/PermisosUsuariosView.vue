@@ -2,25 +2,12 @@
   <MainLayout>
     <div class="pc-container">
 
-      <!-- BREADCRUMB -->
-      <div class="pc-breadcrumb">
-        <span class="bc-root">CONFIGURACIÓN</span>
-        <v-icon size="13" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">Permisos de Usuarios</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="pc-header">
-        <div class="pc-header-left">
-          <div class="pc-icon-wrap">
-            <v-icon size="22" color="white">mdi-account-lock-outline</v-icon>
-          </div>
-          <div>
-            <h1 class="pc-title">PERMISOS DE USUARIOS</h1>
-            <p class="pc-sub">Activa o desactiva módulos para cada usuario individual</p>
-          </div>
-        </div>
-      </div>
+      <PageHeader
+        title="Permisos de Usuarios"
+        description="Activa o desactiva módulos para cada usuario individual"
+        :crumbs="['Configuración', 'Permisos de Usuarios']"
+      >
+      </PageHeader>
 
       <!-- BODY — dos columnas -->
       <div class="pc-body">
@@ -43,7 +30,7 @@
           </div>
 
           <div v-if="loadingUsuarios" class="pc-loading">
-            <v-progress-circular indeterminate color="#f59e0b" size="28" />
+            <v-progress-circular indeterminate color="primary" size="28" />
           </div>
 
           <div v-else-if="usuarios.length === 0" class="pc-empty">
@@ -87,7 +74,7 @@
                 <div class="pc-panel-sub">Usuario: {{ usuarioSeleccionado.usuario }}</div>
               </div>
               <v-btn
-                color="#f59e0b"
+                color="primary"
                 variant="flat"
                 rounded="lg"
                 :loading="guardando"
@@ -187,6 +174,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../components/layouts/MainLayout.vue'
+import PageHeader from '../components/common/PageHeader.vue'
 import { API_BASE, MODULES } from '../utils/constants'
 import { useAuthStore } from '../stores/auth'
 

@@ -2,33 +2,20 @@
   <MainLayout>
     <div class="kpi-container">
 
-      <!-- BREADCRUMB -->
-      <div class="breadcrumb">
-        <span class="bc-root">GERENCIA</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-cat">Reportes</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">KPIs</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="page-header">
-        <div class="header-left">
-          <div class="header-icon">
-            <v-icon size="24" color="white">mdi-gauge</v-icon>
-          </div>
-          <div>
-            <h1 class="page-title">INDICADORES CLAVE DE DESEMPEÑO</h1>
-            <p class="page-sub">Métricas globales del negocio — datos históricos completos</p>
-          </div>
-        </div>
-        <v-btn color="#C88A00" variant="flat" prepend-icon="mdi-refresh" :loading="loading" @click="cargar">
+      <PageHeader
+        title="KPIs"
+        description="Métricas globales del negocio — datos históricos completos"
+        :crumbs="['Gerencia', 'Reportes', 'KPIs']"
+      >
+        <template #actions>
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-refresh" :loading="loading" @click="cargar">
           Actualizar
-        </v-btn>
-      </div>
+          </v-btn>
+        </template>
+      </PageHeader>
 
       <div v-if="loading" class="loading-full">
-        <v-progress-circular indeterminate color="#C88A00" size="48" />
+        <v-progress-circular indeterminate color="primary" size="48" />
         <p>Calculando indicadores...</p>
       </div>
 
@@ -209,6 +196,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
+import PageHeader from '../../components/common/PageHeader.vue'
 import api from '../../services/api'
 import { useAuthStore } from '../../stores/auth'
 
@@ -273,11 +261,6 @@ onMounted(cargar)
 .bc-current { color: rgba(var(--v-theme-on-surface),.7); }
 
 /* Header */
-.page-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-.header-left { display: flex; align-items: center; gap: 14px; }
-.header-icon { width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg,#C88A00,#C88A00); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.page-title { font-size: 17px; font-weight: 600; letter-spacing: .5px; margin: 0; }
-.page-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 
 /* Loading */
 .loading-full { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 80px; color: rgba(var(--v-theme-on-surface),.4); font-size: 13px; }

@@ -32,7 +32,7 @@
         .estado i { width: 8px; height: 8px; border-radius: 50%; background: #ffc13d; box-shadow: 0 0 0 5px rgba(255,193,61,.14); animation: lg-punto 2s ease-in-out infinite; }
         @keyframes lg-punto { 50% { box-shadow: 0 0 0 9px rgba(255,193,61,0); } }
 
-        .logo { width: min(86%, 330px); height: auto; display: block; margin: 2px auto 0; filter: drop-shadow(0 18px 30px rgba(0,0,0,.55)); transition: width 300ms var(--ease-out); }
+        .logo { width: min(86%, 330px); height: auto; aspect-ratio: 720 / 309; display: block; margin: 2px auto 0; filter: drop-shadow(0 18px 30px rgba(0,0,0,.55)); transition: width 300ms var(--ease-out); }
         .titulo { font-size: 27px; line-height: 1.08; font-weight: 800; letter-spacing: -.03em; text-align: center; color: #fff8df; }
         .titulo b { color: var(--accent); font-weight: 800; }
         .sub { font-size: 13px; line-height: 1.5; text-align: center; color: rgba(255,248,223,.62); max-width: 320px; margin: -6px auto 0; }
@@ -189,8 +189,19 @@
         })();
 
         // Con el teclado abierto se compacta la parte de arriba para que el formulario no quede tapado
-        document.addEventListener('focusin', e => { if (e.target.matches('.fld input')) document.body.classList.add('tec'); });
-        document.addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement || !document.activeElement.matches('.fld input')) document.body.classList.remove('tec'); }, 80));
+        // iOS no reduce la ventana al abrir el teclado: se reserva su alto y se sube el formulario hasta que se vea el botón
+        function ajustarTeclado() {
+            const vv = window.visualViewport; if (!vv) return;
+            const alto = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+            // El modo compacto solo se activa si el teclado realmente está abierto (no por tener un campo enfocado)
+            const abierto = alto > 120 && !!document.activeElement && document.activeElement.matches('.fld input');
+            document.body.classList.toggle('tec', abierto);
+            document.querySelector('.lg').style.paddingBottom = abierto ? alto + 'px' : '';
+            if (abierto) { const b = document.querySelector('.sh'); if (b) b.scrollIntoView({ block: 'end', behavior: 'smooth' }); }
+        }
+        if (window.visualViewport) { visualViewport.addEventListener('resize', ajustarTeclado); visualViewport.addEventListener('scroll', ajustarTeclado); }
+        document.addEventListener('focusin', e => { if (e.target.matches('.fld input')) { setTimeout(ajustarTeclado, 150); setTimeout(ajustarTeclado, 450); } });
+        document.addEventListener('focusout', () => setTimeout(ajustarTeclado, 120));
 
         function mostrarError(msg) {
             const el = document.getElementById('loginError');

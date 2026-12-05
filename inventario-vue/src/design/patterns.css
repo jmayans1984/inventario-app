@@ -116,7 +116,7 @@ html.rm-premium [data-rm-spot]:hover::after { opacity: 1; }
 html.rm-premium [data-rm-spot] { position: relative; isolation: isolate; }
 
 /* ── Grillas tipo libro mayor (todas las tablas del módulo) ─────────── */
-html.rm-premium :is(.table-container, .prov-table-wrapper, .cc-table-wrapper, .cb-table-wrapper) {
+html.rm-premium :is(.table-container, .prov-table-wrapper, .cc-table-wrapper, .cb-table-wrapper, .tabla-card) {
   background: var(--rm-surface) !important;
   border: 0 !important;
   border-radius: var(--rm-r-lg) !important;
@@ -124,14 +124,14 @@ html.rm-premium :is(.table-container, .prov-table-wrapper, .cc-table-wrapper, .c
   overflow: hidden !important;
 }
 
-html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .er-table, .dlg-table, .lineas-tabla, .detalle-table, .cxp-incluir-tabla) {
+html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .er-table, .dlg-table, .lineas-tabla, .crud-table, .detalle-table, .cxp-incluir-tabla) {
   font-variant-numeric: tabular-nums;
 }
 
-html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .dlg-table, .lineas-tabla) thead :is(tr, th) {
+html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .dlg-table, .lineas-tabla, .crud-table) thead :is(tr, th) {
   background: color-mix(in srgb, var(--rm-surface) 82%, var(--rm-surface-sunken)) !important;
 }
-html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .dlg-table, .lineas-tabla) thead th {
+html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .dlg-table, .lineas-tabla, .crud-table) thead th {
   padding: 11px 14px !important;
   border-bottom: 1px solid var(--rm-hairline) !important;
   color: var(--rm-ink-3) !important;
@@ -145,13 +145,13 @@ html.rm-premium :is(th.sortable, .sortable-header, .data-table th[class*="col-"]
 }
 html.rm-premium :is(.sort-icon) { transition: transform var(--rm-d-tab) var(--rm-spring), opacity var(--rm-d-hover); }
 
-html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .dlg-table, .lineas-tabla) tbody td {
+html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .dlg-table, .lineas-tabla, .crud-table) tbody td {
   padding: 11px 14px !important;
   border-bottom: 1px solid var(--rm-grid-line) !important;
   color: var(--rm-ink-2) !important;
   transition: background-color var(--rm-d-hover) var(--rm-ease-out), box-shadow var(--rm-d-hover) var(--rm-ease-out);
 }
-html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .er-table, .dlg-table, .lineas-tabla) tbody tr {
+html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .er-table, .dlg-table, .lineas-tabla, .crud-table) tbody tr {
   transform: none !important;
   box-shadow: none !important;
   animation: rm-rise-sm 380ms var(--rm-ease-out) both;
@@ -166,10 +166,10 @@ html.rm-premium table tbody tr:nth-child(10) { --row-index: 10; }
 html.rm-premium table tbody tr:nth-child(11) { --row-index: 11; }
 html.rm-premium table tbody tr:nth-child(n+12) { --row-index: 12; }
 
-html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .dlg-table, .lineas-tabla) tbody tr:hover {
+html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .dlg-table, .lineas-tabla, .crud-table) tbody tr:hover {
   background: var(--rm-surface-hover) !important;
 }
-html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .dlg-table, .lineas-tabla) tbody tr:hover > td:first-child {
+html.rm-premium :is(.data-table, .prov-data-table, .cc-data-table, .cb-data-table, .preview-table-modern, .dlg-table, .lineas-tabla, .crud-table) tbody tr:hover > td:first-child {
   box-shadow: inset 2px 0 0 var(--rm-accent);
 }
 
@@ -180,7 +180,7 @@ html.rm-premium :is(.action-buttons) { transition: opacity var(--rm-d-hover) var
 }
 
 /* Insignias de código y montos */
-html.rm-premium :is(.codigo-badge, .badge-codigo, .badge-codigo-moderno, .cuenta-badge-modern) {
+html.rm-premium :is(.codigo-badge, .badge-codigo, .badge-codigo-moderno, .cuenta-badge-modern, .cod-badge) {
   padding: 3px 8px !important;
   border-radius: var(--rm-r-xs) !important;
   background: var(--rm-surface-sunken) !important;
@@ -261,3 +261,7 @@ html.rm-premium .table-container .table-header .search-bar:focus-within {
 }
 html.rm-premium .table-container .table-header .search-bar .search-icon { transition: color var(--rm-d-field), transform var(--rm-d-tab) var(--rm-spring); }
 html.rm-premium .table-container .table-header .search-bar:focus-within .search-icon { color: var(--rm-accent); transform: scale(1.1); }
+
+/* Cajas informativas: fondo dorado suave, texto en tinta normal */
+.v-alert.rm-info { border: 1px solid rgba(200,138,0,.25); }
+.v-alert.rm-info .v-alert__content { color: rgba(var(--v-theme-on-surface), .75); }

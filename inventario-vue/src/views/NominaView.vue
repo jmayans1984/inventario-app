@@ -3,121 +3,136 @@
     <div class="mod-container">
 
       <!-- ═══════════ HERO CON KPIs EN VIVO ═══════════ -->
-      <div class="nom-hero">
-        <div class="nom-hero-glow"></div>
-        <div class="nom-hero-top">
-          <div class="nom-hero-left">
-            <div class="nom-hero-icon"><v-icon size="30" color="white">mdi-account-group-outline</v-icon></div>
+      <section class="cbl-hero" data-rm-spot>
+        <div class="cbl-hero-mesh" aria-hidden="true"></div>
+        <div class="cbl-hero-grid" aria-hidden="true"></div>
+
+        <div class="cbl-hero-top">
+          <div class="cbl-hero-left">
+            <div class="cbl-hero-icon"><v-icon size="24" color="#171717">mdi-account-group-outline</v-icon></div>
             <div>
-              <div class="nom-hero-title">NÓMINA</div>
-              <div class="nom-hero-sub">Gestión de empleados, horarios, liquidaciones y recibos de pago</div>
+              <div class="cbl-hero-eyebrow"><span class="rm-live-dot"></span> Equipo y horarios</div>
+              <h1 class="cbl-hero-title">Nómina</h1>
+              <p class="cbl-hero-sub">Gestión de empleados, horarios, liquidaciones y recibos de pago</p>
             </div>
           </div>
-          <div class="nom-hero-fecha">
-            <v-icon size="13" color="rgba(255,255,255,.55)">mdi-calendar-outline</v-icon>
-            {{ fechaHoy }}
+          <div class="cbl-hero-right">
+            <div class="cbl-hero-fecha">
+              <v-icon size="13">mdi-calendar-outline</v-icon>
+              {{ fechaHoy }}
+            </div>
           </div>
         </div>
 
-        <!-- KPIs -->
-        <div class="nom-kpi-row">
-          <div class="nom-kpi" @click="go('/nomina/configuracion/empleados')">
-            <div class="nom-kpi-icon"><v-icon size="18" color="white">mdi-account-check-outline</v-icon></div>
-            <div>
-              <div class="nom-kpi-val">
-                <span v-if="!empLoading" v-rm-count>{{ equipo.total }}</span>
-                <span v-else class="nom-kpi-skel"></span>
-              </div>
-              <div class="nom-kpi-lbl">Empleados activos</div>
-            </div>
-          </div>
-          <div class="nom-kpi" @click="go('/nomina/configuracion/empleados')">
-            <div class="nom-kpi-icon"><v-icon size="18" color="white">mdi-badge-account-outline</v-icon></div>
-            <div>
-              <div class="nom-kpi-val">
-                <span v-if="!empLoading" v-rm-count>{{ equipo.w2 }}</span>
-                <span v-else class="nom-kpi-skel"></span>
-              </div>
-              <div class="nom-kpi-lbl">Empleados W2</div>
-            </div>
-          </div>
-          <div class="nom-kpi" @click="go('/nomina/configuracion/empleados')">
-            <div class="nom-kpi-icon"><v-icon size="18" color="white">mdi-account-hard-hat-outline</v-icon></div>
-            <div>
-              <div class="nom-kpi-val">
-                <span v-if="!empLoading" v-rm-count>{{ equipo.c1099 }}</span>
-                <span v-else class="nom-kpi-skel"></span>
-              </div>
-              <div class="nom-kpi-lbl">Contratistas 1099</div>
-            </div>
-          </div>
-          <div class="nom-kpi" @click="go('/nomina/procesos/horario')">
-            <div class="nom-kpi-icon"><v-icon size="18" color="white">mdi-clock-outline</v-icon></div>
-            <div>
-              <div class="nom-kpi-val">
-                <span v-if="!horasLoading">{{ totalHoras.toFixed(1) }}h</span>
-                <span v-else class="nom-kpi-skel"></span>
-              </div>
-              <div class="nom-kpi-lbl">Horas esta semana</div>
-            </div>
-          </div>
+        <div class="cbl-kpi-row">
+          <button type="button" class="cbl-kpi" :style="{ '--kc': '#C88A00', '--i': 0 }" @click="go('/nomina/configuracion/empleados')">
+            <span class="cbl-kpi-head">
+              <span class="cbl-kpi-icon"><v-icon size="16">mdi-account-check-outline</v-icon></span>
+              <span class="cbl-kpi-lbl">Empleados activos</span>
+            </span>
+            <span class="cbl-kpi-val">
+              <span v-if="!empLoading" v-rm-count>{{ equipo.total }}</span>
+                <span v-else class="cbl-kpi-skel rm-skel"></span>
+            </span>
+            <span class="cbl-kpi-foot"><span class="cbl-kpi-share">Plantilla actual</span></span>
+          </button>
+          <button type="button" class="cbl-kpi" :style="{ '--kc': '#C88A00', '--i': 1 }" @click="go('/nomina/configuracion/empleados')">
+            <span class="cbl-kpi-head">
+              <span class="cbl-kpi-icon"><v-icon size="16">mdi-badge-account-outline</v-icon></span>
+              <span class="cbl-kpi-lbl">Empleados W2</span>
+            </span>
+            <span class="cbl-kpi-val">
+              <span v-if="!empLoading" v-rm-count>{{ equipo.w2 }}</span>
+                <span v-else class="cbl-kpi-skel rm-skel"></span>
+            </span>
+            <span class="cbl-kpi-foot"><span class="cbl-kpi-share">Con nómina</span></span>
+          </button>
+          <button type="button" class="cbl-kpi" :style="{ '--kc': '#C88A00', '--i': 2 }" @click="go('/nomina/configuracion/empleados')">
+            <span class="cbl-kpi-head">
+              <span class="cbl-kpi-icon"><v-icon size="16">mdi-account-hard-hat-outline</v-icon></span>
+              <span class="cbl-kpi-lbl">Contratistas 1099</span>
+            </span>
+            <span class="cbl-kpi-val">
+              <span v-if="!empLoading" v-rm-count>{{ equipo.c1099 }}</span>
+                <span v-else class="cbl-kpi-skel rm-skel"></span>
+            </span>
+            <span class="cbl-kpi-foot"><span class="cbl-kpi-share">Pago por servicios</span></span>
+          </button>
+          <button type="button" class="cbl-kpi" :style="{ '--kc': '#C88A00', '--i': 3 }" @click="go('/nomina/procesos/horario')">
+            <span class="cbl-kpi-head">
+              <span class="cbl-kpi-icon"><v-icon size="16">mdi-clock-outline</v-icon></span>
+              <span class="cbl-kpi-lbl">Horas esta semana</span>
+            </span>
+            <span class="cbl-kpi-val">
+              <span v-if="!horasLoading">{{ totalHoras.toFixed(1) }}h</span>
+                <span v-else class="cbl-kpi-skel rm-skel"></span>
+            </span>
+            <span class="cbl-kpi-foot"><span class="cbl-kpi-share">Registradas en horario</span></span>
+          </button>
         </div>
-      </div>
+      </section>
 
       <!-- ═══════════ CUERPO: NAVEGACIÓN + PANELES ═══════════ -->
-      <div class="nom-body">
+      <div class="cbl-body">
 
         <!-- ── Columna izquierda: navegación ── -->
-        <div class="nom-nav">
+        <nav class="cbl-nav" aria-label="Secciones de Nómina">
           <div class="mod-nav-top">
+            <span class="cbl-nav-title">Accesos</span>
             <button class="mod-personalizar" @click="dialogAbierto = true">
               <v-icon size="14">mdi-tune-variant</v-icon>
               Personalizar accesos
             </button>
           </div>
-          <div v-for="sec in secciones" :key="sec.label" class="nom-sec">
-            <div class="nom-sec-label">
-              <v-icon size="13" :color="sec.color">{{ sec.icon }}</v-icon>
+          <div v-for="(sec, si) in secciones" :key="sec.label" class="cbl-sec">
+            <div class="cbl-sec-label" :style="{ '--ac': secColor(sec) }">
+              <span class="cbl-sec-dot"></span>
               {{ sec.label }}
+              <span class="cbl-sec-count">{{ sec.items.length }}</span>
             </div>
-            <div class="nom-grid">
+            <div class="cbl-grid">
               <div
-                v-for="item in sec.items"
+                v-for="(item, ii) in sec.items"
                 :key="item.path"
-                class="nom-card"
-                :style="{ '--ac': sec.color }"
+                class="cbl-card"
+                role="link"
+                tabindex="0"
+                data-rm-spot
+                :style="{ '--ac': secColor(sec), '--i': si * 2 + ii }"
                 @click="go(item.path)"
+                @keydown.enter.prevent="go(item.path)"
+                @keydown.space.prevent="go(item.path)"
               >
-                <div class="nom-card-icon" :style="{ background: sec.iconBg }">
-                  <v-icon size="20" color="white">{{ item.icon }}</v-icon>
+                <div class="cbl-card-icon">
+                  <v-icon size="20">{{ item.icon }}</v-icon>
                 </div>
-                <div class="nom-card-body">
-                  <div class="nom-card-title">{{ item.title }}</div>
-                  <div class="nom-card-desc">{{ item.desc }}</div>
+                <div class="cbl-card-body">
+                  <div class="cbl-card-title">{{ item.title }}</div>
+                  <div class="cbl-card-desc">{{ item.desc }}</div>
                 </div>
-                <v-icon size="15" :color="sec.color" class="nom-card-arrow">mdi-arrow-right</v-icon>
+                <span class="cbl-card-arrow"><v-icon size="16">mdi-arrow-right</v-icon></span>
               </div>
             </div>
           </div>
-        </div>
+        </nav>
 
         <!-- ── Columna derecha: paneles en vivo ── -->
-        <div class="nom-side">
+        <div class="cbl-side">
 
           <!-- Equipo -->
-          <div class="nom-panel">
-            <div class="nom-panel-header">
-              <div class="nom-panel-title">
+          <div class="cbl-panel">
+            <div class="cbl-panel-header">
+              <div class="cbl-panel-title">
                 <v-icon size="14" color="secondary">mdi-account-group-outline</v-icon>
                 EQUIPO ACTIVO
               </div>
-              <button class="nom-panel-link" @click="go('/nomina/configuracion/empleados')">Ver empleados</button>
+              <button class="cbl-panel-link" @click="go('/nomina/configuracion/empleados')">Ver empleados</button>
             </div>
             <div v-if="empLoading" class="nom-panel-loading">
               <v-progress-circular indeterminate size="20" width="2" color="secondary" />
             </div>
             <template v-else>
-              <div v-if="equipo.total === 0" class="nom-panel-empty">
+              <div v-if="equipo.total === 0" class="cbl-panel-empty">
                 <v-icon size="22" color="rgba(var(--v-theme-on-surface),.3)">mdi-account-off-outline</v-icon>
                 <span>Sin empleados activos</span>
               </div>
@@ -152,13 +167,13 @@
           </div>
 
           <!-- Horas de la semana por CCosto -->
-          <div class="nom-panel">
-            <div class="nom-panel-header">
-              <div class="nom-panel-title">
+          <div class="cbl-panel">
+            <div class="cbl-panel-header">
+              <div class="cbl-panel-title">
                 <v-icon size="14" color="secondary">mdi-clock-outline</v-icon>
                 HORAS DE LA SEMANA
               </div>
-              <button class="nom-panel-link" @click="go('/nomina/procesos/horario')">Ir a horario</button>
+              <button class="cbl-panel-link" @click="go('/nomina/procesos/horario')">Ir a horario</button>
             </div>
             <div v-if="horasLoading" class="nom-panel-loading">
               <v-progress-circular indeterminate size="20" width="2" color="secondary" />
@@ -167,7 +182,7 @@
               <div v-if="semanaInfo" class="nom-hr-semana">
                 {{ fmtFechaCorta(semanaInfo.inicio) }} — {{ fmtFechaCorta(semanaInfo.fin) }}
               </div>
-              <div v-if="horasCcosto.length === 0" class="nom-panel-empty">
+              <div v-if="horasCcosto.length === 0" class="cbl-panel-empty">
                 <v-icon size="22" color="rgba(var(--v-theme-on-surface),.3)">mdi-calendar-blank-outline</v-icon>
                 <span>Sin horas registradas esta semana</span>
               </div>
@@ -336,10 +351,14 @@ onMounted(() => {
   cargarEquipo()
   cargarHoras()
 })
+
+// Colores de sección iguales a la portada de Contabilidad
+const SEC_COLOR = { 'CONFIGURACIÓN': '#171717', 'PROCESOS': '#C88A00', 'REPORTES': '#52525B', 'INFORMES': '#52525B' }
+const secColor = (sec) => SEC_COLOR[(sec.label || '').toUpperCase()] || '#C88A00'
 </script>
 
 <style scoped>
-.mod-container { padding: 24px; max-width: 1280px; margin: 0 auto; }
+.mod-container { padding: 28px 28px 40px; max-width: 1320px; margin: 0 auto; }
 
 /* ═══ HERO ═══ */
 .nom-hero {
@@ -429,24 +448,7 @@ onMounted(() => {
 
 /* ═══ Paneles laterales ═══ */
 .nom-side { display: flex; flex-direction: column; gap: 16px; }
-.nom-panel {
-  background: rgb(var(--v-theme-surface));
-  border: 1px solid rgba(var(--v-theme-on-surface), .07);
-  border-radius: 14px; padding: 16px;
-}
-.nom-panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.nom-panel-title { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .8px; color: rgba(var(--v-theme-on-surface), .6); }
-.nom-panel-link {
-  border: none; background: transparent; cursor: pointer;
-  font-size: 11px; font-weight: 600; color: var(--indigo);
-  padding: 2px 6px; border-radius: 6px; transition: background .15s;
-}
-.nom-panel-link:hover { background: color-mix(in srgb, var(--indigo) 8%, transparent); }
 .nom-panel-loading { display: flex; justify-content: center; padding: 20px; }
-.nom-panel-empty {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  padding: 18px 0; font-size: 12px; color: rgba(var(--v-theme-on-surface), .45);
-}
 
 /* Panel equipo: chips */
 .nom-eq-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }

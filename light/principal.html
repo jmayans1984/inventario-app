@@ -9,21 +9,22 @@
         body { padding-top: 0; background: var(--bg-primary); }
         .hm { padding: 0 0 8px; }
         /* ── Cabina oscura ── */
-        .hm-top { position: relative; overflow: hidden; color: #fff; padding: calc(18px + env(safe-area-inset-top, 0px)) 18px 56px; background: #141414; border-radius: 0 0 32px 32px; }
+        .hm-top { position: relative; overflow: hidden; color: #fff; padding: calc(18px + env(safe-area-inset-top, 0px)) 18px 44px; background: #141414; border-radius: 0 0 32px 32px; }
         .hm-top::before { content: ''; position: absolute; width: 340px; height: 340px; right: -110px; top: -140px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,184,0,.55), rgba(255,184,0,0) 70%); animation: hm-flota 9s ease-in-out infinite alternate; }
         .hm-top::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 28px 28px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%); mask-image: linear-gradient(180deg, #000, transparent 85%); }
         @keyframes hm-flota { to { transform: translate(-40px, 30px) scale(1.15); } }
         .hm-top > * { position: relative; z-index: 1; }
         .hm-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
         .hm-marca { display: flex; align-items: center; gap: 10px; min-width: 0; }
-        .hm-marca img { width: 38px; height: 38px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,184,0,.6); }
+        .hm-marca img { height: 42px; width: auto; filter: drop-shadow(0 4px 10px rgba(0,0,0,.45)); }
         .hm-emp { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.65); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .hm-btns { display: flex; gap: 8px; }
         .hm-btn { width: 38px; height: 38px; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.07); color: #fff; display: grid; place-items: center; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
         .hm-btn:active { transform: scale(.92); }
-        .hm-saludo { margin-top: 26px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-        .hm-nombre { margin-top: 4px; font-size: 34px; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; text-transform: none; }
-        .hm-fecha { margin-top: 6px; font-size: 13px; color: rgba(255,255,255,.55); text-transform: none; }
+        .hm-fila { margin-top: 14px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+        .hm-saludo { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+        .hm-nombre { font-size: 26px; line-height: 1.1; font-weight: 800; letter-spacing: -.03em; text-transform: none; }
+        .hm-fecha { margin-top: 4px; font-size: 13px; color: rgba(255,255,255,.55); text-transform: none; }
         /* ── Comando ── */
         .hm-cmd { position: relative; z-index: 5; margin: -30px 16px 0; }
         .hm-cmd-in { display: flex; align-items: center; gap: 10px; background: var(--surface); border-radius: 18px; padding: 0 16px; height: 56px; box-shadow: 0 14px 34px -12px rgba(0,0,0,.35), 0 0 0 1px var(--border-light); }
@@ -73,7 +74,7 @@
         <div class="hm-top">
             <div class="hm-bar">
                 <div class="hm-marca">
-                    <img src="../assets/logo.png" alt="Logo">
+                    <img src="../assets/insignia.png" alt="RestManager Pro">
                     <span class="hm-emp" id="empresaNombre">—</span>
                 </div>
                 <div class="hm-btns">
@@ -86,8 +87,7 @@
                     </button>
                 </div>
             </div>
-            <div class="hm-saludo" id="saludo">Hola</div>
-            <div class="hm-nombre" id="greetingName">Usuario</div>
+            <div class="hm-fila"><div class="hm-saludo" id="saludo">Hola</div><div class="hm-nombre" id="greetingName">Usuario</div></div>
             <div class="hm-fecha" id="fechaHoy"></div>
         </div>
 

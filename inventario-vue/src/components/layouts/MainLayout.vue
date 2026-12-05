@@ -147,7 +147,7 @@
 
           <!-- Con submenús, menú recogido: el icono abre una lista flotante con submenús e ítems -->
           <div v-else-if="compacto && !isMobile" :style="{ '--mod-color': mod.color }">
-            <v-menu class="sb-flot" location="end top" :offset="10" transition="fade-transition" scrim>
+            <v-menu class="sb-flot" location="end top" :offset="10" transition="fade-transition" scrim :model-value="flotAbierto === mod.id" @update:model-value="v => { if (v) flotAbierto = mod.id; else if (flotAbierto === mod.id) flotAbierto = null }">
               <template #activator="{ props: menuProps, isActive: menuAbierto }">
                 <router-link :to="mod.path" custom v-slot="{ isActive }">
                   <div v-bind="menuProps" class="menu-item" :class="{ 'menu-item-active': isActive || menuAbierto, 'menu-flot-abierto': menuAbierto }" :title="mod.name">
@@ -669,6 +669,10 @@ function onModuleClick(mod, navigate) {
 // ─── Indicador activo deslizante del menú lateral ───────────────────────────
 const menuRef = ref(null)
 const indicador = reactive({ top: 0, alto: 40, izq: 10, ancho: 0, visible: false, hoja: false })
+// Lista flotante del menú recogido: solo UNA abierta a la vez (antes quedaban varias iluminadas)
+const flotAbierto = ref(null)
+watch(() => route.path, () => { flotAbierto.value = null })
+
 function oculto(el) { return !el || !!el.closest('.sb-collapse:not(.is-open)') || el.getBoundingClientRect().height === 0 }
 function ubicarIndicador() {
   const cont = menuRef.value

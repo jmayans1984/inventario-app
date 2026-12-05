@@ -2,32 +2,19 @@
   <MainLayout>
     <div class="bodega-container">
 
-      <!-- BREADCRUMB -->
-      <div class="bodega-breadcrumb">
-        <span class="bc-root">CONFIGURACIÓN</span>
-        <v-icon size="13" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">Bodega Maestra</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="bodega-header">
-        <div class="bodega-header-left">
-          <div class="bodega-icon-wrap">
-            <v-icon size="22" color="white">mdi-warehouse</v-icon>
-          </div>
-          <div>
-            <h1 class="bodega-title">BODEGA MAESTRA / PROVEEDURÍA</h1>
-            <p class="bodega-sub">Designa qué bodega es la principal para control de stock y operaciones críticas</p>
-          </div>
-        </div>
-      </div>
+      <PageHeader
+        title="Bodega Maestra"
+        description="Designa qué bodega es la principal para control de stock y operaciones críticas"
+        :crumbs="['Configuración', 'Bodega Maestra']"
+      >
+      </PageHeader>
 
       <!-- CONTENIDO -->
       <div class="bodega-content">
         <v-card class="bodega-card">
           <v-card-text class="pt-8">
             <div v-if="loading" class="bodega-loading">
-              <v-progress-circular indeterminate color="#C88A00" size="36" />
+              <v-progress-circular indeterminate color="primary" size="36" />
               <p>Cargando información...</p>
             </div>
 
@@ -139,7 +126,7 @@
                       hide-details
                     />
                     <v-btn
-                      color="#C88A00"
+                      color="primary"
                       variant="flat"
                       size="small"
                       @click="guardarPctImprevisto"
@@ -166,7 +153,7 @@
               </div>
 
               <div v-if="success" class="success-box">
-                <v-icon size="18" color="#10b981">mdi-check-circle</v-icon>
+                <v-icon size="18" color="success">mdi-check-circle</v-icon>
                 <span>{{ success }}</span>
               </div>
             </template>
@@ -186,6 +173,7 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 import MainLayout from '../components/layouts/MainLayout.vue'
+import PageHeader from '../components/common/PageHeader.vue'
 import { useAuthStore } from '../stores/auth'
 import { bodegaMaestraService } from '../services/bodega-maestra.service'
 import api from '../services/api'
@@ -316,7 +304,7 @@ onMounted(cargar)
 </script>
 
 <style scoped>
-.bodega-container { padding: 24px; max-width: 900px; margin: 0 auto; }
+.bodega-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 .bodega-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
 .bc-root { font-size: 12px; font-weight: 600; color: #C88A00; text-transform: uppercase; letter-spacing: .5px; }
@@ -325,7 +313,7 @@ onMounted(cargar)
 
 .bodega-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
 .bodega-header-left { display: flex; align-items: center; gap: 16px; }
-.bodega-icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg,#C88A00,#C88A00); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(8,145,178,.35); }
+.bodega-icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg,#C88A00,#C88A00); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(200,138,0,.35); }
 .bodega-title { font-size: 20px; font-weight: 600; letter-spacing: .5px; margin: 0; }
 .bodega-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 
@@ -350,9 +338,9 @@ onMounted(cargar)
 
 .bodega-selector-section {
   padding: 16px;
-  background: rgba(8,145,178,.08);
+  background: var(--rm-accent-wash, rgba(255,184,0,.08));
   border-radius: 8px;
-  border: 1px solid rgba(8,145,178,.2);
+  border: 1px solid rgba(200,138,0,.2);
 }
 
 .selector-label { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
@@ -368,7 +356,7 @@ onMounted(cargar)
   display: flex;
   gap: 12px;
   padding: 12px 16px;
-  background: rgba(8,145,178,.08);
+  background: var(--rm-accent-wash, rgba(255,184,0,.08));
   border-left: 3px solid #C88A00;
   border-radius: 6px;
   margin-top: 16px;

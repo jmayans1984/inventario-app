@@ -41,6 +41,7 @@
               item-title="nombre"
               item-value="codigo"
               label="Centro de Costo *"
+              prepend-inner-icon="mdi-store-outline"
               variant="outlined"
               density="compact"
               hide-details="auto"
@@ -69,8 +70,8 @@
 
           <div class="mp-field mp-field--btn">
             <v-btn
-              color="var(--indigo)"
-              variant="elevated"
+              color="primary"
+              variant="flat"
               prepend-icon="mdi-magnify"
               :loading="loading"
               @click="generar"
@@ -79,8 +80,8 @@
             </v-btn>
             <v-btn
               v-if="productosAgrupados.length > 0"
-              color="error"
-              variant="outlined"
+              color="secondary"
+              variant="flat"
               prepend-icon="mdi-file-pdf-box"
               class="ml-2"
               @click="exportarPDF"
@@ -95,21 +96,28 @@
       <!-- MENSAJES -->
       <v-alert v-if="errorMsg" type="error" variant="tonal" class="mb-4" closable @click:close="errorMsg=''">{{ errorMsg }}</v-alert>
 
+      <div v-if="productosAgrupados.length > 0">
+      <!-- KPIs -->
+      <div class="mp-kpi-grid">
+        <KpiCard
+          v-for="(kpi, i) in kpis"
+          :key="kpi.label"
+          :index="i"
+          :label="kpi.label"
+          :value="kpi.value"
+          :icon="kpi.icon"
+          :color="kpi.color"
+          :value-color="kpi.color"
+        />
+      </div>
+      </div>
+
       <!-- REPORTE -->
       <div v-if="productosAgrupados.length > 0" class="mp-reporte-card">
-
-        <!-- KPIs -->
-        <div class="kpi-grid mp-kpis">
-          <KpiCard
-            v-for="(kpi, i) in kpis"
-            :key="kpi.label"
-            :index="i"
-            :label="kpi.label"
-            :value="kpi.value"
-            :icon="kpi.icon"
-            :color="kpi.color"
-            :value-color="kpi.color"
-          />
+        <div class="mp-reporte-header">
+          <span class="mp-chip">{{ fmtFecha(fechaInicio) }} → {{ fmtFecha(fechaFin) }}</span>
+          <span class="mp-chip">{{ nombreCcosto }}</span>
+          <span class="mp-chip mp-chip--dark">{{ totalProductos }} productos</span>
         </div>
 
         <!-- TABLA -->
@@ -133,8 +141,7 @@
                 <!-- Fila de grupo -->
                 <tr class="mp-grupo-row">
                   <td colspan="9">
-                    <v-icon size="13" class="mr-1" style="opacity:.6">mdi-folder-outline</v-icon>
-                    {{ grupo.nombre }}
+                    <span class="mp-grupo-bar" />{{ grupo.nombre }}<span class="mp-grupo-n">{{ grupo.productos.length }}</span>
                   </td>
                 </tr>
 
@@ -207,6 +214,8 @@
 </template>
 
 <script setup>
+import PageHeader from '../../components/common/PageHeader.vue'
+import KpiCard from '../../components/common/KpiCard.vue'
 import { ref, computed } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import { useAuthStore } from '../../stores/auth'
@@ -349,6 +358,13 @@ const totalSalidas = computed(() =>
 const totalVentas = computed(() =>
   productosAgrupados.value.reduce((s, g) => s + g.productos.reduce((ss, p) => ss + p.totalVentas, 0), 0)
 )
+
+const kpis = computed(() => [
+  { label: 'Productos', value: String(totalProductos.value), icon: 'mdi-package-variant', color: 'var(--gold)' },
+  { label: 'Entradas', value: '+' + fmtNum(totalEntradas.value), icon: 'mdi-tray-arrow-down', color: 'var(--success)' },
+  { label: 'Salidas', value: fmtNum(totalSalidas.value), icon: 'mdi-tray-arrow-up', color: 'var(--error)' },
+  { label: 'Ventas', value: fmtNum(totalVentas.value), icon: 'mdi-cart-outline', color: 'var(--error)' },
+])
 
 // ── Generar ───────────────────────────────────────────────────────
 async function generar() {
@@ -495,16 +511,21 @@ function exportarPDF() {
 </script>
 
 <style scoped>
-.mp-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
+.mp-container { padding: 24px; width: 100%; max-width: none; margin: 0 auto; }
 
 
-.mp-form-card  { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 10px; padding: 16px 20px; margin-bottom: 16px; }
+.mp-form-card  { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 16px; box-shadow: var(--rm-e1, 0 1px 3px rgba(0,0,0,.06)); padding: 16px 20px; margin-bottom: 16px; }
 .mp-form-row   { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
 .mp-field       { min-width: 150px; flex: 1; }
 .mp-field--prod { min-width: 220px; flex: 1.5; }
 .mp-field--btn  { flex: 0 0 auto; display: flex; align-items: center; padding-top: 2px; }
 
-.mp-reporte-card { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 10px; overflow: hidden; }
+.mp-reporte-card { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 16px; box-shadow: var(--rm-e1, 0 1px 3px rgba(0,0,0,.06)); overflow: hidden; }
+.mp-reporte-header { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.07); }
+.mp-chip { padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(var(--v-theme-on-surface),.06); color: rgba(var(--v-theme-on-surface),.75); }
+.mp-chip--dark { background: #141414; color: #FFB800; }
+.mp-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-bottom: 16px; }
+@media (max-width: 900px) { .mp-kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 
 /* KPIs */
 .mp-kpis { display: flex; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.07); }
@@ -520,10 +541,10 @@ function exportarPDF() {
 .mp-table-wrap { overflow-x: auto; }
 .mp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 
-.mp-table thead th {
+.mp-table-wrap .mp-table thead th {
   position: sticky; top: 0; z-index: 2;
-  background: rgb(15,30,53);
-  color: rgba(203,213,225,1);
+  background: #141414 !important;
+  color: rgba(255,255,255,.75) !important;
   padding: 9px 10px;
   text-align: left;
   font-size: 11px; font-weight: 600;
@@ -535,20 +556,22 @@ function exportarPDF() {
 .th-prod  { min-width: 140px; }
 .th-und   { width: 52px; text-align: center !important; }
 .th-num   { text-align: right !important; width: 80px; }
-.th-ant   { color: var(--ink-400) !important; }
-.th-ent   { color: var(--success) !important; }
-.th-sal   { color: var(--gold) !important; }
-.th-ven   { color: var(--error) !important; }
-.th-saldo { color: var(--info) !important; }
+.mp-table thead .th-ant   { color: rgba(255,255,255,.75) !important; }
+.mp-table thead .th-ent   { color: #4ADE80 !important; }
+.mp-table thead .th-sal   { color: #FF8A80 !important; }
+.mp-table thead .th-ven   { color: #FF8A80 !important; }
+.mp-table thead .th-saldo { color: #FFB800 !important; }
 
 /* Filas de grupo */
 .mp-grupo-row td {
-  padding: 8px 12px 3px;
-  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px;
-  color: rgba(8,100,140,1);
-  background: rgba(240,249,255,.7);
+  padding: 9px 14px;
+  font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px;
+  color: rgb(var(--v-theme-on-surface));
+  background: rgba(255,184,0,.08); border-bottom: 1px solid rgba(255,184,0,.2);
   text-align: left;
 }
+.mp-grupo-bar { display: inline-block; width: 4px; height: 14px; border-radius: 2px; background: #FFB800; vertical-align: -2px; margin-right: 8px; }
+.mp-grupo-n { margin-left: 8px; padding: 1px 7px; border-radius: 999px; font-size: 11px; background: rgba(var(--v-theme-on-surface),.08); color: rgba(var(--v-theme-on-surface),.6); }
 
 /* Cabecera de producto */
 .mp-prod-header td {
@@ -561,11 +584,11 @@ function exportarPDF() {
 
 /* Filas de día */
 .mp-dia-row td {
-  padding: 3px 10px;
-  border-bottom: 1px solid rgba(var(--v-theme-on-surface),.03);
-  font-size: 12px;
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(var(--v-theme-on-surface),.04);
+  font-size: 12.5px;
 }
-.mp-dia-row:hover { background: rgba(var(--v-theme-on-surface),.02); }
+.mp-dia-row:hover { background: rgba(255,184,0,.07); }
 .td-fecha { text-align: center; font-size: 11px; font-family: var(--font-numeric); color: rgba(var(--v-theme-on-surface),.6); }
 .td-tipo  { }
 
@@ -577,7 +600,7 @@ function exportarPDF() {
   background: rgba(var(--v-theme-on-surface),.025);
   font-size: 12px;
 }
-.prod-total-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.4); }
+.mp-table .mp-prod-total td.prod-total-lbl { font-size: 10.5px !important; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.4); }
 
 /* Número general */
 .td-num { text-align: right !important; white-space: nowrap; }
@@ -588,9 +611,9 @@ function exportarPDF() {
 .num-ini     { color: rgba(var(--v-theme-on-surface),.45); }
 .num-ant     { color: rgba(var(--v-theme-on-surface),.4); font-size: 11px; }
 .num-entrada { color: var(--success); }
-.num-salida  { color: var(--gold); }
+.num-salida  { color: var(--error); }
 .num-venta   { color: var(--error); }
-.num-saldo   { color: var(--indigo); }
+.num-saldo   { color: rgb(var(--v-theme-on-surface)); font-weight: 700; }
 .num-neg     { color: var(--error); }
 .num-cero    { color: rgba(var(--v-theme-on-surface),.2); }
 .text-muted  { color: rgba(var(--v-theme-on-surface),.35); font-size: 11px; }
@@ -598,11 +621,11 @@ function exportarPDF() {
 
 /* Badges */
 .badge-cod { display:inline-block; padding:1px 6px; border-radius:4px; font-size:11px; font-weight:600; font-family: var(--font-numeric); background:rgba(var(--v-theme-on-surface),.07); }
-.badge-und { display:inline-block; padding:1px 6px; border-radius:4px; font-size:11px; background:rgba(8,145,178,.1); color:var(--indigo); font-weight:600; }
+.badge-und { display:inline-block; padding:1px 6px; border-radius:4px; font-size:11px; background:rgba(255,184,0,.16); color:#9A6A00; font-weight:700; }
 .badge-tipo { display:inline-block; padding:1px 7px; border-radius:4px; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.3px; white-space:nowrap; }
 .tipo-entrada  { background:rgba(16,185,129,.12);  color:var(--success); }
 .tipo-venta    { background:rgba(239,68,68,.12);   color:var(--error); }
-.tipo-salida   { background:rgba(245,158,11,.12);  color:var(--gold); }
+.tipo-salida   { background:rgba(239,68,68,.12);  color:var(--error); }
 .tipo-ajuste   { background:rgba(59,130,246,.12);  color:var(--info); }
 .tipo-devol    { background:rgba(255,184,0,.12);  color:#C88A00; }
 .tipo-traslado { background:rgba(20,184,166,.12);  color:#C88A00; }

@@ -82,32 +82,102 @@ html.rm-premium .warehouse-module { --alm-grid-accent: #71717A; }
 html.rm-premium :is(.production-module, .recipes-module, .payroll-module) { --ops-grid-accent: #71717A; }
 html.rm-premium .accounting-module { --acc-grid-accent: #71717A; }
 
-/* ── Inicio (DashboardView): héroe claro, KPIs con relieve ── */
+/* ── Inicio (DashboardView): héroe negro + dorado, futurista ── */
 html.rm-premium .dx-hero {
-  background: var(--rm-surface, #fff) !important; color: var(--rm-ink);
-  border-radius: 20px !important;
-  box-shadow: var(--rm-e2), var(--rm-inner-hi) !important;
-  isolation: isolate;
+  position: relative; overflow: hidden; isolation: isolate;
+  color: #fff;
+  border-radius: 22px !important;
+  background:
+    radial-gradient(120% 140% at 0% 0%, #1d1810 0%, transparent 55%),
+    linear-gradient(135deg, #0b0b0c 0%, #141210 45%, #0d0c0a 100%) !important;
+  box-shadow:
+    0 30px 60px -30px rgba(0,0,0,.65),
+    0 0 0 1px rgba(255,184,0,.14),
+    inset 0 1px 0 rgba(255,255,255,.06) !important;
   animation: rm-card-in 640ms var(--rm-ease-emph) both;
+
 }
-html.rm-premium .dx-hero-glow { background: radial-gradient(closest-side, rgba(255, 184, 0, 0.18), transparent 72%) !important; }
+/* Borde dorado que gira alrededor de la tarjeta */
+html.rm-premium .dx-hero::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: 3; pointer-events: none;
+  background: conic-gradient(from var(--dx-ang, 0deg), transparent 0deg, rgba(255,184,0,.0) 40deg, rgba(255,203,61,.95) 90deg, rgba(255,184,0,0) 140deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: dx-giro 7s linear infinite;
+}
+@property --dx-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes dx-giro { to { --dx-ang: 360deg; } }
+
+/* Auroras doradas difuminadas que se desplazan */
+html.rm-premium .dx-hero-glow {
+  top: -140px !important; right: -60px !important; width: 460px !important; height: 460px !important;
+  background: radial-gradient(closest-side, rgba(255,184,0,.55), rgba(255,140,0,.18) 45%, transparent 72%) !important;
+  filter: blur(18px); z-index: -1; mix-blend-mode: screen;
+  animation: dx-aurora-a 14s ease-in-out infinite alternate;
+}
+html.rm-premium .dx-hero::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  left: 18%; bottom: -220px; width: 520px; height: 320px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,203,61,.28), rgba(200,138,0,.10) 50%, transparent 75%);
+  filter: blur(26px); mix-blend-mode: screen;
+  animation: dx-aurora-b 18s ease-in-out infinite alternate;
+}
+@keyframes dx-aurora-a { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-120px,40px,0) scale(1.15); } 100% { transform: translate3d(-40px,90px,0) scale(.95); } }
+@keyframes dx-aurora-b { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(260px,-40px,0) scale(1.2); } }
+
+/* Piso en perspectiva (3D) con líneas doradas que respiran */
 html.rm-premium .dx-hero-grid {
-  background-image: linear-gradient(rgba(23, 23, 23, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(23, 23, 23, 0.035) 1px, transparent 1px) !important;
+  inset: 35% 0 0 0 !important; z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 220' preserveAspectRatio='none'%3E%3Cg stroke='%23FFB800' stroke-width='1.2' fill='none' vector-effect='non-scaling-stroke'%3E%3Cline x1='600' y1='-60' x2='-1800' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-1710' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-1620' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-1530' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-1440' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-1350' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-1260' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-1170' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-1080' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-990' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-900' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-810' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-720' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-630' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-540' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-450' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-360' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-270' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-180' y2='220'/%3E%3Cline x1='600' y1='-60' x2='-90' y2='220'/%3E%3Cline x1='600' y1='-60' x2='0' y2='220'/%3E%3Cline x1='600' y1='-60' x2='90' y2='220'/%3E%3Cline x1='600' y1='-60' x2='180' y2='220'/%3E%3Cline x1='600' y1='-60' x2='270' y2='220'/%3E%3Cline x1='600' y1='-60' x2='360' y2='220'/%3E%3Cline x1='600' y1='-60' x2='450' y2='220'/%3E%3Cline x1='600' y1='-60' x2='540' y2='220'/%3E%3Cline x1='600' y1='-60' x2='630' y2='220'/%3E%3Cline x1='600' y1='-60' x2='720' y2='220'/%3E%3Cline x1='600' y1='-60' x2='810' y2='220'/%3E%3Cline x1='600' y1='-60' x2='900' y2='220'/%3E%3Cline x1='600' y1='-60' x2='990' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1080' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1170' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1260' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1350' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1440' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1530' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1620' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1710' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1800' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1890' y2='220'/%3E%3Cline x1='600' y1='-60' x2='1980' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2070' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2160' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2250' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2340' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2430' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2520' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2610' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2700' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2790' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2880' y2='220'/%3E%3Cline x1='600' y1='-60' x2='2970' y2='220'/%3E%3Cline x1='0' y1='8.0' x2='1200' y2='8.0'/%3E%3Cline x1='0' y1='14.0' x2='1200' y2='14.0'/%3E%3Cline x1='0' y1='21.9' x2='1200' y2='21.9'/%3E%3Cline x1='0' y1='32.4' x2='1200' y2='32.4'/%3E%3Cline x1='0' y1='46.2' x2='1200' y2='46.2'/%3E%3Cline x1='0' y1='64.4' x2='1200' y2='64.4'/%3E%3Cline x1='0' y1='88.4' x2='1200' y2='88.4'/%3E%3Cline x1='0' y1='120.2' x2='1200' y2='120.2'/%3E%3Cline x1='0' y1='162.1' x2='1200' y2='162.1'/%3E%3Cline x1='0' y1='217.4' x2='1200' y2='217.4'/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% 100% no-repeat !important;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.45) 45%, transparent 100%) !important;
+  mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.45) 45%, transparent 100%) !important;
+  opacity: .38;
+  animation: dx-piso 5s ease-in-out infinite;
 }
-html.rm-premium .dx-greet-lbl { color: var(--rm-ink-3) !important; }
-html.rm-premium .dx-greet-name { color: var(--rm-ink) !important; }
-html.rm-premium .dx-greet-empresa { color: var(--rm-accent-strong) !important; }
-html.rm-premium .dx-greet-emoji { filter: none !important; }
-html.rm-premium .dx-clock-time { color: var(--rm-ink) !important; }
-html.rm-premium .dx-clock-date { color: var(--rm-ink-3) !important; }
+@keyframes dx-piso { 0%,100% { opacity: .28; } 50% { opacity: .5; } }
+/* Barrido de luz que cruza la tarjeta */
+html.rm-premium .dx-hero-main::before {
+  content: ''; position: absolute; top: -60px; bottom: -60px; left: -30%; width: 22%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,214,102,.10), transparent);
+  transform: skewX(-18deg);
+  animation: dx-barrido 9s ease-in-out infinite;
+}
+@keyframes dx-barrido { 0%, 60% { left: -30%; } 100% { left: 120%; } }
+
+/* Textos */
+html.rm-premium .dx-greet-lbl { color: #FFB800 !important; font-size: 12px !important; font-weight: 700 !important; letter-spacing: .14em !important; text-transform: uppercase; }
+html.rm-premium .dx-greet-name {
+  color: #fff !important; font-size: 30px !important; font-weight: 700 !important; letter-spacing: .02em !important; text-transform: uppercase;
+  text-shadow: 0 0 22px rgba(255,184,0,.25);
+}
+html.rm-premium .dx-greet-empresa { color: rgba(255,255,255,.55) !important; letter-spacing: .14em !important; }
+html.rm-premium .dx-greet-emoji { filter: drop-shadow(0 0 14px rgba(255,184,0,.55)) !important; animation: dx-flota 5s ease-in-out infinite; }
+@keyframes dx-flota { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(-4deg); } }
+html.rm-premium .dx-clock-time {
+  background: linear-gradient(180deg, #FFF3C4 0%, #FFCB3D 45%, #C88A00 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent !important;
+  filter: drop-shadow(0 0 18px rgba(255,184,0,.35));
+}
+html.rm-premium .dx-clock-date { color: rgba(255,255,255,.55) !important; }
+
+/* Clima: tarjeta de vidrio flotante */
 html.rm-premium .dx-weather {
-  background: var(--rm-surface-sunken) !important; backdrop-filter: none !important; border: 0 !important;
-  box-shadow: inset 0 0 0 1px var(--rm-hairline) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.02)) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(140%) !important; backdrop-filter: blur(12px) saturate(140%) !important;
+  border: 1px solid rgba(255,184,0,.22) !important;
+  box-shadow: 0 18px 40px -18px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.12) !important;
+  transform: perspective(700px) rotateY(-10deg) rotateX(4deg);
+  transition: transform 500ms var(--rm-spring-soft, ease);
 }
-html.rm-premium .dx-weather-temp { color: var(--rm-ink) !important; }
-html.rm-premium .dx-weather-cond { color: var(--rm-ink-2) !important; }
-html.rm-premium .dx-weather-loc { color: var(--rm-ink-3) !important; }
-html.rm-premium .dx-weather-skel { background: var(--rm-skel-b) !important; }
+html.rm-premium .dx-weather:hover { transform: perspective(700px) rotateY(0) rotateX(0) translateY(-3px); }
+html.rm-premium .dx-weather-temp { color: #fff !important; }
+html.rm-premium .dx-weather-cond { color: rgba(255,255,255,.8) !important; }
+html.rm-premium .dx-weather-loc { color: rgba(255,255,255,.5) !important; }
+html.rm-premium .dx-weather-skel { background: rgba(255,255,255,.08) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.rm-premium :is(.dx-hero-glow, .dx-hero-grid, .dx-greet-emoji), html.rm-premium .dx-hero::after, html.rm-premium .dx-hero::before, html.rm-premium .dx-hero-main::before { animation: none !important; }
+}
 html.rm-premium .dx-kpi {
   border: 0 !important; border-radius: 15px !important;
   box-shadow: var(--rm-e2), var(--rm-inner-hi) !important;

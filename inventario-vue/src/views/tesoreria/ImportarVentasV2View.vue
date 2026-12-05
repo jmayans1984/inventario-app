@@ -598,25 +598,35 @@
       <v-dialog transition="rm-dialog" v-model="dlgProgreso" max-width="620" persistent :scrim="'rgba(10,10,15,.6)'">
         <div class="prg-card">
           <div class="prg-hdr">
+            <div class="prg-hdr-glow" aria-hidden="true"></div>
             <div class="prg-hdr-icon" :class="terminado && (fallaron ? 'prg-icon-err' : 'prg-icon-ok')">
-              <v-progress-circular v-if="!terminado" indeterminate size="20" width="2" color="white" />
-              <v-icon v-else size="22" color="white">
+              <v-icon v-if="!terminado" size="22" class="prg-hdr-spin">mdi-cloud-upload-outline</v-icon>
+              <v-icon v-else size="22">
                 {{ fallaron ? 'mdi-alert-circle-outline' : 'mdi-check-bold' }}
               </v-icon>
             </div>
-            <div>
+            <div class="prg-hdr-txt">
               <div class="prg-ttl">
-                {{ terminado ? (fallaron ? 'Importación con errores' : 'Importación completada') : 'Importando ventas…' }}
+                {{ terminado ? (fallaron ? 'Importación con errores' : 'Importación completada') : 'Importando ventas' }}
               </div>
               <div class="prg-sub">
-                {{ configFecha }} · {{ pasoActual }} de {{ totalPasos }} sede{{ totalPasos !== 1 ? 's' : '' }}
+                <v-icon size="12">mdi-calendar-outline</v-icon> {{ configFecha }}
+                <span class="prg-sub-sep"></span>
+                {{ pasoActual }} de {{ totalPasos }} sede{{ totalPasos !== 1 ? 's' : '' }}
               </div>
             </div>
-            <div class="prg-pct">{{ Math.round(100 * pasoActual / (totalPasos || 1)) }}%</div>
+            <div class="prg-ring" :class="terminado && (fallaron ? 'prg-ring-err' : 'prg-ring-ok')">
+              <svg viewBox="0 0 52 52" aria-hidden="true">
+                <circle class="prg-ring-bg" cx="26" cy="26" r="22" />
+                <circle class="prg-ring-fg" cx="26" cy="26" r="22"
+                  :style="{ strokeDashoffset: 138.2 * (1 - pasoActual / (totalPasos || 1)) }" />
+              </svg>
+              <span class="prg-ring-val">{{ Math.round(100 * pasoActual / (totalPasos || 1)) }}<small>%</small></span>
+            </div>
           </div>
 
           <div class="prg-barra">
-            <div class="prg-barra-fill" :class="terminado && fallaron && 'prg-barra-err'"
+            <div class="prg-barra-fill" :class="[terminado && fallaron && 'prg-barra-err', terminado && !fallaron && 'prg-barra-ok', !terminado && 'prg-barra-run']"
               :style="{ width: (100 * pasoActual / (totalPasos || 1)) + '%' }"></div>
           </div>
 
@@ -625,7 +635,7 @@
               class="prg-paso" :class="'prg-paso-' + s.estado"
               :style="{ '--d': (i * 45) + 'ms' }">
               <div class="prg-paso-icon">
-                <v-progress-circular v-if="s.estado === 'guardando'" indeterminate size="15" width="2" color="var(--indigo)" />
+                <v-progress-circular v-if="s.estado === 'guardando'" indeterminate size="16" width="2" color="#C88A00" />
                 <v-icon v-else-if="s.estado === 'ok'" size="17" color="var(--success)">mdi-check-circle</v-icon>
                 <v-icon v-else-if="s.estado === 'error'" size="17" color="var(--error)">mdi-close-circle</v-icon>
                 <span v-else class="prg-punto"></span>
@@ -648,7 +658,10 @@
                   <template v-else class="prg-paso-err">{{ s.resultado?.msg }}</template>
                 </div>
               </div>
-              <div class="prg-paso-monto">{{ fmt(s.pagos.totalRecibido) }}</div>
+              <div class="prg-paso-monto">
+                {{ fmt(s.pagos.totalRecibido) }}
+                <span class="prg-paso-estado">{{ s.estado === 'ok' ? 'Guardado' : s.estado === 'guardando' ? 'En curso' : s.estado === 'error' ? 'Falló' : 'En cola' }}</span>
+              </div>
             </div>
           </div>
 
@@ -712,12 +725,18 @@
           </div>
 
           <div class="prg-pie">
-            <span v-if="!terminado" class="prg-espera">No cierres esta ventana…</span>
+            <span v-if="!terminado" class="prg-espera">
+              <v-icon size="14">mdi-shield-alert-outline</v-icon>
+              No cierres esta ventana mientras se guarda
+            </span>
+            <span v-else class="prg-espera">
+              <b>{{ fmt(totalRecibidoProceso) }}</b> importados
+            </span>
             <v-spacer />
-            <v-btn v-if="terminado" :color="fallaron ? 'error' : 'success'" variant="flat"
-              @click="dlgProgreso = false">
+            <button v-if="terminado" type="button" class="prg-btn-cerrar" @click="dlgProgreso = false">
+              <v-icon size="16">mdi-check</v-icon>
               Cerrar
-            </v-btn>
+            </button>
           </div>
         </div>
       </v-dialog>
@@ -2058,5 +2077,112 @@ async function importarTodas() {
 
 @media (prefers-reduced-motion: reduce) {
   .ivc-drop, .ivc-sede { transition: none; }
+}
+
+/* ══════ Rediseño negro + oro de la ventana de progreso ══════ */
+.prg-card { border-radius: 20px; box-shadow: 0 30px 80px rgba(0,0,0,.45), 0 0 0 1px rgba(255,184,0,.12); }
+.prg-hdr {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: 20px 22px; gap: 14px;
+  background: #141414; color: #fff;
+}
+.prg-hdr-glow {
+  position: absolute; inset: -60% -10% auto auto; width: 60%; height: 220%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,184,0,.28), transparent 70%);
+  animation: prgGlow 4s ease-in-out infinite alternate;
+}
+@keyframes prgGlow { to { transform: translate(-30px, 10px) scale(1.1); opacity: .7; } }
+.prg-hdr-icon {
+  width: 46px; height: 46px; border-radius: 14px;
+  background: linear-gradient(180deg, #FFCB3D, #FFB800 60%, #F2AE00);
+  color: #171717;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 24px -8px rgba(255,184,0,.7);
+}
+.prg-hdr-icon .v-icon { color: #171717; }
+.prg-hdr-spin { animation: prgSube 1.4s ease-in-out infinite; }
+@keyframes prgSube { 0%,100% { transform: translateY(1px); } 50% { transform: translateY(-3px); } }
+.prg-icon-ok { background: linear-gradient(180deg, #34C46A, #15803D); }
+.prg-icon-ok .v-icon, .prg-icon-err .v-icon { color: #fff; }
+.prg-icon-err { background: linear-gradient(180deg, #EF5350, #DC2626); }
+.prg-hdr-txt { min-width: 0; }
+.prg-ttl {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff;
+}
+.prg-ttl::before { content: ''; width: 4px; height: 16px; border-radius: 2px; background: #FFB800; box-shadow: 0 0 10px rgba(255,184,0,.6); }
+.prg-sub { display: flex; align-items: center; gap: 6px; margin-top: 5px; font-size: 11.5px; color: rgba(255,240,210,.6); font-variant-numeric: tabular-nums; }
+.prg-sub .v-icon { color: #FFB800; }
+.prg-sub-sep { width: 3px; height: 3px; border-radius: 50%; background: rgba(255,184,0,.6); }
+.prg-pct { display: none; }
+
+.prg-ring { position: relative; margin-left: auto; width: 54px; height: 54px; flex-shrink: 0; }
+.prg-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.prg-ring circle { fill: none; stroke-width: 4; }
+.prg-ring-bg { stroke: rgba(255,255,255,.1); }
+.prg-ring-fg { stroke: #FFB800; stroke-linecap: round; stroke-dasharray: 138.2; transition: stroke-dashoffset 400ms cubic-bezier(.23,1,.32,1), stroke 260ms; filter: drop-shadow(0 0 4px rgba(255,184,0,.6)); }
+.prg-ring-ok .prg-ring-fg { stroke: #34C46A; filter: none; }
+.prg-ring-err .prg-ring-fg { stroke: #EF5350; filter: none; }
+.prg-ring-val { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.prg-ring-val small { font-size: 9px; font-weight: 600; color: rgba(255,240,210,.6); margin-left: 1px; }
+
+.prg-barra { height: 4px; background: #2a2418; }
+.prg-barra-fill { position: relative; overflow: hidden; background: linear-gradient(90deg, #C88A00, #FFB800); }
+.prg-barra-ok { background: linear-gradient(90deg, #15803D, #34C46A); }
+.prg-barra-run::after {
+  content: ''; position: absolute; inset: 0; width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent);
+  animation: prgBrillo 1.3s linear infinite;
+}
+@keyframes prgBrillo { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+
+.prg-lista { position: relative; padding: 14px 16px 8px; }
+.prg-paso { position: relative; padding: 12px 12px; border-radius: 13px; gap: 12px; margin-bottom: 4px; }
+.prg-paso:not(:last-child)::before {
+  content: ''; position: absolute; left: 24px; top: 36px; bottom: -12px; width: 2px; border-radius: 2px;
+  background: rgba(var(--v-theme-on-surface), .08);
+}
+.prg-paso-ok:not(:last-child)::before { background: linear-gradient(180deg, rgba(21,128,61,.5), rgba(21,128,61,.15)); }
+.prg-paso-icon {
+  position: relative; z-index: 1; width: 26px; height: 26px; margin-top: -2px; border-radius: 50%;
+  background: rgb(var(--v-theme-surface));
+  box-shadow: 0 0 0 1px rgba(var(--v-theme-on-surface), .1);
+}
+.prg-paso-ok .prg-paso-icon { box-shadow: 0 0 0 1px rgba(21,128,61,.3); }
+.prg-paso-guardando .prg-paso-icon { box-shadow: 0 0 0 1px rgba(255,184,0,.5), 0 0 0 5px rgba(255,184,0,.12); }
+.prg-paso-pendiente { opacity: .55; }
+.prg-paso-guardando { background: color-mix(in srgb, #FFB800 9%, transparent); box-shadow: inset 0 0 0 1px rgba(255,184,0,.3); }
+.prg-paso-error { box-shadow: inset 0 0 0 1px rgba(220,38,38,.25); }
+.prg-paso-loc { font-size: 13.5px; font-weight: 700; letter-spacing: .01em; }
+.prg-paso-cc { color: rgba(var(--v-theme-on-surface), .45); }
+.prg-paso-guardando .prg-paso-det { color: #9A6A00; font-weight: 500; }
+.prg-chip { background: rgba(21,128,61,.1); box-shadow: inset 0 0 0 1px rgba(21,128,61,.18); padding: 2px 8px; border-radius: 999px; }
+.prg-paso-monto { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font-size: 14px; font-weight: 700; }
+.prg-paso-estado { font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(var(--v-theme-on-surface), .4); }
+.prg-paso-ok .prg-paso-estado { color: var(--success); }
+.prg-paso-guardando .prg-paso-estado { color: #C88A00; }
+.prg-paso-error .prg-paso-estado { color: var(--error); }
+
+.prg-resumen { margin: 4px 16px 0; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(21,128,61,.2); }
+.prg-comp { margin: 10px 16px 0; border-radius: 12px; }
+
+.prg-pie {
+  margin-top: 8px; padding: 14px 20px 16px;
+  border-top: 1px solid rgba(var(--v-theme-on-surface), .07);
+  background: color-mix(in srgb, #FFB800 4%, rgb(var(--v-theme-surface)));
+}
+.prg-espera { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(var(--v-theme-on-surface), .55); }
+.prg-espera .v-icon { color: #C88A00; }
+.prg-espera b { color: rgba(var(--v-theme-on-surface), .9); font-variant-numeric: tabular-nums; }
+.prg-btn-cerrar {
+  display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 20px; border: 0; border-radius: 11px; cursor: pointer;
+  background: linear-gradient(180deg, #2a2a2a, #111); color: #FFB800;
+  font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px rgba(255,184,0,.35), 0 10px 22px -10px rgba(0,0,0,.6);
+  transition: transform 160ms ease-out, box-shadow 200ms ease-out;
+}
+.prg-btn-cerrar:hover { transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgba(255,184,0,.7), 0 14px 26px -10px rgba(0,0,0,.6); }
+.prg-btn-cerrar:active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .prg-hdr-glow, .prg-hdr-spin, .prg-barra-run::after { animation: none; }
 }
 </style>

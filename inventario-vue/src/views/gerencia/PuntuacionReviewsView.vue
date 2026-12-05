@@ -2,25 +2,12 @@
   <MainLayout>
     <div class="pr-container">
 
-      <!-- BREADCRUMB -->
-      <div class="breadcrumb">
-        <span class="bc-root">GERENCIA</span>
-        <v-icon size="13" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-cat">Reportes</span>
-        <v-icon size="13" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">Puntuación/Reviews</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="pr-header">
-        <div class="pr-header-icon">
-          <v-icon size="28" color="white">mdi-star-outline</v-icon>
-        </div>
-        <div>
-          <h2 class="pr-title">Puntuación y Reviews de Clientes</h2>
-          <p class="pr-subtitle">Seguimiento de calificaciones y comentarios de Google y otras plataformas</p>
-        </div>
-      </div>
+      <PageHeader
+        title="Puntuación/Reviews"
+        description="Seguimiento de calificaciones y comentarios de Google y otras plataformas"
+        :crumbs="['Gerencia', 'Reportes', 'Puntuación/Reviews']"
+      >
+      </PageHeader>
 
       <!-- PANEL VACÍO CON CTA -->
       <div class="pr-empty-state">
@@ -34,7 +21,7 @@
           <li>Analizar sentimiento de comentarios</li>
         </ul>
         <v-btn
-          color="#fbbf24"
+          color="primary"
           variant="elevated"
           prepend-icon="mdi-cog-outline"
           disabled
@@ -50,6 +37,7 @@
 
 <script setup>
 import MainLayout from '../../components/layouts/MainLayout.vue'
+import PageHeader from '../../components/common/PageHeader.vue'
 </script>
 
 <style scoped>

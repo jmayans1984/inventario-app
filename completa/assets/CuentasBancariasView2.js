@@ -1,1 +1,1 @@
-import{Ar as e,Or as t,Vt as n,_r as r}from"./index.js";var i={__name:`CuentasBancariasView`,setup(i){let a=n();return t(()=>{a.push(`/contabilidad/configuracion/cuentas-bancarias`)}),(t,n)=>(e(),r(`div`))}};export{i as default};
+import{Vt as e,_r as t,jr as n,kr as r}from"./index.js";var i={__name:`CuentasBancariasView`,setup(i){let a=e();return r(()=>{a.push(`/contabilidad/configuracion/cuentas-bancarias`)}),(e,r)=>(n(),t(`div`))}};export{i as default};

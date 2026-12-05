@@ -72,7 +72,7 @@
         const legacyHeader = document.querySelector('header.header');
         if (legacyHeader) legacyHeader.style.display = 'none';
 
-        const marca = typeof window.rmBrand === 'function' ? window.rmBrand(34) : '';
+        const marca = '<img src="../assets/insignia.png" alt="RestManager Pro" style="height:38px;width:auto;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))">';
         const topBar = document.createElement('header');
         topBar.className = 'rm-top';
         topBar.innerHTML = `
