@@ -588,3 +588,12 @@
 .ubp-std.ubp-std .data-row td { padding-top: 4px !important; padding-bottom: 4px !important; }
 .ubp-std.ubp-std .ub-input { background: #fff !important; border-radius: 8px !important; }
 .ubp-std.ubp-std .ub-input:focus { border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3) !important; background: #fff !important; }
+
+/* ===== Mapeo Subproductos (.mpr-std) ===== */
+.mpr-std.mpr-std .info-banner { background: rgba(255,184,0,.14) !important; border: 0 !important; border-left: 3px solid #141414 !important; color: #141414 !important; border-radius: 10px !important; }
+.mpr-std.mpr-std .info-banner .v-icon { color: #141414 !important; }
+.mpr-std.mpr-std .op-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 9px 12px !important; border-bottom: 3px solid #FFB800 !important; }
+.mpr-std.mpr-std .op-table td { padding-top: 5px !important; padding-bottom: 5px !important; }
+.mpr-std.mpr-std .op-tr:hover td { background: rgba(255,184,0,.09) !important; }
+.mpr-std.mpr-std .cod-badge { background: none !important; border: 0 !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; }
+.mpr-std.mpr-std .op-table tbody td .v-icon[class*="arrow"] { color: #141414 !important; }

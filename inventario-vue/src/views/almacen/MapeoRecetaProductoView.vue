@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="op-container">
+    <div class="op-container lista-std mpr-std">
 
       <PageHeader
         title="Mapeo Subproductos → Inventario"
