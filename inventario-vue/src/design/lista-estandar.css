@@ -404,3 +404,23 @@
 .rmc-std.rmc-std .rm-tabla thead th { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; font-weight: 800 !important; letter-spacing: .09em !important; padding: 8px 12px !important; border-bottom: 2px solid #141414 !important; }
 .rmc-std.rmc-std .rm-tabla tbody td { padding: 4px 12px !important; }
 .rmc-std.rmc-std .rm-tabla tbody tr:hover td { background: rgba(255,184,0,.09) !important; }
+
+/* ── Reporte Ventas por Período ──────────────────────────────── */
+.rvp-std.rvp-std .filters-panel { background: #141414 !important; border: 0 !important; border-bottom: 3px solid #FFB800 !important; padding: 12px 18px !important; }
+.rvp-std.rvp-std .filters-panel .filter-label, .rvp-std.rvp-std .filters-panel .filter-label * { color: #FFB800 !important; font-weight: 700 !important; letter-spacing: .09em !important; }
+.rvp-std.rvp-std .filters-panel .date-input, .rvp-std.rvp-std .filters-panel .filter-select-v, .rvp-std.rvp-std .filters-panel .v-field { background: #fff !important; }
+.rvp-std.rvp-std .filters-footer { margin-top: 8px !important; padding: 0 !important; }
+.rvp-std.rvp-std .btn-consultar { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; box-shadow: none !important; }
+.rvp-std.rvp-std .btn-consultar * { color: #141414 !important; }
+/* KPIs: icono negro/amarillo */
+.rvp-std.rvp-std .kpi-row { gap: 12px !important; margin-bottom: 14px !important; }
+.rvp-std.rvp-std .kpi-icon { background: #141414 !important; border-radius: 12px !important; box-shadow: none !important; }
+.rvp-std.rvp-std .kpi-icon .v-icon { color: #FFB800 !important; }
+.rvp-std.rvp-std .kpi-val { color: #141414 !important; font-weight: 800 !important; }
+.rvp-std.rvp-std .kpi-label { font-weight: 700 !important; letter-spacing: .09em !important; }
+/* Tabla */
+.rvp-std.rvp-std .table-wrap { overflow: auto; }
+.rvp-std.rvp-std .vp-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 9px 12px !important; border-bottom: 3px solid #FFB800 !important; }
+.rvp-std.rvp-std .vp-table .tr-data td { padding: 4px 12px !important; }
+.rvp-std.rvp-std .vp-table .tr-data:hover td { background: rgba(255,184,0,.09) !important; }
+.rvp-std.rvp-std .vp-table .tr-total td { background: #FFF1C7 !important; color: #141414 !important; font-weight: 800 !important; border-top: 2px solid #141414 !important; }
