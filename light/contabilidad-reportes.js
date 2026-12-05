@@ -110,13 +110,64 @@ async function cargarReporte() {
     try {
         let url = `${API_BASE}/gastos/reporte?empresa=${window.sesion.empresa}&fechaInicial=${fechaInicial}&fechaFinal=${fechaFinal}`;
         
-        if (centroCosto) url += `&centroCosto=${centroCosto}`;
+        if (centroCosto) url += `&ccosto=${encodeURIComponent(centroCosto)}`;
         if (cuentaContable) url += `&cuentaContable=${cuentaContable}`;
         
         const response = await fetch(url);
         const data = await response.json();
         
-        if (data.success && data.gastos.length > 0) {
+        gastosCargados = (data.success && data.gastos) ? data.gastos : [];
+        document.getElementById('buscadorBox').style.display = gastosCargados.length ? 'block' : 'none';
+        pintarGastos(true);
+    } catch (error) {
+        console.error('Error cargando reporte:', error);
+        gridBody.innerHTML = `
+            <tr>
+                <td colspan="6" style="text-align: center; padding: 3rem; color: var(--danger);">
+                    ❌ Error al cargar el reporte
+                </td>
+            </tr>
+        `;
+        alert('❌ Error al cargar el reporte');
+    }
+}
+
+// ================================================================
+// PINTAR (con búsqueda por campo)
+// ================================================================
+
+let gastosCargados = [];
+
+const CAMPOS_BUSQUEDA = {
+    todos: g => [g.codigo, g.factura, g.proveedor_nombre, g.proveedor, g.concepto, g.cuenta_nombre, g.ccosto_nombre,
+                 g.forma_pago_nombre, formatearFecha(g.fecha), g.total, formatearNumero(g.total)],
+    codigo: g => [g.codigo],
+    factura: g => [g.factura],
+    proveedor: g => [g.proveedor_nombre, g.proveedor],
+    concepto: g => [g.concepto],
+    cuenta: g => [g.cuenta_nombre, g.cuenta],
+    ccosto: g => [g.ccosto_nombre, g.ccosto],
+    forma_pago: g => [g.forma_pago_nombre],
+    fecha: g => [formatearFecha(g.fecha), g.fecha],
+    total: g => [g.total, formatearNumero(g.total)]
+};
+
+function normalizar(t) {
+    return String(t == null ? '' : t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
+function pintarGastos(sinBusqueda) {
+    const gridBody = document.getElementById('gridBody');
+    const campo = document.getElementById('campoBusqueda').value;
+    const q = sinBusqueda === true ? '' : normalizar(document.getElementById('textoBusqueda').value);
+    const extraer = CAMPOS_BUSQUEDA[campo] || CAMPOS_BUSQUEDA.todos;
+    const lista = q ? gastosCargados.filter(g => extraer(g).some(v => normalizar(v).includes(q))) : gastosCargados;
+    const info = document.getElementById('busquedaInfo');
+    info.textContent = q ? `${lista.length} de ${gastosCargados.length} gastos` : '';
+
+    {
+        const data = { gastos: lista };
+        if (data.gastos.length > 0) {
             // Agrupar por cuenta contable
             const gastosPorCuenta = agruparPorCuenta(data.gastos);
             
@@ -145,7 +196,7 @@ async function cargarReporte() {
                 html += `
                     <tr style="background-color: var(--bg-tertiary); font-weight: 600; cursor: pointer;" onclick="toggleGrupo('${grupoId}')">
                         <td colspan="6" style="padding: 0.75rem;">
-                            <span id="icono-${grupoId}" style="display: inline-block; width: 20px; transition: transform 0.2s;">▶</span>
+                            <span id="icono-${grupoId}" style="display: inline-block; width: 20px; transition: transform 0.2s;">${q ? '▼' : '▶'}</span>
                             📁 ${nombreCuenta}
                             <span style="float: right;">
                                 ${cantidadCuenta} registro${cantidadCuenta !== 1 ? 's' : ''} | Total: $${formatearNumero(totalCuenta)}
@@ -155,13 +206,13 @@ async function cargarReporte() {
                 `;
                 
                 // Contenedor de gastos (oculto por defecto)
-                html += `<tbody id="${grupoId}" style="display: none;">`;
+                html += `<tbody id="${grupoId}" style="display: ${q ? 'table-row-group' : 'none'};">`;
                 
                 // Gastos de esta cuenta
                 gastosGrupo.forEach(gasto => {
                     html += `
                         <tr>
-                            <td style="font-family: var(--font-mono); font-size: 0.8rem; padding-left: 2rem;">${gasto.codigo}</td>
+                            <td style="font-family: var(--font-mono); font-size: 0.8rem; padding-left: 2rem;">${gasto.codigo}${gasto.factura ? `<div style="font-size:0.7rem;color:var(--text-secondary);">Fact. ${gasto.factura}</div>` : ''}</td>
                             <td style="font-size: 0.8rem;">${formatearFecha(gasto.fecha)}</td>
                             <td style="font-size: 0.8rem;">${gasto.proveedor_nombre || gasto.proveedor}</td>
                             <td style="font-size: 0.8rem;">${gasto.concepto || '-'}</td>
@@ -185,22 +236,12 @@ async function cargarReporte() {
             gridBody.innerHTML = `
                 <tr>
                     <td colspan="6" style="text-align: center; padding: 3rem; color: var(--text-secondary);">
-                        No se encontraron gastos en el período seleccionado
+                        ${q ? 'Ningún gasto coincide con la búsqueda' : 'No se encontraron gastos en el período seleccionado'}
                     </td>
                 </tr>
             `;
             document.getElementById('totales').style.display = 'none';
         }
-    } catch (error) {
-        console.error('Error cargando reporte:', error);
-        gridBody.innerHTML = `
-            <tr>
-                <td colspan="6" style="text-align: center; padding: 3rem; color: var(--danger);">
-                    ❌ Error al cargar el reporte
-                </td>
-            </tr>
-        `;
-        alert('❌ Error al cargar el reporte');
     }
 }
 

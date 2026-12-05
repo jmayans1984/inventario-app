@@ -555,18 +555,19 @@
 </template>
 
 <script setup>
-import { ref, computed, reactive, onMounted, onUnmounted, watch } from 'vue'
+import { ref, computed, reactive, onMounted, onBeforeUnmount, onUnmounted, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useDisplay } from 'vuetify'
 import { useAuthStore } from '../../stores/auth'
 import { useAppStore } from '../../stores/app'
-import { MODULES } from '../../utils/constants'
+import { MODULES, NOTIFICACIONES_ACTIVAS } from '../../utils/constants'
 import { formatFechaLarga } from '../../utils/formatters'
 import { notificacionesService } from '../../services/notificaciones.service'
 import ActualizacionesModal from '../ActualizacionesModal.vue'
 import { useCalculadora } from '../../composables/useCalculadora'
 import { useCommandPalette } from '../../composables/useCommandPalette'
 import { useFavoritos } from '../../composables/useFavoritos'
+import { useActividad } from '../../composables/useActividad'
 import RmLogo from '../../design/components/RmLogo.vue'
 
 const router = useRouter()
@@ -798,6 +799,10 @@ const avatarInitials = computed(() => {
   return name.split(' ').map(p => p.charAt(0)).join('').toUpperCase().slice(0, 2)
 })
 
+let timerNotif = null
+let quitarAvisoActividad = null
+const { activa: activaUsuario, alCambiarActividad } = useActividad()
+
 onMounted(() => {
   currentDate.value = formatFechaLarga()
   MODULES.forEach(mod => {
@@ -810,8 +815,18 @@ onMounted(() => {
       })
     }
   })
-  cargarNotificaciones(true)
-  setInterval(() => cargarNotificaciones(false), 60000)
+  if (NOTIFICACIONES_ACTIVAS) cargarNotificaciones(true)
+  // Cada vista monta su propio MainLayout: sin limpiar este temporizador al salir se
+  // acumulaba uno por cada pantalla visitada. Además solo consulta si hay alguien presente.
+  if (NOTIFICACIONES_ACTIVAS) {
+    timerNotif = setInterval(() => { if (activaUsuario.value) cargarNotificaciones(false) }, 60000)
+    quitarAvisoActividad = alCambiarActividad((a) => { if (a) cargarNotificaciones(false) })
+  }
+})
+
+onBeforeUnmount(() => {
+  clearInterval(timerNotif)
+  quitarAvisoActividad?.()
 })
 
 const notificaciones = ref([])

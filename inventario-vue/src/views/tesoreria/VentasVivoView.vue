@@ -296,12 +296,13 @@ import KpiCard from '../../components/common/KpiCard.vue'
 import api from '../../services/api'
 import { API_BASE } from '../../utils/constants.js'
 import { useAuthStore } from '../../stores/auth'
+import { useActividad } from '../../composables/useActividad'
 
 const auth = useAuthStore()
 const empresa = computed(() => auth.empresaCodigo || auth.empresa || '')
 
 const datos     = ref(null)
-const conexion  = ref('conectando')   // conectando | vivo | caido
+const conexion  = ref('conectando')   // conectando | vivo | caido | pausado
 const sedesSinAsociar = ref([])
 let fuente = null
 let reintento = null
@@ -364,6 +365,7 @@ const textoConexion = computed(() => ({
   conectando: 'Conectando…',
   vivo: 'En vivo',
   caido: 'Sin conexión — reintentando',
+  pausado: 'En pausa por inactividad — mueve el mouse para reanudar',
 }[conexion.value]))
 
 const fmt = (v) => new Intl.NumberFormat('en-US', {
@@ -484,8 +486,15 @@ function conectar() {
     conexion.value = 'caido'
     cerrar()
     clearTimeout(reintento)
-    reintento = setTimeout(conectar, 5000)
+    if (activa.value) reintento = setTimeout(conectar, 5000)
   }
+}
+
+// Con la pestaña abierta toda la noche y nadie presente, se suelta la conexión: mientras
+// esté abierta el servidor consulta a Square y a la base de datos cada pocos segundos.
+function alCambiarActividadVivo(a) {
+  if (a) { conectar(); cargarDiagnostico() }
+  else { clearTimeout(reintento); cerrar(); conexion.value = 'pausado' }
 }
 
 function cerrar() {
@@ -499,8 +508,10 @@ async function cargarDiagnostico() {
   } catch { /* el aviso es opcional */ }
 }
 
-onMounted(() => { conectar(); cargarDiagnostico() })
-onBeforeUnmount(() => { cerrar(); clearTimeout(reintento) })
+const { activa, alCambiarActividad } = useActividad()
+let quitarAviso = null
+onMounted(() => { conectar(); cargarDiagnostico(); quitarAviso = alCambiarActividad(alCambiarActividadVivo) })
+onBeforeUnmount(() => { quitarAviso?.(); cerrar(); clearTimeout(reintento) })
 </script>
 
 <style scoped>
@@ -515,7 +526,7 @@ onBeforeUnmount(() => { cerrar(); clearTimeout(reintento) })
 .vv-punto { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .vv-estado-vivo { background: rgba(21,128,61,.12); color: var(--success); }
 .vv-estado-vivo .vv-punto { animation: vvLatido 1.8s ease-in-out infinite; }
-.vv-estado-conectando { background: rgba(var(--v-theme-on-surface),.07); color: rgba(var(--v-theme-on-surface),.55); }
+.vv-estado-conectando, .vv-estado-pausado { background: rgba(var(--v-theme-on-surface),.07); color: rgba(var(--v-theme-on-surface),.55); }
 .vv-estado-caido { background: rgba(180,83,9,.12); color: var(--warning); }
 @keyframes vvLatido { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
 

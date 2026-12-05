@@ -7,6 +7,10 @@ export const API_BASE = import.meta.env.PROD
 
 export const APP_VERSION = __APP_VERSION__
 
+// Notificaciones (stock bajo, órdenes de compra, despachos, novedades): PAUSADAS, no se usan y cada pantalla
+// abierta las consultaba al servidor cada minuto. Para reactivarlas: poner true (y NOTIFICACIONES_ACTIVAS=1 en el servidor).
+export const NOTIFICACIONES_ACTIVAS = false
+
 // Oficina virtual de MAYDO (agentes de IA): servicio aparte en Railway, se muestra dentro de la app en un iframe.
 export const OFICINA_URL = 'https://oficina-production-7183.up.railway.app/'
 

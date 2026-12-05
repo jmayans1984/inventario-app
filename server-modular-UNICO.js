@@ -13,6 +13,10 @@ require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+// Notificaciones (stock bajo, órdenes de compra, despachos, novedades): PAUSADAS por decisión de Juan, no se usan y
+// cada pantalla abierta las consultaba cada minuto. Para reactivarlas: variable de entorno NOTIFICACIONES_ACTIVAS=1
+// (y en el programa, NOTIFICACIONES_ACTIVAS = true en inventario-vue/src/utils/constants.js).
+const NOTIFICACIONES_ACTIVAS = process.env.NOTIFICACIONES_ACTIVAS === '1';
 // v1.10.0 - Predicción de Agotamiento
 
 // ================================================================
@@ -1306,7 +1310,7 @@ app.post('/api/almacen/despachos', async (req, res) => {
                 [empresa]
             );
 
-            if (prefRes.rows.length > 0) {
+            if (NOTIFICACIONES_ACTIVAS && prefRes.rows.length > 0) {
                 const usuarios = JSON.parse(prefRes.rows[0].usuarios_receptores || '[]');
 
                 if (usuarios.length > 0) {
@@ -1659,7 +1663,7 @@ app.post('/api/almacen/despachos/:id/confirmar', async (req, res) => {
                 [empresa]
             );
 
-            if (prefRes.rows.length > 0) {
+            if (NOTIFICACIONES_ACTIVAS && prefRes.rows.length > 0) {
                 const usuarios = JSON.parse(prefRes.rows[0].usuarios_receptores || '[]');
 
                 if (usuarios.length > 0) {
@@ -7726,7 +7730,7 @@ async function crearDespachoVentaOC(client, { codigo, empresaProveedor, fecha, c
              WHERE empresa = $1 AND tipo = 'DESPACHO_BODEGA' AND activa = 'SI'`,
             [empresaProveedor]
         );
-        if (prefRes.rows.length > 0) {
+        if (NOTIFICACIONES_ACTIVAS && prefRes.rows.length > 0) {
             const usuarios = JSON.parse(prefRes.rows[0].usuarios_receptores || '[]');
             if (usuarios.length > 0) {
                 const notifResult = await client.query(
@@ -14448,6 +14452,7 @@ pool.query(`ALTER TABLE detalle_ordenes DROP CONSTRAINT IF EXISTS detalle_ordene
 
 // FUNCIÓN AUXILIAR: Crear notificación de orden de compra para proveedor
 async function crearNotificacionOrdenCompra(codigoOrden, cliente, accion = 'creada') {
+    if (!NOTIFICACIONES_ACTIVAS) return;
     try {
         // Obtener empresa PROVEEDOR
         const proveedorRes = await pool.query(
@@ -14516,6 +14521,7 @@ async function crearNotificacionOrdenCompra(codigoOrden, cliente, accion = 'crea
 // FUNCIÓN AUXILIAR: Verificar stock y generar notificaciones automáticas
 // SOLO genera notificaciones si el ccosto ES la bodega maestra de la empresa
 async function verificarYGenerarNotificacionesStock(codigo, ccosto, empresa) {
+    if (!NOTIFICACIONES_ACTIVAS) return;
     try {
         // Verificar que el ccosto sea la bodega maestra — si no, salir sin hacer nada
         const bodegaRes = await pool.query(
@@ -14631,6 +14637,7 @@ app.post('/api/verificar-stock/:codigo', async (req, res) => {
 
 app.get('/api/notificaciones', async (req, res) => {
     try {
+        if (!NOTIFICACIONES_ACTIVAS) return res.json({ success: true, data: [] });
         const usuarioCod = req.query.usuario || req.headers['x-usuario'];
         const empresaCod = req.query.empresa || req.headers['x-empresa'];
         if (!usuarioCod) return res.status(400).json({ success: false, error: 'Usuario requerido' });
@@ -14659,6 +14666,7 @@ app.get('/api/notificaciones', async (req, res) => {
 
 app.get('/api/notificaciones/sin-leer/count', async (req, res) => {
     try {
+        if (!NOTIFICACIONES_ACTIVAS) return res.json({ success: true, data: { total: 0 } });
         const usuarioCod = req.query.usuario || req.headers['x-usuario'];
         const empresaCod = req.query.empresa || req.headers['x-empresa'];
         if (!usuarioCod) return res.status(400).json({ success: false, error: 'Usuario requerido' });
@@ -15058,6 +15066,7 @@ app.post('/api/admin/actualizaciones', async (req, res) => {
 
 // Función interna para crear notificación (respeta preferencias)
 async function crearNotificacion(empresa, titulo, mensaje, tipo, usuarios_codigo = null, url = null, id_producto = null) {
+    if (!NOTIFICACIONES_ACTIVAS) return;
     try {
         // Insertar notificación base
         const notifRes = await pool.query(
@@ -18706,13 +18715,21 @@ async function obtenerIntervaloRecalculoHoras() {
 
 async function ejecutarRecalculoRecetasSiToca() {
     try {
-        const intervaloHoras = await obtenerIntervaloRecalculoHoras();
+        // Una sola vez al día, desde las 3:00 a. m. (hora de Florida): si hoy aún no corrió, corre; si ya corrió, no repite. Antes corría
+        // cada N horas desde la última ejecución y por eso se desplazaba a
+        // cualquier hora (y 5 min después de cada reinicio), con picos de
+        // memoria en la base a deshoras. Ya no depende de recalculo_recetas_horas.
+        const ahoraNY = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', hourCycle: 'h23'
+        }).formatToParts(new Date()).reduce((o, p) => (o[p.type] = p.value, o), {});
+        if (parseInt(ahoraNY.hour) < 3) return;   // antes de las 3 a. m. no corre; desde las 3, si hoy aún no corrió, corre
+        const hoyNY = `${ahoraNY.year}-${ahoraNY.month}-${ahoraNY.day}`;
         const chk = await pool.query(
-            `SELECT ultima_ejecucion FROM sistema_tareas WHERE tarea = 'recalculo_recetas'`
+            `SELECT to_char(ultima_ejecucion AT TIME ZONE 'UTC' AT TIME ZONE 'America/New_York', 'YYYY-MM-DD') AS dia
+             FROM sistema_tareas WHERE tarea = 'recalculo_recetas'`
         );
-        const ultima = chk.rows[0]?.ultima_ejecucion;
-        const horasDesde = ultima ? (Date.now() - new Date(ultima).getTime()) / 3600000 : Infinity;
-        if (horasDesde < intervaloHoras) return;
+        if (chk.rows[0]?.dia === hoyNY) return;   // ya corrió hoy
 
         // Empresas a recalcular: el principal + cada empresa que tenga capa propia
         // de costos de artículos (que es lo que hace variar el costo de sus recetas).
@@ -18768,8 +18785,7 @@ async function ejecutarRecalculoRecetasSiToca() {
     }
 }
 
-setInterval(ejecutarRecalculoRecetasSiToca, 60 * 60 * 1000); // revisa cada hora si ya toca
-setTimeout(ejecutarRecalculoRecetasSiToca, 5 * 60 * 1000);   // primera revisión poco después de arrancar
+setInterval(ejecutarRecalculoRecetasSiToca, 45 * 60 * 1000); // revisa cada 45 min; desde las 3 a. m. (Florida) corre si hoy aún no corrió (una vez al día)
 
 // GET /api/recetas-reporte/costos - Reporte de costos
 app.get('/api/recetas-reporte/costos', async (req, res) => {
@@ -22773,7 +22789,14 @@ async function autoCerrarTurnosAbiertos() {
         console.error('Error en autoCerrarTurnosAbiertos:', error.message);
     }
 }
-setInterval(autoCerrarTurnosAbiertos, 60 * 60 * 1000); // cada hora
+// PAUSADO (decisión de Juan): el cierre automático de turnos no se usa y cada
+// hora revisaba todo el historial de marcajes (pico de memoria en la base).
+// Para reactivarlo: variable de entorno ASISTENCIA_AUTOCIERRE=1.
+if (process.env.ASISTENCIA_AUTOCIERRE === '1') {
+    setInterval(autoCerrarTurnosAbiertos, 60 * 60 * 1000); // cada hora
+} else {
+    console.log('⏸️  Auto-cierre de turnos pausado (ASISTENCIA_AUTOCIERRE=1 para activarlo)');
+}
 
 // ── GET /api/asistencia/diagnostico — estado del módulo, para depurar ──
 app.get('/api/asistencia/diagnostico', async (req, res) => {
