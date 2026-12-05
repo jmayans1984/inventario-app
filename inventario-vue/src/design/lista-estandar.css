@@ -1119,3 +1119,21 @@
 .rcp-std.rcp-std .rf-row .v-selection-control { color: #141414; }
 .rcp-std.rcp-std .rf-row .v-selection-control--dirty { color: #FFB800; }
 .rcp-std.rcp-std .rf-row .v-selection-control--dirty .v-icon { color: #141414 !important; }
+
+/* ===== Gestión de Empleados (.emp-std) ===== */
+.emp-std.emp-std .v-btn-toggle { background: transparent !important; border: 0 !important; gap: 6px; height: auto !important; }
+.emp-std.emp-std .v-btn-toggle .v-btn { background: #fff !important; color: #141414 !important; border: 1px solid rgba(0,0,0,.18) !important; border-radius: 8px !important; font-weight: 700; height: 36px !important; }
+.emp-std.emp-std .v-btn-toggle .v-btn.v-btn--active { background: #141414 !important; border-color: #141414 !important; color: #FFB800 !important; font-weight: 800; }
+.emp-std.emp-std .v-btn-toggle .v-btn .v-btn__overlay { display: none; }
+.emp-std.emp-std .v-btn.bg-secondary { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; height: 36px !important; }
+.emp-std.emp-std .nom-card { border-radius: 12px; overflow: hidden; }
+.emp-std.emp-std .nom-table thead, .emp-std.emp-std .nom-table thead tr { background: #141414 !important; }
+.emp-std.emp-std .nom-table th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 9px 14px !important; border-bottom: 3px solid #FFB800 !important; }
+.emp-std.emp-std .nom-group-header td { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800 !important; letter-spacing: .08em; padding: 6px 14px !important; border: 0 !important; border-top: 14px solid var(--rm-surface,#fff) !important; }
+.emp-std.emp-std tr:first-child.nom-group-header td, .emp-std.emp-std tbody tr.nom-group-header:first-child td { border-top: 0 !important; }
+.emp-std.emp-std .nom-group-header .v-icon { color: #141414 !important; opacity: 1 !important; }
+.emp-std.emp-std .nom-group-count { background: #141414 !important; color: #FFB800 !important; font-weight: 700; padding: 1px 10px; border-radius: 999px; }
+.emp-std.emp-std .nom-row td { padding-top: 6px !important; padding-bottom: 6px !important; }
+.emp-std.emp-std .nom-row:hover td { background: rgba(255,184,0,.09) !important; }
+.emp-std.emp-std .nom-id { color: #141414 !important; font-weight: 700 !important; }
+.emp-std.emp-std .nom-row .v-btn { color: #141414 !important; }
