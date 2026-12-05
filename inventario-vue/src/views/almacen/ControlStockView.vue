@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="cst-container">
+    <div class="cst-container lista-std cst-std">
 
       <PageHeader
         title="Control de Stock"

@@ -510,3 +510,34 @@
 .prx-std.prx-std .input-wrap { background: #fff !important; border: 1px solid rgba(0,0,0,.18) !important; border-radius: 8px !important; padding: 3px 8px !important; }
 .prx-std.prx-std .precio-input, .prx-std.prx-std .precio-input:focus { border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important; }
 .prx-std.prx-std .input-wrap:focus-within { border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3) !important; }
+
+/* ===== Control de Stock (.cst-std) ===== */
+.cst-std.cst-std .kpi-grid .kpi-card { display: grid !important; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; padding: 10px 14px !important; }
+.cst-std.cst-std .kpi-grid .kpi-top { grid-row: 1 / span 3; margin: 0 !important; }
+.cst-std.cst-std .kpi-grid .kpi-icon-wrap { width: 40px !important; height: 40px !important; background: #141414 !important; border-radius: 12px !important; box-shadow: none !important; }
+.cst-std.cst-std .kpi-grid .kpi-icon-wrap .v-icon { color: #FFB800 !important; }
+.cst-std.cst-std .kpi-grid .kpi-label, .cst-std.cst-std .kpi-grid .kpi-hint { margin: 0 !important; }
+.cst-std.cst-std .kpi-grid .kpi-value { margin: 0 !important; font-size: 21px !important; }
+.cst-std.cst-std .kpi-grid { margin-bottom: 12px !important; }
+.cst-std.cst-std .bodega-info { background: rgba(255,184,0,.14) !important; border-left: 3px solid #141414 !important; color: #141414 !important; }
+.cst-std.cst-std .bodega-info .v-icon { color: #141414 !important; }
+.cst-std.cst-std .cst-controles { background: #141414 !important; border-bottom: 3px solid #FFB800 !important; border-radius: 12px; padding: 10px 16px !important; }
+.cst-std.cst-std .cst-controles, .cst-std.cst-std .cst-controles label, .cst-std.cst-std .cst-controles .v-label { color: #fff !important; }
+.cst-std.cst-std .cst-search { background: #fff !important; border: 0 !important; border-radius: 10px !important; }
+.cst-std.cst-std .cst-search-input, .cst-std.cst-std .cst-search .v-icon { color: #141414 !important; }
+.cst-std.cst-std .cst-controles .v-field { background: #fff !important; border-radius: 10px !important; overflow: hidden; }
+.cst-std.cst-std .cst-controles .v-field .v-field__outline { display: none !important; }
+.cst-std.cst-std .cst-controles .v-field, .cst-std.cst-std .cst-controles .v-field * { color: #141414 !important; }
+.cst-std.cst-std .grupo-header { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; border-left: 0 !important; border-radius: 10px 10px 0 0 !important; padding: 6px 14px !important; margin: 18px 0 0 0 !important; }
+.cst-std.cst-std .grupo-header .v-icon { color: #141414 !important; }
+.cst-std.cst-std .grupo-nombre { color: #141414 !important; font-weight: 800 !important; letter-spacing: .08em; }
+.cst-std.cst-std .grupo-count { background: #141414 !important; color: #FFB800 !important; padding: 1px 10px; border-radius: 999px; font-weight: 700 !important; }
+.cst-std.cst-std .cst-table { border-radius: 0 0 10px 10px !important; }
+.cst-std.cst-std .cst-table thead { background: #141414 !important; border-bottom: 3px solid #FFB800 !important; }
+.cst-std.cst-std .cst-table th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 9px 12px !important; border-right: 0 !important; }
+.cst-std.cst-std .cst-table td { padding: 4px 12px !important; border-right: 0 !important; }
+.cst-std.cst-std .cst-table tbody tr:hover td { background: rgba(255,184,0,.09) !important; }
+.cst-std.cst-std .badge-cod { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; font-size: 12px !important; }
+.cst-std.cst-std .input-wrap-minimo { background: #fff !important; border: 1px solid rgba(0,0,0,.18) !important; border-radius: 8px !important; }
+.cst-std.cst-std .minimo-input, .cst-std.cst-std .minimo-input:focus { border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important; }
+.cst-std.cst-std .input-wrap-minimo:focus-within { border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3) !important; }
