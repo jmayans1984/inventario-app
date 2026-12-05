@@ -32,7 +32,7 @@
           <div class="ea-field ea-field--btn">
             <v-btn
               color="primary"
-              variant="elevated"
+              variant="flat"
               prepend-icon="mdi-magnify"
               :loading="loading"
               @click="buscar"
@@ -41,7 +41,8 @@
             </v-btn>
             <v-btn
               v-if="rows.length"
-              variant="outlined"
+              color="secondary"
+              variant="flat"
               prepend-icon="mdi-printer"
               @click="imprimir"
             >
@@ -53,22 +54,10 @@
 
       <!-- KPIs -->
       <div v-if="rows.length" class="ea-kpis">
-        <div class="ea-kpi">
-          <span class="ea-kpi-label">ENTRADAS</span>
-          <span class="ea-kpi-value">{{ entradasDistintas }}</span>
-        </div>
-        <div class="ea-kpi">
-          <span class="ea-kpi-label">PRODUCTOS DISTINTOS</span>
-          <span class="ea-kpi-value">{{ productosDistintos }}</span>
-        </div>
-        <div class="ea-kpi">
-          <span class="ea-kpi-label">TOTAL VALOR</span>
-          <span class="ea-kpi-value ea-kpi-value--money">{{ formatMoneda(totalValor) }}</span>
-        </div>
-        <div class="ea-kpi">
-          <span class="ea-kpi-label">PERÍODO</span>
-          <span class="ea-kpi-value ea-kpi-value--sm">{{ periodoLabel }}</span>
-        </div>
+        <KpiCard :index="0" label="Entradas" :value="String(entradasDistintas)" icon="mdi-tray-arrow-down" color="var(--gold)" />
+        <KpiCard :index="1" label="Productos distintos" :value="String(productosDistintos)" icon="mdi-package-variant" color="var(--success)" />
+        <KpiCard :index="2" label="Total valor" :value="formatMoneda(totalValor)" icon="mdi-cash-multiple" color="var(--gold)" />
+        <KpiCard :index="3" label="Período" :value="periodoCorto" icon="mdi-calendar-range" color="var(--ink-400)" />
       </div>
 
       <!-- TABLA -->
@@ -120,10 +109,13 @@
                   <td class="td-entrada">
                     <span class="badge-entrada">{{ row.entrada_codigo }}</span>
                   </td>
-                  <td class="td-gasto">{{ row.gasto || '-' }}</td>
-                  <td class="td-proveedor">{{ row.proveedor_nombre || row.proveedor || '-' }}</td>
-                  <td class="td-producto">{{ row.producto_nombre }}</td>
-                  <td class="td-und">{{ row.und || '-' }}</td>
+                  <td class="td-gasto">{{ row.gasto || '—' }}</td>
+                  <td class="td-proveedor" :title="row.proveedor_nombre || row.proveedor">{{ row.proveedor_nombre || row.proveedor || '—' }}</td>
+                  <td class="td-producto">
+                    <span class="badge-cod">{{ row.producto_codigo }}</span>
+                    <span class="td-prod-nom">{{ row.producto_nombre && row.producto_nombre !== row.producto_codigo ? row.producto_nombre : 'Sin nombre registrado' }}</span>
+                  </td>
+                  <td class="td-und"><span v-if="row.und && row.und !== '-'" class="badge-und">{{ row.und }}</span><span v-else>—</span></td>
                   <td class="td-cantidad">{{ formatNum(row.cantidad) }}</td>
                   <td class="td-precio">{{ formatMoneda(row.precio_unitario) }}</td>
                   <td class="td-subtotal">{{ formatMoneda(row.subtotal) }}</td>
@@ -145,8 +137,9 @@
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'
+import KpiCard from '../../components/common/KpiCard.vue'
 import { useAuthStore } from '../../stores/auth'
-import { formatMoneda } from '../../utils/formatters'
+import { formatMoneda, fechaInputLocal } from '../../utils/formatters'
 import api from '../../services/api'
 
 const auth = useAuthStore()
@@ -155,8 +148,8 @@ const loading = ref(false)
 const buscado = ref(false)
 const rows = ref([])
 
-const hoy = new Date().toISOString().split('T')[0]
-const primerDiaMes = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().split('T')[0]
+const hoy = fechaInputLocal()
+const primerDiaMes = hoy.slice(0, 8) + '01'
 
 const filtros = ref({ desde: primerDiaMes, hasta: hoy })
 
@@ -169,6 +162,12 @@ const periodoLabel = computed(() => {
   const d = filtros.value.desde ? formatFecha(filtros.value.desde) : '...'
   const h = filtros.value.hasta ? formatFecha(filtros.value.hasta) : '...'
   return `${d} — ${h}`
+})
+
+const periodoCorto = computed(() => {
+  const d = filtros.value.desde ? formatFecha(filtros.value.desde).slice(0, 5) : '...'
+  const h = filtros.value.hasta ? formatFecha(filtros.value.hasta).slice(0, 5) : '...'
+  return `${d} – ${h}`
 })
 
 onMounted(() => buscar())
@@ -193,13 +192,15 @@ async function buscar() {
 
 function formatFecha(f) {
   if (!f) return ''
-  const d = new Date(f + 'T12:00:00')
-  return d.toLocaleDateString('es-US', { year: 'numeric', month: '2-digit', day: '2-digit' })
+  const m = String(f).match(/^(\d{4})-(\d{2})-(\d{2})/)
+  if (m) return `${m[2]}/${m[3]}/${m[1]}`
+  const d = new Date(f)
+  return isNaN(d) ? String(f) : d.toLocaleDateString('en-US', { year: 'numeric', month: '2-digit', day: '2-digit' })
 }
 
 function formatNum(v) {
   const n = parseFloat(v) || 0
-  return n % 1 === 0 ? n.toLocaleString('es-US') : n.toLocaleString('es-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 })
+  return n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })
 }
 
 function imprimir() {
@@ -208,7 +209,7 @@ function imprimir() {
 </script>
 
 <style scoped>
-.ea-container { padding: 0 0 32px; }
+.ea-container { padding: 24px; width: 100%; max-width: none; margin: 0 auto; }
 
 /* BREADCRUMB */
 .breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
@@ -231,37 +232,21 @@ function imprimir() {
 .ea-form-card {
   background: rgb(var(--v-theme-surface));
   border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 20px;
+  border-radius: 16px; box-shadow: var(--rm-e1, 0 1px 3px rgba(0,0,0,.06));
+  padding: 16px 20px; margin-bottom: 16px;
 }
-.ea-form-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.ea-form-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .ea-field { flex: 1; min-width: 160px; }
 .ea-field--btn { flex: 0 0 auto; display: flex; gap: 8px; }
 
-/* KPIs */
-.ea-kpis {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 12px;
-  margin-bottom: 20px;
-}
-.ea-kpi {
-  background: rgb(var(--v-theme-surface));
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-  border-radius: 10px;
-  padding: 14px 16px;
-  display: flex; flex-direction: column; gap: 4px;
-}
-.ea-kpi-label { font-size: 10px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface), 0.45); }
-.ea-kpi-value { font-size: 22px; font-weight: 600; color: var(--indigo); }
-.ea-kpi-value--sm { font-size: 13px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
+.ea-kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-bottom: 16px; }
+@media (max-width: 900px) { .ea-kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 
 /* TABLE CARD */
 .ea-table-card {
   background: rgb(var(--v-theme-surface));
   border: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-  border-radius: 12px;
+  border-radius: 16px; box-shadow: var(--rm-e1, 0 1px 3px rgba(0,0,0,.06));
   overflow: hidden;
 }
 .ea-empty {
@@ -272,44 +257,42 @@ function imprimir() {
 .ea-empty-icon { color: rgba(var(--v-theme-on-surface), 0.2); display: block; }
 
 .ea-table-wrap { overflow-x: auto; }
-.ea-table {
-  width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed;
+.ea-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ea-table-wrap .ea-table thead th {
+  padding: 11px 14px; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .8px; color: rgba(255,255,255,.8) !important; background: #141414 !important;
+  border-bottom: 2px solid #FFB800; white-space: nowrap; text-align: left;
 }
-.ea-table thead { background: rgba(var(--v-theme-on-surface), 0.04); }
-.ea-table thead th {
-  padding: 11px 12px; font-size: 11px; font-weight: 600; text-transform: uppercase;
-  letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface), 0.55);
-  border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-  white-space: nowrap; text-align: center;
-}
-.col-fecha     { width: 90px; }
-.col-entrada   { width: 110px; }
-.col-gasto     { width: 110px; }
-.col-proveedor { width: 16%; }
+.ea-table-wrap .ea-table thead th.col-cantidad, .ea-table thead th.col-precio, .ea-table thead th.col-subtotal { text-align: right; }
+.ea-table-wrap .ea-table thead th.col-und { text-align: center; }
+.col-fecha     { width: 110px; }
+.col-entrada   { width: 130px; }
+.col-gasto     { width: 120px; }
+.col-proveedor { width: 20%; }
 .col-producto  { width: auto; }
-.col-und       { width: 55px; }
-.col-cantidad  { width: 80px; }
-.col-precio    { width: 90px; }
-.col-subtotal  { width: 95px; }
+.col-und       { width: 70px; }
+.col-cantidad  { width: 100px; }
+.col-precio    { width: 110px; }
+.col-subtotal  { width: 130px; }
 
 .ea-row { border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.05); transition: background 0.15s; }
-.ea-row:hover { background: rgba(var(--v-theme-on-surface), 0.03); }
-.ea-table tbody td { padding: 10px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgb(var(--v-theme-on-surface)); }
+.ea-row:hover { background: rgba(255,184,0,.07); }
+.ea-table tbody td { padding: 11px 14px; white-space: nowrap; color: rgb(var(--v-theme-on-surface)); }
 
-.td-fecha     { text-align: center; }
-.td-entrada   { text-align: center; }
-.badge-entrada {
-  background: rgba(8, 145, 178, 0.12); color: var(--indigo);
-  padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600;
+.td-fecha     { font-family: var(--font-numeric); font-size: 12.5px; }
+.badge-entrada, .badge-cod {
+  display: inline-block; background: rgba(var(--v-theme-on-surface), .07); color: rgb(var(--v-theme-on-surface));
+  padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; font-family: var(--font-numeric);
 }
-.td-gasto     { text-align: center; font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.6); }
-.td-proveedor { text-align: left; }
-.td-producto  { text-align: left; }
-.td-und       { text-align: center; font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.5); }
+.td-gasto     { font-family: var(--font-numeric); font-size: 12.5px; color: rgba(var(--v-theme-on-surface), 0.65); }
+.td-proveedor { max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+.td-producto  { font-weight: 600; }
+.td-prod-nom  { margin-left: 8px; }
+.td-und       { text-align: center; }
+.badge-und    { background: rgba(255,184,0,.16); color: #9A6A00; padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
 .td-cantidad  { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
-.td-precio    { text-align: right; font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.6); }
-.td-subtotal  { text-align: right; font-weight: 600; color: var(--indigo); font-variant-numeric: tabular-nums; }
-.ea-kpi-value--money { font-size: 16px; font-weight: 600; color: var(--indigo); }
+.td-precio    { text-align: right; color: rgba(var(--v-theme-on-surface), 0.65); font-variant-numeric: tabular-nums; }
+.td-subtotal  { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 .ea-table-footer {
   padding: 12px 16px;
