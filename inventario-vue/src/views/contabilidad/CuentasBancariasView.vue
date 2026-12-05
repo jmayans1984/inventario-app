@@ -1,5 +1,6 @@
 <template>
   <MainLayout>
+    <div class="lista-std">
     <PageHeader
       title="Cuentas Bancarias"
       description="Administra las cuentas bancarias de tu empresa"
@@ -43,6 +44,7 @@
       @close="cuentaEditando = null"
       @guardar="handleGuardar"
     />
+      </div>
   </MainLayout>
 </template>
 

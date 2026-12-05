@@ -1,0 +1,42 @@
+/* Pantallas de lista estándar (cabecera negra de tabla, acento amarillo).
+   Se activa envolviendo la pantalla en <div class="lista-std">. */
+
+/* Tarjetas de totales: icono negro con símbolo amarillo */
+.lista-std.lista-std .kpi-card .kpi-icon-wrap {
+  background: #141414 !important; color: #FFB800 !important;
+  border-radius: 12px !important; box-shadow: 0 8px 18px -10px rgba(0,0,0,.6);
+}
+.lista-std.lista-std .kpi-card .kpi-label { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.lista-std.lista-std .kpi-card .kpi-value { font-weight: 700; letter-spacing: -.02em; }
+
+/* Tabla: cabecera negra con línea amarilla */
+.lista-std.lista-std table thead,
+.lista-std.lista-std table thead tr,
+.lista-std.lista-std table thead tr.table-header { background: #141414 !important; }
+.lista-std.lista-std table thead th {
+  background: #141414 !important;
+  color: rgba(255,255,255,.88) !important;
+  font-size: 10.5px !important; font-weight: 700 !important; letter-spacing: .09em !important; text-transform: uppercase !important;
+  border-bottom: 3px solid #FFB800 !important;
+}
+.lista-std.lista-std table thead th.sortable:hover,
+.lista-std.lista-std table thead th.sortable-header:hover { background: #232323 !important; color: #fff !important; }
+.lista-std.lista-std table thead th .v-icon,
+.lista-std.lista-std table thead th .sort-icon { color: #FFB800 !important; opacity: 1 !important; }
+.lista-std.lista-std table thead th .v-selection-control,
+.lista-std.lista-std table thead th .v-icon.mdi-checkbox-blank-outline { color: rgba(255,255,255,.7) !important; }
+
+/* Filas: realce dorado suave al pasar el cursor */
+.lista-std.lista-std table tbody tr:hover { background: rgba(255,184,0,.09) !important; box-shadow: none !important; }
+.lista-std.lista-std table tbody td { border-color: rgba(var(--v-theme-on-surface), .06) !important; }
+
+/* Buscador: foco amarillo */
+.lista-std .v-field--focused .v-field__outline { color: #FFB800 !important; }
+.lista-std.lista-std table thead th,
+.lista-std.lista-std table thead th * { color: rgba(255,255,255,.92) !important; }
+.lista-std.lista-std table thead th .v-icon,
+.lista-std.lista-std table thead th .sort-icon { color: #FFB800 !important; }
+.lista-std.lista-std table thead th { padding-top: 12px !important; padding-bottom: 12px !important; }
+.lista-std.lista-std table thead th.th-acciones,
+.lista-std.lista-std table thead th.th-checkbox,
+.lista-std.lista-std table thead th.th { color: rgba(255,255,255,.92) !important; }

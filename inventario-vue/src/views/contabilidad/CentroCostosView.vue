@@ -1,5 +1,6 @@
 <template>
   <MainLayout>
+    <div class="lista-std">
     <PageHeader
       title="Centros de Costos"
       description="Administra los centros de costos de tu empresa"
@@ -50,6 +51,7 @@
       @close="ccEditando = null"
       @guardar="handleGuardar"
     />
+      </div>
   </MainLayout>
 </template>
 

@@ -1,5 +1,6 @@
 <template>
   <MainLayout>
+    <div class="lista-std">
     <PageHeader
       title="Gestión de Proveedores"
       description="Administra el registro de proveedores de tu empresa"
@@ -44,6 +45,7 @@
         size="50"
       />
     </v-overlay>
+      </div>
   </MainLayout>
 </template>
 
