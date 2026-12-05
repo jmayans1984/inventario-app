@@ -1109,3 +1109,13 @@
 .rcp-std.rcp-std .rcv-table thead .v-icon, .rcp-std.rcp-std .rcv-table .v-data-table-header__sort-icon { color: rgba(255,255,255,.7) !important; opacity: 1 !important; }
 .rcp-std.rcp-std .rcv-table .v-field, .rcp-std.rcp-std .rcv-toolbar .v-field { height: 38px !important; min-height: 38px !important; }
 .rcp-std.rcp-std .rcv-toolbar .v-field__input { height: 38px !important; min-height: 0 !important; padding: 0 12px !important; align-items: center; }
+
+/* Fichas Técnicas: barra unida al encabezado, casilla visible y alturas */
+.rcp-std.rcp-std .rf-filters { border-bottom: 0 !important; border-radius: 12px 12px 0 0 !important; margin-bottom: 0 !important; padding: 12px 16px !important; }
+.rcp-std.rcp-std .rf-thead { border-radius: 0 !important; }
+.rcp-std.rcp-std .rf-filters .v-field, .rcp-std.rcp-std .rf-filters .v-field__input { height: 38px !important; min-height: 38px !important; }
+.rcp-std.rcp-std .rf-filters .v-field__input { padding: 0 12px !important; align-items: center; }
+.rcp-std.rcp-std .rf-thead .v-selection-control, .rcp-std.rcp-std .rf-thead .v-icon { color: #FFB800 !important; opacity: 1 !important; }
+.rcp-std.rcp-std .rf-row .v-selection-control { color: #141414; }
+.rcp-std.rcp-std .rf-row .v-selection-control--dirty { color: #FFB800; }
+.rcp-std.rcp-std .rf-row .v-selection-control--dirty .v-icon { color: #141414 !important; }
