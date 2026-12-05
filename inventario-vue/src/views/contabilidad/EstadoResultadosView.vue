@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="er-wrap">
+    <div class="er-wrap lista-std er-std">
 
       <PageHeader
         title="Estado de Resultados"
