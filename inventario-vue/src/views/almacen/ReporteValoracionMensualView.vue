@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="vm-wrap">
+    <div class="vm-wrap lista-std vmi-std">
 
       <PageHeader
         title="Valoración Mensual de Inventario"

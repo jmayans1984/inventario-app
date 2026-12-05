@@ -649,3 +649,33 @@
 .tfs-std.tfs-std .tf-cant-input { background: #fff !important; border: 1px solid rgba(0,0,0,.18) !important; border-radius: 8px !important; outline: 0 !important; }
 .tfs-std.tfs-std .tf-cant-input:focus { border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3) !important; }
 .tfs-std.tfs-std .tf-cant-input.tf-cant-active { background: #FFF8E1 !important; border-color: #141414 !important; }
+
+/* ===== Valoracion Mensual (.vmi-std) ===== */
+.vmi-std.vmi-std .vm-header-right .v-btn-toggle { background: #141414 !important; border-radius: 10px; overflow: hidden; border: 0 !important; }
+.vmi-std.vmi-std .vm-header-right .v-btn-toggle .v-btn { color: rgba(255,255,255,.8) !important; }
+.vmi-std.vmi-std .vm-header-right .v-btn-toggle .v-btn--active { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; }
+.vmi-std.vmi-std .mes-input { border-radius: 10px !important; }
+.vmi-std.vmi-std .vm-kpi { display: grid !important; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; padding: 10px 14px !important; position: relative; }
+.vmi-std.vmi-std .vm-kpi-top { grid-row: 1 / span 3; margin: 0 !important; }
+.vmi-std.vmi-std .vm-kpi-icon { background: #141414 !important; border-radius: 12px !important; }
+.vmi-std.vmi-std .vm-kpi-icon .v-icon { color: #FFB800 !important; }
+.vmi-std.vmi-std .vm-kpi-detail-btn { position: absolute; top: 8px; right: 10px; }
+.vmi-std.vmi-std .vm-kpi-lbl, .vmi-std.vmi-std .vm-kpi-sub, .vmi-std.vmi-std .vm-kpi-val { margin: 0 !important; grid-column: 2; }
+.vmi-std.vmi-std .vm-kpi-val { font-size: 21px !important; font-weight: 700 !important; }
+.vmi-std.vmi-std .vm-kpi:nth-child(-n+3) .vm-kpi-val { color: #141414 !important; }
+.vmi-std.vmi-std .vm-formula { background: transparent !important; }
+.vmi-std.vmi-std .vm-formula-bar { background: #141414 !important; }
+.vmi-std.vmi-std .vm-formula-result .vm-formula-bar { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; }
+.vmi-std.vmi-std .vm-formula-result .vm-formula-val { color: #141414 !important; }
+.vmi-std.vmi-std .vm-card { padding: 0 0 12px !important; overflow: hidden; }
+.vmi-std.vmi-std .vm-card > * { margin-left: 16px; margin-right: 16px; }
+.vmi-std.vmi-std .vm-card > .vm-card-header { margin: 0 0 12px !important; padding: 9px 16px; background: #141414; border-bottom: 3px solid #FFB800; }
+.vmi-std.vmi-std .vm-card-title { color: #fff !important; }
+.vmi-std.vmi-std .vm-card-header .v-icon { color: #FFB800 !important; }
+.vmi-std.vmi-std .vm-card-badge { background: #FFB800 !important; color: #141414 !important; }
+.vmi-std.vmi-std .vm-card-header .vm-search { background: #fff !important; border-radius: 10px !important; }
+.vmi-std.vmi-std .vm-table:not(.vm-table-nested) thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; border-bottom: 3px solid #FFB800 !important; }
+.vmi-std.vmi-std .vm-table-nested thead th { background: rgba(255,184,0,.18) !important; color: #141414 !important; }
+.vmi-std.vmi-std .vm-table td { padding-top: 7px !important; padding-bottom: 7px !important; }
+.vmi-std.vmi-std .vm-tr:hover td { background: rgba(255,184,0,.09) !important; }
+.vmi-std.vmi-std .vm-tr-total td { background: #FFF1C7 !important; border-top: 2px solid #141414 !important; font-weight: 800 !important; color: #141414 !important; }
