@@ -346,6 +346,7 @@ import ActualizacionesModal from '../components/ActualizacionesModal.vue'
 import api from '../services/api'
 import { useAuthStore } from '../stores/auth'
 import { notificacionesService } from '../services/notificaciones.service'
+import { useActividad } from '../composables/useActividad'
 
 const router    = useRouter()
 const authStore = useAuthStore()
@@ -772,6 +773,7 @@ function clasePct(p) {
 
 function conectarVivo() {
   if (!empresa.value) return
+  fuenteVivo?.close()
   const base = api.defaults.baseURL || ''
   try {
     fuenteVivo = new EventSource(`${base}/square/vivo/stream?empresa=${encodeURIComponent(empresa.value)}`)
@@ -864,6 +866,11 @@ async function eliminarAlerta(idx) {
 }
 
 
+// Pestaña abierta sin nadie presente: se suelta la conexión en vivo (cada conexión hace que el
+// servidor consulte Square y la base de datos) y se retoma al volver.
+const { alCambiarActividad } = useActividad()
+let quitarAvisoActividad = null
+
 onMounted(() => {
   cargarResumen()
   cargarAlertas()
@@ -871,11 +878,16 @@ onMounted(() => {
   cargarCentros()
   cargarPanel()
   conectarVivo()
+  quitarAvisoActividad = alCambiarActividad((a) => {
+    if (a) conectarVivo()
+    else { fuenteVivo?.close(); fuenteVivo = null; vivoConectado.value = false }
+  })
 })
 
 onUnmounted(() => {
   // El SSE y el grafico sobreviven al desmontaje si no se sueltan a mano:
   // uno deja la conexion abierta, el otro un nodo y sus listeners.
+  quitarAvisoActividad?.()
   fuenteVivo?.close()
   chartCurva?.destroy()
   chartComp?.destroy()
