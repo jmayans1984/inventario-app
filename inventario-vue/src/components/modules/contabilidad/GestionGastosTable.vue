@@ -178,7 +178,7 @@
   </div>
 
   <!-- POPUP ENTRADAS DE ALMACÉN -->
-  <v-dialog transition="rm-dialog" v-model="dlgEntradas" max-width="780" scrollable>
+  <v-dialog transition="rm-dialog" v-model="dlgEntradas" max-width="980" width="96vw" scrollable>
     <v-card class="dlg-card">
       <div class="dlg-header">
         <div class="dlg-header-icon">
@@ -188,6 +188,7 @@
           <div class="dlg-title">Entradas de Almacén</div>
           <div class="dlg-sub">
             Gasto {{ gastoDlg?.codigo }}
+            <span v-if="numerosEntrada"> · Entrada N.º {{ numerosEntrada }}</span>
             <span v-if="gastoDlg?.factura"> · Fact. {{ gastoDlg.factura }}</span>
             <span v-if="gastoDlg?.proveedor_nombre"> · {{ gastoDlg.proveedor_nombre }}</span>
           </div>
@@ -319,6 +320,9 @@ function formatNum(v) {
   return n % 1 === 0 ? n.toLocaleString('es-US') : n.toLocaleString('es-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 })
 }
 
+const numerosEntrada = computed(() =>
+  [...new Set((entradasDlg.value || []).map(e => e.entrada_codigo).filter(Boolean))].join(', ')
+)
 const totalEntradasDlg = computed(() =>
   entradasDlg.value.reduce((sum, e) => sum + (parseFloat(e.subtotal) || 0), 0)
 )
@@ -1122,7 +1126,8 @@ async function exportarExcel() {
 }
 
 .dlg-body {
-  padding: 24px !important;
+  padding: 20px 16px !important;
+  overflow-x: auto;
   min-height: 120px;
 }
 
@@ -1156,7 +1161,7 @@ async function exportarExcel() {
 }
 
 .dlg-table th {
-  padding: 12px 10px;
+  padding: 12px 6px;
   font-size: 10px;
   font-weight: 600;
   text-transform: uppercase;
@@ -1167,7 +1172,7 @@ async function exportarExcel() {
 }
 
 .dlg-table td {
-  padding: 12px 10px;
+  padding: 12px 6px;
   border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.06);
   color: rgb(var(--v-theme-on-surface));
 }
