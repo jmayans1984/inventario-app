@@ -320,3 +320,41 @@
 .cp-std.cp-std .cp-kpi-body { min-width: 0; }
 .cp-std.cp-std .cp-kpi-val { font-size: 21px !important; margin-top: 1px !important; }
 .cp-std.cp-std .cp-kpi-foot { margin-top: 0 !important; }
+
+/* ── Reporte Conciliación Bancaria ───────────────────────────── */
+.rcb-std.rcb-std .rc-selector-panel { background: #141414 !important; border: 0 !important; border-bottom: 3px solid #FFB800 !important; padding: 12px 18px !important; }
+.rcb-std.rcb-std .rc-selector-label { color: #FFB800 !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: .09em; }
+.rcb-std.rcb-std .rc-selector-icon { background: #FFB800 !important; color: #141414 !important; }
+.rcb-std.rcb-std .rc-selector-icon .v-icon { color: #141414 !important; }
+.rcb-std.rcb-std .rc-select { background: #fff !important; }
+.rcb-std.rcb-std .rc-cuenta-badge { background: #FFB800 !important; color: #141414 !important; border-color: #FFB800 !important; }
+.rcb-std.rcb-std .rc-cuenta-badge .v-icon { color: #141414 !important; }
+.rcb-std.rcb-std .rc-selector-right .v-btn, .rcb-std.rcb-std .rc-selector-right button { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; }
+/* KPIs compactos */
+.rcb-std.rcb-std .rc-kpis { gap: 12px !important; margin-bottom: 14px !important; }
+.rcb-std.rcb-std .kpi-decoration, .rcb-std.rcb-std .kpi-trend { display: none !important; }
+.rcb-std.rcb-std .kpi-card { background: var(--rm-surface, #fff); }
+.rcb-std.rcb-std .kpi-inner { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; padding: 10px 14px !important; }
+.rcb-std.rcb-std .kpi-top { grid-row: 1 / span 4; margin: 0 !important; }
+.rcb-std.rcb-std .kpi-icon-wrap { width: 40px !important; height: 40px !important; background: #141414 !important; color: #FFB800 !important; border-radius: 12px !important; box-shadow: none !important; }
+.rcb-std.rcb-std .kpi-icon-wrap .v-icon { color: #FFB800 !important; }
+.rcb-std.rcb-std .kpi-value { font-size: 21px !important; font-weight: 800 !important; margin: 0 !important; color: #141414 !important; }
+.rcb-std.rcb-std .kpi-conciliado .kpi-value { color: #141414 !important; }
+.rcb-std.rcb-std .kpi-ingresos .kpi-value { color: #1b7f3b !important; }
+.rcb-std.rcb-std .kpi-egresos .kpi-value { color: #c62828 !important; }
+.rcb-std.rcb-std .kpi-label { order: -1; margin: 0 !important; font-weight: 700 !important; letter-spacing: .09em !important; }
+.rcb-std.rcb-std .kpi-bar-fill { background: #FFB800 !important; }
+/* Barra de fórmula */
+.rcb-std.rcb-std .rc-formula-bar { border-bottom: 3px solid #FFB800; margin-bottom: 14px !important; }
+.rcb-std.rcb-std .formula-blue, .rcb-std.rcb-std .formula-white { color: #fff !important; }
+.rcb-std.rcb-std .formula-result .formula-value { color: #FFB800 !important; }
+/* Tabla */
+.rcb-std.rcb-std .rc-table-card { overflow: hidden; }
+.rcb-std.rcb-std .rc-table-header { background: #141414 !important; border-bottom: 3px solid #FFB800 !important; }
+.rcb-std.rcb-std .rc-table-title { color: #fff !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: .08em; font-size: 12.5px !important; }
+.rcb-std.rcb-std .rc-table-sub { color: rgba(255,255,255,.6) !important; }
+.rcb-std.rcb-std .rc-table-icon { background: #FFB800 !important; }
+.rcb-std.rcb-std .rc-table-icon .v-icon { color: #141414 !important; }
+.rcb-std.rcb-std .rc-tabla thead th { background: rgba(255,184,0,.16) !important; color: #141414 !important; font-weight: 800 !important; letter-spacing: .09em !important; padding: 8px 12px !important; border-bottom: 2px solid #141414 !important; }
+.rcb-std.rcb-std .rc-tabla tbody td { padding: 4px 12px !important; }
+.rcb-std.rcb-std .rc-tabla tbody tr:hover td { background: rgba(255,184,0,.09) !important; }

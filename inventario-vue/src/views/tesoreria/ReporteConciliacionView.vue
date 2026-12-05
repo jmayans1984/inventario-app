@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="rc-wrap">
+    <div class="rc-wrap lista-std rcb-std">
 
       <PageHeader
         title="Conciliación Bancaria"
