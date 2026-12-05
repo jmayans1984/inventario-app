@@ -371,13 +371,12 @@ async function guardarMovimiento() {
 
         if (data.success) {
             mostrarExitoPopup();
-            document.getElementById('tipoOp').value = '';
-            document.getElementById('ccOrigen').value = '';
-            document.getElementById('observaciones').value = '';
-            onTipoOpChange();
+            // Cierra la cámara y deja el formulario como recién abierto
+            if (window.gesCerrarEscaneo) window.gesCerrarEscaneo();
+            productos = [];
             cantidades = {};
-            document.getElementById('gridProductos').innerHTML = '';
-            actualizarFooter();
+            busquedaProducto = '';
+            renderFormulario();
         } else {
             overlay.classList.remove('active');
             alert('❌ ' + (data.error || 'Error guardando'));
