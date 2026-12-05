@@ -48,8 +48,8 @@
     function prepararAudio() {
         try {
             const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-            C.audio = C.audio || new AC();
-            if (C.audio.state === 'suspended') C.audio.resume();
+            if (!C.audio || C.audio.state === 'closed') C.audio = new AC();
+            if (C.audio.state !== 'running') { try { C.audio.resume(); } catch (e) {} }
             // sonido mudo: "desbloquea" el audio en iOS/Android
             const o = C.audio.createOscillator(), g = C.audio.createGain(); g.gain.value = 0.0001;
             o.connect(g); g.connect(C.audio.destination); o.start(); o.stop(C.audio.currentTime + 0.02);
@@ -68,8 +68,8 @@
     function pitido(grave) {
         try {
             const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-            C.audio = C.audio || new AC();
-            if (C.audio.state === 'suspended') C.audio.resume();
+            if (!C.audio || C.audio.state === 'closed') C.audio = new AC();
+            if (C.audio.state !== 'running') { try { C.audio.resume(); } catch (e) {} }
             const o = C.audio.createOscillator(), g = C.audio.createGain();
             o.type = 'sine'; o.frequency.value = grave ? 420 : 1250; g.gain.value = 0.12;
             o.connect(g); g.connect(C.audio.destination); o.start(); o.stop(C.audio.currentTime + (grave ? 0.25 : 0.09));
@@ -280,6 +280,7 @@
 
     async function iniciar() {
         if (C.activa || C.iniciando) return;
+        prepararAudio();
         const cam = $('geCam'); if (!cam) return;
         if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { aviso('Este navegador no permite usar la cámara (necesita HTTPS).', 'warn'); return; }
         C.iniciando = true;
