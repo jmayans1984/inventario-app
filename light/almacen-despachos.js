@@ -2335,33 +2335,21 @@ function seleccionarProductoManual(codigo) {
     const overlay = document.getElementById('bsOverlay');
     const panel   = overlay.querySelector('.bs-panel');
     panel.innerHTML = `
-        <div style="padding:20px 16px 16px">
-            <div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Producto</div>
-            <div style="font-size:15px;font-weight:700;margin-bottom:16px">${info.nombre}</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-bottom:8px">¿Cuántas unidades vas a despachar?</div>
-            <div style="background:var(--bg-input);border-radius:14px;padding:18px 20px;text-align:center;margin-bottom:16px;border:2px solid var(--border-color)">
-                <div id="manualCantDisplay" style="font-size:48px;font-weight:900;color:var(--text-primary);min-height:60px;line-height:1">—</div>
+        <div class="np-head">
+            <div class="bs-drag"></div>
+            <div class="np-lbl">Producto</div>
+            <div class="np-nombre">${info.nombre}</div>
+        </div>
+        <div class="np-body">
+            <div class="np-pregunta">¿Cuántas unidades vas a despachar?</div>
+            <div class="np-display"><div id="manualCantDisplay">—</div></div>
+            <div class="np-grid">
+                ${[1,2,3,4,5,6,7,8,9].map(n => `<button class="np-key" onclick="manualCantDigit(${n})">${n}</button>`).join('')}
+                <button class="np-key np-del" onclick="manualCantBorrar()" aria-label="Borrar">⌫</button>
+                <button class="np-key" onclick="manualCantDigit(0)">0</button>
+                <button id="btnManualCantOk" class="np-key np-ok" onclick="confirmarAgregarManual()" disabled style="opacity:.4">✓</button>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px">
-                ${[1,2,3,4,5,6,7,8,9].map(n =>
-                  `<button onclick="manualCantDigit(${n})" style="padding:0;height:72px;border-radius:14px;border:1.5px solid var(--border-color);
-                          background:var(--bg-card);color:var(--text-primary);font-size:28px;font-weight:700;
-                          cursor:pointer;touch-action:manipulation;user-select:none">${n}</button>`
-                ).join('')}
-                <button onclick="manualCantBorrar()" style="padding:0;height:72px;border-radius:14px;border:none;
-                        background:#171717;color:white;font-size:28px;font-weight:700;
-                        cursor:pointer;touch-action:manipulation;user-select:none">⌫</button>
-                <button onclick="manualCantDigit(0)" style="padding:0;height:72px;border-radius:14px;border:1.5px solid var(--border-color);
-                        background:var(--bg-card);color:var(--text-primary);font-size:28px;font-weight:700;
-                        cursor:pointer;touch-action:manipulation;user-select:none">0</button>
-                <button id="btnManualCantOk" onclick="confirmarAgregarManual()" disabled style="padding:0;height:72px;border-radius:14px;border:none;
-                        background:#10b981;color:white;font-size:22px;font-weight:800;cursor:pointer;opacity:.4;
-                        touch-action:manipulation;user-select:none">✓</button>
-            </div>
-            <button onclick="abrirCatalogoManual()" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border-color);
-                    cursor:pointer;background:transparent;color:var(--text-secondary);font-size:13px;font-weight:700">
-                ← Volver a la lista
-            </button>
+            <button class="np-back" onclick="abrirCatalogoManual()">← Volver a la lista</button>
         </div>
     `;
 }
