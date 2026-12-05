@@ -45,16 +45,65 @@
         clearTimeout(C.msgT);
         C.msgT = setTimeout(() => { m.textContent = 'Apunta al código de barras'; cam.classList.remove('ok'); }, ms || 1300);
     }
-    function prepararAudio() {
+
+    // ── Sonido robusto ──────────────────────────────────────────────
+    // Un <audio> con un pitido WAV incrustado es mucho más fiable en el celular que WebAudio, que el
+    // navegador suspende al apagar/encender la cámara. Se "desbloquea" con cualquier toque del usuario y
+    // WebAudio queda solo de respaldo si el <audio> falla.
+    const SND = { els: {}, ctx: null };
+    function wavBeep(freq, seg) {
+        const sr = 22050, n = Math.floor(sr * seg), buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+        const w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+        w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+        v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+        w(36, 'data'); v.setUint32(40, n * 2, true);
+        for (let i = 0; i < n; i++) {
+            const env = Math.min(1, i / 120, (n - i) / 400);
+            v.setInt16(44 + i * 2, Math.sin(2 * Math.PI * freq * i / sr) * 0.55 * env * 32767, true);
+        }
+        let bin = ''; const u = new Uint8Array(buf);
+        for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+        return 'data:audio/wav;base64,' + btoa(bin);
+    }
+    function elSonido(clave, freq, seg) {
+        if (!SND.els[clave]) { const a = new Audio(wavBeep(freq, seg)); a.preload = 'auto'; SND.els[clave] = a; }
+        return SND.els[clave];
+    }
+    function desbloquearAudio() {
         try {
-            const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-            if (!C.audio || C.audio.state === 'closed') C.audio = new AC();
-            if (C.audio.state !== 'running') { try { C.audio.resume(); } catch (e) {} }
-            // sonido mudo: "desbloquea" el audio en iOS/Android
-            const o = C.audio.createOscillator(), g = C.audio.createGain(); g.gain.value = 0.0001;
-            o.connect(g); g.connect(C.audio.destination); o.start(); o.stop(C.audio.currentTime + 0.02);
+            [['ok', 1250, 0.10], ['mal', 420, 0.25]].forEach(([c, f, s]) => {
+                const a = elSonido(c, f, s); a.muted = true;
+                const p = a.play(); const fin = () => { a.pause(); a.currentTime = 0; a.muted = false; };
+                if (p && p.then) p.then(fin).catch(() => { a.muted = false; }); else fin();
+            });
+        } catch (e) {}
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) { if (!SND.ctx || SND.ctx.state === 'closed') SND.ctx = new AC(); if (SND.ctx.state !== 'running') SND.ctx.resume(); }
         } catch (e) {}
     }
+    function sonar(grave) {
+        const clave = grave ? 'mal' : 'ok';
+        try {
+            const a = elSonido(clave, grave ? 420 : 1250, grave ? 0.25 : 0.10);
+            a.muted = false; a.volume = 1; a.currentTime = 0;
+            const p = a.play();
+            if (p && p.catch) p.catch(() => respaldoWebAudio(grave));
+        } catch (e) { respaldoWebAudio(grave); }
+    }
+    function respaldoWebAudio(grave) {
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+            if (!SND.ctx || SND.ctx.state === 'closed') SND.ctx = new AC();
+            if (SND.ctx.state !== 'running') SND.ctx.resume();
+            const o = SND.ctx.createOscillator(), g = SND.ctx.createGain();
+            o.type = 'sine'; o.frequency.value = grave ? 420 : 1250; g.gain.value = 0.15;
+            o.connect(g); g.connect(SND.ctx.destination); o.start(); o.stop(SND.ctx.currentTime + (grave ? 0.25 : 0.09));
+        } catch (e) {}
+    }
+    // Cualquier toque en la página mantiene el audio desbloqueado
+    ['pointerdown', 'touchend', 'click'].forEach((ev) => document.addEventListener(ev, desbloquearAudio, { passive: true }));
+    function prepararAudio() { desbloquearAudio(); }
     function armarInactividad() {
         clearTimeout(C.idle);
         if (!C.activa) return;
@@ -65,16 +114,7 @@
             alert('Cámara cerrada por inactividad (30 s). Toca el icono de cámara para seguir escaneando.');
         }, INACTIVO_MS);
     }
-    function pitido(grave) {
-        try {
-            const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-            if (!C.audio || C.audio.state === 'closed') C.audio = new AC();
-            if (C.audio.state !== 'running') { try { C.audio.resume(); } catch (e) {} }
-            const o = C.audio.createOscillator(), g = C.audio.createGain();
-            o.type = 'sine'; o.frequency.value = grave ? 420 : 1250; g.gain.value = 0.12;
-            o.connect(g); g.connect(C.audio.destination); o.start(); o.stop(C.audio.currentTime + (grave ? 0.25 : 0.09));
-        } catch (e) {}
-    }
+    function pitido(grave) { sonar(!!grave); }
     function vibra(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
 
     // ── Códigos de barras registrados ────────────────────────
