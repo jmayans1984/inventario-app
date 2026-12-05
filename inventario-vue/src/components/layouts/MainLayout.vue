@@ -1672,7 +1672,7 @@ const handleLogout = () => {
   -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
 }
 /* El contenido y la barra superior acompañan al menú lateral con la misma transición de 1200 ms */
-.v-main, .v-app-bar, .v-layout-item {
+.v-main, .v-app-bar, .v-layout-item:not(.v-navigation-drawer--temporary) {
   transition-duration: 1200ms !important;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
