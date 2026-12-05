@@ -285,3 +285,25 @@
 .cnc-std.cnc-std .filtros-bar { margin-bottom: 12px !important; }
 .cnc-std.cnc-std .tabla-wrapper table.data-table { width: 100%; }
 .cnc-std.cnc-std .v-btn.bg-primary { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; }
+
+/* ── Cuentas por Pagar ───────────────────────────────────────── */
+.cp-std.cp-std .cp-kpis { gap: 12px !important; margin-bottom: 14px; }
+.cp-std.cp-std .cp-kpi-accent { background: #FFB800 !important; width: 4px !important; }
+.cp-std.cp-std .cp-kpi-lbl { font-weight: 700 !important; letter-spacing: .09em !important; }
+.cp-std.cp-std .cp-kpi-val { color: #141414 !important; font-weight: 800 !important; }
+.cp-std.cp-std .cp-kpi:nth-child(1) .cp-kpi-val { color: #c62828 !important; }
+.cp-std.cp-std .cp-kpi:nth-child(3) .cp-kpi-val { color: #1b7f3b !important; }
+/* Tarjetas: banda negra de título */
+.cp-std.cp-std .cp-card { overflow: hidden; padding: 0 !important; }
+.cp-std.cp-std .cp-card-head { background: #141414 !important; color: #fff !important; padding: 9px 16px !important; margin: 0 !important; border-bottom: 3px solid #FFB800; font-weight: 700; letter-spacing: .09em; }
+.cp-std.cp-std .cp-card-head .v-icon { color: #FFB800 !important; }
+.cp-std.cp-std .cp-card-note { color: rgba(255,255,255,.55) !important; }
+.cp-std.cp-std .cp-card-head .cp-search { background: #fff !important; color: #141414 !important; }
+.cp-std.cp-std .cp-aging, .cp-std.cp-std .cp-selbar { margin: 12px 16px !important; }
+/* Tabla */
+.cp-std.cp-std .cp-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 9px 13px !important; border-bottom: 3px solid #FFB800 !important; }
+.cp-std.cp-std .cp-table tbody td { padding: 4px 13px !important; }
+.cp-std.cp-std .cp-table tbody tr:hover td { background: rgba(255,184,0,.09) !important; }
+.cp-std.cp-std .cp-checkbox { accent-color: #FFB800; }
+.cp-std.cp-std .cp-tfoot td { background: #FFF1C7 !important; color: #141414 !important; border-top: 2px solid #141414 !important; font-weight: 800 !important; }
+.cp-std.cp-std .cp-selbar .v-btn.bg-primary { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; }

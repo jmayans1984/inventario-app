@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="cp-wrap">
+    <div class="cp-wrap lista-std cp-std">
 
       <PageHeader
         title="Cuentas por Pagar"
