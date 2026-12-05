@@ -308,32 +308,38 @@ onMounted(cargar)
 .kc-empty { text-align: center; padding: 80px 20px; color: rgba(var(--v-theme-on-surface),.4); }
 .kc-empty p { font-size: 16px; font-weight: 600; margin: 12px 0 6px; }
 
-/* DOCUMENTO */
-.doc-wrapper { background: white; color: #000; padding: 24px; border-radius: 16px; border: 1px solid rgba(0,0,0,.08); box-shadow: 0 1px 3px rgba(0,0,0,.06); font-family: var(--font-ui); overflow-x: auto; }
-.doc-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4px; }
-.doc-empresa-nombre { font-size: 16px; font-weight: 600; text-transform: uppercase; color: #000; }
-.doc-header-fecha { display: flex; align-items: center; gap: 8px; }
-.doc-fecha-label { font-size: 11px; font-weight: 600; color: #000; white-space: nowrap; }
-.doc-fecha-valor { font-size: 11px; font-weight: 600; color: #000; }
-.doc-titulo { font-size: 9px; font-weight: 600; color: #555; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 6px; }
-.doc-divider { height: 1.5px; background: #000; margin-bottom: 8px; }
-.doc-grupo { margin-bottom: 6px; }
-.doc-grupo-header { background: #141414; border-left: 4px solid #FFB800; color: #fff; padding: 3px 8px; display: flex; justify-content: space-between; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
-.doc-grupo-count { opacity: .7; font-weight: 400; }
+/* DOCUMENTO (pantalla) */
+.doc-wrapper { font-family: var(--font-ui); color: rgb(var(--v-theme-on-surface)); }
+.doc-header { display: flex; justify-content: space-between; min-height: 56px; align-items: center; gap: 12px; padding: 14px 18px; margin-bottom: 14px; background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 16px; box-shadow: var(--rm-e1, 0 1px 3px rgba(0,0,0,.06)); }
+.doc-empresa-nombre { font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
+.doc-header-fecha { display: flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: #141414; }
+.doc-fecha-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.6); }
+.doc-fecha-valor { font-size: 12px; font-weight: 700; color: #FFB800; }
+.doc-titulo { display: none; }
+.doc-divider { display: none; }
+
+.doc-grupo { margin-bottom: 16px; background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 16px; box-shadow: var(--rm-e1, 0 1px 3px rgba(0,0,0,.06)); overflow: hidden; }
+.doc-grupo-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: rgba(255,184,0,.1); border-bottom: 1px solid rgba(255,184,0,.25); border-left: 4px solid #FFB800; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
+.doc-grupo-count { font-size: 11px; font-weight: 600; padding: 1px 9px; border-radius: 999px; background: rgba(var(--v-theme-on-surface),.08); color: rgba(var(--v-theme-on-surface),.6); letter-spacing: 0; text-transform: none; }
 .doc-tabla-wrap { overflow-x: auto; }
-.doc-tabla { width: 100%; border-collapse: collapse; font-size: 9px; }
-.doc-tabla thead th { background: #F5F5F4; color: #000; padding: 3px 4px; text-align: center; font-size: 8px; font-weight: 600; text-transform: uppercase; border: 1px solid #aaa; white-space: nowrap; }
-.doc-tabla tbody td { padding: 3px 4px; border: 1px solid #ccc; color: #000; vertical-align: middle; white-space: nowrap; height: 18px; }
-.col-cod  { width: 40px; text-align: center; }
-.col-nom  { width: 130px; font-weight: 500; }
-.col-desc { width: 110px; font-size: 8px; color: #444; }
-.col-und  { width: 30px; text-align: center; }
-.col-cc-header { text-align: center; border: 1px solid #aaa; background: #FFF6DB; font-size: 7px; font-weight: 600; padding: 2px 4px; }
-.cc-venta-ayer { display: block; font-size: 9px; font-weight: 600; color: #1d4ed8; letter-spacing: 0.5px; margin-top: 1px; }
-.col-stock { width: 50px; text-align: center; font-weight: 600; background: #fafafa; }
-.col-blank  { width: 50px; text-align: center; background: #fff; }
-.col-nivel  { width: 28px; text-align: center; background: #fff8f8; white-space: nowrap; }
-.nivel-bajo { color: #dc2626; font-size: 8px; font-weight: 600; line-height: 1; }
-.stock-pos { color: #16A34A; }
-.stock-neg { color: #dc2626; }
+.doc-tabla { width: 100%; border-collapse: collapse; font-size: 13px; }
+.doc-tabla thead th { background: #141414 !important; color: rgba(255,255,255,.85) !important; padding: 9px 12px; text-align: center; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; border: none; border-left: 1px solid rgba(255,255,255,.08); white-space: nowrap; }
+.doc-tabla thead th:first-child { border-left: none; }
+.doc-tabla thead tr:first-child th { border-bottom: 1px solid rgba(255,255,255,.1); }
+.doc-tabla tbody td { padding: 8px 12px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.06); color: rgb(var(--v-theme-on-surface)); vertical-align: middle; white-space: nowrap; }
+.doc-tabla tbody tr:hover td { background: rgba(255,184,0,.07); }
+.col-cod  { width: 80px; text-align: center; font-family: var(--font-numeric); font-weight: 600; }
+.col-nom  { min-width: 180px; text-align: left !important; font-weight: 600; }
+.col-desc { min-width: 140px; text-align: left !important; font-size: 12px; color: rgba(var(--v-theme-on-surface),.55) !important; }
+.col-und  { width: 60px; text-align: center; font-size: 12px; font-weight: 600; }
+tbody .col-cod { color: rgb(var(--v-theme-on-surface)); }
+.col-cc-header { text-align: center; color: #FFB800 !important; font-size: 11px !important; }
+.cc-venta-ayer { display: block; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.55); letter-spacing: .3px; margin-top: 1px; }
+.doc-tabla thead .col-stock, .doc-tabla thead .col-blank, .doc-tabla thead .col-nivel { background: #1f1f1f !important; color: rgba(255,255,255,.6) !important; font-size: 10px; }
+tbody .col-stock { width: 78px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; border-left: 1px solid rgba(var(--v-theme-on-surface),.06); }
+tbody .col-blank { width: 64px; text-align: center; background: rgba(var(--v-theme-on-surface),.02); }
+tbody .col-nivel { width: 80px; text-align: center; white-space: nowrap; }
+.nivel-bajo { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--error); background: color-mix(in srgb, var(--error) 12%, transparent); }
+.stock-pos { color: rgb(var(--v-theme-on-surface)); }
+.stock-neg { color: var(--error); }
 </style>

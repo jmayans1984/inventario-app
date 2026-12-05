@@ -618,7 +618,7 @@ function exportarPDF() {
 /* Tabla */
 .rc-table-wrap { overflow-x: auto; }
 .rc-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.rc-table thead th { padding: 11px 14px; text-align: left; font-size: 10.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: rgba(255,255,255,.8); background: #141414; border-bottom: 2px solid #FFB800; white-space: nowrap; }
+.rc-table-wrap .rc-table thead th { padding: 11px 14px; text-align: left; font-size: 10.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: rgba(255,255,255,.85) !important; background: #141414 !important; border-bottom: 2px solid #FFB800; white-space: nowrap; }
 .th-nom { min-width: 200px; }
 .th-desc { min-width: 160px; }
 .td-desc { color: rgba(var(--v-theme-on-surface),.55); font-size: 12px; }

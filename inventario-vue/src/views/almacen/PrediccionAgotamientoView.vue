@@ -52,7 +52,7 @@
               <td class="pa-nombre">{{ p.nombre }}</td>
               <td class="pa-und">{{ p.und }}</td>
               <td class="pa-stock">{{ parseFloat(p.stock_actual).toFixed(2) }}</td>
-              <td class="pa-consumo">{{ p.consumo_diario_estimado }}</td>
+              <td class="pa-consumo">{{ parseFloat(p.consumo_diario_estimado || 0).toFixed(1) }}</td>
               <td class="pa-semana">
                 <div class="sem-bars" v-if="p.consumo_por_dia">
                   <div
@@ -434,8 +434,8 @@ function nombreDiaSemana(f) {
 .pa-tabla-wrap { background: rgb(var(--v-theme-surface)); border-radius: 16px; box-shadow: var(--rm-e1, 0 1px 3px rgba(0,0,0,.06)); border: 1px solid rgba(var(--v-theme-on-surface), .08); overflow: hidden; }
 .pa-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 50px; color: rgba(var(--v-theme-on-surface), .5); }
 .pa-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-.pa-table thead { background: #141414; }
-.pa-table thead th { padding: 12px 14px; text-align: left; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; border-bottom: 2px solid #FFB800; color: rgba(255,255,255,.8); }
+.pa-table thead, .pa-table thead tr { background: #141414 !important; }
+.pa-table thead th { padding: 12px 14px; text-align: left; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; border-bottom: 2px solid #FFB800; color: rgba(255,255,255,.85) !important; background: #141414 !important; }
 .pa-table tbody td { padding: 12px 14px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), .04); }
 
 .pa-row { transition: background .15s; }
@@ -452,7 +452,7 @@ function nombreDiaSemana(f) {
 .pa-codigo { font-family: var(--font-numeric); font-weight: 600; font-size: 11px; }
 .pa-nombre { font-weight: 600; }
 .pa-und { text-align: center; font-size: 10px; color: rgba(var(--v-theme-on-surface), .5); }
-.pa-stock { text-align: right; font-family: var(--font-numeric); font-weight: 600; }
+.pa-stock { text-align: right; font-size: 13px; font-family: var(--font-numeric); font-weight: 600; }
 .pa-consumo { text-align: center; font-family: var(--font-numeric); }
 .pa-fecha { text-align: center; }
 
