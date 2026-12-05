@@ -322,21 +322,21 @@ onMounted(cargar)
 .doc-grupo-count { font-size: 11px; font-weight: 600; padding: 1px 9px; border-radius: 999px; background: rgba(var(--v-theme-on-surface),.08); color: rgba(var(--v-theme-on-surface),.6); letter-spacing: 0; text-transform: none; }
 .doc-tabla-wrap { overflow-x: auto; }
 .doc-tabla { width: 100%; border-collapse: collapse; font-size: 13px; }
-.doc-tabla thead th { background: linear-gradient(180deg,#FFCB3D,#FFB800 60%,#F2AE00) !important; color: #141414 !important; padding: 9px 12px; text-align: center; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; border: none; border-left: 1px solid rgba(20,20,20,.12); white-space: nowrap; }
+.doc-tabla thead th, .doc-tabla thead th.col-nom, .doc-tabla thead th.col-desc, .doc-tabla thead th.col-cod, .doc-tabla thead th.col-und { background: linear-gradient(180deg,#FFCB3D,#FFB800 60%,#F2AE00) !important; color: #141414 !important; padding: 4px 10px !important; line-height: 1.2 !important; height: auto !important; text-align: center; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; border: none; border-left: 1px solid rgba(20,20,20,.12); white-space: nowrap; }
 .doc-tabla thead th:first-child { border-left: none; }
 .doc-tabla thead tr:first-child th { border-bottom: 1px solid rgba(20,20,20,.15); }
-.doc-tabla tbody td { padding: 8px 12px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.06); color: rgb(var(--v-theme-on-surface)); vertical-align: middle; white-space: nowrap; }
-.col-cod  { width: 80px; text-align: center; font-family: var(--font-numeric); font-weight: 600; }
-.col-nom  { min-width: 180px; text-align: left !important; font-weight: 600; }
-.col-desc { min-width: 140px; text-align: left !important; font-size: 12px; color: rgba(var(--v-theme-on-surface),.55) !important; }
-.col-und  { width: 60px; text-align: center; font-size: 12px; font-weight: 600; }
+.doc-tabla tbody td { padding: 6px 10px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.06); color: rgb(var(--v-theme-on-surface)); vertical-align: middle; white-space: nowrap; }
+.col-cod  { width: 64px; text-align: center; font-family: var(--font-numeric); font-weight: 600; }
+.col-nom  { min-width: 150px; text-align: left !important; font-weight: 600; }
+.col-desc { min-width: 100px; text-align: left !important; font-size: 12px; color: rgba(var(--v-theme-on-surface),.55) !important; }
+.col-und  { width: 50px; text-align: center; font-size: 12px; font-weight: 600; }
 tbody .col-cod { color: rgb(var(--v-theme-on-surface)); }
 .col-cc-header { text-align: center; color: #141414 !important; font-size: 11.5px !important; }
 .cc-venta-ayer { display: block; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.55); letter-spacing: .3px; margin-top: 1px; }
-.doc-tabla thead .col-stock, .doc-tabla thead .col-blank, .doc-tabla thead .col-nivel { background: #FFD966 !important; color: #141414 !important; font-size: 10px; }
-tbody .col-stock { width: 78px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; border-left: 1px solid rgba(var(--v-theme-on-surface),.06); }
-tbody .col-blank { width: 64px; text-align: center; background: rgba(var(--v-theme-on-surface),.02); }
-tbody .col-nivel { width: 80px; text-align: center; white-space: nowrap; }
+.doc-tabla thead th.col-stock, .doc-tabla thead th.col-blank, .doc-tabla thead th.col-nivel { background: #FFD966 !important; color: #141414 !important; font-size: 9.5px; padding: 3px 8px !important; }
+tbody .col-stock { width: 66px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; border-left: 1px solid rgba(var(--v-theme-on-surface),.06); }
+tbody .col-blank { width: 52px; text-align: center; background: rgba(var(--v-theme-on-surface),.02); }
+tbody .col-nivel { width: 70px; text-align: center; white-space: nowrap; }
 .nivel-bajo { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--error); background: color-mix(in srgb, var(--error) 12%, transparent); }
 .stock-pos { color: rgb(var(--v-theme-on-surface)); }
 .stock-neg { color: var(--error); }
