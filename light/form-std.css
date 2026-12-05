@@ -93,3 +93,11 @@ body.ge-escaneando .ge-cam { height: min(42vh, 330px); }
 .ge-scan-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
 .ge-resumen { color: #FFB800; font-weight: 800; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; line-height: 1.2; }
 .ge-scan-top .mf-btn-am { flex: none; }
+
+/* Modo descontar */
+.ge-cam-btns .ge-modo { font-size: 22px; font-weight: 800; line-height: 1; }
+.ge-cam-btns .ge-modo.on { background: #dc2626; color: #fff; }
+.ge-modo-txt { color: #ff6b6b; font-weight: 800; }
+body.ge-restando .ge-reticle span { border-color: #ef4444; }
+body.ge-restando .ge-scan { border-bottom-color: #dc2626; }
+.ge-mas.neg { color: #ff6b6b; }

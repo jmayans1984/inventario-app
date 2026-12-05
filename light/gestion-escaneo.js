@@ -21,6 +21,7 @@
     let historial = [];          // [{codigo, n}] para deshacer
     let pendiente = null;        // barcode sin asociar
     let procesando = false;
+    let restar = false;          // modo descontar
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -42,10 +43,21 @@
         clearTimeout(C.msgT);
         C.msgT = setTimeout(() => { m.textContent = 'Apunta al código de barras'; cam.classList.remove('ok'); }, ms || 1300);
     }
+    function prepararAudio() {
+        try {
+            const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+            C.audio = C.audio || new AC();
+            if (C.audio.state === 'suspended') C.audio.resume();
+            // sonido mudo: "desbloquea" el audio en iOS/Android
+            const o = C.audio.createOscillator(), g = C.audio.createGain(); g.gain.value = 0.0001;
+            o.connect(g); g.connect(C.audio.destination); o.start(); o.stop(C.audio.currentTime + 0.02);
+        } catch (e) {}
+    }
     function pitido(grave) {
         try {
             const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
             C.audio = C.audio || new AC();
+            if (C.audio.state === 'suspended') C.audio.resume();
             const o = C.audio.createOscillator(), g = C.audio.createGain();
             o.type = 'sine'; o.frequency.value = grave ? 420 : 1250; g.gain.value = 0.12;
             o.connect(g); g.connect(C.audio.destination); o.start(); o.stop(C.audio.currentTime + (grave ? 0.25 : 0.09));
@@ -125,14 +137,22 @@
                 camMsg('No está en este centro de costo', false, 1800);
                 return;
             }
-            const n = r.factor || 1;
+            const f = r.factor || 1;
+            const actual = cantidades[r.codigo] || 0;
+            if (restar && actual <= 0) {
+                pitido(true); vibra([60, 40, 60]);
+                aviso(`<b>${esc(prod.nombre)}</b> no tiene cantidad para descontar.`, 'warn');
+                camMsg('Sin cantidad para descontar', false, 1500);
+                return;
+            }
+            const n = restar ? -Math.min(f, actual) : f;
             const total = sumar(r.codigo, n);
             historial.push({ codigo: r.codigo, n });
             if (historial.length > 60) historial.shift();
-            pitido(); vibra(45);
-            aviso(`<b>${esc(prod.nombre)}</b><span class="ge-mas">+${n}</span><span class="ge-tot">= ${total} ${esc(prod.und || '')}</span>
+            pitido(); vibra(restar ? [40, 30, 40] : 45);
+            aviso(`<b>${esc(prod.nombre)}</b><span class="ge-mas ${restar ? 'neg' : ''}">${n > 0 ? '+' : '−'}${Math.abs(n)}</span><span class="ge-tot">= ${total} ${esc(prod.und || '')}</span>
                 <button type="button" class="ge-undo" onclick="gesDeshacer()">Deshacer</button>`, 'ok');
-            camMsg(`+${n} · ${prod.nombre}`, true);
+            camMsg(`${n > 0 ? '+' : '−'}${Math.abs(n)} · ${prod.nombre}`, true);
         } finally { procesando = false; }
     }
 
@@ -140,7 +160,7 @@
         const u = historial.pop(); if (!u) return;
         sumar(u.codigo, -u.n);
         const p = productoPorCodigo(u.codigo);
-        aviso(`Se quitó ${u.n} de <b>${esc(p ? p.nombre : u.codigo)}</b>`, '');
+        aviso(`Se deshizo ${u.n > 0 ? '+' : '−'}${Math.abs(u.n)} de <b>${esc(p ? p.nombre : u.codigo)}</b>`, '');
     };
 
     // ── Campo de código (lector Bluetooth / manual) ──────────
@@ -319,6 +339,7 @@
     }
     function etiquetaCC(cod) { const o = document.querySelector(`#ccOrigen option[value="${cod}"]`); return o ? o.textContent : cod; }
     window.gesAbrirEscaneo = function () {
+        prepararAudio();
         const tipo = $('tipoOp') && $('tipoOp').value, cc = $('ccOrigen') && $('ccOrigen').value;
         if (!tipo || !cc || !listo()) { alert('Primero elige el tipo de operación y el centro de costo.'); return; }
         if (tipo === 'TRASLADO' && !($('ccDestino') && $('ccDestino').value)) { alert('Elige también el CC destino del traslado.'); return; }
@@ -329,7 +350,14 @@
         aviso('Cada código escaneado suma a la cantidad del producto.', '');
         iniciar();
     };
-    window.gesCerrarEscaneo = function () { detener(false); document.body.classList.remove('ge-escaneando'); };
+    function pintarModo() {
+        document.body.classList.toggle('ge-restando', restar);
+        document.querySelectorAll('.ge-modo').forEach((b) => { b.textContent = restar ? '−' : '+'; b.classList.toggle('on', restar); b.setAttribute('aria-label', restar ? 'Modo descontar activo' : 'Activar modo descontar'); });
+        camMsg(restar ? 'MODO DESCONTAR: cada código resta' : 'Modo sumar', !restar, 1800);
+        const r = $('geModoTxt'); if (r) r.textContent = restar ? 'DESCONTANDO' : '';
+    }
+    window.gesModo = function () { restar = !restar; pitido(restar); vibra(restar ? [40, 30, 40] : 30); pintarModo(); };
+    window.gesCerrarEscaneo = function () { detener(false); restar = false; pintarModo(); document.body.classList.remove('ge-escaneando'); };
     window.gesCamApagar = () => window.gesCerrarEscaneo();
     window.gesCamZoom = () => { const z = C.zoom || 1, max = (C.zoomCaps && C.zoomCaps.max) || 1; ponerZoom(z < 1.9 ? 2 : z < 2.9 ? Math.min(3, max) : 1); };
     window.gesCamLinterna = async () => {

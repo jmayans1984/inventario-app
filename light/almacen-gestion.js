@@ -228,13 +228,14 @@ function renderFormulario() {
 
         <div class="ge-scan" id="geScan">
             <div class="ge-scan-top">
-                <span class="ge-resumen" id="geResumen"></span>
+                <span class="ge-resumen"><span id="geResumen"></span> <span class="ge-modo-txt" id="geModoTxt"></span></span>
                 <button type="button" class="mf-btn-am" onclick="gesCerrarEscaneo()">Listo</button>
             </div>
             <div class="ge-cam" id="geCam">
                 <video id="geVideo" autoplay muted playsinline></video>
                 <div class="ge-reticle"><span></span></div>
                 <div class="ge-cam-btns">
+                    <button type="button" class="ge-modo" onclick="gesModo()" aria-label="Activar modo descontar">+</button>
                     <button type="button" id="geZoom" onclick="gesCamZoom()" aria-label="Zoom" hidden>1×</button>
                     <button type="button" id="geTorch" onclick="gesCamLinterna()" aria-label="Linterna" hidden><i data-icono="rayo"></i></button>
                     <button type="button" onclick="gesCamApagar()" aria-label="Cerrar cámara"><i data-icono="equis"></i></button>
