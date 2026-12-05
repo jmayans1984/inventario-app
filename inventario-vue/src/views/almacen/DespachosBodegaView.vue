@@ -692,7 +692,7 @@
       </v-dialog>
 
       <v-dialog transition="rm-dialog" v-model="dlgAnalisis" max-width="900" scrollable>
-        <v-card rounded="lg" class="dlg-card">
+        <v-card rounded="lg" class="dlg-card dbo-ana">
           <div class="dlg-header" style="background:linear-gradient(135deg,#3b82f6,#2563eb)">
             <div class="dlg-header-left">
               <div class="dlg-header-icon"><v-icon color="white" size="20">mdi-chart-line</v-icon></div>

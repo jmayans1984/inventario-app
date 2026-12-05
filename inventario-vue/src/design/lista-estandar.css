@@ -699,3 +699,14 @@
 .dbo-std.dbo-std .db-table tbody td { padding-top: 5px !important; padding-bottom: 5px !important; }
 .dbo-std.dbo-std .db-row:hover td { background: rgba(255,184,0,.09) !important; }
 .dbo-std.dbo-std .badge-id { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 800 !important; }
+
+/* ===== Analisis de Faltantes (modal, .dbo-ana) ===== */
+.dbo-ana.dbo-ana .dlg-header { background: #141414 !important; border-bottom: 3px solid #FFB800 !important; }
+.dbo-ana.dbo-ana .dlg-header .dlg-title { color: #fff !important; }
+.dbo-ana.dbo-ana .dlg-header .dlg-sub { color: rgba(255,255,255,.65) !important; }
+.dbo-ana.dbo-ana .dlg-header-icon { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; }
+.dbo-ana.dbo-ana .dlg-header-icon .v-icon { color: #141414 !important; }
+.dbo-ana.dbo-ana .ana-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; border-bottom: 3px solid #FFB800 !important; }
+.dbo-ana.dbo-ana .ana-table td { padding-top: 6px !important; padding-bottom: 6px !important; }
+.dbo-ana.dbo-ana .badge-cod { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; }
+.dbo-ana.dbo-ana .badge-und { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 600 !important; }
