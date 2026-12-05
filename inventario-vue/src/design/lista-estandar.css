@@ -1092,3 +1092,11 @@
 .rcp-std.rcp-std .exp-prod-row:hover { background: rgba(255,184,0,.09) !important; }
 .rcp-std.rcp-std .exp-prod-row .font-mono { color: #141414 !important; font-weight: 700; }
 .rcp-std.rcp-std .exp-empty { background: #fff; border: 1px dashed rgba(0,0,0,.2); border-radius: 10px; padding: 14px 16px; margin-top: 12px; color: #555 !important; justify-content: center; }
+
+/* alineación vertical exacta de la barra de agregar */
+.rcp-std.rcp-std .exp-add-bar { align-items: center !important; min-height: 40px; }
+.rcp-std.rcp-std .exp-add-bar > .v-input { height: 36px !important; min-height: 36px !important; align-self: center !important; margin: 0 !important; padding: 0 !important; --v-input-control-height: 36px; }
+.rcp-std.rcp-std .exp-add-bar > .v-input .v-input__control { height: 36px !important; min-height: 36px !important; }
+.rcp-std.rcp-std .exp-add-bar > .v-input .v-input__details { display: none !important; }
+.rcp-std.rcp-std .exp-add-bar > .v-btn:not(.v-btn-toggle .v-btn) { margin: 0 !important; align-self: center !important; box-shadow: none !important; }
+.rcp-std.rcp-std .exp-add-bar > .v-input .v-field { margin: 0 !important; }
