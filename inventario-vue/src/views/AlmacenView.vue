@@ -3,115 +3,130 @@
     <div class="mod-container">
 
       <!-- ═══════════ HERO CON KPIs EN VIVO ═══════════ -->
-      <div class="alm-hero">
-        <div class="alm-hero-glow"></div>
-        <div class="alm-hero-top">
-          <div class="alm-hero-left">
-            <div class="alm-hero-icon"><v-icon size="30" color="white">mdi-warehouse</v-icon></div>
+      <section class="cbl-hero" data-rm-spot>
+        <div class="cbl-hero-mesh" aria-hidden="true"></div>
+        <div class="cbl-hero-grid" aria-hidden="true"></div>
+
+        <div class="cbl-hero-top">
+          <div class="cbl-hero-left">
+            <div class="cbl-hero-icon"><v-icon size="24" color="#171717">mdi-warehouse</v-icon></div>
             <div>
-              <div class="alm-hero-title">ALMACÉN</div>
-              <div class="alm-hero-sub">Control de inventario, stock, toma física y órdenes de compra</div>
+              <div class="cbl-hero-eyebrow"><span class="rm-live-dot"></span> Inventario en vivo</div>
+              <h1 class="cbl-hero-title">Almacén</h1>
+              <p class="cbl-hero-sub">Control de inventario, stock, toma física y órdenes de compra</p>
             </div>
           </div>
-          <div class="alm-hero-fecha">
-            <v-icon size="13" color="rgba(255,255,255,.55)">mdi-calendar-outline</v-icon>
-            {{ fechaHoy }}
+          <div class="cbl-hero-right">
+            <div class="cbl-hero-fecha">
+              <v-icon size="13">mdi-calendar-outline</v-icon>
+              {{ fechaHoy }}
+            </div>
           </div>
         </div>
 
-        <!-- KPIs -->
-        <div class="alm-kpi-row">
-          <div class="alm-kpi" @click="go('/almacen/reportes/kardex-consolidado')">
-            <div class="alm-kpi-icon"><v-icon size="18" color="var(--success)">mdi-package-variant-closed</v-icon></div>
-            <div>
-              <div class="alm-kpi-val">
-                <span v-if="!kpisLoading" v-rm-count>{{ kpis.conStock }}</span>
-                <span v-else class="alm-kpi-skel"></span>
-              </div>
-              <div class="alm-kpi-lbl">Productos con stock</div>
-            </div>
-          </div>
-          <div class="alm-kpi alm-kpi-danger" @click="go('/almacen/reportes/prediccion-agotamiento')">
-            <div class="alm-kpi-icon"><v-icon size="18" color="var(--error)">mdi-alert-circle-outline</v-icon></div>
-            <div>
-              <div class="alm-kpi-val">
-                <span v-if="!kpisLoading" v-rm-count>{{ kpis.enPeligro }}</span>
-                <span v-else class="alm-kpi-skel"></span>
-              </div>
-              <div class="alm-kpi-lbl">Se agotan en &lt; 7 días</div>
-            </div>
-          </div>
-          <div class="alm-kpi alm-kpi-warn" @click="go('/almacen/reportes/prediccion-agotamiento')">
-            <div class="alm-kpi-icon"><v-icon size="18" color="var(--warning)">mdi-alert-outline</v-icon></div>
-            <div>
-              <div class="alm-kpi-val">
-                <span v-if="!kpisLoading" v-rm-count>{{ kpis.enAlerta }}</span>
-                <span v-else class="alm-kpi-skel"></span>
-              </div>
-              <div class="alm-kpi-lbl">En alerta (7-14 días)</div>
-            </div>
-          </div>
-          <div class="alm-kpi" @click="go('/almacen/procesos/despachos')">
-            <div class="alm-kpi-icon"><v-icon size="18" color="var(--indigo)">mdi-truck-outline</v-icon></div>
-            <div>
-              <div class="alm-kpi-val">
-                <span v-if="!despachosLoading" v-rm-count>{{ allDespachos.length }}</span>
-                <span v-else class="alm-kpi-skel"></span>
-              </div>
-              <div class="alm-kpi-lbl">Despachos totales</div>
-            </div>
-          </div>
+        <div class="cbl-kpi-row">
+          <button type="button" class="cbl-kpi" :style="{ '--kc': '#15803D', '--i': 0 }" @click="go('/almacen/reportes/kardex-consolidado')">
+            <span class="cbl-kpi-head">
+              <span class="cbl-kpi-icon"><v-icon size="16">mdi-package-variant-closed</v-icon></span>
+              <span class="cbl-kpi-lbl">Productos con stock</span>
+            </span>
+            <span class="cbl-kpi-val">
+              <span v-if="!kpisLoading" v-rm-count>{{ kpis.conStock }}</span>
+                <span v-else class="cbl-kpi-skel rm-skel"></span>
+            </span>
+            <span class="cbl-kpi-foot"><span class="cbl-kpi-share">Según kardex consolidado</span></span>
+          </button>
+          <button type="button" class="cbl-kpi" :style="{ '--kc': '#DC2626', '--i': 1 }" @click="go('/almacen/reportes/prediccion-agotamiento')">
+            <span class="cbl-kpi-head">
+              <span class="cbl-kpi-icon"><v-icon size="16">mdi-alert-circle-outline</v-icon></span>
+              <span class="cbl-kpi-lbl">Se agotan en &lt; 7 días</span>
+            </span>
+            <span class="cbl-kpi-val">
+              <span v-if="!kpisLoading" v-rm-count>{{ kpis.enPeligro }}</span>
+                <span v-else class="cbl-kpi-skel rm-skel"></span>
+            </span>
+            <span class="cbl-kpi-foot"><span class="cbl-kpi-share">Reponer con prioridad</span></span>
+          </button>
+          <button type="button" class="cbl-kpi" :style="{ '--kc': '#C88A00', '--i': 2 }" @click="go('/almacen/reportes/prediccion-agotamiento')">
+            <span class="cbl-kpi-head">
+              <span class="cbl-kpi-icon"><v-icon size="16">mdi-alert-outline</v-icon></span>
+              <span class="cbl-kpi-lbl">En alerta (7-14 días)</span>
+            </span>
+            <span class="cbl-kpi-val">
+              <span v-if="!kpisLoading" v-rm-count>{{ kpis.enAlerta }}</span>
+                <span v-else class="cbl-kpi-skel rm-skel"></span>
+            </span>
+            <span class="cbl-kpi-foot"><span class="cbl-kpi-share">Vigilar esta semana</span></span>
+          </button>
+          <button type="button" class="cbl-kpi" :style="{ '--kc': '#C88A00', '--i': 3 }" @click="go('/almacen/procesos/despachos')">
+            <span class="cbl-kpi-head">
+              <span class="cbl-kpi-icon"><v-icon size="16">mdi-truck-outline</v-icon></span>
+              <span class="cbl-kpi-lbl">Despachos totales</span>
+            </span>
+            <span class="cbl-kpi-val">
+              <span v-if="!despachosLoading" v-rm-count>{{ allDespachos.length }}</span>
+                <span v-else class="cbl-kpi-skel rm-skel"></span>
+            </span>
+            <span class="cbl-kpi-foot"><span class="cbl-kpi-share">Desde almacén central</span></span>
+          </button>
         </div>
-      </div>
+      </section>
 
       <!-- ═══════════ CUERPO: NAVEGACIÓN + PANELES ═══════════ -->
-      <div class="alm-body">
+      <div class="cbl-body">
 
         <!-- ── Columna izquierda: navegación ── -->
-        <div class="alm-nav">
+        <nav class="cbl-nav" aria-label="Secciones de Almacén">
           <div class="mod-nav-top">
+            <span class="cbl-nav-title">Accesos</span>
             <button class="mod-personalizar" @click="dialogAbierto = true">
               <v-icon size="14">mdi-tune-variant</v-icon>
               Personalizar accesos
             </button>
           </div>
-          <div v-for="sec in secciones" :key="sec.label" class="alm-sec">
-            <div class="alm-sec-label">
-              <v-icon size="13" :color="sec.color">{{ sec.icon }}</v-icon>
+          <div v-for="(sec, si) in secciones" :key="sec.label" class="cbl-sec">
+            <div class="cbl-sec-label" :style="{ '--ac': secColor(sec) }">
+              <span class="cbl-sec-dot"></span>
               {{ sec.label }}
+              <span class="cbl-sec-count">{{ sec.items.length }}</span>
             </div>
-            <div class="alm-grid">
+            <div class="cbl-grid">
               <div
-                v-for="item in sec.items"
+                v-for="(item, ii) in sec.items"
                 :key="item.path"
-                class="alm-card"
-                :style="{ '--ac': sec.color }"
+                class="cbl-card"
+                role="link"
+                tabindex="0"
+                data-rm-spot
+                :style="{ '--ac': secColor(sec), '--i': si * 2 + ii }"
                 @click="go(item.path)"
+                @keydown.enter.prevent="go(item.path)"
+                @keydown.space.prevent="go(item.path)"
               >
-                <div class="alm-card-icon" :style="{ background: sec.iconBg }">
-                  <v-icon size="20" color="white">{{ item.icon }}</v-icon>
+                <div class="cbl-card-icon">
+                  <v-icon size="20">{{ item.icon }}</v-icon>
                 </div>
-                <div class="alm-card-body">
-                  <div class="alm-card-title">{{ item.title }}</div>
-                  <div class="alm-card-desc">{{ item.desc }}</div>
+                <div class="cbl-card-body">
+                  <div class="cbl-card-title">{{ item.title }}</div>
+                  <div class="cbl-card-desc">{{ item.desc }}</div>
                 </div>
-                <v-icon size="15" :color="sec.color" class="alm-card-arrow">mdi-arrow-right</v-icon>
+                <span class="cbl-card-arrow"><v-icon size="16">mdi-arrow-right</v-icon></span>
               </div>
             </div>
           </div>
-        </div>
+        </nav>
 
         <!-- ── Columna derecha: paneles en vivo ── -->
-        <div class="alm-side">
+        <div class="cbl-side">
 
           <!-- Resumen de Despachos -->
-          <div class="alm-panel">
-            <div class="alm-panel-header">
-              <div class="alm-panel-title">
+          <div class="cbl-panel">
+            <div class="cbl-panel-header">
+              <div class="cbl-panel-title">
                 <v-icon size="14" color="var(--gold)">mdi-truck-outline</v-icon>
                 DESPACHOS HOY
               </div>
-              <button class="alm-panel-link" @click="go('/almacen/procesos/despachos')">Ver todos</button>
+              <button class="cbl-panel-link" @click="go('/almacen/procesos/despachos')">Ver todos</button>
             </div>
             <div v-if="despachosLoading" class="alm-panel-loading">
               <v-progress-circular indeterminate size="20" width="2" color="var(--gold)" />
@@ -144,7 +159,7 @@
                   <div class="alm-prox-unidades">{{ d.total_unidades }} un</div>
                 </div>
               </div>
-              <div v-else class="alm-panel-empty">
+              <div v-else class="cbl-panel-empty">
                 <v-icon size="20" color="rgba(var(--v-theme-on-surface),.3)">mdi-truck-check</v-icon>
                 <span style="font-size: 11px;">Sin despachos pendientes</span>
               </div>
@@ -152,19 +167,19 @@
           </div>
 
           <!-- Próximos a agotarse -->
-          <div class="alm-panel">
-            <div class="alm-panel-header">
-              <div class="alm-panel-title">
+          <div class="cbl-panel">
+            <div class="cbl-panel-header">
+              <div class="cbl-panel-title">
                 <v-icon size="14" color="var(--error)">mdi-fire</v-icon>
                 PRÓXIMOS A AGOTARSE
               </div>
-              <button class="alm-panel-link" @click="go('/almacen/reportes/prediccion-agotamiento')">Ver todo</button>
+              <button class="cbl-panel-link" @click="go('/almacen/reportes/prediccion-agotamiento')">Ver todo</button>
             </div>
             <div v-if="kpisLoading" class="alm-panel-loading">
               <v-progress-circular indeterminate size="20" width="2" color="var(--success)" />
             </div>
             <template v-else>
-              <div v-if="criticos.length === 0" class="alm-panel-empty">
+              <div v-if="criticos.length === 0" class="cbl-panel-empty">
                 <v-icon size="22" color="var(--success)">mdi-check-circle-outline</v-icon>
                 <span>Sin productos en riesgo</span>
               </div>
@@ -377,10 +392,14 @@ onMounted(() => {
   cargarKpis()
   cargarDespachos()
 })
+
+// Colores de sección iguales a la portada de Contabilidad
+const SEC_COLOR = { 'CONFIGURACIÓN': '#171717', 'PROCESOS': '#C88A00', 'REPORTES': '#52525B', 'INFORMES': '#52525B' }
+const secColor = (sec) => SEC_COLOR[(sec.label || '').toUpperCase()] || '#C88A00'
 </script>
 
 <style scoped>
-.mod-container { padding: 24px; max-width: 1280px; margin: 0 auto; }
+.mod-container { padding: 28px 28px 40px; max-width: 1320px; margin: 0 auto; }
 
 /* ═══ HERO ═══ */
 .alm-hero {
@@ -472,24 +491,7 @@ onMounted(() => {
 
 /* ═══ Paneles laterales ═══ */
 .alm-side { display: flex; flex-direction: column; gap: 16px; }
-.alm-panel {
-  background: rgb(var(--v-theme-surface));
-  border: 1px solid rgba(var(--v-theme-on-surface), .07);
-  border-radius: 14px; padding: 16px;
-}
-.alm-panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.alm-panel-title { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .8px; color: rgba(var(--v-theme-on-surface), .6); }
-.alm-panel-link {
-  border: none; background: transparent; cursor: pointer;
-  font-size: 11px; font-weight: 600; color: var(--success);
-  padding: 2px 6px; border-radius: 6px; transition: background .15s;
-}
-.alm-panel-link:hover { background: rgba(16,185,129,.08); }
 .alm-panel-loading { display: flex; justify-content: center; padding: 20px; }
-.alm-panel-empty {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  padding: 18px 0; font-size: 12px; color: rgba(var(--v-theme-on-surface), .45);
-}
 
 /* Filas: próximos a agotarse */
 .alm-crit-row {
@@ -521,14 +523,14 @@ onMounted(() => {
 .alm-mov-meta { font-size: 10px; color: rgba(var(--v-theme-on-surface), .45); }
 
 /* Resumen de Despachos */
-.alm-despachos-kpi { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-.dkpi {
+.alm-despachos-kpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.dkpi { min-width: 0;
   padding: 10px; border-radius: 9px;
   background: rgba(var(--v-theme-on-surface), .03);
   border-left-width: 3px; border-left-style: solid;
 }
 .dkpi-val { font-size: 20px; font-weight: 600; line-height: 1; margin-bottom: 4px; }
-.dkpi-lbl { font-size: 10px; color: rgba(var(--v-theme-on-surface), .5); font-weight: 600; text-transform: uppercase; letter-spacing: .3px; }
+.dkpi-lbl { font-size: 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgba(var(--v-theme-on-surface), .5); font-weight: 600; text-transform: uppercase; letter-spacing: .3px; }
 
 .alm-proximos { margin-top: 12px; }
 .alm-prox-title { font-size: 10px; font-weight: 600; color: rgba(var(--v-theme-on-surface), .6); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }

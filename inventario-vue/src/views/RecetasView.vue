@@ -3,45 +3,67 @@
     <div class="mod-container">
 
       <!-- HERO -->
-      <div class="ger-hero">
-        <div class="ger-hero-glow"></div>
-        <div class="ger-hero-top">
-          <div class="ger-hero-left">
-            <div class="ger-hero-icon"><v-icon size="30" color="white">mdi-chef-hat</v-icon></div>
+      <section class="cbl-hero" data-rm-spot>
+        <div class="cbl-hero-mesh" aria-hidden="true"></div>
+        <div class="cbl-hero-grid" aria-hidden="true"></div>
+
+        <div class="cbl-hero-top" style="margin-bottom:0">
+          <div class="cbl-hero-left">
+            <div class="cbl-hero-icon"><v-icon size="24" color="#171717">mdi-chef-hat</v-icon></div>
             <div>
-              <div class="ger-hero-title">RECETAS</div>
-              <div class="ger-hero-sub">Estandarización de recetas, subrecetas, costos y artículos</div>
+              <div class="cbl-hero-eyebrow"><span class="rm-live-dot"></span> Costeo y estandarización</div>
+              <h1 class="cbl-hero-title">Recetas</h1>
+              <p class="cbl-hero-sub">Estandarización de recetas, subrecetas, costos y artículos</p>
             </div>
           </div>
-          <div class="ger-hero-fecha">
-            <v-icon size="13" color="rgba(255,255,255,.55)">mdi-calendar-outline</v-icon>
-            {{ fechaHoy }}
+          <div class="cbl-hero-right">
+            <div class="cbl-hero-fecha">
+              <v-icon size="13">mdi-calendar-outline</v-icon>
+              {{ fechaHoy }}
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div class="mod-nav-top">
-        <button class="mod-personalizar" @click="dialogAbierto = true">
-          <v-icon size="14">mdi-tune-variant</v-icon>
-          Personalizar accesos
-        </button>
-      </div>
-
-      <template v-for="sec in secciones" :key="sec.label">
-        <div class="ger-sec-label"><v-icon size="13" color="var(--rm-accent)">mdi-folder-outline</v-icon>{{ sec.label }}</div>
-        <div class="ger-grid">
-          <div v-for="item in sec.items" :key="item.path" class="ger-card" @click="go(item.path)">
-            <div class="ger-card-icon">
-              <v-icon size="20" color="white">{{ item.icon }}</v-icon>
-            </div>
-            <div class="ger-card-body">
-              <div class="ger-card-title">{{ item.title }}</div>
-              <div class="ger-card-desc">{{ item.desc }}</div>
-            </div>
-            <v-icon size="15" color="var(--rm-accent-strong)" class="ger-card-arrow">mdi-arrow-right</v-icon>
+        <nav class="cbl-nav" aria-label="Secciones de Recetas">
+          <div class="mod-nav-top">
+            <span class="cbl-nav-title">Accesos</span>
+            <button class="mod-personalizar" @click="dialogAbierto = true">
+              <v-icon size="14">mdi-tune-variant</v-icon>
+              Personalizar accesos
+            </button>
           </div>
-        </div>
-      </template>
+          <div v-for="(sec, si) in secciones" :key="sec.label" class="cbl-sec">
+            <div class="cbl-sec-label" :style="{ '--ac': secColor(sec) }">
+              <span class="cbl-sec-dot"></span>
+              {{ sec.label }}
+              <span class="cbl-sec-count">{{ sec.items.length }}</span>
+            </div>
+            <div class="cbl-grid">
+              <div
+                v-for="(item, ii) in sec.items"
+                :key="item.path"
+                class="cbl-card"
+                role="link"
+                tabindex="0"
+                data-rm-spot
+                :style="{ '--ac': secColor(sec), '--i': si * 2 + ii }"
+                @click="go(item.path)"
+                @keydown.enter.prevent="go(item.path)"
+                @keydown.space.prevent="go(item.path)"
+              >
+                <div class="cbl-card-icon">
+                  <v-icon size="20">{{ item.icon }}</v-icon>
+                </div>
+                <div class="cbl-card-body">
+                  <div class="cbl-card-title">{{ item.title }}</div>
+                  <div class="cbl-card-desc">{{ item.desc }}</div>
+                </div>
+                <span class="cbl-card-arrow"><v-icon size="16">mdi-arrow-right</v-icon></span>
+              </div>
+            </div>
+          </div>
+        </nav>
 
       <PersonalizarAtajosDialog
         v-model="dialogAbierto"
@@ -88,10 +110,14 @@ const seccionesBase = [
 
 const { secciones, seccionesTodas, dialogAbierto, guardar, restablecer } =
   useAtajosModulo('recetas', seccionesBase)
+
+// Colores de sección iguales a la portada de Contabilidad
+const SEC_COLOR = { 'CONFIGURACIÓN': '#171717', 'PROCESOS': '#C88A00', 'REPORTES': '#52525B', 'INFORMES': '#52525B' }
+const secColor = (sec) => SEC_COLOR[(sec.label || '').toUpperCase()] || '#C88A00'
 </script>
 
 <style scoped>
-.mod-container { padding: 24px; max-width: 1280px; margin: 0 auto; }
+.mod-container { padding: 28px 28px 40px; max-width: 1320px; margin: 0 auto; }
 .ger-hero { position: relative; overflow: hidden; border-radius: 18px; padding: 26px 28px; margin-bottom: 24px;
   background: linear-gradient(130deg, var(--sidebar-bg) 0%, #241d13 55%, #1c1710 100%); box-shadow: var(--shadow-lg); }
 .ger-hero-glow { position: absolute; top: -60px; right: -40px; width: 260px; height: 260px; border-radius: 50%;
