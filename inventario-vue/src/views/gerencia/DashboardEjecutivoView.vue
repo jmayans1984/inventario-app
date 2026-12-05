@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="dash-container dx-std">
+    <div class="dash-container">
 
       <PageHeader
         title="Dashboard Ejecutivo"
@@ -9,20 +9,35 @@
       >
         <template #actions>
           <div class="pdf-acciones">
-            <v-btn color="primary" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">Informe PDF</v-btn>
-            <v-btn color="primary" variant="flat" prepend-icon="mdi-refresh" :loading="loading" @click="cargar">Actualizar</v-btn>
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
+          Informe PDF
+          </v-btn>
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-refresh" :loading="loading" @click="cargar">
+          Actualizar
+          </v-btn>
           </div>
         </template>
       </PageHeader>
 
       <!-- FILTRO PERÍODO -->
-      <div class="dx-filtro">
+      <div class="filtro-card">
         <div class="filtro-quick">
-          <button v-for="q in quickFilters" :key="q.label" class="quick-btn" :class="{ active: quickActivo === q.label }" @click="aplicarQuick(q)">{{ q.label }}</button>
+          <button v-for="q in quickFilters" :key="q.label"
+            class="quick-btn" :class="{ active: quickActivo === q.label }"
+            @click="aplicarQuick(q)">
+            {{ q.label }}
+          </button>
         </div>
+        <div class="filtro-sep"></div>
         <div class="filtro-dates">
-          <div class="date-field"><label>Desde</label><CampoFecha v-model="fechaInicio" class="date-input" @change="quickActivo=''" /></div>
-          <div class="date-field"><label>Hasta</label><CampoFecha v-model="fechaFin" class="date-input" @change="quickActivo=''" /></div>
+          <div class="date-field">
+            <label>Desde</label>
+            <CampoFecha v-model="fechaInicio" class="date-input" @change="quickActivo=''" />
+          </div>
+          <div class="date-field">
+            <label>Hasta</label>
+            <CampoFecha v-model="fechaFin" class="date-input" @change="quickActivo=''" />
+          </div>
           <v-btn color="primary" variant="flat" size="small" @click="cargar">Aplicar</v-btn>
         </div>
       </div>
@@ -34,88 +49,201 @@
 
       <template v-else-if="data">
 
-        <!-- KPIs -->
+        <!-- ── ROW 1: KPI CARDS ── -->
         <div class="kpi-row">
-          <div class="kpi-card">
-            <div class="kpi-ico"><v-icon size="22">mdi-cash-multiple</v-icon></div>
-            <div><div class="kpi-lbl">Total facturado</div><div class="kpi-val">{{ fmtMonto(data.facturacion.total_facturado) }}</div><div class="kpi-sub">{{ data.facturacion.count_total }} facturas</div></div>
+          <div class="kpi-card kpi-cyan">
+            <div class="kpi-icon-wrap"><v-icon size="22" color="white">mdi-cash-multiple</v-icon></div>
+            <div class="kpi-body">
+              <div class="kpi-val">{{ fmtMonto(data.facturacion.total_facturado) }}</div>
+              <div class="kpi-lbl">Total Facturado</div>
+              <div class="kpi-sub">{{ data.facturacion.count_total }} facturas</div>
+            </div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-ico"><v-icon size="22">mdi-check-circle-outline</v-icon></div>
-            <div><div class="kpi-lbl">Total cobrado</div><div class="kpi-val kpi-ok">{{ fmtMonto(data.facturacion.total_cobrado) }}</div><div class="kpi-sub">{{ tasaCobro }}% de cobro</div></div>
+          <div class="kpi-card kpi-green">
+            <div class="kpi-icon-wrap"><v-icon size="22" color="white">mdi-check-circle-outline</v-icon></div>
+            <div class="kpi-body">
+              <div class="kpi-val">{{ fmtMonto(data.facturacion.total_cobrado) }}</div>
+              <div class="kpi-lbl">Total Cobrado</div>
+              <div class="kpi-sub">{{ tasaCobro }}% de cobro</div>
+            </div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-ico"><v-icon size="22">mdi-clock-alert-outline</v-icon></div>
-            <div><div class="kpi-lbl">Por cobrar</div><div class="kpi-val">{{ fmtMonto(data.facturacion.total_por_cobrar) }}</div><div class="kpi-sub">{{ data.facturacion.count_pendiente }} pendientes</div></div>
+          <div class="kpi-card kpi-orange">
+            <div class="kpi-icon-wrap"><v-icon size="22" color="white">mdi-clock-alert-outline</v-icon></div>
+            <div class="kpi-body">
+              <div class="kpi-val">{{ fmtMonto(data.facturacion.total_por_cobrar) }}</div>
+              <div class="kpi-lbl">Por Cobrar</div>
+              <div class="kpi-sub">{{ data.facturacion.count_pendiente }} pendientes</div>
+            </div>
           </div>
-          <div class="kpi-card">
-            <div class="kpi-ico"><v-icon size="22">mdi-domain</v-icon></div>
-            <div><div class="kpi-lbl">Clientes activos</div><div class="kpi-val">{{ data.facturacion.clientes_activos }}</div><div class="kpi-sub">con facturas en el período</div></div>
+          <div class="kpi-card kpi-purple">
+            <div class="kpi-icon-wrap"><v-icon size="22" color="white">mdi-domain</v-icon></div>
+            <div class="kpi-body">
+              <div class="kpi-val">{{ data.facturacion.clientes_activos }}</div>
+              <div class="kpi-lbl">Clientes Activos</div>
+              <div class="kpi-sub">con facturas en el período</div>
+            </div>
           </div>
         </div>
 
-        <!-- Estados en 3D -->
+        <!-- ── ROW 2: ESTADOS ── -->
         <div class="two-col">
+
+          <!-- Facturas por estado -->
           <div class="panel">
-            <div class="panel-title"><v-icon size="16">mdi-receipt-text-outline</v-icon>Facturas por estado</div>
-            <Grafico3D tipo="dona" :series="serieFacturas" :altura="270"
-              :centro="{ valor: data.facturacion.count_total, etiqueta: 'Facturas' }" />
-            <div class="leyenda">
-              <span v-for="s in serieFacturas" :key="s.nombre"><i :style="{ background: s.color }"></i>{{ s.nombre }} <b>{{ s.valor }}</b></span>
+            <div class="panel-title">
+              <v-icon size="16" color="#C88A00" class="mr-1">mdi-receipt-text-outline</v-icon>
+              Facturas por Estado
             </div>
+            <div class="estado-list">
+              <div class="estado-row">
+                <span class="estado-dot" style="background:#f59e0b"></span>
+                <span class="estado-name">Pendientes</span>
+                <div class="estado-bar-wrap">
+                  <div class="estado-bar" style="background:#f59e0b"
+                    :style="{ width: pct(data.facturacion.count_pendiente, data.facturacion.count_total) + '%' }"></div>
+                </div>
+                <span class="estado-val">{{ data.facturacion.count_pendiente }}</span>
+              </div>
+              <div class="estado-row">
+                <span class="estado-dot" style="background:#3b82f6"></span>
+                <span class="estado-name">Por Verificar</span>
+                <div class="estado-bar-wrap">
+                  <div class="estado-bar" style="background:#3b82f6"
+                    :style="{ width: pct(data.facturacion.count_por_verificar, data.facturacion.count_total) + '%' }"></div>
+                </div>
+                <span class="estado-val">{{ data.facturacion.count_por_verificar }}</span>
+              </div>
+              <div class="estado-row">
+                <span class="estado-dot" style="background:#22c55e"></span>
+                <span class="estado-name">Pagadas</span>
+                <div class="estado-bar-wrap">
+                  <div class="estado-bar" style="background:#22c55e"
+                    :style="{ width: pct(data.facturacion.count_pagada, data.facturacion.count_total) + '%' }"></div>
+                </div>
+                <span class="estado-val">{{ data.facturacion.count_pagada }}</span>
+              </div>
+            </div>
+            <!-- Barra de cobro -->
             <div class="cobro-section">
-              <div class="cobro-labels"><span>Cobrado {{ tasaCobro }}%</span><span>Por cobrar {{ 100 - tasaCobro }}%</span></div>
-              <div class="cobro-bar-wrap"><div class="cobro-bar-fill" :style="{ width: tasaCobro + '%' }"></div></div>
+              <div class="cobro-labels">
+                <span>Cobrado {{ tasaCobro }}%</span>
+                <span>Por cobrar {{ 100 - tasaCobro }}%</span>
+              </div>
+              <div class="cobro-bar-wrap">
+                <div class="cobro-bar-fill" :style="{ width: tasaCobro + '%' }"></div>
+              </div>
             </div>
           </div>
 
+          <!-- Órdenes por estado -->
           <div class="panel">
-            <div class="panel-title"><v-icon size="16">mdi-clipboard-list-outline</v-icon>Órdenes de compra por estado</div>
-            <template v-if="ordenesTotales > 0">
-              <Grafico3D tipo="barras" :categorias="catOrdenes"
-                :series="[{ nombre: 'Órdenes', color: '#FFB800', datos: serieOrdenes }]" :altura="270" />
-              <div class="total-fila"><span>Valor total</span><b>{{ fmtMonto(ordenesValorTotal) }}</b></div>
-            </template>
+            <div class="panel-title">
+              <v-icon size="16" color="#C88A00" class="mr-1">mdi-clipboard-list-outline</v-icon>
+              Órdenes de Compra por Estado
+            </div>
+            <div class="estado-list" v-if="ordenesTotales > 0">
+              <div v-for="oc in ordenesMap" :key="oc.estado" class="estado-row">
+                <span class="estado-dot" :style="{ background: oc.color }"></span>
+                <span class="estado-name">{{ oc.estado }}</span>
+                <div class="estado-bar-wrap">
+                  <div class="estado-bar" :style="{ background: oc.color, width: pct(oc.count, ordenesTotales) + '%' }"></div>
+                </div>
+                <span class="estado-val">{{ oc.count }}</span>
+              </div>
+              <div class="estado-row resumen-row">
+                <span class="estado-dot" style="background:#C88A00"></span>
+                <span class="estado-name fw-bold">Valor Total</span>
+                <div class="estado-bar-wrap"></div>
+                <span class="estado-val fw-bold cyan-txt">{{ fmtMonto(ordenesValorTotal) }}</span>
+              </div>
+            </div>
             <div v-else class="empty-panel">Sin órdenes en el período</div>
           </div>
         </div>
 
-        <!-- Tendencia + Top clientes en 3D -->
+        <!-- ── ROW 3: TENDENCIA + TOP CLIENTES ── -->
         <div class="two-col">
+
+          <!-- Tendencia 6 meses -->
           <div class="panel">
-            <div class="panel-title"><v-icon size="16">mdi-chart-bar</v-icon>Facturación — últimos 6 meses</div>
+            <div class="panel-title">
+              <v-icon size="16" color="#C88A00" class="mr-1">mdi-chart-bar</v-icon>
+              Facturación — Últimos 6 Meses
+            </div>
             <div v-if="data.tendencia_facturacion.length === 0" class="empty-panel">Sin datos de tendencia</div>
-            <Grafico3D v-else tipo="barras" :categorias="catTendencia" :series="serieTendencia" :formato="fmtMontoK" :altura="300" />
-            <div class="leyenda"><span><i style="background:#FFB800"></i>Facturado</span><span><i style="background:#22c55e"></i>Cobrado</span></div>
+            <div v-else class="bar-chart">
+              <div v-for="m in tendenciaCompleta" :key="m.mes" class="bar-col">
+                <div class="bar-val-top">{{ m.valor_facturas > 0 ? fmtMontoK(m.valor_facturas) : '' }}</div>
+                <div class="bar-outer">
+                  <div class="bar-fill-fact" :style="{ height: barH(m.valor_facturas, maxTendFact) + '%' }"></div>
+                  <div class="bar-fill-cob"  :style="{ height: barH(m.valor_cobrado, maxTendFact) + '%' }"></div>
+                </div>
+                <div class="bar-mes">{{ fmtMes(m.mes) }}</div>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <span class="leg-item"><span class="leg-dot" style="background:#C88A00"></span>Facturado</span>
+              <span class="leg-item"><span class="leg-dot" style="background:#22c55e"></span>Cobrado</span>
+            </div>
           </div>
 
+          <!-- Top clientes -->
           <div class="panel">
-            <div class="panel-title"><v-icon size="16">mdi-trophy-outline</v-icon>Top clientes por facturación</div>
+            <div class="panel-title">
+              <v-icon size="16" color="#C88A00" class="mr-1">mdi-trophy-outline</v-icon>
+              Top Clientes por Facturación
+            </div>
             <div v-if="data.top_clientes.length === 0" class="empty-panel">Sin datos en el período</div>
-            <Grafico3D v-else tipo="barras-h" :categorias="catTop" :series="serieTop" :formato="fmtMontoK" :altura="300" />
+            <div v-else class="top-list">
+              <div v-for="(c, i) in data.top_clientes" :key="i" class="top-row">
+                <span class="top-rank">{{ i + 1 }}</span>
+                <div class="top-info">
+                  <span class="top-name">{{ c.cliente_nombre }}</span>
+                  <div class="top-bar-wrap">
+                    <div class="top-bar" :style="{ width: pct(c.total_facturado, data.top_clientes[0].total_facturado) + '%' }"></div>
+                  </div>
+                </div>
+                <div class="top-montos">
+                  <span class="top-total">{{ fmtMonto(c.total_facturado) }}</span>
+                  <span class="top-cobrado">{{ c.facturas_count }} fact.</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Gastos y movimientos -->
+        <!-- ── ROW 4: GASTOS Y MOVIMIENTOS ── -->
         <div class="three-col">
-          <div class="panel fin">
-            <div class="panel-title"><v-icon size="16">mdi-receipt-text-outline</v-icon>Gastos del período</div>
+          <div class="panel">
+            <div class="panel-title">
+              <v-icon size="16" color="#ef4444" class="mr-1">mdi-receipt-text-outline</v-icon>
+              Gastos del Período
+            </div>
             <div class="fin-big">{{ fmtMonto(data.gastos.total_gastos) }}</div>
             <div class="fin-sub">{{ data.gastos.count_gastos }} registros de gasto</div>
           </div>
-          <div class="panel fin">
-            <div class="panel-title"><v-icon size="16">mdi-bank-transfer-in</v-icon>Ingresos bancarios</div>
-            <div class="fin-big fin-ok">{{ fmtMonto(data.movimientos.total_ingresos) }}</div>
+          <div class="panel">
+            <div class="panel-title">
+              <v-icon size="16" color="#22c55e" class="mr-1">mdi-bank-transfer-in</v-icon>
+              Ingresos Bancarios
+            </div>
+            <div class="fin-big" style="color:#22c55e">{{ fmtMonto(data.movimientos.total_ingresos) }}</div>
             <div class="fin-sub">Entradas registradas en MOVIBAN</div>
           </div>
-          <div class="panel fin">
-            <div class="panel-title"><v-icon size="16">mdi-scale-balance</v-icon>Saldo neto</div>
-            <div class="fin-big" :class="saldoNeto >= 0 ? 'fin-ok' : 'fin-mal'">{{ fmtMonto(saldoNeto) }}</div>
-            <div class="fin-sub">Ingresos − egresos del período</div>
+          <div class="panel">
+            <div class="panel-title">
+              <v-icon size="16" :color="saldoNeto >= 0 ? '#C88A00' : '#ef4444'" class="mr-1">mdi-scale-balance</v-icon>
+              Saldo Neto
+            </div>
+            <div class="fin-big" :style="{ color: saldoNeto >= 0 ? '#C88A00' : '#ef4444' }">
+              {{ fmtMonto(saldoNeto) }}
+            </div>
+            <div class="fin-sub">Ingresos − Egresos del período</div>
           </div>
         </div>
 
       </template>
+
     </div>
   </MainLayout>
 </template>
@@ -126,7 +254,6 @@ import { fechaInputLocal } from '../../utils/formatters'
 import { pdfDashboardEjecutivo } from '../../utils/pdfModulosGerencia'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'
-import Grafico3D from '../../components/common/Grafico3D.vue'
 import api from '../../services/api'
 import { useAuthStore } from '../../stores/auth'
 
@@ -224,25 +351,6 @@ const tendenciaCompleta = computed(() => {
 
 const maxTendFact = computed(() => Math.max(...tendenciaCompleta.value.map(m => m.valor_facturas), 1))
 
-// ── Series 3D ─────────────────────────────────────────────────────
-const serieFacturas = computed(() => {
-  const f = data.value?.facturacion || {}
-  return [
-    { nombre: 'Pendientes', color: '#FFB800', valor: +f.count_pendiente || 0 },
-    { nombre: 'Por verificar', color: '#3b82f6', valor: +f.count_por_verificar || 0 },
-    { nombre: 'Pagadas', color: '#22c55e', valor: +f.count_pagada || 0 },
-  ]
-})
-const serieOrdenes = computed(() => ordenesMap.value.map(o => o.count))
-const catOrdenes = computed(() => ordenesMap.value.map(o => o.estado))
-const serieTendencia = computed(() => [
-  { nombre: 'Facturado', color: '#FFB800', datos: tendenciaCompleta.value.map(m => m.valor_facturas) },
-  { nombre: 'Cobrado', color: '#22c55e', datos: tendenciaCompleta.value.map(m => m.valor_cobrado) },
-])
-const catTendencia = computed(() => tendenciaCompleta.value.map(m => fmtMes(m.mes)))
-const catTop = computed(() => (data.value?.top_clientes || []).map(c => c.cliente_nombre.length > 18 ? c.cliente_nombre.slice(0, 17) + '…' : c.cliente_nombre))
-const serieTop = computed(() => [{ nombre: 'Facturado', color: '#FFB800', datos: (data.value?.top_clientes || []).map(c => +c.total_facturado) }])
-
 // ── Helpers ───────────────────────────────────────────────────────
 function generarUltimosMeses(n) {
   const result = []
@@ -293,58 +401,100 @@ onMounted(() => {
 
 <style scoped>
 .dash-container { padding: 24px; max-width: 1300px; margin: 0 auto; }
-.pdf-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
 
-/* Filtro: banda negra */
-.dx-filtro { background: #141414; border-bottom: 3px solid #FFB800; border-radius: 12px; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+/* Breadcrumb */
+.breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.45); }
+.bc-root { color: #C88A00; }
+.bc-sep  { color: rgba(var(--v-theme-on-surface),.25) !important; }
+.bc-current { color: rgba(var(--v-theme-on-surface),.7); }
+
+/* Header */
+
+/* Filtro */
+.filtro-card { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 12px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
 .filtro-quick { display: flex; gap: 6px; flex-wrap: wrap; }
-.quick-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,.25); background: transparent; cursor: pointer; font-size: 12px; font-weight: 700; color: rgba(255,255,255,.8); transition: all .15s; }
-.quick-btn:hover { border-color: #FFB800; color: #FFB800; }
-.quick-btn.active { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900); border-color: #FFB800; color: #141414; font-weight: 800; }
-.filtro-dates { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.quick-btn { padding: 5px 14px; border-radius: 20px; border: 1px solid rgba(var(--v-theme-on-surface),.12); background: transparent; cursor: pointer; font-size: 12px; font-weight: 600; color: rgba(var(--v-theme-on-surface),.6); transition: all .15s; }
+.quick-btn:hover { background: rgba(var(--v-theme-on-surface),.04); }
+.quick-btn.active { background: #C88A00; border-color: #C88A00; color: #fff; }
+.filtro-sep { width: 1px; height: 32px; background: rgba(var(--v-theme-on-surface),.1); }
+.filtro-dates { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .date-field { display: flex; flex-direction: column; gap: 2px; }
-.date-field label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.7); }
-.date-input { background: #fff; border-radius: 10px; color: #141414; }
+.date-field label { font-size: 10px; font-weight: 600; text-transform: uppercase; color: rgba(var(--v-theme-on-surface),.45); }
+.date-input { padding: 5px 8px; border: 1px solid rgba(var(--v-theme-on-surface),.15); border-radius: 7px; font-size: 12px; background: rgba(var(--v-theme-on-surface),.03); color: rgb(var(--v-theme-on-surface)); outline: none; }
+.date-input:focus { border-color: #C88A00; }
 
+/* Loading */
 .loading-full { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 80px; color: rgba(var(--v-theme-on-surface),.4); font-size: 13px; }
 
-/* KPIs */
-.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
-.kpi-card { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 12px; background: #141414; color: #fff; border-bottom: 3px solid #FFB800; border-radius: 12px; padding: 12px 16px; }
-.kpi-ico { width: 44px; height: 44px; border-radius: 12px; background: #FFB800; color: #141414; display: flex; align-items: center; justify-content: center; }
-.kpi-lbl { font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: rgba(255,255,255,.7); }
-.kpi-val { font-size: 20px; font-weight: 800; color: #FFB800; line-height: 1.15; }
-.kpi-ok { color: #4ade80; }
-.kpi-sub { font-size: 11px; color: rgba(255,255,255,.6); }
+/* KPI Row */
+.pdf-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.kpi-card { border-radius: 14px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; color: white; }
+.kpi-cyan   { background: linear-gradient(135deg,#C88A00,#C88A00); }
+.kpi-green  { background: linear-gradient(135deg,#22c55e,#16a34a); }
+.kpi-orange { background: linear-gradient(135deg,#f59e0b,#d97706); }
+.kpi-purple { background: linear-gradient(135deg,#C88A00,#C88A00); }
+.kpi-icon-wrap { width: 44px; height: 44px; background: rgba(255,255,255,.2); border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.kpi-val { font-size: 18px; font-weight: 600; line-height: 1.1; }
+.kpi-lbl { font-size: 11px; font-weight: 600; opacity: .85; margin-top: 2px; }
+.kpi-sub { font-size: 10px; opacity: .7; margin-top: 1px; }
 
-.two-col   { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
-.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+/* Two / Three col */
+.two-col   { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 18px; }
 
-/* Paneles */
-.panel { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(0,0,0,.1); border-radius: 12px; padding: 0 0 14px; overflow: hidden; }
-.panel > :not(.panel-title) { margin-left: 14px; margin-right: 14px; }
-.panel-title { background: #141414; border-bottom: 3px solid #FFB800; color: #fff; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; padding: 10px 14px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-.panel-title .v-icon { color: #FFB800 !important; }
-.empty-panel { text-align: center; padding: 40px 24px; color: rgba(var(--v-theme-on-surface),.4); font-size: 12px; }
+/* Panel */
+.panel { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 14px; padding: 18px 20px; }
+.panel-title { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.55); margin-bottom: 14px; display: flex; align-items: center; }
+.empty-panel { text-align: center; padding: 24px; color: rgba(var(--v-theme-on-surface),.3); font-size: 12px; }
 
-.leyenda { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 10px; font-size: 12px; color: rgba(var(--v-theme-on-surface),.75); }
-.leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
-.leyenda b { margin-left: 3px; color: rgb(var(--v-theme-on-surface)); }
+/* Estado bars */
+.estado-list { display: flex; flex-direction: column; gap: 10px; }
+.estado-row { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.estado-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.estado-name { width: 90px; color: rgba(var(--v-theme-on-surface),.7); font-weight: 500; flex-shrink: 0; }
+.estado-bar-wrap { flex: 1; height: 8px; background: rgba(var(--v-theme-on-surface),.07); border-radius: 4px; overflow: hidden; }
+.estado-bar { height: 100%; border-radius: 4px; transition: width .4s; }
+.estado-val { width: 36px; text-align: right; font-weight: 600; color: rgb(var(--v-theme-on-surface)); flex-shrink: 0; }
+.resumen-row { margin-top: 6px; padding-top: 10px; border-top: 1px solid rgba(var(--v-theme-on-surface),.07); }
+.fw-bold { font-weight: 600 !important; }
+.cyan-txt { color: #C88A00; font-size: 13px; }
 
-.cobro-section { margin-top: 14px; }
-.cobro-labels { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: rgba(var(--v-theme-on-surface),.55); margin-bottom: 5px; letter-spacing: .05em; }
-.cobro-bar-wrap { height: 10px; background: #141414; border-radius: 6px; overflow: hidden; }
-.cobro-bar-fill { height: 100%; background: linear-gradient(90deg,#FFC62E,#FFB800); border-radius: 6px; transition: width .5s; }
+/* Cobro bar */
+.cobro-section { margin-top: 16px; }
+.cobro-labels { display: flex; justify-content: space-between; font-size: 10px; font-weight: 600; color: rgba(var(--v-theme-on-surface),.5); margin-bottom: 5px; }
+.cobro-bar-wrap { height: 12px; background: rgba(239,68,68,.15); border-radius: 6px; overflow: hidden; }
+.cobro-bar-fill { height: 100%; background: linear-gradient(90deg,#22c55e,#16a34a); border-radius: 6px; transition: width .5s; }
 
-.total-fila { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding: 8px 12px; background: #FFF1C7; border-top: 2px solid #141414; border-radius: 6px; font-size: 12px; font-weight: 700; }
-.total-fila b { font-size: 14px; font-weight: 800; }
+/* Bar chart */
+.bar-chart { display: flex; align-items: flex-end; gap: 8px; height: 140px; padding: 0 4px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; }
+.bar-val-top { font-size: 9px; font-weight: 600; color: rgba(var(--v-theme-on-surface),.5); height: 14px; white-space: nowrap; }
+.bar-outer { flex: 1; width: 100%; display: flex; align-items: flex-end; gap: 2px; position: relative; }
+.bar-fill-fact { flex: 1; background: #C88A00; border-radius: 4px 4px 0 0; transition: height .4s; min-height: 2px; }
+.bar-fill-cob  { flex: 1; background: #22c55e; border-radius: 4px 4px 0 0; transition: height .4s; min-height: 2px; }
+.bar-mes { font-size: 9px; color: rgba(var(--v-theme-on-surface),.5); font-weight: 600; text-align: center; white-space: nowrap; }
+.chart-legend { display: flex; gap: 14px; margin-top: 10px; justify-content: center; }
+.leg-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: rgba(var(--v-theme-on-surface),.6); }
+.leg-dot { width: 10px; height: 10px; border-radius: 3px; }
 
-.fin-big { font-size: 28px; font-weight: 800; color: rgb(var(--v-theme-on-surface)); margin-top: 4px; }
-.fin-ok { color: #1b7f3b; }
-.fin-mal { color: #c62828; }
-.fin-sub { font-size: 11px; color: rgba(var(--v-theme-on-surface),.5); }
+/* Top clientes */
+.top-list { display: flex; flex-direction: column; gap: 10px; }
+.top-row { display: flex; align-items: center; gap: 10px; }
+.top-rank { width: 22px; height: 22px; border-radius: 50%; background: rgba(6,182,212,.12); color: #C88A00; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.top-info { flex: 1; min-width: 0; }
+.top-name { font-size: 12px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+.top-bar-wrap { height: 5px; background: rgba(var(--v-theme-on-surface),.07); border-radius: 3px; overflow: hidden; }
+.top-bar { height: 100%; background: linear-gradient(90deg,#C88A00,#C88A00); border-radius: 3px; transition: width .4s; }
+.top-montos { text-align: right; flex-shrink: 0; }
+.top-total { display: block; font-size: 12px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
+.top-cobrado { font-size: 10px; color: rgba(var(--v-theme-on-surface),.45); }
+
+/* Financiero */
+.fin-big { font-size: 26px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); margin: 10px 0 4px; }
+.fin-sub { font-size: 11px; color: rgba(var(--v-theme-on-surface),.45); }
 
 @media (max-width: 1100px) { .kpi-row { grid-template-columns: repeat(2,1fr); } }
-@media (max-width: 800px)  { .two-col, .three-col { grid-template-columns: 1fr; } }
+@media (max-width: 800px)  { .two-col { grid-template-columns: 1fr; } .three-col { grid-template-columns: 1fr; } }
 @media (max-width: 600px)  { .kpi-row { grid-template-columns: 1fr; } }
 </style>
