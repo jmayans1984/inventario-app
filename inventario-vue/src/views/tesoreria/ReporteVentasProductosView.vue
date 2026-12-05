@@ -1,5 +1,6 @@
 <template>
   <MainLayout>
+    <div class="lista-std rvp-std">
 
     <PageHeader
       title="Ventas de Productos por Período"
@@ -189,6 +190,7 @@
       <p>No hay registros de ventas de productos para el período y filtros seleccionados</p>
     </div>
 
+  </div>
   </MainLayout>
 </template>
 

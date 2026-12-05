@@ -424,3 +424,7 @@
 .rvp-std.rvp-std .vp-table .tr-data td { padding: 4px 12px !important; }
 .rvp-std.rvp-std .vp-table .tr-data:hover td { background: rgba(255,184,0,.09) !important; }
 .rvp-std.rvp-std .vp-table .tr-total td { background: #FFF1C7 !important; color: #141414 !important; font-weight: 800 !important; border-top: 2px solid #141414 !important; }
+/* Ventas de Productos por Período (reutiliza rvp-std) */
+.rvp-std.rvp-std .badge-cod { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; }
+.rvp-std.rvp-std .pct-bar { background: #FFB800 !important; }
+.rvp-std.rvp-std .pct-val { color: #141414 !important; font-weight: 700 !important; }
