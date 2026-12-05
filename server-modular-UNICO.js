@@ -18706,13 +18706,21 @@ async function obtenerIntervaloRecalculoHoras() {
 
 async function ejecutarRecalculoRecetasSiToca() {
     try {
-        const intervaloHoras = await obtenerIntervaloRecalculoHoras();
+        // Una sola vez al día, a las 3:00 a. m. (hora de Florida). Antes corría
+        // cada N horas desde la última ejecución y por eso se desplazaba a
+        // cualquier hora (y 5 min después de cada reinicio), con picos de
+        // memoria en la base a deshoras. Ya no depende de recalculo_recetas_horas.
+        const ahoraNY = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
+            hour: '2-digit', hourCycle: 'h23'
+        }).formatToParts(new Date()).reduce((o, p) => (o[p.type] = p.value, o), {});
+        if (parseInt(ahoraNY.hour) !== 3) return;
+        const hoyNY = `${ahoraNY.year}-${ahoraNY.month}-${ahoraNY.day}`;
         const chk = await pool.query(
-            `SELECT ultima_ejecucion FROM sistema_tareas WHERE tarea = 'recalculo_recetas'`
+            `SELECT to_char(ultima_ejecucion AT TIME ZONE 'UTC' AT TIME ZONE 'America/New_York', 'YYYY-MM-DD') AS dia
+             FROM sistema_tareas WHERE tarea = 'recalculo_recetas'`
         );
-        const ultima = chk.rows[0]?.ultima_ejecucion;
-        const horasDesde = ultima ? (Date.now() - new Date(ultima).getTime()) / 3600000 : Infinity;
-        if (horasDesde < intervaloHoras) return;
+        if (chk.rows[0]?.dia === hoyNY) return;   // ya corrió hoy
 
         // Empresas a recalcular: el principal + cada empresa que tenga capa propia
         // de costos de artículos (que es lo que hace variar el costo de sus recetas).
@@ -18768,8 +18776,7 @@ async function ejecutarRecalculoRecetasSiToca() {
     }
 }
 
-setInterval(ejecutarRecalculoRecetasSiToca, 60 * 60 * 1000); // revisa cada hora si ya toca
-setTimeout(ejecutarRecalculoRecetasSiToca, 5 * 60 * 1000);   // primera revisión poco después de arrancar
+setInterval(ejecutarRecalculoRecetasSiToca, 10 * 60 * 1000); // revisa cada 10 min; solo actúa a las 3 a. m. (Florida) y una vez al día
 
 // GET /api/recetas-reporte/costos - Reporte de costos
 app.get('/api/recetas-reporte/costos', async (req, res) => {
@@ -22773,7 +22780,14 @@ async function autoCerrarTurnosAbiertos() {
         console.error('Error en autoCerrarTurnosAbiertos:', error.message);
     }
 }
-setInterval(autoCerrarTurnosAbiertos, 60 * 60 * 1000); // cada hora
+// PAUSADO (decisión de Juan): el cierre automático de turnos no se usa y cada
+// hora revisaba todo el historial de marcajes (pico de memoria en la base).
+// Para reactivarlo: variable de entorno ASISTENCIA_AUTOCIERRE=1.
+if (process.env.ASISTENCIA_AUTOCIERRE === '1') {
+    setInterval(autoCerrarTurnosAbiertos, 60 * 60 * 1000); // cada hora
+} else {
+    console.log('⏸️  Auto-cierre de turnos pausado (ASISTENCIA_AUTOCIERRE=1 para activarlo)');
+}
 
 // ── GET /api/asistencia/diagnostico — estado del módulo, para depurar ──
 app.get('/api/asistencia/diagnostico', async (req, res) => {
