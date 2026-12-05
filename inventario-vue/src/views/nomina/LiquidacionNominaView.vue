@@ -15,7 +15,7 @@
               {{ fmtFecha(l.semana_inicio) }} · {{ l.estado }}
             </option>
           </select>
-          <v-btn size="small" color="secondary" variant="outlined" @click="dlgNueva=true">
+          <v-btn size="small" color="primary" variant="flat" @click="dlgNueva=true">
             <v-icon size="14" class="mr-1">mdi-plus</v-icon> Nueva Nómina
           </v-btn>
           <v-btn v-if="liqActual?.estado==='BORRADOR'" size="small" color="primary" variant="flat"
@@ -30,11 +30,11 @@
                  @click="$router.push('/nomina/reportes/recibos')">
             <v-icon size="14" class="mr-1">mdi-file-document</v-icon> Ver Recibos
           </v-btn>
-          <v-btn v-if="liqActual?.estado==='APROBADA'" size="small" color="secondary" variant="outlined"
+          <v-btn v-if="liqActual?.estado==='APROBADA'" size="small" color="error" variant="outlined"
                  @click="dlgDesaprobar=true">
             <v-icon size="14" class="mr-1">mdi-undo-variant</v-icon> Desaprobar
           </v-btn>
-          <v-btn v-if="liqActual?.estado==='BORRADOR'" size="small" color="error" variant="text"
+          <v-btn v-if="liqActual?.estado==='BORRADOR'" size="small" color="error" variant="outlined"
                  :loading="borrando" @click="borrarLiq">
             <v-icon size="14">mdi-trash-can</v-icon>
           </v-btn>
@@ -338,7 +338,7 @@
         <v-card-actions class="pa-4 pt-0">
           <v-spacer/>
           <v-btn variant="text" @click="dlgDesaprobar=false">Cancelar</v-btn>
-          <v-btn color="warning" variant="flat" :loading="desaprobando" @click="confirmarDesaprobar">
+          <v-btn color="error" variant="flat" :loading="desaprobando" @click="confirmarDesaprobar">
             <v-icon size="14" class="mr-1">mdi-undo-variant</v-icon> Confirmar
           </v-btn>
         </v-card-actions>

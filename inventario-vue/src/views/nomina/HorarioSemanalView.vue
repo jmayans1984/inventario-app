@@ -20,7 +20,7 @@
               {{ fmtFecha(s.semana_inicio) }} al {{ fmtFecha(s.semana_fin) }}
             </option>
           </select>
-          <v-btn size="small" variant="outlined" color="secondary" @click="dlgNuevaSemana=true">
+          <v-btn size="small" variant="outlined" color="primary" @click="dlgNuevaSemana=true">
             <v-icon size="14" class="mr-1">mdi-plus</v-icon> Nueva Semana
           </v-btn>
           <v-btn v-if="semanaActual && semanaActual.estado==='BORRADOR'"
@@ -31,7 +31,7 @@
                  @click="abrirDialogImprimir">
             <v-icon size="14" class="mr-1">mdi-printer</v-icon> Imprimir
           </v-btn>
-          <v-btn v-if="semanaActual" size="small" color="error" variant="text"
+          <v-btn v-if="semanaActual" size="small" color="error" variant="outlined"
                  :loading="borrando" @click="borrarSemana">
             <v-icon size="14" class="mr-1">mdi-trash-can</v-icon> Eliminar Semana
           </v-btn>
