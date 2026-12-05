@@ -679,3 +679,23 @@
 .vmi-std.vmi-std .vm-table td { padding-top: 7px !important; padding-bottom: 7px !important; }
 .vmi-std.vmi-std .vm-tr:hover td { background: rgba(255,184,0,.09) !important; }
 .vmi-std.vmi-std .vm-tr-total td { background: #FFF1C7 !important; border-top: 2px solid #141414 !important; font-weight: 800 !important; color: #141414 !important; }
+
+/* ===== Despachos de Bodega (.dbo-std) ===== */
+.dbo-std.dbo-std .kpi-grid .kpi-card { display: grid !important; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; padding: 10px 14px !important; }
+.dbo-std.dbo-std .kpi-grid .kpi-top { grid-row: 1 / span 3; margin: 0 !important; }
+.dbo-std.dbo-std .kpi-grid .kpi-icon-wrap { width: 40px !important; height: 40px !important; background: #141414 !important; border-radius: 12px !important; box-shadow: none !important; }
+.dbo-std.dbo-std .kpi-grid .kpi-icon-wrap .v-icon { color: #FFB800 !important; }
+.dbo-std.dbo-std .kpi-grid .kpi-label, .dbo-std.dbo-std .kpi-grid .kpi-hint { margin: 0 !important; }
+.dbo-std.dbo-std .kpi-grid .kpi-value { margin: 0 !important; font-size: 21px !important; color: #141414 !important; }
+.dbo-std.dbo-std .kpi-grid .kpi-card:nth-child(3) .kpi-value { color: #1b7f3b !important; }
+.dbo-std.dbo-std .kpi-grid { margin-bottom: 12px !important; }
+.dbo-std.dbo-std .db-filtros { background: #141414 !important; border-bottom: 3px solid #FFB800 !important; border-radius: 12px; padding: 10px 16px !important; }
+.dbo-std.dbo-std .db-filtros .v-field { background: #fff !important; border-radius: 10px !important; overflow: hidden; }
+.dbo-std.dbo-std .db-filtros .v-field .v-field__outline { display: none !important; }
+.dbo-std.dbo-std .db-filtros .v-field, .dbo-std.dbo-std .db-filtros .v-field * { color: #141414 !important; }
+.dbo-std.dbo-std .db-filtros .v-btn { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; }
+.dbo-std.dbo-std .db-table thead { background: #141414 !important; }
+.dbo-std.dbo-std .db-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 9px 14px !important; border-bottom: 3px solid #FFB800 !important; }
+.dbo-std.dbo-std .db-table tbody td { padding-top: 5px !important; padding-bottom: 5px !important; }
+.dbo-std.dbo-std .db-row:hover td { background: rgba(255,184,0,.09) !important; }
+.dbo-std.dbo-std .badge-id { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 800 !important; }

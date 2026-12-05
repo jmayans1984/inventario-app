@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="db-container">
+    <div class="db-container lista-std dbo-std">
 
       <PageHeader
         title="Despachos de Bodega"
