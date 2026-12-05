@@ -1100,3 +1100,12 @@
 .rcp-std.rcp-std .exp-add-bar > .v-input .v-input__details { display: none !important; }
 .rcp-std.rcp-std .exp-add-bar > .v-btn:not(.v-btn-toggle .v-btn) { margin: 0 !important; align-self: center !important; box-shadow: none !important; }
 .rcp-std.rcp-std .exp-add-bar > .v-input .v-field { margin: 0 !important; }
+
+/* Resumen de Costos: una sola línea amarilla, sin franja blanca entre barra y encabezado */
+.rcp-std.rcp-std .rcv-toolbar { border-bottom: 0 !important; border-radius: 12px 12px 0 0 !important; margin-bottom: 0 !important; padding: 12px 16px !important; }
+.rcp-std.rcp-std .rcv-table-card .v-progress-linear { margin: 0; }
+.rcp-std.rcp-std .rcv-table thead th { border-radius: 0 !important; }
+.rcp-std.rcp-std .rcv-table { border-radius: 0 !important; background: #fff !important; }
+.rcp-std.rcp-std .rcv-table thead .v-icon, .rcp-std.rcp-std .rcv-table .v-data-table-header__sort-icon { color: rgba(255,255,255,.7) !important; opacity: 1 !important; }
+.rcp-std.rcp-std .rcv-table .v-field, .rcp-std.rcp-std .rcv-toolbar .v-field { height: 38px !important; min-height: 38px !important; }
+.rcp-std.rcp-std .rcv-toolbar .v-field__input { height: 38px !important; min-height: 0 !important; padding: 0 12px !important; align-items: center; }
