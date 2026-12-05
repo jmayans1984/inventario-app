@@ -67,6 +67,9 @@
           <div v-for="sd in vivoSedes" :key="sd.codigo" class="dx-vivo-sede">
             <div class="dx-vivo-nombre">{{ sd.nombre }}</div>
             <div class="dx-vivo-monto">{{ fmt(sd.ventas) }}</div>
+            <div v-if="sd.pctDelPromedio != null" class="dx-vivo-meter" :class="clasePct(sd.pctDelPromedio)">
+              <i :style="{ width: Math.min(sd.pctDelPromedio, 100) + '%' }"></i>
+            </div>
             <div class="dx-vivo-pie">
               <span>{{ sd.ordenes }} {{ sd.ordenes === 1 ? 'orden' : 'órdenes' }}</span>
               <span v-if="sd.pctDelPromedio != null" class="dx-vivo-pct" :class="clasePct(sd.pctDelPromedio)">
@@ -96,6 +99,16 @@
             <v-icon size="13">{{ trendIcon(resumen?.ventasMes?.variacion) }}</v-icon>
             {{ Math.abs(resumen?.ventasMes?.variacion || 0).toFixed(1) }}% vs mes anterior
           </div>
+          <svg v-if="sparkVentas" class="dx-spark" viewBox="0 0 200 44" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="dxSparkG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--success)" stop-opacity=".30" />
+                <stop offset="100%" stop-color="var(--success)" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path :d="sparkVentas.area" fill="url(#dxSparkG)" />
+            <path :d="sparkVentas.linea" fill="none" stroke="var(--success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+          </svg>
         </div>
 
         <div class="dx-kpi stagger-in" style="--kc:var(--error); --stagger-index:1" @click="irA('/contabilidad/procesos/gastos')">
@@ -113,6 +126,10 @@
             <v-icon size="13">{{ trendIcon(resumen?.gastos?.variacion) }}</v-icon>
             {{ Math.abs(resumen?.gastos?.variacion || 0).toFixed(1) }}% vs mes anterior
           </div>
+          <div v-if="!cargando && pctGastoVentas !== null" class="dx-ratio">
+            <div class="dx-ratio-bar"><i :style="{ width: Math.min(pctGastoVentas, 100) + '%' }"></i></div>
+            <span>{{ pctGastoVentas.toFixed(0) }}% de las ventas del mes</span>
+          </div>
         </div>
 
         <div class="dx-kpi stagger-in" style="--kc:var(--gold); --stagger-index:3" @click="irA('/tesoreria/procesos/facturas-venta')">
@@ -128,6 +145,22 @@
           </div>
           <div v-if="!cargando" class="dx-kpi-trend dx-trend-neutral">
             {{ fmt(resumen?.facturasPend?.valor) }} por cobrar
+          </div>
+        </div>
+
+        <div class="dx-kpi stagger-in" style="--kc:var(--gold); --stagger-index:4">
+          <div class="dx-kpi-head">
+            <span class="dx-kpi-lbl">VENTAS MENOS GASTOS</span>
+            <div class="dx-kpi-ic" style="background:var(--gold-wash)">
+              <v-icon size="17" color="var(--gold)">mdi-scale-balance</v-icon>
+            </div>
+          </div>
+          <div class="dx-kpi-val">
+            <RmMoney v-if="!cargando" :texto="fmt(saldoMes)" />
+            <span v-else class="dx-skel"></span>
+          </div>
+          <div v-if="!cargando" class="dx-kpi-trend" :class="saldoMes >= 0 ? 'dx-trend-up' : 'dx-trend-down'">
+            Diferencia simple del mes, no es utilidad
           </div>
         </div>
       </div>
@@ -314,6 +347,7 @@
           <div class="dx-atencion-cuerpo">
             <div class="dx-atencion-titulo">{{ a.titulo }}</div>
             <div class="dx-atencion-desc">{{ a.descripcion }}</div>
+            <div v-if="a.monto" class="dx-atencion-imp"><i :style="{ width: Math.max(6, (a.monto / maxAtencion) * 100) + '%', background: a.color }"></i></div>
           </div>
           <span class="dx-atencion-monto" :style="{ color: a.color }">
             {{ a.monto ? fmt(a.monto) : '—' }}
@@ -715,6 +749,22 @@ function textoVar(v) {
   if (v === null || v === undefined) return 'sin base para comparar'
   return `${v >= 0 ? '+' : ''}${v.toFixed(1)}%`
 }
+
+// ── Tarjetas del inicio: sparkline, relación gastos/ventas, saldo ──
+const sparkVentas = computed(() => {
+  const d = (panel.value?.curva?.series?.[0]?.data || []).filter(v => v != null)
+  if (d.length < 2) return null
+  const max = Math.max(...d) || 1
+  const pts = d.map((v, i) => [(i / (d.length - 1)) * 200, 40 - (v / max) * 36])
+  const linea = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ')
+  return { linea, area: `${linea} L200 44 L0 44 Z` }
+})
+const pctGastoVentas = computed(() => {
+  const v = resumen.value?.ventasMes?.total, g = resumen.value?.gastos?.total
+  return v > 0 && g != null ? (g / v) * 100 : null
+})
+const saldoMes = computed(() => (resumen.value?.ventasMes?.total || 0) - (resumen.value?.gastos?.total || 0))
+const maxAtencion = computed(() => Math.max(1, ...atencion.value.map(a => a.monto || 0)))
 
 // ── Datos derivados para el rediseño (anillo, estadísticas, dona) ──
 const anillo = computed(() => {
@@ -1515,4 +1565,16 @@ function fmt(val) {
   .dx-deduc-fila { grid-template-columns: 10px 1fr auto 52px; }
   .dx-deduc-bar { display: none; }
 }
+
+/* ── Tarjetas del inicio ── */
+.dx-spark { display: block; width: 100%; height: 40px; margin-top: 10px; }
+.dx-ratio { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; color: rgba(var(--v-theme-on-surface), .6); }
+.dx-ratio-bar { height: 6px; border-radius: 999px; background: rgba(var(--v-theme-on-surface), .08); overflow: hidden; }
+.dx-ratio-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f87171, var(--error)); transition: width 800ms cubic-bezier(.22, 1, .36, 1); }
+.dx-vivo-meter { height: 5px; border-radius: 999px; background: rgba(var(--v-theme-on-surface), .08); overflow: hidden; margin: 8px 0 4px; }
+.dx-vivo-meter i { display: block; height: 100%; border-radius: 999px; background: var(--success); transition: width 800ms cubic-bezier(.22, 1, .36, 1); }
+.dx-vivo-meter.dx-pct-warn i { background: var(--warning); }
+.dx-vivo-meter.dx-pct-bad i { background: var(--error); }
+.dx-atencion-imp { height: 4px; border-radius: 999px; background: rgba(var(--v-theme-on-surface), .06); margin-top: 7px; overflow: hidden; }
+.dx-atencion-imp i { display: block; height: 100%; border-radius: 999px; opacity: .75; }
 </style>
