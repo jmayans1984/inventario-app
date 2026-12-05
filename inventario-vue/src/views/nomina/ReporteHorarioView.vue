@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="nom-wrap">
+    <div class="nom-wrap lista-std rhr-std">
       <!-- HEADER (oculto al imprimir) -->
       <div class="no-print">
         <PageHeader

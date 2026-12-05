@@ -1288,3 +1288,19 @@
 .prp-std.prp-std .expand-row .nom-table th { padding-top: 6px !important; padding-bottom: 6px !important; border-bottom: 0 !important; }
 .prp-std.prp-std .expand-row .nom-table tbody tr:hover td { background: rgba(255,184,0,.14) !important; }
 .prp-std.prp-std .expand-row > td > div { padding-top: 6px !important; padding-bottom: 8px !important; }
+
+/* ===== Reporte de Horario (.rhr-std) — solo en pantalla, el PDF impreso no cambia ===== */
+@media screen {
+  .rhr-std.rhr-std .v-btn.bg-secondary { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; }
+  .rhr-std.rhr-std .v-btn.text-secondary { border-color: #141414 !important; color: #141414 !important; font-weight: 800; }
+  .rhr-std.rhr-std .rh-pagina { border-radius: 12px; overflow: hidden; padding-top: 0 !important; }
+  .rhr-std.rhr-std .rh-encabezado { background: #141414; border-bottom: 3px solid #FFB800; margin: 0 -24px 16px; padding: 14px 24px 12px; }
+  .rhr-std.rhr-std .rh-titulo { color: #FFB800 !important; }
+  .rhr-std.rhr-std .rh-ccosto-nombre { color: #fff !important; }
+  .rhr-std.rhr-std .rh-periodo { color: rgba(255,255,255,.7) !important; }
+  .rhr-std.rhr-std .rh-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; border-bottom: 3px solid #FFB800 !important; }
+  .rhr-std.rhr-std .rh-table thead th .rh-fecha { color: rgba(255,255,255,.7); opacity: 1; }
+  .rhr-std.rhr-std .rh-table tbody tr:hover td { background: rgba(255,184,0,.09) !important; }
+  .rhr-std.rhr-std .rh-emp-nombre { color: #141414; font-weight: 800; }
+  .rhr-std.rhr-std .rh-horas { color: #141414 !important; font-weight: 700; }
+}
