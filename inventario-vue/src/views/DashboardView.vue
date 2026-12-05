@@ -59,7 +59,7 @@
           <span class="dx-pulse" :class="{ 'dx-pulse-off': !vivoConectado }"></span>
           <span class="dx-band-title">HOY EN VIVO</span>
           <span class="dx-band-note">
-            {{ vivoConectado ? 'Square · en tiempo real' : 'Reconectando…' }}
+            {{ vivoConectado ? 'Square · ventas de hoy' : 'Sin datos' }}
           </span>
           <button class="dx-band-link" @click="irA('/tesoreria/procesos/ventas-vivo')">Ver detalle</button>
         </div>
@@ -759,7 +759,6 @@ const atencion = computed(() => {
 // ══════════════════════════════════════════════════════════════
 const vivoSedes     = ref([])
 const vivoConectado = ref(false)
-let fuenteVivo = null
 
 const nombreDiaHoy = computed(() =>
   ahora.value.toLocaleDateString('es-CO', { weekday: 'long' })
@@ -771,24 +770,19 @@ function clasePct(p) {
   return 'dx-pct-bad'
 }
 
-function conectarVivo() {
+// Ventas de hoy por sede: una lectura puntual del estado en memoria del servidor
+// (/square/vivo/estado). No abre la conexion en vivo, asi que no dispara consultas a Square
+// ni al inventario; el detalle en tiempo real esta en Tesoreria > Ventas en vivo.
+async function conectarVivo() {
   if (!empresa.value) return
-  fuenteVivo?.close()
-  const base = api.defaults.baseURL || ''
   try {
-    fuenteVivo = new EventSource(`${base}/square/vivo/stream?empresa=${encodeURIComponent(empresa.value)}`)
-    fuenteVivo.onmessage = (ev) => {
-      try {
-        const d = JSON.parse(ev.data)
-        vivoConectado.value = true
-        vivoSedes.value = (d.sedes || []).filter(x => x.ventas > 0)
-      } catch { /* trama incompleta: se ignora y se espera la siguiente */ }
-    }
-    // Si Square no esta configurado o la conexion cae, la franja simplemente
-    // no aparece: es informacion extra, no debe romper el panel.
-    fuenteVivo.onerror = () => { vivoConectado.value = false }
-  } catch (e) {
-    console.error('vivo:', e)
+    const r = await api.get('/square/vivo/estado', { params: { empresa: empresa.value } })
+    const d = r.data?.data || {}
+    vivoConectado.value = true
+    vivoSedes.value = (d.sedes || []).filter(x => x.ventas > 0)
+  } catch {
+    // Si Square no esta configurado la franja simplemente no aparece
+    vivoConectado.value = false
   }
 }
 
@@ -880,7 +874,6 @@ onMounted(() => {
   conectarVivo()
   quitarAvisoActividad = alCambiarActividad((a) => {
     if (a) conectarVivo()
-    else { fuenteVivo?.close(); fuenteVivo = null; vivoConectado.value = false }
   })
 })
 
@@ -888,7 +881,6 @@ onUnmounted(() => {
   // El SSE y el grafico sobreviven al desmontaje si no se sueltan a mano:
   // uno deja la conexion abierta, el otro un nodo y sus listeners.
   quitarAvisoActividad?.()
-  fuenteVivo?.close()
   chartCurva?.destroy()
   chartComp?.destroy()
 })
