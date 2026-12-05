@@ -238,3 +238,41 @@
 .vv-std.vv-std .vv-pl-tarjeta { color: #141414 !important; }
 .vv-std.vv-std .vv-pl-efectivo { color: #b57f00 !important; }
 .vv-std.vv-std .vv-pl-otros { color: #777 !important; }
+
+/* ── Conciliación de Cuentas ─────────────────────────────────── */
+.cnc-std.cnc-std { padding-top: 8px !important; }
+/* Selector de cuenta: banda negra con etiqueta dorada */
+.cnc-std.cnc-std .cuenta-selector-wrap { background: #141414 !important; border: 0 !important; border-bottom: 3px solid #FFB800 !important; padding: 12px 18px !important; margin-bottom: 14px !important; border-radius: 12px; }
+.cnc-std.cnc-std .cuenta-selector-label { color: #FFB800 !important; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; font-size: 11.5px; }
+.cnc-std.cnc-std .cuenta-selector-label .v-icon { color: #FFB800 !important; }
+.cnc-std.cnc-std .cuenta-select .v-field { background: #fff !important; border-radius: 10px; }
+.cnc-std.cnc-std .cuenta-select { max-width: 460px; }
+.cnc-std.cnc-std .cuenta-select .v-input__details { display: none; }
+/* KPIs compactos */
+.cnc-std.cnc-std .kpi-grid { gap: 12px !important; margin-bottom: 14px !important; }
+.cnc-std.cnc-std .kpi-grid .kpi-card { display: grid !important; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; padding: 10px 14px !important; }
+.cnc-std.cnc-std .kpi-grid .kpi-top { grid-row: 1 / span 3; margin: 0 !important; }
+.cnc-std.cnc-std .kpi-grid .kpi-icon-wrap { width: 40px !important; height: 40px !important; }
+.cnc-std.cnc-std .kpi-grid .kpi-label, .cnc-std.cnc-std .kpi-grid .kpi-hint { margin: 0 !important; }
+.cnc-std.cnc-std .kpi-grid .kpi-value { margin: 0 !important; font-size: 21px !important; }
+.cnc-std.cnc-std .kpi-grid .kpi-card:nth-child(-n+3) .kpi-value, .cnc-std.cnc-std .kpi-grid .kpi-card:nth-child(-n+3) .kpi-value * { color: #141414 !important; }
+.cnc-std.cnc-std .kpi-grid .kpi-card:nth-child(-n+3) { --kpi-c: #FFB800 !important; }
+/* Barra de búsqueda e interruptor */
+.cnc-std.cnc-std .tabla-container { overflow: hidden; }
+.cnc-std.cnc-std .tabla-header { padding: 10px 14px !important; }
+.cnc-std.cnc-std .toggle-track--on { background: #FFB800 !important; }
+.cnc-std.cnc-std .toggle-conciliados-label .toggle-text { font-weight: 600; }
+.cnc-std.cnc-std .tabla-header .v-btn { background: #141414 !important; color: #FFB800 !important; font-weight: 700; border-radius: 8px; }
+/* Tabla */
+.cnc-std.cnc-std .data-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; font-size: 10.5px !important; letter-spacing: .09em !important; padding: 9px 10px !important; border-bottom: 3px solid #FFB800 !important; }
+.cnc-std.cnc-std .data-table thead th input[type=checkbox], .cnc-std.cnc-std .data-table tbody input[type=checkbox] { accent-color: #FFB800; }
+.cnc-std.cnc-std .data-table tbody td { padding: 3px 10px !important; }
+.cnc-std.cnc-std .data-table tbody tr:hover td { background: rgba(255,184,0,.09) !important; }
+.cnc-std.cnc-std .row-selected, .cnc-std.cnc-std .row-selected td { background: rgba(255,184,0,.18) !important; }
+.cnc-std.cnc-std .badge-numero { background: none !important; color: #141414 !important; padding: 0 !important; font-weight: 700; }
+.cnc-std.cnc-std .badge-cheque { background: none !important; padding: 0 !important; }
+.cnc-std.cnc-std .monto-ingreso { color: #1b7f3b !important; }
+.cnc-std.cnc-std .monto-egreso { color: #c62828 !important; }
+.cnc-std.cnc-std .chevron-icon--open { color: #b57f00 !important; }
+/* Botón Conciliar N */
+.cnc-std.cnc-std .v-btn.bg-success { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; }

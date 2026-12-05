@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="view-container">
+    <div class="view-container lista-std cnc-std">
       <PageHeader
         title="Conciliación de Cuentas"
         description="Selecciona una cuenta y marca los movimientos como conciliados"
