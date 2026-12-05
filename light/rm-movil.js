@@ -11,7 +11,7 @@
     'use strict';
 
     var REDUCIR = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var pagina = (location.pathname.split('/').pop() || 'principal.html').toLowerCase();
+    var pagina = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
 
     // ── Tema: color de la barra del navegador ────────────────────
     function colorDeTema() {
