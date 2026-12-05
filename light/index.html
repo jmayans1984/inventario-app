@@ -189,8 +189,16 @@
         })();
 
         // Con el teclado abierto se compacta la parte de arriba para que el formulario no quede tapado
-        document.addEventListener('focusin', e => { if (e.target.matches('.fld input')) document.body.classList.add('tec'); });
-        document.addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement || !document.activeElement.matches('.fld input')) document.body.classList.remove('tec'); }, 80));
+        // iOS no reduce la ventana al abrir el teclado: se reserva su alto y se sube el formulario hasta que se vea el botón
+        function ajustarTeclado() {
+            const vv = window.visualViewport; if (!vv) return;
+            const alto = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+            document.querySelector('.lg').style.paddingBottom = document.body.classList.contains('tec') ? alto + 'px' : '';
+            if (document.body.classList.contains('tec')) { const b = document.querySelector('.sh'); if (b) b.scrollIntoView({ block: 'end', behavior: 'smooth' }); }
+        }
+        if (window.visualViewport) { visualViewport.addEventListener('resize', ajustarTeclado); visualViewport.addEventListener('scroll', ajustarTeclado); }
+        document.addEventListener('focusin', e => { if (e.target.matches('.fld input')) { document.body.classList.add('tec'); setTimeout(ajustarTeclado, 120); setTimeout(ajustarTeclado, 420); } });
+        document.addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement || !document.activeElement.matches('.fld input')) document.body.classList.remove('tec'); ajustarTeclado(); }, 80));
 
         function mostrarError(msg) {
             const el = document.getElementById('loginError');
