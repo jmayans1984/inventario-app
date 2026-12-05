@@ -210,3 +210,9 @@ body.en-escaneo #versionBadge { display: none; }
 #screen-escaneo .sc-vista .seg-group { background: rgba(255,255,255,.1); border: 0; border-radius: 9px; padding: 3px; gap: 3px; }
 #screen-escaneo .sc-vista .seg-group button { color: rgba(255,255,255,.85); border: 0 !important; border-radius: 7px; }
 #screen-escaneo .sc-vista .seg-group button.seg-on { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900); color: #141414; font-weight: 800; }
+#screen-escaneo .sc-vista { gap: 6px; padding: 6px 6px 6px 10px; }
+#screen-escaneo .sc-vista > span { font-size: 10px; letter-spacing: .06em; }
+#screen-escaneo .sc-vista .seg-group { max-width: none; flex: 1 1 auto; }
+#screen-escaneo .sc-vista .seg-group button { white-space: nowrap; padding: 6px 8px; font-size: 12px; gap: 3px; }
+#screen-escaneo .sc-vista .seg-group button:last-child { flex: 0 0 auto; }
+#screen-escaneo .sc-vista svg { width: 13px; height: 13px; flex: none; }
