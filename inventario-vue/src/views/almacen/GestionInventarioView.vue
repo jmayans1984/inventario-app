@@ -46,31 +46,6 @@
         </div>
 
         <v-row dense>
-          <!-- TIPO DE OPERACIÓN -->
-          <v-col cols="12" sm="6" md="3">
-            <v-select
-              :model-value="tipoOp"
-              :items="TIPOS"
-              item-title="corto"
-              item-value="value"
-              label="Tipo de operación *"
-              variant="outlined"
-              density="compact"
-              hide-details="auto"
-              :error-messages="errTipo"
-              :prepend-inner-icon="tipoSel ? tipoSel.icon : 'mdi-swap-horizontal'"
-              @update:model-value="v => { tipoOp = v; ccDestino = null; errTipo = '' }"
-            >
-              <template #item="{ props, item }">
-                <v-list-item v-bind="props" :title="item.raw.corto" :subtitle="item.raw.desc">
-                  <template #prepend>
-                    <v-icon :color="item.raw.color" class="mr-2">{{ item.raw.icon }}</v-icon>
-                  </template>
-                </v-list-item>
-              </template>
-            </v-select>
-          </v-col>
-
           <!-- FECHA -->
           <v-col cols="12" sm="6" md="2">
             <CampoFecha
@@ -97,6 +72,31 @@
               hide-details="auto"
               :error-messages="errCcOrigen"
             />
+          </v-col>
+
+          <!-- TIPO DE OPERACIÓN -->
+          <v-col cols="12" sm="6" md="3">
+            <v-select
+              :model-value="tipoOp"
+              :items="TIPOS"
+              item-title="corto"
+              item-value="value"
+              label="Tipo de operación *"
+              variant="outlined"
+              density="compact"
+              hide-details="auto"
+              :error-messages="errTipo"
+              :prepend-inner-icon="tipoSel ? tipoSel.icon : 'mdi-swap-horizontal'"
+              @update:model-value="v => { tipoOp = v; ccDestino = null; errTipo = '' }"
+            >
+              <template #item="{ props, item }">
+                <v-list-item v-bind="props" :title="item.raw.corto" :subtitle="item.raw.desc">
+                  <template #prepend>
+                    <v-icon :color="item.raw.color" class="mr-2">{{ item.raw.icon }}</v-icon>
+                  </template>
+                </v-list-item>
+              </template>
+            </v-select>
           </v-col>
 
           <!-- CC DESTINO (solo traslado) -->
