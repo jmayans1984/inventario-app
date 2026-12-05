@@ -751,7 +751,7 @@ onMounted(cargar)
 :deep(.drw-field .v-select) { font-size: 12px !important; }
 :deep(.drw-field .v-select .v-field__input) { font-size: 12px !important; padding: 0 10px !important; min-height: 34px !important; }
 :deep(.drw-field .v-select .v-field__control) { min-height: 38px !important; border-radius: 11px !important; }
-:deep(.drw-field .v-select .v-field__outline__start), :deep(.drw-field .v-select .v-field__outline__end), :deep(.drw-field .v-select .v-field__outline__notch::before), :deep(.drw-field .v-select .v-field__outline__notch::after) { border-width: 1.5px !important; border-color: color-mix(in srgb, var(--rm-ink, #171717) 14%, transparent) !important; opacity: 1 !important; }
+:deep(.drw-field .v-select .v-field__outline__start), :deep(.drw-field .v-select .v-field__outline__end), :deep(.drw-field .v-select .v-field__outline__notch::before), :deep(.drw-field .v-select .v-field__outline__notch::after) { border-color: color-mix(in srgb, var(--rm-ink, #171717) 14%, transparent) !important; opacity: 1 !important; }
 :deep(.drw-field .v-select .v-field--focused .v-field__outline__start), :deep(.drw-field .v-select .v-field--focused .v-field__outline__end), :deep(.drw-field .v-select .v-field--focused .v-field__outline__notch::before), :deep(.drw-field .v-select .v-field--focused .v-field__outline__notch::after) { border-color: var(--rm-accent, #FFB800) !important; }
 
 .drw-textarea {
