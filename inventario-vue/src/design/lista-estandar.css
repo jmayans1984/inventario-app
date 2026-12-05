@@ -1251,9 +1251,9 @@
 .liq-std.liq-std .paso-linea-ok { background: #FFB800 !important; }
 
 /* Liquidación: despliegue animado (1200 ms) */
-.liq-std.liq-std .expand-row td { padding: 0 !important; border-bottom: 0 !important; line-height: 0; transition: border-color 1200ms ease; }
-.liq-std.liq-std .expand-row.abierto td { border-bottom: 2px solid #FFB800 !important; line-height: normal; }
-.liq-std.liq-std .expand-anim { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 1200ms cubic-bezier(.4,0,.2,1), opacity 1200ms ease; }
-.liq-std.liq-std .expand-row.abierto .expand-anim { max-height: 800px; opacity: 1; }
-.liq-std.liq-std .expand-inner { display: block; }
-@media (prefers-reduced-motion: reduce) { .liq-std.liq-std .expand-anim, .liq-std.liq-std .expand-row td { transition: none; } }
+.liq-std.liq-std .expand-row:not(.abierto) { display: none !important; }
+.liq-std.liq-std .expand-row td { padding: 0 !important; border-bottom: 2px solid #FFB800 !important; }
+.liq-std.liq-std .expand-anim { overflow: hidden; }
+.liq-std.liq-std .expand-row.abierto .expand-anim { animation: liqDespliega 1200ms cubic-bezier(.4,0,.2,1) both; }
+@keyframes liqDespliega { from { max-height: 0; opacity: 0; } to { max-height: 800px; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .liq-std.liq-std .expand-row.abierto .expand-anim { animation: none; } }
