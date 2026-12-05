@@ -563,3 +563,10 @@
 .bcv-std.bcv-std input[type=checkbox] { accent-color: #FFB800; }
 .bcv-std.bcv-std .bcv-bottom-bar .v-btn.bg-primary { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; }
 .bcv-std.bcv-std .bcv-bottom-bar .v-btn--variant-outlined { border-color: #141414 !important; color: #141414 !important; }
+.bcv-std.bcv-std .bcv-opciones { align-items: flex-end; gap: 18px !important; }
+.bcv-std.bcv-std .bcv-grupo { display: flex; flex-direction: column; gap: 4px; }
+.bcv-std.bcv-std .bcv-grupo + .bcv-grupo { border: 1px solid rgba(255,184,0,.55); border-radius: 12px; padding: 6px 12px 10px; }
+.bcv-std.bcv-std .bcv-grupo-tit { color: #FFB800; font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.bcv-std.bcv-std .bcv-grupo-fila { display: flex; gap: 12px; }
+.bcv-std.bcv-std .bcv-sub { display: flex; flex-direction: column; gap: 3px; }
+.bcv-std.bcv-std .bcv-sub-tit { color: rgba(255,255,255,.85); font-size: 11px; font-weight: 600; }

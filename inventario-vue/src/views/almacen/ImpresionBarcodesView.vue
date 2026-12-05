@@ -10,36 +10,47 @@
 
       <!-- OPCIONES DE IMPRESIÓN -->
       <div class="bcv-opciones">
-        <v-select
-          v-model="tipoCodigo"
-          :items="[{ title: 'Código QR (recomendado para celular)', value: 'QR' }, { title: 'Código de Barras (CODE128)', value: 'BARRAS' }]"
-          item-title="title"
-          item-value="value"
-          label="Tipo de código"
-          variant="outlined"
-          density="compact"
-          hide-details
-          style="max-width: 280px"
-        />
-        <v-text-field
-          v-model.number="cantidad"
-          type="number"
-          min="1"
-          label="Cant. por etiqueta"
-          variant="outlined"
-          density="compact"
-          hide-details
-          style="max-width: 160px"
-        />
-        <v-select
-          v-model="porFila"
-          :items="[2,3,4,5]"
-          label="Etiquetas por fila"
-          variant="outlined"
-          density="compact"
-          hide-details
-          style="max-width: 170px"
-        />
+        <div class="bcv-grupo">
+          <span class="bcv-grupo-tit">Tipo de código</span>
+          <v-select
+            v-model="tipoCodigo"
+            :items="[{ title: 'Código QR (recomendado para celular)', value: 'QR' }, { title: 'Código de Barras (CODE128)', value: 'BARRAS' }]"
+            item-title="title"
+            item-value="value"
+            variant="outlined"
+            density="compact"
+            hide-details
+            style="width: 280px"
+          />
+        </div>
+        <div class="bcv-grupo">
+          <span class="bcv-grupo-tit">Tamaño por hoja</span>
+          <div class="bcv-grupo-fila">
+            <div class="bcv-sub">
+              <span class="bcv-sub-tit">Cant. por etiqueta</span>
+              <v-text-field
+                v-model.number="cantidad"
+                type="number"
+                min="1"
+                variant="outlined"
+                density="compact"
+                hide-details
+                style="width: 150px"
+              />
+            </div>
+            <div class="bcv-sub">
+              <span class="bcv-sub-tit">Etiquetas por fila</span>
+              <v-select
+                v-model="porFila"
+                :items="[2,3,4,5]"
+                variant="outlined"
+                density="compact"
+                hide-details
+                style="width: 150px"
+              />
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- FILTROS -->
