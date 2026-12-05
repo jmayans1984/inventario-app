@@ -189,3 +189,11 @@
 .ivc-std.ivc-std .ivc-footer .v-btn.v-btn--disabled { background: rgba(255,184,0,.35) !important; color: rgba(20,20,20,.5) !important; }
 .ivc-std.ivc-std .ivc-res-sede-cols { font-size: 9.5px; font-weight: 700; letter-spacing: .08em; color: rgba(20,20,20,.55); border-bottom: 1px solid rgba(0,0,0,.1); margin-bottom: 2px; }
 .ivc-std.ivc-std .ivc-res-sede-cols span:nth-child(n+2) { text-align: right; }
+
+/* Importar ventas: los totales fijos al pie no deben dejar ver las filas debajo */
+.ivc-std.ivc-std .ivc-tabla tfoot td {
+  background: #FFF1C7 !important; color: #141414 !important; z-index: 2;
+  border-top: 2px solid #141414 !important; font-weight: 800 !important;
+  box-shadow: 0 -6px 0 #fff;
+}
+.ivc-std.ivc-std .ivc-tabla tfoot td * { color: inherit; }
