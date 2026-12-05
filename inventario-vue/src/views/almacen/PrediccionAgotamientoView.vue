@@ -402,7 +402,7 @@ function nombreDiaSemana(f) {
 <style scoped>
 .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
 
-.pa-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
+.pa-container { padding: 24px; width: 100%; max-width: none; margin: 0 auto; }
 
 /* Breadcrumb */
 .pa-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
@@ -421,26 +421,26 @@ function nombreDiaSemana(f) {
 /* Selector de ventana */
 .pa-header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .pa-vent-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface), .4); }
-.pa-vent-group { display: inline-flex; background: rgba(var(--v-theme-on-surface), .05); border-radius: 8px; padding: 3px; gap: 2px; }
+.pa-vent-group { display: inline-flex; background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface), .1); border-radius: 12px; padding: 3px; gap: 2px; }
 .pa-vent-btn { border: none; background: transparent; padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 600; color: rgba(var(--v-theme-on-surface), .6); cursor: pointer; transition: all .15s; }
 .pa-vent-btn:hover { color: rgba(var(--v-theme-on-surface), .9); }
-.pa-vent-btn.active { background: #C88A00; color: white; box-shadow: 0 2px 8px rgba(200, 138, 0, .3); }
+.pa-vent-btn.active { background: #141414; color: #FFB800; box-shadow: 0 2px 8px rgba(0, 0, 0, .25); }
 
 /* KPIs */
 .kpi-val { font-size: 22px; font-weight: 600; line-height: 1; }
 .kpi-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface), .5); margin-top: 2px; }
 
 /* Tabla */
-.pa-tabla-wrap { background: rgb(var(--v-theme-surface)); border-radius: 12px; border: 1px solid rgba(var(--v-theme-on-surface), .08); overflow: hidden; }
+.pa-tabla-wrap { background: rgb(var(--v-theme-surface)); border-radius: 16px; box-shadow: var(--rm-e1, 0 1px 3px rgba(0,0,0,.06)); border: 1px solid rgba(var(--v-theme-on-surface), .08); overflow: hidden; }
 .pa-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 50px; color: rgba(var(--v-theme-on-surface), .5); }
 .pa-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-.pa-table thead { background: rgba(var(--v-theme-on-surface), .04); }
-.pa-table thead th { padding: 12px; text-align: left; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; border-bottom: 2px solid rgba(var(--v-theme-on-surface), .1); color: rgba(var(--v-theme-on-surface), .6); }
-.pa-table tbody td { padding: 10px 12px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), .04); }
+.pa-table thead { background: #141414; }
+.pa-table thead th { padding: 12px 14px; text-align: left; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; border-bottom: 2px solid #FFB800; color: rgba(255,255,255,.8); }
+.pa-table tbody td { padding: 12px 14px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), .04); }
 
 .pa-row { transition: background .15s; }
 .pa-row-click { cursor: pointer; }
-.pa-row:hover { background: rgba(var(--v-theme-on-surface), .02); }
+.pa-row:hover { background: rgba(255,184,0,.07); }
 .pa-row-peligro { background: rgba(220, 38, 38, .03); }
 .pa-row-peligro:hover { background: rgba(220, 38, 38, .06); }
 .pa-row-alerta { background: rgba(245, 158, 11, .03); }
