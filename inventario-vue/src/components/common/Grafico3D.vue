@@ -33,6 +33,7 @@ const props = defineProps({
   formato: { type: Function, default: (v) => String(v) },
   altura: { type: Number, default: 300 },
   centro: { type: Object, default: null },
+  apilado: { type: Boolean, default: false },
 })
 
 const host = ref(null)
@@ -91,8 +92,11 @@ function construirBarras(horizontal) {
   const cats = props.categorias
   const ser = props.series
   const nS = Math.max(ser.length, 1)
-  const max = Math.max(1, ...ser.flatMap((s) => s.datos.map((d) => +d || 0)))
-  const ancho = 0.62 / nS
+  const max = props.apilado
+    ? Math.max(1, ...cats.map((_, ci) => ser.reduce((a, s) => a + (+s.datos[ci] || 0), 0)))
+    : Math.max(1, ...ser.flatMap((s) => s.datos.map((d) => +d || 0)))
+  const ancho = props.apilado ? 0.7 : 0.62 / nS
+  const acum = cats.map(() => 0)
   const sep = horizontal ? 1.0 : 1.25
   const alto = 4
   const total = cats.length * sep
@@ -126,15 +130,17 @@ function construirBarras(horizontal) {
   cats.forEach((cat, ci) => {
     ser.forEach((s, si) => {
       const v = +s.datos[ci] || 0
-      const h = Math.max(0.04, (v / max) * alto)
+      const h = Math.max(props.apilado ? 0.01 : 0.04, (v / max) * alto)
       const geo = horizontal ? new THREE.BoxGeometry(1, ancho * 1.2, ancho * 1.2) : new THREE.BoxGeometry(ancho, 1, ancho * 1.5)
       const m = new THREE.Mesh(geo, material(new THREE.Color(s.color)))
-      const off = (si - (nS - 1) / 2) * ancho * 1.15
+      const off = props.apilado ? 0 : (si - (nS - 1) / 2) * ancho * 1.15
+      const base = props.apilado ? acum[ci] : 0
+      if (props.apilado) acum[ci] += h
       if (horizontal) m.position.set(0, 0, ci * sep + off)
       else m.position.set(ci * sep + off, 0, 0)
       m.userData = { titulo: cat, lineas: [{ n: s.nombre, v: props.formato(v), c: s.color }] }
       grupo.add(m)
-      meshes.push({ mesh: m, h, horizontal, hover: 0 })
+      meshes.push({ mesh: m, h, base, horizontal, hover: 0 })
     })
     const lbl = textoSprite(String(cat), { size: 36, bold: true })
     if (horizontal) { lbl.position.set(-1.6, 0.1, ci * sep); lbl.center.set(1, 0.5) }
@@ -214,9 +220,9 @@ function bucle() {
       o.mesh.position.set(d.x * out, d.y * out, 0)
       o.mesh.scale.setScalar(0.4 + 0.6 * e)
     } else {
-      const h = o.h * e
-      if (o.horizontal) { o.mesh.scale.x = Math.max(h, 0.001); o.mesh.position.x = h / 2 }
-      else { o.mesh.scale.y = Math.max(h, 0.001); o.mesh.position.y = h / 2 }
+      const h = o.h * e, b = (o.base || 0) * e
+      if (o.horizontal) { o.mesh.scale.x = Math.max(h, 0.001); o.mesh.position.x = b + h / 2 }
+      else { o.mesh.scale.y = Math.max(h, 0.001); o.mesh.position.y = b + h / 2 }
       o.mesh.material.emissive.setHex(o.hover > 0.05 ? AMARILLO : 0x000000)
       o.mesh.material.emissiveIntensity = 0.28 * o.hover
     }

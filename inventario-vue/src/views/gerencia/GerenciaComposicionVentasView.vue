@@ -105,7 +105,8 @@
             Cada concepto, sede contra sede
             <span class="cv-card-note">% sobre {{ baseLabel }}</span>
           </div>
-          <div ref="refConceptos" class="cv-chart"></div>
+          <Grafico3D tipo="barras" :categorias="conceptos.map(c => c.label)" :series="serieConceptos" :formato="fmtPct" :altura="360" />
+          <div class="cv-leyenda"><span v-for="s in sedes" :key="s.ccosto"><i :style="`background:${colorSede(s.ccosto)}`"></i>{{ s.nombre }}</span></div>
         </div>
 
         <div class="cv-duo">
@@ -113,10 +114,11 @@
           <div class="cv-card">
             <div class="cv-card-head">
               <v-icon size="15" color="var(--indigo)">mdi-radar</v-icon>
-              Perfil de cada sede
-              <span class="cv-card-note">Formas distintas = operaciones distintas</span>
+              Participación de cada sede
+              <span class="cv-card-note">% de la venta neta total</span>
             </div>
-            <div ref="refRadar" class="cv-chart"></div>
+            <Grafico3D tipo="dona" :series="serieParticipacion" :formato="money" :altura="360" :centro="{ valor: money(totales.ventas_netas), etiqueta: 'Ventas netas' }" />
+            <div class="cv-leyenda"><span v-for="s in sedes" :key="s.ccosto"><i :style="`background:${colorSede(s.ccosto)}`"></i>{{ s.nombre }} <b>{{ pct(participacion(s)) }}</b></span></div>
           </div>
 
           <!-- MIX DE MEDIOS DE PAGO -->
@@ -126,7 +128,8 @@
               Con qué le pagan a cada sede
               <span class="cv-card-note">% del total recaudado</span>
             </div>
-            <div ref="refMix" class="cv-chart"></div>
+            <Grafico3D tipo="barras" apilado :categorias="sedes.map(s => s.nombre)" :series="serieMix" :formato="fmtPct" :altura="360" />
+            <div class="cv-leyenda"><span v-for="m in MEDIOS" :key="m.key"><i :style="`background:${m.color}`"></i>{{ m.label }}</span></div>
           </div>
         </div>
 
@@ -137,7 +140,14 @@
             Mapa de calor concepto × sede
             <span class="cv-card-note">Entre más intenso, mayor peso sobre la venta</span>
           </div>
-          <div ref="refHeat" class="cv-chart cv-chart--alto"></div>
+          <div class="cv-heat" :style="`grid-template-columns: 170px repeat(${sedes.length}, 1fr)`">
+            <div class="cv-heat-h"></div>
+            <div v-for="s in sedes" :key="s.ccosto" class="cv-heat-h">{{ s.nombre }}</div>
+            <template v-for="c in conceptos" :key="c.key">
+              <div class="cv-heat-c">{{ c.label }}</div>
+              <div v-for="s in sedes" :key="s.ccosto" class="cv-heat-v" :style="`background:${colorCalor(pctDe(s, c.key))}`">{{ pctDe(s, c.key) > 0 ? pct(pctDe(s, c.key)) : '—' }}</div>
+            </template>
+          </div>
         </div>
 
         <!-- EVOLUCIÓN MENSUAL -->
@@ -153,7 +163,8 @@
               >{{ c.label }}</button>
             </div>
           </div>
-          <div ref="refEvolucion" class="cv-chart"></div>
+          <Grafico3D tipo="barras" :categorias="mesesDisponibles.map(labelMes)" :series="serieEvolucion" :formato="fmtPct" :altura="340" />
+          <div class="cv-leyenda"><span v-for="s in sedes" :key="s.ccosto"><i :style="`background:${colorSede(s.ccosto)}`"></i>{{ s.nombre }}</span></div>
         </div>
 
         <!-- TABLA COMPARATIVA -->
@@ -245,20 +256,18 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
-import { useTheme } from 'vuetify'
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'
 import api from '../../services/api'
 import { useAuthStore } from '../../stores/auth'
-import ApexCharts from 'apexcharts'
+import Grafico3D from '../../components/common/Grafico3D.vue'
 import { generarPdfComposicionVentas } from '../../utils/pdfComposicionVentas'
 
 const authStore = useAuthStore()
 const empresa = computed(() =>
   authStore.empresa || authStore.user?.empresa || localStorage.getItem('empresaActual') || ''
 )
-const theme = useTheme()
 
 // ── Estado ────────────────────────────────────────────────────────
 const loading   = ref(false)
@@ -416,249 +425,50 @@ function labelMes(key) {
   return `${meses[parseInt(m, 10) - 1]} ${y.slice(2)}`
 }
 
-// ── Gráficas ──────────────────────────────────────────────────────
-const refConceptos = ref(null)
-const refRadar     = ref(null)
-const refMix       = ref(null)
-const refHeat      = ref(null)
-const refEvolucion = ref(null)
+// ── Gráficas 3D ───────────────────────────────────────────────────
+const MEDIOS = [
+  { key: 'tarjetas', label: 'Tarjetas',     color: '#FFB800' },
+  { key: 'efectivo', label: 'Efectivo',     color: '#22c55e' },
+  { key: 'otros',    label: 'Otros medios', color: '#3b82f6' },
+]
+const fmtPct = (v) => Number(v).toFixed(1) + '%'
 
-let chConceptos = null, chRadar = null, chMix = null, chHeat = null, chEvolucion = null
-
-const esOscuro = computed(() => theme.global.current.value.dark)
-
-function ejes() {
-  return esOscuro.value
-    ? { fg: '#b3aa9a', grid: 'rgba(255,255,255,0.07)' }
-    : { fg: '#6b6459', grid: 'rgba(0,0,0,0.07)' }
-}
-function baseChart(extra = {}) {
-  return {
-    chart: {
-      toolbar: { show: false }, background: 'transparent',
-      fontFamily: "'Inter Variable', Inter, sans-serif",
-      animations: { enabled: true, speed: 400 },
-      ...extra,
-    },
-    theme: { mode: esOscuro.value ? 'dark' : 'light' },
-  }
-}
-function leyenda() {
-  return {
-    position: 'top', horizontalAlign: 'left', fontSize: '12px',
-    labels: { colors: ejes().fg }, markers: { size: 6 },
-    itemMargin: { horizontal: 8, vertical: 3 },
-  }
-}
-
-function pintarConceptos() {
-  chConceptos?.destroy(); chConceptos = null
-  if (!refConceptos.value || !sedes.value.length) return
-  const { fg, grid } = ejes()
-
-  chConceptos = new ApexCharts(refConceptos.value, {
-    ...baseChart({ type: 'bar', height: 380 }),
-    series: sedes.value.map(s => ({
-      name: s.nombre,
-      color: colorSede(s.ccosto),
-      data: conceptos.value.map(c => Number(pctDe(s, c.key).toFixed(2))),
-    })),
-    plotOptions: { bar: { columnWidth: '70%', borderRadius: 3, borderRadiusApplication: 'end' } },
-    dataLabels: { enabled: false },
-    stroke: { show: true, width: 2, colors: ['transparent'] },
-    xaxis: {
-      categories: conceptos.value.map(c => c.label),
-      labels: { style: { colors: fg, fontSize: '11px' } },
-      axisBorder: { show: false }, axisTicks: { show: false },
-    },
-    yaxis: { labels: { style: { colors: fg }, formatter: v => v.toFixed(0) + '%' } },
-    grid: { borderColor: grid, strokeDashArray: 4 },
-    legend: leyenda(),
-    tooltip: { y: { formatter: v => v.toFixed(2) + '%' } },
-  })
-  chConceptos.render()
-}
-
-function pintarRadar() {
-  chRadar?.destroy(); chRadar = null
-  if (!refRadar.value || !sedes.value.length) return
-  const { fg, grid } = ejes()
-
-  chRadar = new ApexCharts(refRadar.value, {
-    ...baseChart({ type: 'radar', height: 360 }),
-    series: sedes.value.map(s => ({
-      name: s.nombre,
-      color: colorSede(s.ccosto),
-      data: conceptos.value.map(c => Number(pctDe(s, c.key).toFixed(2))),
-    })),
-    labels: conceptos.value.map(c => c.label),
-    stroke: { width: 2 },
-    fill: { opacity: 0.12 },
-    markers: { size: 3 },
-    dataLabels: { enabled: false },
-    plotOptions: { radar: { polygons: { strokeColors: grid, connectorColors: grid } } },
-    yaxis: { labels: { formatter: v => v.toFixed(0) + '%', style: { colors: [fg] } } },
-    xaxis: { labels: { style: { colors: conceptos.value.map(() => fg), fontSize: '11px' } } },
-    legend: leyenda(),
-    tooltip: { y: { formatter: v => v.toFixed(2) + '%' } },
-  })
-  chRadar.render()
-}
-
-function pintarMix() {
-  chMix?.destroy(); chMix = null
-  if (!refMix.value || !sedes.value.length) return
-  const { fg, grid } = ejes()
-
-  // La base aquí es el recaudo (tarjetas + efectivo + otros), no la venta:
-  // es la única forma de que el reparto entre medios sume 100%.
-  const medios = [
-    { key: 'tarjetas', label: 'Tarjetas',     color: '#C88A00' },
-    { key: 'efectivo', label: 'Efectivo',     color: '#15803d' },
-    { key: 'otros',    label: 'Otros medios', color: '#b8720b' },
-  ]
-  const recaudo = (s) => medios.reduce((t, m) => t + (Number(s[m.key]) || 0), 0)
-
-  chMix = new ApexCharts(refMix.value, {
-    ...baseChart({ type: 'bar', height: 360, stacked: true, stackType: '100%' }),
-    series: medios.map(m => ({
-      name: m.label, color: m.color,
-      data: sedes.value.map(s => Number(s[m.key]) || 0),
-    })),
-    plotOptions: { bar: { horizontal: true, barHeight: '62%', borderRadius: 3 } },
-    dataLabels: {
-      enabled: true, style: { fontSize: '11px', fontWeight: 600, colors: ['#fff'] },
-      formatter: (v) => (v >= 7 ? v.toFixed(0) + '%' : ''),
-    },
-    xaxis: {
-      categories: sedes.value.map(s => s.nombre),
-      labels: { style: { colors: fg, fontSize: '11px' }, formatter: v => Math.round(v) + '%' },
-      axisBorder: { show: false }, axisTicks: { show: false },
-    },
-    yaxis: { labels: { style: { colors: fg, fontSize: '11px' } } },
-    grid: { borderColor: grid, strokeDashArray: 4 },
-    legend: leyenda(),
-    tooltip: {
-      y: {
-        formatter: (v, { seriesIndex, dataPointIndex }) => {
-          const s = sedes.value[dataPointIndex]
-          const tot = recaudo(s)
-          const p = tot > 0 ? (v / tot) * 100 : 0
-          return `${money(v)} · ${p.toFixed(1)}% del recaudo`
-        },
-      },
-    },
-  })
-  chMix.render()
-}
-
-function pintarHeat() {
-  chHeat?.destroy(); chHeat = null
-  if (!refHeat.value || !sedes.value.length) return
-  const { fg } = ejes()
-
-  // Filas invertidas: ApexCharts dibuja la primera serie abajo, y se lee
-  // mejor con los conceptos en el mismo orden que la tabla.
-  const filas = [...conceptos.value].reverse()
-
-  chHeat = new ApexCharts(refHeat.value, {
-    ...baseChart({ type: 'heatmap', height: 40 * filas.length + 90 }),
-    series: filas.map(c => ({
-      name: c.label,
-      data: sedes.value.map(s => ({ x: s.nombre, y: Number(pctDe(s, c.key).toFixed(2)) })),
-    })),
-    plotOptions: {
-      heatmap: {
-        radius: 4, enableShades: true, shadeIntensity: 0.55,
-        colorScale: {
-          ranges: [
-            { from: 0,     to: 0.001, color: '#94a3b8', name: 'sin dato' },
-            { from: 0.001, to: 2,     color: '#bbf7d0' },
-            { from: 2,     to: 6,     color: '#86efac' },
-            { from: 6,     to: 12,    color: '#fde047' },
-            { from: 12,    to: 25,    color: '#fb923c' },
-            { from: 25,    to: 1e6,   color: '#ef4444' },
-          ],
-        },
-      },
-    },
-    dataLabels: {
-      enabled: true,
-      style: { fontSize: '11px', fontWeight: 600, colors: ['#1b1815'] },
-      formatter: v => (v > 0 ? v.toFixed(1) + '%' : '—'),
-    },
-    xaxis: {
-      type: 'category',
-      labels: { style: { colors: fg, fontSize: '11px' } },
-      axisBorder: { show: false }, axisTicks: { show: false },
-    },
-    yaxis: { labels: { style: { colors: fg, fontSize: '11px' } } },
-    legend: { show: false },
-    tooltip: { y: { formatter: v => v.toFixed(2) + '% sobre ' + baseLabel.value.toLowerCase() } },
-  })
-  chHeat.render()
-}
-
-function pintarEvolucion() {
-  chEvolucion?.destroy(); chEvolucion = null
-  if (!refEvolucion.value || mesesDisponibles.value.length < 2) return
-  const { fg, grid } = ejes()
-
-  const meses = mesesDisponibles.value
+const serieConceptos = computed(() => sedes.value.map(s => ({
+  nombre: s.nombre, color: colorSede(s.ccosto),
+  datos: conceptos.value.map(c => Number(pctDe(s, c.key).toFixed(2))),
+})))
+const serieParticipacion = computed(() => sedes.value.map(s => ({
+  nombre: s.nombre, color: colorSede(s.ccosto), valor: Number(s.ventas_netas) || 0,
+})))
+// La base es el recaudo (tarjetas + efectivo + otros): así el reparto suma 100%.
+const serieMix = computed(() => MEDIOS.map(m => ({
+  nombre: m.label, color: m.color,
+  datos: sedes.value.map(s => {
+    const tot = MEDIOS.reduce((t, x) => t + (Number(s[x.key]) || 0), 0)
+    return tot > 0 ? (Number(s[m.key]) || 0) / tot * 100 : 0
+  }),
+})))
+const serieEvolucion = computed(() => {
   const porSede = new Map()
   for (const r of serie.value) {
     if (!porSede.has(r.ccosto)) porSede.set(r.ccosto, new Map())
     porSede.get(r.ccosto).set(r.periodo, r)
   }
-
-  const conceptoActual = conceptos.value.find(c => c.key === metrica.value)
-
-  chEvolucion = new ApexCharts(refEvolucion.value, {
-    ...baseChart({ type: 'line', height: 360 }),
-    series: sedes.value.map(s => ({
-      name: s.nombre,
-      color: colorSede(s.ccosto),
-      data: meses.map(m => {
-        const fila = porSede.get(s.ccosto)?.get(m)
-        // Sin ventas ese mes se corta la línea en vez de dibujar un cero
-        // que parecería una caída real del indicador.
-        return fila ? Number(pctDe(fila, metrica.value).toFixed(2)) : null
-      }),
-    })),
-    stroke: { width: 2.5, curve: 'smooth' },
-    markers: { size: 4, strokeColors: esOscuro.value ? '#1d1a15' : '#fff', strokeWidth: 2, hover: { size: 6 } },
-    dataLabels: { enabled: false },
-    xaxis: {
-      categories: meses.map(labelMes),
-      labels: { style: { colors: fg, fontSize: '11px' } },
-      axisBorder: { show: false }, axisTicks: { show: false },
-    },
-    yaxis: {
-      labels: { style: { colors: fg }, formatter: v => (v === null ? '—' : v.toFixed(1) + '%') },
-      title: {
-        text: `${conceptoActual?.label || ''} · % sobre ${baseLabel.value.toLowerCase()}`,
-        style: { color: fg, fontSize: '11px', fontWeight: 600 },
-      },
-    },
-    grid: { borderColor: grid, strokeDashArray: 4 },
-    legend: leyenda(),
-    tooltip: { shared: true, y: { formatter: v => (v === null ? 'sin ventas' : v.toFixed(2) + '%') } },
-  })
-  chEvolucion.render()
-}
-
-async function pintarTodo() {
-  await nextTick()
-  pintarConceptos()
-  pintarRadar()
-  pintarMix()
-  pintarHeat()
-  pintarEvolucion()
-}
-
-function destruirTodo() {
-  for (const ch of [chConceptos, chRadar, chMix, chHeat, chEvolucion]) ch?.destroy()
-  chConceptos = chRadar = chMix = chHeat = chEvolucion = null
+  return sedes.value.map(s => ({
+    nombre: s.nombre, color: colorSede(s.ccosto),
+    datos: mesesDisponibles.value.map(m => {
+      const f = porSede.get(s.ccosto)?.get(m)
+      return f ? Number(pctDe(f, metrica.value).toFixed(2)) : 0
+    }),
+  }))
+})
+function colorCalor(v) {
+  if (!(v > 0)) return '#e5e5e5'
+  if (v < 2) return '#bbf7d0'
+  if (v < 6) return '#86efac'
+  if (v < 12) return '#fde047'
+  if (v < 25) return '#fb923c'
+  return '#ef4444'
 }
 
 // ── Informe PDF gerencial ─────────────────────────────────────────
@@ -683,7 +493,6 @@ function exportarPDF() {
 async function cargar() {
   if (!empresa.value) return
   loading.value = true
-  destruirTodo()
   try {
     const r = await api.get('/gerencia/composicion-ventas', {
       params: { empresa: empresa.value, desde: desde.value, hasta: hasta.value },
@@ -695,16 +504,11 @@ async function cargar() {
   } finally {
     loading.value = false
   }
-  await pintarTodo()
 }
 
 // Cambiar la base o la métrica solo redibuja: los pesos ya están en memoria.
-watch(base, pintarTodo)
-watch(metrica, pintarEvolucion)
-watch(esOscuro, pintarTodo)
 
 onMounted(cargar)
-onBeforeUnmount(destruirTodo)
 </script>
 
 <style scoped>
@@ -901,4 +705,55 @@ onBeforeUnmount(destruirTodo)
   .cv-controles { width: 100%; }
   .cv-base-val { margin-left: 0; width: 100%; }
 }
+</style>
+
+<style>
+/* Estándar negro/amarillo (Composición de Ventas) */
+.cv-wrap.cv-wrap .cv-preset { background: #141414 !important; border: 1px solid #141414 !important; color: #fff !important; font-weight: 700; }
+.cv-wrap.cv-wrap .cv-preset:hover { border-color: #FFB800 !important; color: #FFB800 !important; }
+.cv-wrap.cv-wrap .cv-base { background: #141414 !important; border: 0 !important; border-bottom: 3px solid #FFB800 !important; border-radius: 12px !important; }
+.cv-wrap.cv-wrap .cv-base-lbl, .cv-wrap.cv-wrap .cv-base-val { color: rgba(255,255,255,.85) !important; }
+.cv-wrap.cv-wrap .cv-base .v-icon { color: #FFB800 !important; }
+.cv-wrap.cv-wrap .cv-seg { background: rgba(255,255,255,.12) !important; }
+.cv-wrap.cv-wrap .cv-seg-btn { color: rgba(255,255,255,.8) !important; }
+.cv-wrap.cv-wrap .cv-seg-btn--on { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; box-shadow: none !important; }
+.cv-wrap.cv-wrap .cv-kpi { background: #141414 !important; border: 0 !important; border-bottom: 3px solid #FFB800 !important; border-radius: 12px !important; }
+.cv-wrap.cv-wrap .cv-kpi-lbl { color: rgba(255,255,255,.7) !important; letter-spacing: .09em; font-weight: 700; }
+.cv-wrap.cv-wrap .cv-kpi-foot { color: rgba(255,255,255,.6) !important; }
+.cv-wrap.cv-wrap .cv-kpi-val { color: #FFB800 !important; font-weight: 800; }
+.cv-wrap.cv-wrap .cv-kpi--ancla { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; border-bottom-color: #141414 !important; }
+.cv-wrap.cv-wrap .cv-kpi--ancla .cv-kpi-lbl, .cv-wrap.cv-wrap .cv-kpi--ancla .cv-kpi-foot { color: rgba(20,20,20,.75) !important; }
+.cv-wrap.cv-wrap .cv-kpi--ancla .cv-kpi-val { color: #141414 !important; }
+.cv-wrap.cv-wrap .cv-card { border-radius: 12px !important; border: 1px solid rgba(0,0,0,.1) !important; }
+.cv-wrap.cv-wrap .cv-card-head { background: #141414 !important; border-bottom: 3px solid #FFB800 !important; color: #fff !important; font-weight: 800; letter-spacing: .09em; }
+.cv-wrap.cv-wrap .cv-card-head .v-icon { color: #FFB800 !important; }
+.cv-wrap.cv-wrap .cv-card-note { color: rgba(255,255,255,.65) !important; }
+.cv-wrap.cv-wrap .cv-chip { border-color: rgba(255,255,255,.3) !important; color: rgba(255,255,255,.85) !important; }
+.cv-wrap.cv-wrap .cv-chip--on { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; border-color: #FFB800 !important; color: #141414 !important; font-weight: 800; }
+.cv-wrap.cv-wrap .cv-brecha-gap { color: #B37A00 !important; font-weight: 800; }
+.cv-wrap.cv-wrap .cv-brecha-barra { background: #141414 !important; }
+.cv-wrap.cv-wrap .cv-card .g3d { margin: 12px; width: calc(100% - 24px); }
+.cv-wrap.cv-wrap .cv-leyenda { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; padding: 0 12px 12px; font-size: 12px; color: rgba(var(--v-theme-on-surface),.75); }
+.cv-wrap.cv-wrap .cv-leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+.cv-wrap.cv-wrap .cv-leyenda b { margin-left: 3px; }
+/* Mapa de calor */
+.cv-wrap.cv-wrap .cv-heat { display: grid; gap: 4px; padding: 14px; }
+.cv-wrap.cv-wrap .cv-heat-h { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; text-align: center; color: #141414; padding: 6px 4px; background: #FFF1C7; border-radius: 6px; }
+.cv-wrap.cv-wrap .cv-heat-c { font-size: 12px; font-weight: 700; display: flex; align-items: center; }
+.cv-wrap.cv-wrap .cv-heat-v { text-align: center; padding: 11px 6px; border-radius: 8px; font-size: 12px; font-weight: 800; color: #141414; font-variant-numeric: tabular-nums; }
+/* Tabla */
+.cv-wrap.cv-wrap .cv-table th { background: #141414 !important; color: rgba(255,255,255,.92) !important; border-bottom: 3px solid #FFB800 !important; letter-spacing: .09em; font-weight: 700; }
+.cv-wrap.cv-wrap .th-total { color: #FFB800 !important; }
+.cv-wrap.cv-wrap .fila-grupo td { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; }
+.cv-wrap.cv-wrap .fila-base td { background: #FFF1C7 !important; border-top: 2px solid #141414; }
+.cv-wrap.cv-wrap .td-total { background: rgba(255,184,0,.14) !important; }
+.cv-wrap.cv-wrap .td-total .td-pct { color: #141414 !important; }
+.cv-wrap.cv-wrap .cv-table tbody tr:hover td { background: rgba(255,184,0,.09); }
+.cv-wrap.cv-wrap .cel--peor { background: rgba(198,40,40,.1) !important; }
+.cv-wrap.cv-wrap .cel--mejor { background: rgba(27,127,59,.1) !important; }
+.cv-wrap.cv-wrap .cel--dif { background: rgba(255,184,0,.14) !important; }
+.cv-wrap.cv-wrap .cel--dif .td-pct { color: #141414 !important; }
+.cv-wrap.cv-wrap .cv-nota { background: rgba(255,184,0,.14); border-left: 4px solid #141414; border-top: 0 !important; }
+.cv-wrap.cv-wrap .cv-date { border-radius: 10px !important; }
+.cv-wrap.cv-wrap .cv-date:focus-within { border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3) !important; }
 </style>
