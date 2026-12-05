@@ -2,40 +2,27 @@
   <MainLayout>
     <div class="im-wrap">
 
-      <!-- BREADCRUMB -->
-      <div class="im-breadcrumb">
-        <span class="bc-root">GERENCIA</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-cat">Reportes</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">Ingeniería de Menú</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="im-header">
-        <div class="im-header-left">
-          <div class="im-icon-wrap">
-            <v-icon size="24" color="white">mdi-silverware-fork-knife</v-icon>
-          </div>
-          <div>
-            <h1 class="im-title">INGENIERÍA DE MENÚ</h1>
-            <p class="im-sub">Qué plato proteger, cuál re-precificar, cuál promover y cuál sacar de la carta</p>
-          </div>
-        </div>
-        <div class="im-header-right">
+      <PageHeader
+        title="Ingeniería de Menú"
+        description="Qué plato proteger, cuál re-precificar, cuál promover y cuál sacar de la carta"
+        :crumbs="['Gerencia', 'Reportes', 'Ingeniería de Menú']"
+      >
+        <template #actions>
+          <div class="im-header-right">
           <div class="im-fechas">
-            <CampoFecha v-model="desde" class="im-date" />
-            <span class="im-date-sep">→</span>
-            <CampoFecha v-model="hasta" class="im-date" />
+          <CampoFecha v-model="desde" class="im-date" />
+          <span class="im-date-sep">→</span>
+          <CampoFecha v-model="hasta" class="im-date" />
           </div>
-          <v-btn color="#d97706" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
-            Informe PDF
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
+          Informe PDF
           </v-btn>
-          <v-btn color="#d97706" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
-            Actualizar
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
+          Actualizar
           </v-btn>
-        </div>
-      </div>
+          </div>
+        </template>
+      </PageHeader>
 
       <!-- FILTROS -->
       <div v-if="data" class="im-filtros">
@@ -61,7 +48,7 @@
 
       <!-- LOADING -->
       <div v-if="loading" class="im-loading">
-        <v-progress-circular indeterminate color="#d97706" size="48" />
+        <v-progress-circular indeterminate color="primary" size="48" />
         <p>Cruzando ventas contra costo de recetas...</p>
       </div>
 
@@ -248,6 +235,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
+import PageHeader from '../../components/common/PageHeader.vue'
 import ApexCharts from 'apexcharts'
 import api from '../../services/api'
 import { useAuthStore } from '../../stores/auth'

@@ -70,6 +70,8 @@ defineProps({
   display: flex;
   align-items: center;
   gap: var(--space-sm);
+  flex-wrap: wrap;
+  max-width: 100%;
   flex-shrink: 0;
 }
 

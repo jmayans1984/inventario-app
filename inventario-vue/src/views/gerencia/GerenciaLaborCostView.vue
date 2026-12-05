@@ -2,51 +2,38 @@
   <MainLayout>
     <div class="lc-wrap">
 
-      <!-- BREADCRUMB -->
-      <div class="lc-breadcrumb">
-        <span class="bc-root">GERENCIA</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-cat">Reportes</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">Labor Cost %</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="lc-header">
-        <div class="lc-header-left">
-          <div class="lc-icon-wrap">
-            <v-icon size="24" color="white">mdi-percent-outline</v-icon>
-          </div>
-          <div>
-            <h1 class="lc-title">LABOR COST %</h1>
-            <p class="lc-sub">Costo laboral (nómina + aportes) vs ventas netas · Global y por local</p>
-          </div>
-        </div>
-        <div class="lc-header-right">
+      <PageHeader
+        title="Labor Cost %"
+        description="Costo laboral (nómina + aportes) vs ventas netas · Global y por local"
+        :crumbs="['Gerencia', 'Reportes', 'Labor Cost %']"
+      >
+        <template #actions>
+          <div class="lc-header-right">
           <div class="umbral-box">
-            <span class="umbral-lbl">Umbral</span>
-            <input type="number" v-model.number="umbral" min="5" max="90" class="umbral-input" />
-            <span class="umbral-pct">%</span>
+          <span class="umbral-lbl">Umbral</span>
+          <input type="number" v-model.number="umbral" min="5" max="90" class="umbral-input" />
+          <span class="umbral-pct">%</span>
           </div>
           <div class="agrup-toggle">
-            <button v-for="a in AGRUPACIONES" :key="a.value"
-              :class="['agrup-btn', { active: agrupacion === a.value }]"
-              @click="cambiarAgrupacion(a.value)">
-              {{ a.label }}
-            </button>
+          <button v-for="a in AGRUPACIONES" :key="a.value"
+          :class="['agrup-btn', { active: agrupacion === a.value }]"
+          @click="cambiarAgrupacion(a.value)">
+          {{ a.label }}
+          </button>
           </div>
-          <v-btn color="#f97316" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
-            Informe PDF
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
+          Informe PDF
           </v-btn>
-          <v-btn color="#f97316" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
-            Actualizar
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
+          Actualizar
           </v-btn>
-        </div>
-      </div>
+          </div>
+        </template>
+      </PageHeader>
 
       <!-- LOADING -->
       <div v-if="loading" class="lc-loading">
-        <v-progress-circular indeterminate color="#f97316" size="48" />
+        <v-progress-circular indeterminate color="primary" size="48" />
         <p>Cruzando nómina contra ventas...</p>
       </div>
 
@@ -224,6 +211,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
+import PageHeader from '../../components/common/PageHeader.vue'
 import { API_BASE } from '../../utils/constants.js'
 import { useAuthStore } from '../../stores/auth'
 import { pdfLaborCost } from '../../utils/pdfModulosGerencia'
@@ -502,9 +490,9 @@ onBeforeUnmount(destroyAll)
 .umbral-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: rgba(var(--v-theme-on-surface), 0.5); }
 .umbral-input {
   width: 48px; text-align: right; font-size: 14px; font-weight: 600;
-  color: #f97316; background: transparent; border: none; outline: none;
+  color: #C88A00; background: transparent; border: none; outline: none;
 }
-.umbral-pct { font-size: 13px; font-weight: 600; color: #f97316; }
+.umbral-pct { font-size: 13px; font-weight: 600; color: #C88A00; }
 
 /* TOGGLE */
 .agrup-toggle {
@@ -520,7 +508,7 @@ onBeforeUnmount(destroyAll)
 }
 .agrup-btn + .agrup-btn { border-left: 1px solid rgba(var(--v-theme-on-surface), 0.08); }
 .agrup-btn:hover { color: rgb(var(--v-theme-on-surface)); }
-.agrup-btn.active { background: #f97316; color: white; }
+.agrup-btn.active { background: #C88A00; color: white; }
 
 /* LOADING / EMPTY */
 .lc-loading, .lc-empty {

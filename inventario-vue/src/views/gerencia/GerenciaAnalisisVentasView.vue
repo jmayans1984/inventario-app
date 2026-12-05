@@ -2,35 +2,22 @@
   <MainLayout>
     <div class="av-wrap">
 
-      <!-- BREADCRUMB -->
-      <div class="av-breadcrumb">
-        <span class="bc-root">GERENCIA</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-cat">Reportes</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">Análisis de Ventas</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="av-header">
-        <div class="av-header-left">
-          <div class="av-icon-wrap">
-            <v-icon size="24" color="white">mdi-chart-areaspline</v-icon>
-          </div>
-          <div>
-            <h1 class="av-title">ANÁLISIS DE VENTAS</h1>
-            <p class="av-sub">Histórico mensual · Patrones semanales · Top productos · Distribución por local</p>
-          </div>
-        </div>
-        <div class="av-header-actions">
-          <v-btn color="#0f172a" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" rounded="lg" @click="exportarPDF">
-            Informe PDF
+      <PageHeader
+        title="Análisis de Ventas"
+        description="Histórico mensual · Patrones semanales · Top productos · Distribución por local"
+        :crumbs="['Gerencia', 'Reportes', 'Análisis de Ventas']"
+      >
+        <template #actions>
+          <div class="av-header-actions">
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" rounded="lg" @click="exportarPDF">
+          Informe PDF
           </v-btn>
-          <v-btn color="#C88A00" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
-            Actualizar
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
+          Actualizar
           </v-btn>
-        </div>
-      </div>
+          </div>
+        </template>
+      </PageHeader>
 
       <!-- FILTROS -->
       <div class="av-filter-bar">
@@ -62,7 +49,7 @@
 
       <!-- LOADING -->
       <div v-if="loading" class="av-loading">
-        <v-progress-circular indeterminate color="#C88A00" size="48" />
+        <v-progress-circular indeterminate color="primary" size="48" />
         <p>Calculando análisis...</p>
       </div>
 
@@ -248,6 +235,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
+import PageHeader from '../../components/common/PageHeader.vue'
 import { API_BASE } from '../../utils/constants.js'
 import { useAuthStore } from '../../stores/auth'
 import ApexCharts from 'apexcharts'
@@ -674,11 +662,11 @@ onBeforeUnmount(() => {
 .ccosto-filter { position: relative; }
 .ccosto-trigger {
   display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px;
-  border: 1px solid rgba(6,182,212,.35); background: rgba(6,182,212,.08); cursor: pointer;
+  border: 1px solid rgba(200,138,0,.35); background: rgba(200,138,0,.08); cursor: pointer;
   font-size: 12px; font-weight: 600; color: #C88A00; white-space: nowrap;
   transition: background .15s;
 }
-.ccosto-trigger:hover { background: rgba(6,182,212,.16); }
+.ccosto-trigger:hover { background: rgba(200,138,0,.16); }
 .ccosto-dropdown {
   position: absolute; top: calc(100% + 6px); left: 0; z-index: 300;
   background: rgb(var(--v-theme-surface));

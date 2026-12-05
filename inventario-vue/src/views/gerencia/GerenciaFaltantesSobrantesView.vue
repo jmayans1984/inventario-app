@@ -2,56 +2,43 @@
   <MainLayout>
     <div class="fc-wrap">
 
-      <!-- BREADCRUMB -->
-      <div class="fc-breadcrumb">
-        <span class="bc-root">GERENCIA</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-cat">Reportes</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">Sobrantes / Faltantes</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="fc-header">
-        <div class="fc-header-left">
-          <div class="fc-icon-wrap">
-            <v-icon size="24" color="white">mdi-scale-balance</v-icon>
-          </div>
-          <div>
-            <h1 class="fc-title">SOBRANTES Y FALTANTES</h1>
-            <p class="fc-sub">Análisis de tomas físicas por período · Evolución mensual · Detalle por producto en valor o cantidad</p>
-          </div>
-        </div>
-        <div class="fc-header-right">
+      <PageHeader
+        title="Sobrantes / Faltantes"
+        description="Análisis de tomas físicas por período · Evolución mensual · Detalle por producto en valor o cantidad"
+        :crumbs="['Gerencia', 'Reportes', 'Sobrantes / Faltantes']"
+      >
+        <template #actions>
+          <div class="fc-header-right">
           <!-- Filtro Centro de Costo -->
           <select v-model="ccostoSel" class="ac-select" @change="cargar">
-            <option value="">Todos los CC</option>
-            <option v-for="c in ccostos" :key="c.codigo" :value="c.codigo">{{ c.nombre }}</option>
+          <option value="">Todos los CC</option>
+          <option v-for="c in ccostos" :key="c.codigo" :value="c.codigo">{{ c.nombre }}</option>
           </select>
           <!-- Filtro Grupo -->
           <select v-model="grupoSel" class="ac-select" @change="cargar">
-            <option value="">Todos los grupos</option>
-            <option v-for="g in gruposDisponibles" :key="g.codigo" :value="g.codigo">{{ g.nombre }}</option>
+          <option value="">Todos los grupos</option>
+          <option v-for="g in gruposDisponibles" :key="g.codigo" :value="g.codigo">{{ g.nombre }}</option>
           </select>
           <!-- Fechas -->
           <div class="ac-dates">
-            <div class="ac-date-field">
-              <span class="ac-date-lbl">Desde</span>
-              <CampoFecha v-model="desde" class="ac-date-input" />
-            </div>
-            <div class="ac-date-field">
-              <span class="ac-date-lbl">Hasta</span>
-              <CampoFecha v-model="hasta" class="ac-date-input" />
-            </div>
+          <div class="ac-date-field">
+          <span class="ac-date-lbl">Desde</span>
+          <CampoFecha v-model="desde" class="ac-date-input" />
           </div>
-          <v-btn color="#C88A00" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
-            Informe PDF
+          <div class="ac-date-field">
+          <span class="ac-date-lbl">Hasta</span>
+          <CampoFecha v-model="hasta" class="ac-date-input" />
+          </div>
+          </div>
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
+          Informe PDF
           </v-btn>
-          <v-btn color="#C88A00" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
-            Actualizar
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
+          Actualizar
           </v-btn>
-        </div>
-      </div>
+          </div>
+        </template>
+      </PageHeader>
 
       <!-- PRESETS RÁPIDOS -->
       <div class="fs-presets">
@@ -63,7 +50,7 @@
 
       <!-- LOADING -->
       <div v-if="loading" class="fc-loading">
-        <v-progress-circular indeterminate color="#C88A00" size="48" />
+        <v-progress-circular indeterminate color="primary" size="48" />
         <p>Analizando tomas físicas...</p>
       </div>
 
@@ -269,7 +256,7 @@
           </div>
 
           <div v-if="loadingDetalle" class="fc-loading" style="padding:40px 0">
-            <v-progress-circular indeterminate color="#C88A00" size="36" />
+            <v-progress-circular indeterminate color="primary" size="36" />
             <p>Cargando movimiento del producto...</p>
           </div>
 
@@ -361,6 +348,7 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount, nextTick, watch } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
+import PageHeader from '../../components/common/PageHeader.vue'
 import { API_BASE } from '../../utils/constants.js'
 import { useAuthStore } from '../../stores/auth'
 import { pdfFaltantesSobrantes } from '../../utils/pdfModulosGerencia'

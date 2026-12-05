@@ -2,44 +2,31 @@
   <MainLayout>
     <div class="pv-wrap">
 
-      <!-- BREADCRUMB -->
-      <div class="pv-breadcrumb">
-        <span class="bc-root">GERENCIA</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-cat">Reportes</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">Análisis de Proveedores</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="pv-header">
-        <div class="pv-header-left">
-          <div class="pv-icon-wrap">
-            <v-icon size="24" color="white">mdi-truck-outline</v-icon>
-          </div>
-          <div>
-            <h1 class="pv-title">ANÁLISIS DE PROVEEDORES</h1>
-            <p class="pv-sub">Cuánto le compras a cada uno, cómo evolucionó y qué tan concentrado está tu gasto</p>
-          </div>
-        </div>
-        <div class="pv-header-right">
+      <PageHeader
+        title="Análisis de Proveedores"
+        description="Cuánto le compras a cada uno, cómo evolucionó y qué tan concentrado está tu gasto"
+        :crumbs="['Gerencia', 'Reportes', 'Análisis de Proveedores']"
+      >
+        <template #actions>
+          <div class="pv-header-right">
           <div class="pv-fechas">
-            <CampoFecha v-model="desde" class="pv-date" />
-            <span class="pv-date-sep">→</span>
-            <CampoFecha v-model="hasta" class="pv-date" />
+          <CampoFecha v-model="desde" class="pv-date" />
+          <span class="pv-date-sep">→</span>
+          <CampoFecha v-model="hasta" class="pv-date" />
           </div>
-          <v-btn color="#b45309" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
-            Informe PDF
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
+          Informe PDF
           </v-btn>
-          <v-btn color="#b45309" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
-            Actualizar
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
+          Actualizar
           </v-btn>
-        </div>
-      </div>
+          </div>
+        </template>
+      </PageHeader>
 
       <!-- LOADING -->
       <div v-if="loading" class="pv-loading">
-        <v-progress-circular indeterminate color="#b45309" size="48" />
+        <v-progress-circular indeterminate color="primary" size="48" />
         <p>Analizando compras por proveedor...</p>
       </div>
 
@@ -246,6 +233,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
+import PageHeader from '../../components/common/PageHeader.vue'
 import api from '../../services/api'
 import { useAuthStore } from '../../stores/auth'
 import { pdfProveedores } from '../../utils/pdfModulosGerencia'

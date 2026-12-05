@@ -2,71 +2,58 @@
   <MainLayout>
     <div class="fc-wrap">
 
-      <!-- BREADCRUMB -->
-      <div class="fc-breadcrumb">
-        <span class="bc-root">GERENCIA</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-cat">Reportes</span>
-        <v-icon size="12" class="bc-sep">mdi-chevron-right</v-icon>
-        <span class="bc-current">Consumo Materia Prima</span>
-      </div>
-
-      <!-- HEADER -->
-      <div class="fc-header">
-        <div class="fc-header-left">
-          <div class="fc-icon-wrap">
-            <v-icon size="24" color="white">mdi-food-variant</v-icon>
-          </div>
-          <div>
-            <h1 class="fc-title">CONSUMO MATERIA PRIMA — FOOD COST %</h1>
-            <p class="fc-sub">Platos/recetas vendidos valorizados al costo de receta vs ventas netas · Global y por local</p>
-          </div>
-        </div>
-        <div class="fc-header-right">
+      <PageHeader
+        title="Consumo Materia Prima"
+        description="Platos/recetas vendidos valorizados al costo de receta vs ventas netas · Global y por local"
+        :crumbs="['Gerencia', 'Reportes', 'Consumo Materia Prima']"
+      >
+        <template #actions>
+          <div class="fc-header-right">
           <div class="ccosto-filter" ref="filterRef">
-            <button class="ccosto-trigger" @click="menuCcosto = !menuCcosto">
-              <v-icon size="16" color="#10b981">mdi-store-outline</v-icon>
-              <span>{{ labelCcostos }}</span>
-              <v-icon size="14">{{ menuCcosto ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
-            </button>
-            <div v-if="menuCcosto" class="ccosto-dropdown">
-              <label class="cc-item cc-todos" @click.stop>
-                <input type="checkbox"
-                  :checked="selCcostos.length === 0 || selCcostos.length === ccostosDisponibles.length"
-                  @change="toggleTodos" />
-                <span class="cc-label">Toda la empresa</span>
-              </label>
-              <div class="cc-divider"></div>
-              <label v-for="cc in ccostosDisponibles" :key="cc.codigo" class="cc-item" @click.stop>
-                <input type="checkbox" :value="cc.codigo" v-model="selCcostos" @change="cargar" />
-                <span class="cc-label">{{ cc.nombre }}</span>
-              </label>
-            </div>
+          <button class="ccosto-trigger" @click="menuCcosto = !menuCcosto">
+          <v-icon size="16" color="#C88A00">mdi-store-outline</v-icon>
+          <span>{{ labelCcostos }}</span>
+          <v-icon size="14">{{ menuCcosto ? 'mdi-chevron-up' : 'mdi-chevron-down' }}</v-icon>
+          </button>
+          <div v-if="menuCcosto" class="ccosto-dropdown">
+          <label class="cc-item cc-todos" @click.stop>
+          <input type="checkbox"
+          :checked="selCcostos.length === 0 || selCcostos.length === ccostosDisponibles.length"
+          @change="toggleTodos" />
+          <span class="cc-label">Toda la empresa</span>
+          </label>
+          <div class="cc-divider"></div>
+          <label v-for="cc in ccostosDisponibles" :key="cc.codigo" class="cc-item" @click.stop>
+          <input type="checkbox" :value="cc.codigo" v-model="selCcostos" @change="cargar" />
+          <span class="cc-label">{{ cc.nombre }}</span>
+          </label>
+          </div>
           </div>
           <div class="umbral-box">
-            <span class="umbral-lbl">Umbral</span>
-            <input type="number" v-model.number="umbral" min="5" max="90" class="umbral-input" />
-            <span class="umbral-pct">%</span>
+          <span class="umbral-lbl">Umbral</span>
+          <input type="number" v-model.number="umbral" min="5" max="90" class="umbral-input" />
+          <span class="umbral-pct">%</span>
           </div>
           <div class="agrup-toggle">
-            <button v-for="a in AGRUPACIONES" :key="a.value"
-              :class="['agrup-btn', { active: agrupacion === a.value }]"
-              @click="cambiarAgrupacion(a.value)">
-              {{ a.label }}
-            </button>
+          <button v-for="a in AGRUPACIONES" :key="a.value"
+          :class="['agrup-btn', { active: agrupacion === a.value }]"
+          @click="cambiarAgrupacion(a.value)">
+          {{ a.label }}
+          </button>
           </div>
-          <v-btn color="#10b981" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
-            Informe PDF
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf" :disabled="!data || loading" @click="exportarPDF">
+          Informe PDF
           </v-btn>
-          <v-btn color="#10b981" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
-            Actualizar
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
+          Actualizar
           </v-btn>
-        </div>
-      </div>
+          </div>
+        </template>
+      </PageHeader>
 
       <!-- LOADING -->
       <div v-if="loading" class="fc-loading">
-        <v-progress-circular indeterminate color="#10b981" size="48" />
+        <v-progress-circular indeterminate color="primary" size="48" />
         <p>Valorizando consumo de materia prima...</p>
       </div>
 
@@ -274,6 +261,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
+import PageHeader from '../../components/common/PageHeader.vue'
 import { API_BASE } from '../../utils/constants.js'
 import { useAuthStore } from '../../stores/auth'
 import { pdfConsumoMP } from '../../utils/pdfModulosGerencia'
@@ -672,11 +660,11 @@ onBeforeUnmount(() => {
 .ccosto-filter { position: relative; }
 .ccosto-trigger {
   display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 8px;
-  border: 1px solid rgba(16,185,129,.35); background: rgba(16,185,129,.08); cursor: pointer;
-  font-size: 12px; font-weight: 600; color: #10b981; white-space: nowrap;
+  border: 1px solid rgba(200,138,0,.35); background: rgba(200,138,0,.08); cursor: pointer;
+  font-size: 12px; font-weight: 600; color: #C88A00; white-space: nowrap;
   transition: background .15s;
 }
-.ccosto-trigger:hover { background: rgba(16,185,129,.16); }
+.ccosto-trigger:hover { background: rgba(200,138,0,.16); }
 .ccosto-dropdown {
   position: absolute; top: calc(100% + 6px); left: 0; z-index: 300;
   background: rgb(var(--v-theme-surface));
@@ -700,9 +688,9 @@ onBeforeUnmount(() => {
 .umbral-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; color: rgba(var(--v-theme-on-surface), 0.5); }
 .umbral-input {
   width: 48px; text-align: right; font-size: 14px; font-weight: 600;
-  color: #10b981; background: transparent; border: none; outline: none;
+  color: #C88A00; background: transparent; border: none; outline: none;
 }
-.umbral-pct { font-size: 13px; font-weight: 600; color: #10b981; }
+.umbral-pct { font-size: 13px; font-weight: 600; color: #C88A00; }
 
 /* TOGGLE */
 .agrup-toggle {
@@ -718,7 +706,7 @@ onBeforeUnmount(() => {
 }
 .agrup-btn + .agrup-btn { border-left: 1px solid rgba(var(--v-theme-on-surface), 0.08); }
 .agrup-btn:hover { color: rgb(var(--v-theme-on-surface)); }
-.agrup-btn.active { background: #10b981; color: white; }
+.agrup-btn.active { background: #C88A00; color: white; }
 
 /* LOADING / EMPTY */
 .fc-loading, .fc-empty {
