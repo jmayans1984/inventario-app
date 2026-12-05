@@ -245,13 +245,6 @@ function renderDetalle() {
 
         <div class="det-acciones no-print">${acciones}</div>
 
-        <div class="sc-obs">
-            <label for="detalleObservacionesField">Observaciones del despacho</label>
-            <textarea id="detalleObservacionesField" rows="3"
-                placeholder="Agrega notas o comentarios sobre este despacho..."
-                onchange="guardarObservacionesDetalle()">${o.observaciones || ''}</textarea>
-        </div>
-
         <div style="overflow-x:auto;margin-bottom:16px">
             <table class="det-table">
                 <thead><tr>
@@ -262,6 +255,13 @@ function renderDetalle() {
                 </tr></thead>
                 <tbody>${filas}</tbody>
             </table>
+        </div>
+
+        <div class="sc-obs">
+            <label for="detalleObservacionesField">Observaciones del despacho</label>
+            <textarea id="detalleObservacionesField" rows="3"
+                placeholder="Agrega notas o comentarios sobre este despacho..."
+                onchange="guardarObservacionesDetalle()">${o.observaciones || ''}</textarea>
         </div>
 
     `;

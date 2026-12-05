@@ -119,3 +119,38 @@ body.en-escaneo #versionBadge { display: none; }
 
 #screen-lista .btn-analisis { background: #141414 !important; color: #fff !important; border: 0; border-bottom: 3px solid #FFB800; border-radius: 12px; font-weight: 800; box-shadow: none; }
 #screen-lista .btn-analisis svg { color: #FFB800; }
+
+/* ── Detalle de orden: estándar negro/amarillo ── */
+#screen-detalle .det-top .det-crumb { color: rgba(20,20,20,.6); font-weight: 700; }
+#screen-detalle .det-top .estado-badge { background: #FFB800; color: #141414; font-weight: 800; }
+#screen-detalle .det-top .estado-badge.est-EN_PICKING { background: #3b82f6; color: #fff; }
+#screen-detalle .det-top .estado-badge.est-EN_PACKING { background: #FFF1C7; color: #141414; }
+#screen-detalle .det-top .estado-badge.est-COMPLETADO { background: #22c55e; color: #fff; }
+#screen-detalle .det-top .estado-badge.est-CANCELADO { background: #52525b; color: #fff; }
+
+#screen-detalle .det-header-band { background: #141414 !important; border: 0 !important; border-bottom: 3px solid #FFB800 !important; border-radius: 14px; color: #fff; }
+#screen-detalle .det-header-band h2 { color: #fff; font-weight: 800; }
+#screen-detalle .det-header-band h2 small { color: rgba(255,255,255,.6); }
+#screen-detalle .det-ruta strong { color: #fff; font-weight: 700; }
+#screen-detalle .det-ruta svg { color: #FFB800; }
+#screen-detalle .det-resumen { border-top: 1px solid rgba(255,255,255,.18); }
+#screen-detalle .det-resumen b { color: #FFB800; font-size: 20px; }
+#screen-detalle .det-resumen span { color: rgba(255,255,255,.7); }
+
+#screen-detalle .det-acciones .btn-accion { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900); color: #141414; border: 0; font-weight: 800; border-radius: 12px; }
+#screen-detalle .det-acciones .btn-sec { background: #141414; color: #fff; border: 0; border-bottom: 3px solid #FFB800; }
+#screen-detalle .det-acciones .btn-confirmar { background: linear-gradient(180deg,#34d058,#22c55e 55%,#16a34a); color: #fff; }
+
+#screen-detalle .det-table { border: 1px solid rgba(20,20,20,.14); border-radius: 12px; border-collapse: separate; border-spacing: 0; }
+#screen-detalle .det-table thead th { background: #141414; color: rgba(255,255,255,.92); border-bottom: 3px solid #FFB800; }
+#screen-detalle .det-grupo td { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; padding: 7px 12px !important; border-bottom: 0 !important; }
+#screen-detalle .det-table tbody tr.row-ok { background: rgba(21,128,61,.10); }
+#screen-detalle .det-table tbody tr.row-sobre { background: rgba(255,184,0,.18); }
+#screen-detalle .det-table tbody tr.row-falta { background: rgba(198,40,40,.08); }
+#screen-detalle .dif-falta { color: #c62828; }
+
+/* Observaciones (ahora al final) */
+#screen-detalle .sc-obs { margin: 4px 0 16px; padding: 0 0 12px; border: 1px solid rgba(20,20,20,.14); border-radius: 12px; background: #fff; overflow: hidden; }
+#screen-detalle .sc-obs label { margin: 0 0 12px; padding: 8px 14px; background: #141414; color: #fff; border-bottom: 3px solid #FFB800; }
+#screen-detalle .sc-obs textarea { width: calc(100% - 24px); margin: 0 12px; border-radius: 10px; border: 1.5px solid rgba(20,20,20,.18); background: #fff; }
+#screen-detalle .sc-obs textarea:focus { outline: 0; border-color: #FFB800; box-shadow: 0 0 0 3px rgba(255,184,0,.3); }
