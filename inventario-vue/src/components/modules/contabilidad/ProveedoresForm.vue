@@ -1,26 +1,14 @@
 ﻿<template>
-  <v-dialog transition="rm-dialog" :model-value="open" max-width="650" @update:model-value="$emit('update:open', $event)">
-    <v-card class="form-card">
-      <!-- HEADER (negro, barra amarilla) -->
-      <div class="form-header">
-        <div class="header-content">
-          <div class="header-text">
-            <h2 class="header-title">{{ esEdicion ? 'EDITAR PROVEEDOR' : 'NUEVO PROVEEDOR' }}</h2>
-            <p class="header-sub">{{ esEdicion ? 'Actualiza la información del proveedor' : 'Completa los datos del nuevo proveedor' }}</p>
-          </div>
-        </div>
-        <v-btn
-          icon="mdi-close"
-          variant="text"
-          color="white"
-          size="small"
-          @click="cerrar"
-        />
-      </div>
-      <div class="form-linea" aria-hidden="true"><span></span></div>
-
-      <!-- FORMULARIO -->
-      <v-card-text class="form-content">
+  <VentanaForm
+    :open="open"
+    :titulo="esEdicion ? 'EDITAR PROVEEDOR' : 'NUEVO PROVEEDOR'"
+    :subtitulo="esEdicion ? 'Actualiza la información del proveedor' : 'Completa los datos del nuevo proveedor'"
+    :max-width="880"
+    :bloqueado="guardando"
+    @update:open="$emit('update:open', $event)"
+    @cerrar="cerrar"
+  >
+    <div class="vf-campos">
         <v-row dense class="mt-1">
 
           <!-- CÓDIGO -->
@@ -118,20 +106,9 @@
         >
           {{ mensajeExito }}
         </v-alert>
-      </v-card-text>
+      </div>
 
-      <!-- ACCIONES -->
-      <v-card-actions class="form-actions">
-        <v-btn
-          variant="text"
-          color="error"
-          prepend-icon="mdi-close"
-          @click="cerrar"
-          :disabled="guardando"
-        >
-          Cancelar
-        </v-btn>
-        <v-spacer />
+    <template #acciones>
         <v-btn
           color="primary"
           variant="elevated"
@@ -141,12 +118,12 @@
         >
           {{ esEdicion ? 'Actualizar' : 'Crear' }}
         </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
+    </template>
+  </VentanaForm>
 </template>
 
 <script setup>
+import VentanaForm from '../../common/VentanaForm.vue'
 import { ref, computed, watch } from 'vue'
 import { useProveedoresStore } from '../../../stores/proveedores'
 
@@ -341,108 +318,11 @@ function cerrar() {
 </script>
 
 <style scoped>
-.form-card {
-  background: rgb(var(--v-theme-surface));
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-/* HEADER */
-.form-header {
-  background: linear-gradient(135deg, var(--indigo) 0%, var(--gold) 100%);
-  color: white;
-  padding: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.header-content {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.header-text {
-  flex: 1;
-}
-
-.header-title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-}
-
-.header-sub {
-  margin: 4px 0 0 0;
-  font-size: 12px;
-  opacity: 0.9;
-}
-
-/* CONTENIDO */
-.form-content {
-  padding: 20px 24px 24px;
-}
-
 .field-label {
-  display: block;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: rgba(var(--v-theme-on-surface), 0.5);
-  margin-bottom: 4px;
+  display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--rm-ink-3, rgba(var(--v-theme-on-surface), 0.5)); margin-bottom: 4px;
 }
-
-.required {
-  color: var(--error);
-  margin-left: 2px;
-}
-
-.optional {
-  font-size: 9px;
-  color: rgba(var(--v-theme-on-surface), 0.35);
-  margin-left: 4px;
-  font-weight: 600;
-}
-
-/* Campo readonly */
-.field-readonly :deep(input) {
-  cursor: not-allowed;
-  opacity: 0.7;
-}
-
-/* ACCIONES */
-.form-actions {
-  padding: 16px 24px;
-  border-top: 1px solid rgba(var(--v-theme-on-surface), 0.08);
-  gap: 12px;
-}
-
-/* ═══════════ Estilo de ventanas: cabecera negra + barra amarilla (igual que Nuevo Gasto) ═══════════
-   Los selectores llevan html.rm-premium para ganarle a los estilos globales de design/. */
-html.rm-premium .form-card .form-header {
-  position: relative; overflow: hidden; isolation: isolate;
-  background: #141414 !important; color: #fff;
-  padding: 16px 20px !important; border-bottom: 0;
-}
-html.rm-premium .form-card .form-header::before {
-  content: ''; position: absolute; width: 260px; height: 260px; right: -70px; top: -150px; z-index: -1;
-  border-radius: 50%; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(255,184,0,.5), rgba(255,184,0,0) 70%);
-}
-html.rm-premium .form-card .header-title {
-  display: inline-flex; align-items: center; gap: 10px;
-  color: #fff !important; font-size: 15px !important; font-weight: 700 !important;
-  letter-spacing: .04em !important; text-transform: uppercase !important;
-}
-html.rm-premium .form-card .header-title::before { content: ''; width: 4px; height: 18px; border-radius: 3px; background: #FFB800; }
-html.rm-premium .form-card .header-sub { color: rgba(255,255,255,.55) !important; opacity: 1; padding-left: 14px; }
-html.rm-premium .form-card .form-header :deep(.v-btn),
-html.rm-premium .form-card .form-header :deep(.v-btn .v-icon) { color: #fff !important; opacity: 1 !important; }
-.form-linea { height: 3px; background: var(--rm-surface-sunken, #F6F7F9); }
-.form-linea span { display: block; width: 33%; height: 100%; background: linear-gradient(90deg, #FFCB3D, #FFB800 60%, #C88A00); box-shadow: 0 0 10px rgba(255,184,0,.6); }
-.field-label { color: var(--rm-ink-3); letter-spacing: 0.1em; }
-.form-actions { background: var(--rm-surface, #fff); }
+.required { color: var(--error); margin-left: 2px; }
+.optional { font-size: 9px; color: rgba(var(--v-theme-on-surface), 0.35); margin-left: 4px; font-weight: 600; }
+.field-readonly :deep(input) { cursor: not-allowed; opacity: 0.7; }
 </style>

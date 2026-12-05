@@ -1,0 +1,124 @@
+<template>
+  <v-dialog
+    transition="rm-dialog"
+    :model-value="open"
+    :max-width="maxWidth"
+    :persistent="persistent"
+    @update:model-value="$emit('update:open', $event)"
+  >
+    <v-card rounded="xl" elevation="0" class="vf-card">
+      <!-- Cabecera negra con barra amarilla -->
+      <div class="vf-header">
+        <div class="vf-header-text">
+          <p class="vf-title">{{ titulo }}</p>
+          <p v-if="subtitulo" class="vf-sub">{{ subtitulo }}</p>
+        </div>
+        <v-spacer />
+        <slot name="cabecera" />
+        <v-btn icon="mdi-close" variant="text" size="small" class="vf-close" @click="$emit('cerrar')" />
+      </div>
+      <div class="vf-linea" aria-hidden="true"><span></span></div>
+
+      <div class="vf-body">
+        <!-- Panel lateral con el paso (aunque sea uno solo) -->
+        <div class="vf-side">
+          <div class="vf-step vf-step-active">
+            <div class="vf-step-num">1</div>
+            <div class="vf-step-text">
+              <div class="vf-step-title">{{ paso }}</div>
+              <div v-if="pasoSub" class="vf-step-sub">{{ pasoSub }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vf-content">
+          <slot />
+        </div>
+      </div>
+
+      <div class="vf-footer">
+        <v-btn variant="text" color="error" prepend-icon="mdi-close" :disabled="bloqueado" @click="$emit('cerrar')">
+          Cancelar
+        </v-btn>
+        <v-spacer />
+        <slot name="acciones" />
+      </div>
+    </v-card>
+  </v-dialog>
+</template>
+
+<script setup>
+// Ventana estándar del sistema: cabecera negra con barra amarilla, panel lateral de pasos
+// (aquí con un solo paso), contenido y pie con «Cancelar» en rojo + botón principal.
+// Uso: <VentanaForm :open="open" titulo="NUEVO X" subtitulo="…" paso="Datos básicos" @cerrar="cerrar">
+//        …campos…  <template #acciones><v-btn color="primary">Guardar</v-btn></template>
+//      </VentanaForm>
+defineProps({
+  open: Boolean,
+  titulo: { type: String, required: true },
+  subtitulo: { type: String, default: '' },
+  paso: { type: String, default: 'Datos básicos' },
+  pasoSub: { type: String, default: '' },
+  maxWidth: { type: [Number, String], default: 760 },
+  persistent: Boolean,
+  bloqueado: Boolean,
+})
+defineEmits(['update:open', 'cerrar'])
+</script>
+
+<style scoped>
+.vf-card { border: 0 !important; overflow: hidden; display: flex; flex-direction: column; }
+
+.vf-header {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; align-items: center; gap: 14px;
+  background: #141414; padding: 16px 20px;
+}
+.vf-header::before {
+  content: ''; position: absolute; width: 260px; height: 260px; right: -70px; top: -150px; z-index: -1;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,184,0,.5), rgba(255,184,0,0) 70%);
+}
+.vf-title {
+  margin: 0; display: inline-flex; align-items: center; gap: 10px;
+  color: #fff; font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+}
+.vf-title::before { content: ''; width: 4px; height: 18px; border-radius: 3px; background: #FFB800; }
+.vf-sub { margin: 4px 0 0; padding-left: 14px; font-size: 12px; color: rgba(255,255,255,.55); }
+.vf-close, .vf-close :deep(.v-icon) { color: #fff !important; opacity: 1 !important; }
+
+.vf-linea { height: 3px; background: var(--rm-surface-sunken, #F6F7F9); }
+.vf-linea span { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #FFCB3D, #FFB800 60%, #C88A00); box-shadow: 0 0 10px rgba(255,184,0,.6); }
+
+.vf-body { display: flex; min-height: 260px; flex: 1; background: rgb(var(--v-theme-surface)); }
+.vf-side {
+  width: 200px; flex-shrink: 0; padding: 18px 12px;
+  background: color-mix(in srgb, #FFB800 5%, var(--rm-surface-sunken, #F6F7F9));
+  border-right: 1px solid color-mix(in srgb, #171717 8%, transparent);
+}
+.vf-step {
+  display: flex; align-items: center; gap: 10px; padding: 11px 10px; border-radius: 12px;
+  background: linear-gradient(180deg, #FFCB3D, #FFB800 65%, #F2AE00);
+  box-shadow: 0 8px 16px -10px rgba(255,184,0,.9);
+}
+.vf-step-num {
+  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: #171717; color: #FFB800; font-size: 12px; font-weight: 700;
+}
+.vf-step-title { color: #171717; font-size: 13px; font-weight: 700; line-height: 1.2; }
+.vf-step-sub { color: rgba(23,23,23,.65); font-size: 11px; margin-top: 1px; }
+
+.vf-content { flex: 1; min-width: 0; padding: 22px 24px; overflow-y: auto; }
+
+.vf-footer {
+  display: flex; align-items: center; gap: 12px; padding: 14px 24px;
+  border-top: 1px solid rgba(var(--v-theme-on-surface), .08);
+  background: rgb(var(--v-theme-surface));
+}
+
+@media (max-width: 640px) {
+  .vf-side { display: none; }
+  .vf-content { padding: 18px 16px; }
+}
+</style>

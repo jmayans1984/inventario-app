@@ -1,26 +1,13 @@
 ﻿<template>
-  <v-dialog transition="rm-dialog"
-    :model-value="open"
-    max-width="600"
-    @update:model-value="$emit('update:open', $event)"
+  <VentanaForm
+    :open="open"
+    :titulo="esEdicion ? 'EDITAR CUENTA BANCARIA' : 'NUEVA CUENTA BANCARIA'"
+    :subtitulo="esEdicion ? `Código: ${form.codigo}` : 'Los campos marcados con * son obligatorios'"
+    :max-width="880"
+    @update:open="$emit('update:open', $event)"
+    @cerrar="cerrar"
   >
-    <v-card rounded="xl" elevation="0" class="form-card">
-      <!-- HEADER -->
-      <div class="form-header">
-        <div class="form-header-icon">
-          <v-icon size="22" color="white">mdi-bank-outline</v-icon>
-        </div>
-        <div>
-          <p class="form-header-title">{{ esEdicion ? 'Editar Cuenta Bancaria' : 'Nueva Cuenta Bancaria' }}</p>
-          <p class="form-header-sub">{{ esEdicion ? `Código: ${form.codigo}` : 'Los campos marcados con * son obligatorios' }}</p>
-        </div>
-        <v-spacer />
-        <v-btn icon="mdi-close" variant="text" size="small" @click="cerrar" />
-      </div>
-
-      <v-divider />
-
-      <v-card-text class="pa-6">
+    <div class="vf-campos">
         <v-form ref="formRef" @submit.prevent="handleSubmit">
           <v-row dense>
 
@@ -128,13 +115,9 @@
             {{ errorMsg }}
           </v-alert>
         </v-form>
-      </v-card-text>
+      </div>
 
-      <v-divider />
-
-      <v-card-actions class="pa-4">
-        <v-btn variant="text" @click="cerrar">Cancelar</v-btn>
-        <v-spacer />
+    <template #acciones>
         <v-btn
           color="primary"
           variant="elevated"
@@ -144,12 +127,12 @@
         >
           {{ esEdicion ? 'Actualizar' : 'Guardar' }}
         </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
+    </template>
+  </VentanaForm>
 </template>
 
 <script setup>
+import VentanaForm from '../../common/VentanaForm.vue'
 import { ref, watch, computed } from 'vue'
 import { useCuentasBancariasStore } from '../../../stores/cuentasbancarias'
 
@@ -237,27 +220,3 @@ function cerrar() {
 }
 </script>
 
-<style scoped>
-.form-card { border: 1px solid rgba(var(--v-theme-on-surface), 0.08); }
-
-.form-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 20px 24px;
-}
-
-.form-header-icon {
-  width: 44px;
-  height: 44px;
-  background: linear-gradient(135deg, var(--indigo), var(--gold));
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.form-header-title { font-size: 16px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); margin: 0; }
-.form-header-sub { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.5); margin: 2px 0 0; }
-</style>
