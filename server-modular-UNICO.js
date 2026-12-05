@@ -18706,7 +18706,7 @@ async function obtenerIntervaloRecalculoHoras() {
 
 async function ejecutarRecalculoRecetasSiToca() {
     try {
-        // Una sola vez al día, a las 3:00 a. m. (hora de Florida). Antes corría
+        // Una sola vez al día, desde las 3:00 a. m. (hora de Florida): si hoy aún no corrió, corre; si ya corrió, no repite. Antes corría
         // cada N horas desde la última ejecución y por eso se desplazaba a
         // cualquier hora (y 5 min después de cada reinicio), con picos de
         // memoria en la base a deshoras. Ya no depende de recalculo_recetas_horas.
@@ -18714,7 +18714,7 @@ async function ejecutarRecalculoRecetasSiToca() {
             timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit',
             hour: '2-digit', hourCycle: 'h23'
         }).formatToParts(new Date()).reduce((o, p) => (o[p.type] = p.value, o), {});
-        if (parseInt(ahoraNY.hour) !== 3) return;
+        if (parseInt(ahoraNY.hour) < 3) return;   // antes de las 3 a. m. no corre; desde las 3, si hoy aún no corrió, corre
         const hoyNY = `${ahoraNY.year}-${ahoraNY.month}-${ahoraNY.day}`;
         const chk = await pool.query(
             `SELECT to_char(ultima_ejecucion AT TIME ZONE 'UTC' AT TIME ZONE 'America/New_York', 'YYYY-MM-DD') AS dia
@@ -18776,7 +18776,7 @@ async function ejecutarRecalculoRecetasSiToca() {
     }
 }
 
-setInterval(ejecutarRecalculoRecetasSiToca, 10 * 60 * 1000); // revisa cada 10 min; solo actúa a las 3 a. m. (Florida) y una vez al día
+setInterval(ejecutarRecalculoRecetasSiToca, 45 * 60 * 1000); // revisa cada 45 min; desde las 3 a. m. (Florida) corre si hoy aún no corrió (una vez al día)
 
 // GET /api/recetas-reporte/costos - Reporte de costos
 app.get('/api/recetas-reporte/costos', async (req, res) => {
