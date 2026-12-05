@@ -8,7 +8,7 @@
         :crumbs="['Almacén', 'Procesos', 'Gestión de Inventario']"
       >
         <template #actions>
-          <v-btn variant="tonal" size="small" prepend-icon="mdi-clipboard-text-clock-outline" @click="abrirHistorial">
+          <v-btn color="secondary" variant="flat" size="small" prepend-icon="mdi-clipboard-text-clock-outline" @click="abrirHistorial">
             Historial / Editar
           </v-btn>
         </template>
@@ -37,10 +37,38 @@
 
       <!-- FORMULARIO DE CABECERA -->
       <div class="gi-form-card">
-        <v-row dense>
+        <div class="gi-sec-head">
+          <span class="gi-sec-num">1</span>
+          <div>
+            <div class="gi-sec-title">Datos del movimiento</div>
+            <div class="gi-sec-sub">Elige el tipo de operación, la fecha y el centro de costo</div>
+          </div>
+        </div>
 
+        <!-- TIPO DE OPERACIÓN (tarjetas) -->
+        <div class="gi-tipos" :class="{ 'gi-tipos--err': errTipo }">
+          <button
+            v-for="t in TIPOS"
+            :key="t.value"
+            type="button"
+            class="gi-tipo"
+            :class="{ 'gi-tipo--on': tipoOp === t.value }"
+            :style="{ '--tc': t.color }"
+            @click="tipoOp = t.value; ccDestino = null; errTipo = ''"
+          >
+            <span class="gi-tipo-icon"><v-icon size="20">{{ t.icon }}</v-icon></span>
+            <span class="gi-tipo-txt">
+              <span class="gi-tipo-lbl">{{ t.corto }}</span>
+              <span class="gi-tipo-desc">{{ t.desc }}</span>
+            </span>
+            <v-icon v-if="tipoOp === t.value" size="18" class="gi-tipo-check">mdi-check-circle</v-icon>
+          </button>
+        </div>
+        <div v-if="errTipo" class="gi-err-txt">{{ errTipo }}</div>
+
+        <v-row dense class="mt-3">
           <!-- FECHA -->
-          <v-col cols="12" sm="2">
+          <v-col cols="12" sm="3" md="2">
             <CampoFecha
               v-model="fecha"
               label="Fecha *"
@@ -51,30 +79,15 @@
             />
           </v-col>
 
-          <!-- TIPO DE OPERACIÓN -->
-          <v-col cols="12" sm="3">
-            <v-select
-              v-model="tipoOp"
-              :items="TIPOS"
-              item-title="label"
-              item-value="value"
-              label="Tipo de Operación *"
-              variant="outlined"
-              density="compact"
-              hide-details="auto"
-              :error-messages="errTipo"
-              @update:model-value="ccDestino = null"
-            />
-          </v-col>
-
           <!-- CC ORIGEN -->
-          <v-col cols="12" sm="3">
+          <v-col cols="12" sm="4" md="3">
             <v-select
               v-model="ccOrigen"
               :items="ccostos"
               item-title="nombre"
               item-value="codigo"
               :label="tipoOp === 'TRASLADO' ? 'CC Origen *' : 'Centro de Costo *'"
+              prepend-inner-icon="mdi-store-outline"
               variant="outlined"
               density="compact"
               hide-details="auto"
@@ -83,13 +96,14 @@
           </v-col>
 
           <!-- CC DESTINO (solo traslado) -->
-          <v-col v-if="tipoOp === 'TRASLADO'" cols="12" sm="3">
+          <v-col v-if="tipoOp === 'TRASLADO'" cols="12" sm="5" md="3">
             <v-select
               v-model="ccDestino"
               :items="ccostos.filter(c => c.codigo !== ccOrigen)"
               item-title="nombre"
               item-value="codigo"
               label="CC Destino *"
+              prepend-inner-icon="mdi-arrow-right-bold-circle-outline"
               variant="outlined"
               density="compact"
               hide-details="auto"
@@ -98,11 +112,12 @@
           </v-col>
 
           <!-- OBSERVACIONES -->
-          <v-col cols="12" :sm="tipoOp === 'TRASLADO' ? 12 : 4">
+          <v-col cols="12" :sm="tipoOp === 'TRASLADO' ? 12 : 5" :md="tipoOp === 'TRASLADO' ? 4 : 7">
             <v-text-field
               :model-value="observaciones.toUpperCase()"
               @update:model-value="observaciones = $event.toUpperCase()"
               label="Observaciones"
+              prepend-inner-icon="mdi-text"
               variant="outlined"
               density="compact"
               hide-details
@@ -110,7 +125,6 @@
               placeholder="Descripción del movimiento..."
             />
           </v-col>
-
         </v-row>
       </div>
 
@@ -119,36 +133,44 @@
 
         <!-- Barra superior del grid -->
         <div class="gi-grid-header">
-          <div class="gi-grid-title">
-            <v-icon size="18" class="mr-1" color="primary">mdi-package-variant</v-icon>
-            Productos de Inventario
-            <span class="gi-grid-sub">— ingresa las cantidades del movimiento</span>
+          <div class="gi-sec-head gi-sec-head--grid">
+            <span class="gi-sec-num">2</span>
+            <div>
+              <div class="gi-sec-title">Productos del movimiento</div>
+              <div class="gi-sec-sub">Escribe la cantidad · Enter pasa al siguiente</div>
+            </div>
           </div>
-          <div class="d-flex gap-2 align-center" style="width: 100%; flex: 1;">
+          <div class="gi-grid-tools">
+            <span v-if="ccOrigen && !loadingProductos" class="gi-pill">
+              {{ productos.length }} productos
+            </span>
+            <span v-if="productosConCantidad > 0" class="gi-pill gi-pill--on">
+              <v-icon size="13">mdi-check</v-icon>{{ productosConCantidad }} con cantidad
+            </span>
             <v-text-field
               v-model="busquedaProducto"
               density="compact"
               variant="outlined"
               hide-details
               clearable
-              placeholder="Buscar producto..."
+              placeholder="Buscar por código o nombre..."
               prepend-inner-icon="mdi-magnify"
-              style="flex: 1; min-width: 300px;"
+              class="gi-search"
             />
             <v-btn variant="tonal" size="small" color="primary" prepend-icon="mdi-camera-outline" @click="abrirOcr" style="display:none">
               Leer foto
             </v-btn>
             <v-btn
               v-if="filtroActivo === 'punto_venta'"
-              variant="tonal"
+              variant="flat"
               size="small"
-              color="primary"
+              color="secondary"
               prepend-icon="mdi-warehouse"
               @click="abrirProductosBodega"
             >
               Bodega Maestra
             </v-btn>
-            <v-btn variant="text" size="small" prepend-icon="mdi-eraser" @click="limpiarCantidades">
+            <v-btn variant="outlined" size="small" color="error" prepend-icon="mdi-eraser" :disabled="productosConCantidad === 0" @click="limpiarCantidades">
               Limpiar
             </v-btn>
           </div>
@@ -330,7 +352,7 @@
       <!-- ═══════════ DIALOG PRODUCTOS BODEGA MAESTRA ═══════════ -->
       <v-dialog transition="rm-dialog" v-model="dlgProductosBodega" max-width="620" scrollable>
         <v-card rounded="xl">
-          <div class="ocr-dlg-header" style="background:linear-gradient(135deg,#C88A00,#C88A00)">
+          <div class="ocr-dlg-header gi-dlg-dark">
             <div class="d-flex align-center gap-3">
               <div class="ocr-icon-wrap"><v-icon size="20" color="white">mdi-warehouse</v-icon></div>
               <div>
@@ -399,8 +421,7 @@
           <thead>
             <tr>
               <th class="th-cod">CÓDIGO</th>
-              <th class="th-nom">NOMBRE DEL PRODUCTO</th>
-              <th class="th-desc">DESCRIPCIÓN</th>
+              <th class="th-nom">PRODUCTO</th>
               <th class="th-und">UND</th>
               <th class="th-cant">CANTIDAD</th>
             </tr>
@@ -408,7 +429,7 @@
           <tbody>
             <template v-if="productosAgrupados.length === 0">
               <tr>
-                <td colspan="5" class="gi-empty">
+                <td colspan="4" class="gi-empty">
                   <v-icon size="32" style="color:rgba(var(--v-theme-on-surface),.2)">mdi-inbox-outline</v-icon>
                   <p style="color:rgba(var(--v-theme-on-surface),.4);margin:6px 0 0;font-size:13px">
                     {{ busquedaProducto ? 'Sin resultados para la búsqueda' : 'No hay productos con control de inventario registrados' }}
@@ -420,10 +441,11 @@
             <template v-for="grupo in productosAgrupados" :key="grupo.key">
               <!-- CABECERA DE GRUPO -->
               <tr class="gi-grupo-row">
-                <td colspan="5" class="gi-grupo-cell">
-                  <v-icon size="14" class="mr-1" style="color:#C88A00">mdi-folder-outline</v-icon>
+                <td colspan="4" class="gi-grupo-cell">
+                  <span class="gi-grupo-bar" />
                   <span class="gi-grupo-name">{{ grupo.nombre }}</span>
-                  <span class="gi-grupo-count">{{ grupo.items.length }} producto{{ grupo.items.length !== 1 ? 's' : '' }}</span>
+                  <span class="gi-grupo-count">{{ grupo.items.length }}</span>
+                  <span v-if="cantGrupo(grupo)" class="gi-grupo-cant">{{ cantGrupo(grupo) }} con cantidad</span>
                 </td>
               </tr>
 
@@ -434,13 +456,15 @@
                 :data-codigo="p.codigo"
                 class="gi-prod-row"
                 :class="{ 'gi-prod-highlighted': getCantidad(p.codigo) !== 0 }"
-                :style="hoveredRow === p.codigo ? { background: rowHoverBg } : {}"
+                :data-foco="hoveredRow === p.codigo ? '1' : null"
                 @focusin="hoveredRow = p.codigo"
                 @focusout="hoveredRow = null"
               >
                 <td><span class="badge-cod">{{ p.codigo }}</span></td>
-                <td class="td-nom">{{ p.nombre }}</td>
-                <td class="td-desc">{{ p.descripcion || '—' }}</td>
+                <td class="td-nom">
+                  {{ p.nombre }}
+                  <div v-if="p.descripcion" class="td-desc">{{ p.descripcion }}</div>
+                </td>
                 <td><span class="badge-und">{{ p.und }}</span></td>
                 <td class="td-cant">
                   <input
@@ -463,19 +487,29 @@
       <!-- FOOTER -->
       <div class="gi-footer">
         <div class="gi-footer-info">
-          <v-icon size="16" color="primary" class="mr-1">mdi-information-outline</v-icon>
-          <span v-if="productosConCantidad === 0" style="color:rgba(var(--v-theme-on-surface),.5)">
-            Ingresa cantidades para los productos del movimiento
+          <span class="gi-footer-tipo" :style="{ '--tc': tipoSel ? tipoSel.color : '#71717A' }">
+            <v-icon size="16">{{ tipoSel ? tipoSel.icon : 'mdi-help-circle-outline' }}</v-icon>
+            {{ tipoSel ? tipoSel.corto : 'Sin tipo' }}
           </span>
-          <span v-else style="color:#C88A00;font-weight:600">
-            {{ productosConCantidad }} producto{{ productosConCantidad !== 1 ? 's' : '' }} con cantidad ingresada
-          </span>
+          <div class="gi-footer-txt">
+            <div class="gi-footer-main">
+              <template v-if="productosConCantidad === 0">Ingresa cantidades para los productos</template>
+              <template v-else>
+                <strong>{{ productosConCantidad }}</strong> producto{{ productosConCantidad !== 1 ? 's' : '' }}
+                · <strong>{{ totalUnidades }}</strong> unidades
+              </template>
+            </div>
+            <div class="gi-footer-sub">
+              {{ fmtFecha(fecha) }}<template v-if="ccOrigen"> · {{ nombreCcOrigen }}</template><template v-if="tipoOp === 'TRASLADO' && ccDestino"> → {{ nombreCcDestino }}</template>
+            </div>
+          </div>
         </div>
         <div class="gi-footer-btns">
-          <v-btn variant="text" :disabled="guardando" @click="resetTodo">Limpiar todo</v-btn>
+          <v-btn variant="outlined" color="error" :disabled="guardando" prepend-icon="mdi-refresh" @click="resetTodo">Limpiar todo</v-btn>
           <v-btn
-            :color="modoEdicion ? '#f59e0b' : '#C88A00'"
-            variant="elevated"
+            color="primary"
+            variant="flat"
+            class="gi-btn-guardar"
             :prepend-icon="modoEdicion ? 'mdi-content-save-edit' : 'mdi-content-save'"
             :loading="guardando"
             :disabled="productosConCantidad === 0"
@@ -562,11 +596,11 @@
         <v-card rounded="xl">
 
           <!-- Header -->
-          <div style="background:linear-gradient(135deg,#1e40af,#3b82f6);padding:18px 20px;display:flex;align-items:center;justify-content:space-between">
+          <div class="gi-hist-head">
             <div class="d-flex align-center gap-3">
-              <v-icon size="22" color="white">mdi-clipboard-text-clock-outline</v-icon>
+              <span class="gi-hist-icon"><v-icon size="20">mdi-clipboard-text-clock-outline</v-icon></span>
               <div>
-                <div style="color:white;font-size:15px;font-weight:600">Historial de Movimientos</div>
+                <div class="gi-hist-title">Historial de Movimientos</div>
                 <div style="color:rgba(255,255,255,.75);font-size:12px">Últimos 60 días · selecciona uno para editar</div>
               </div>
             </div>
@@ -615,7 +649,7 @@
                 <div style="flex-shrink:0;min-width:90px">
                   <v-chip
                     size="small"
-                    :color="{ ENTRADA:'#10b981', SALIDA:'#ef4444', BAJA:'#f59e0b', TRASLADO:'#3b82f6' }[mov.tipo_fe]"
+                    :color="(TIPOS.find(t => t.value === mov.tipo_fe) || {}).color"
                     variant="flat"
                     label
                     style="font-size:10px;font-weight:600"
@@ -659,8 +693,8 @@
                 <!-- Botón editar -->
                 <v-btn
                   size="small"
-                  color="warning"
-                  variant="tonal"
+                  color="primary"
+                  variant="flat"
                   prepend-icon="mdi-pencil"
                   style="flex-shrink:0"
                   @click="cargarParaEditar(mov)"
@@ -680,7 +714,6 @@
 
 <script setup>
 import { ref, computed, onMounted, watch, nextTick } from 'vue'
-import { useTheme } from 'vuetify'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'
 import { useAuthStore } from '../../stores/auth'
@@ -692,10 +725,10 @@ const empresa = computed(() => auth.empresa)
 
 // ── Tipos de operación ────────────────────────────────────────
 const TIPOS = [
-  { label: 'ENTRADA DE ALMACEN',       value: 'ENTRADA'  },
-  { label: 'SALIDA DE ALMACEN',        value: 'SALIDA'   },
-  { label: 'SALIDA POR BAJA',          value: 'BAJA'     },
-  { label: 'TRASLADO ENTRE ALMACENES', value: 'TRASLADO' },
+  { label: 'ENTRADA DE ALMACEN',       value: 'ENTRADA',  corto: 'Entrada',  desc: 'Ingreso de mercancía',   icon: 'mdi-tray-arrow-down',     color: '#16A34A' },
+  { label: 'SALIDA DE ALMACEN',        value: 'SALIDA',   corto: 'Salida',   desc: 'Despacho o consumo',     icon: 'mdi-tray-arrow-up',       color: '#DC2626' },
+  { label: 'SALIDA POR BAJA',          value: 'BAJA',     corto: 'Baja',     desc: 'Merma, daño o vencido',  icon: 'mdi-delete-alert-outline', color: '#C88A00' },
+  { label: 'TRASLADO ENTRE ALMACENES', value: 'TRASLADO', corto: 'Traslado', desc: 'Entre centros de costo', icon: 'mdi-swap-horizontal-bold', color: '#171717' },
 ]
 
 // ── Datos externos ────────────────────────────────────────────
@@ -719,10 +752,7 @@ const errTipo      = ref('')
 const errCcOrigen  = ref('')
 const errCcDestino = ref('')
 
-const theme = useTheme()
-const rowHoverBg = computed(() =>
-  theme.current.value.dark ? 'rgba(251,191,36,.2)' : '#fee2e2'
-)
+const tipoSel = computed(() => TIPOS.find(t => t.value === tipoOp.value) || null)
 
 // ── Cantidades por producto ───────────────────────────────────
 const cantidades  = ref({})   // { [codigo]: number }
@@ -865,6 +895,14 @@ function seleccionarProductoPopup(p) {
       el.querySelector('.gi-cant-input')?.focus()
     }
   })
+}
+
+const totalUnidades = computed(() => {
+  const t = Object.values(cantidades.value).reduce((a, v) => a + (parseFloat(v) || 0), 0)
+  return Number(t.toFixed(2)).toLocaleString('en-US')
+})
+function cantGrupo(grupo) {
+  return grupo.items.filter(p => getCantidad(p.codigo) !== 0).length
 }
 
 const productosConCantidad = computed(() =>
@@ -1409,7 +1447,7 @@ function fmtFecha(f) {
 </script>
 
 <style scoped>
-.gi-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
+.gi-container { padding: 24px; max-width: 1320px; margin: 0 auto; }
 
 /* Breadcrumb */
 .gi-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
@@ -1425,68 +1463,162 @@ function fmtFecha(f) {
 .gi-title       { font-size: 20px; font-weight: 600; letter-spacing: .5px; margin: 0; }
 .gi-sub         { font-size: 13px; color: rgba(var(--v-theme-on-surface),.5); margin: 2px 0 0; }
 
-/* Form card */
-.gi-form-card { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+/* Tarjetas */
+.gi-form-card, .gi-grid-card {
+  background: rgb(var(--v-theme-surface));
+  border: 1px solid rgba(var(--v-theme-on-surface),.08);
+  border-radius: 16px;
+  box-shadow: var(--rm-e1, 0 1px 3px rgba(0,0,0,.06));
+  margin-bottom: 16px;
+}
+.gi-form-card { padding: 18px 20px 20px; }
+.gi-grid-card { overflow: hidden; }
 
-/* Grid card */
-.gi-grid-card   { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.08); border-radius: 12px; overflow: hidden; margin-bottom: 16px; }
-.gi-grid-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.06); background: rgba(var(--v-theme-on-surface),.02); }
-.gi-grid-title  { font-size: 13px; font-weight: 600; display: flex; align-items: center; color: rgba(var(--v-theme-on-surface),.8); }
-.gi-grid-sub    { font-size: 12px; font-weight: 400; color: rgba(var(--v-theme-on-surface),.4); margin-left: 4px; }
-.gi-loading     { display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
-.filtro-badge-wrap { padding: 8px 12px 0; }
-.filtro-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-.filtro-bodega { background: rgba(16,185,129,.15); color: var(--success); }
-.filtro-pventa  { background: rgba(245,158,11,.15); color: var(--gold); }
+/* Encabezado de sección numerado */
+.gi-sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.gi-sec-head--grid { margin-bottom: 0; }
+.gi-sec-num {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  background: #141414; color: #FFB800;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; font-family: var(--font-numeric);
+  box-shadow: 0 0 0 3px rgba(255,184,0,.18);
+}
+.gi-sec-title { font-size: 14px; font-weight: 700; letter-spacing: .2px; color: rgb(var(--v-theme-on-surface)); }
+.gi-sec-sub   { font-size: 12px; color: rgba(var(--v-theme-on-surface),.5); margin-top: 1px; }
+
+/* Selector de tipo */
+.gi-tipos { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.gi-tipo {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: 12px; text-align: left; cursor: pointer;
+  border: 1.5px solid rgba(var(--v-theme-on-surface),.1);
+  background: rgba(var(--v-theme-on-surface),.015);
+  color: rgb(var(--v-theme-on-surface));
+  transition: border-color .15s, background .15s, box-shadow .15s, transform .15s;
+  min-width: 0;
+}
+.gi-tipo:hover { border-color: color-mix(in srgb, var(--tc) 55%, transparent); transform: translateY(-1px); }
+.gi-tipo-icon {
+  width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--tc) 12%, transparent); color: var(--tc);
+}
+.gi-tipo-txt  { display: flex; flex-direction: column; min-width: 0; }
+.gi-tipo-lbl  { font-size: 14px; font-weight: 700; }
+.gi-tipo-desc { font-size: 11.5px; color: rgba(var(--v-theme-on-surface),.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gi-tipo-check { position: absolute; top: 8px; right: 8px; color: var(--tc); }
+.gi-tipo--on {
+  border-color: var(--tc);
+  background: color-mix(in srgb, var(--tc) 7%, transparent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--tc) 22%, transparent);
+}
+.gi-tipo--on .gi-tipo-icon { background: var(--tc); color: #fff; }
+.v-theme--dark .gi-tipo[style*="#171717"] { --tc: #FFB800 !important; }
+.gi-tipos--err .gi-tipo { border-color: rgba(220,38,38,.45); }
+.gi-err-txt { font-size: 12px; color: #DC2626; margin-top: 6px; }
+
+/* Barra del grid */
+.gi-grid-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding: 14px 18px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.07);
+}
+.gi-grid-tools { display: flex; align-items: center; gap: 8px; flex: 1 1 560px; justify-content: flex-end; flex-wrap: wrap; }
+.gi-search { flex: 0 1 280px; min-width: 200px; }
+.gi-pill {
+  display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: rgba(var(--v-theme-on-surface),.06); color: rgba(var(--v-theme-on-surface),.7);
+}
+.gi-pill--on { background: #141414; color: #FFB800; }
+.gi-loading { display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
 
 /* Tabla */
-.gi-table  { width: 100%; border-collapse: collapse; font-size: 13px; }
-.gi-table thead { background: rgba(var(--v-theme-on-surface),.04); }
-.gi-table thead th { padding: 10px 14px; text-align: left; font-weight: 600; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; color: rgba(var(--v-theme-on-surface),.6); border-bottom: 1px solid rgba(var(--v-theme-on-surface),.08); }
+.gi-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.gi-table thead th {
+  position: sticky; top: 0; z-index: 1;
+  padding: 10px 16px; text-align: left; font-weight: 700; font-size: 10.5px; letter-spacing: .8px;
+  text-transform: uppercase; color: rgba(var(--v-theme-on-surface),.55);
+  background: rgb(var(--v-theme-surface));
+  border-bottom: 1px solid rgba(var(--v-theme-on-surface),.1);
+}
+.gi-grupo-row  { background: rgba(255,184,0,.07); }
+.gi-grupo-cell { padding: 8px 16px !important; border-bottom: 1px solid rgba(255,184,0,.18) !important; }
+.gi-grupo-bar  { display: inline-block; width: 4px; height: 14px; border-radius: 2px; background: #FFB800; vertical-align: -2px; margin-right: 8px; }
+.gi-grupo-name { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: rgb(var(--v-theme-on-surface)); }
+.gi-grupo-count{ font-size: 11px; font-weight: 600; margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: rgba(var(--v-theme-on-surface),.08); color: rgba(var(--v-theme-on-surface),.6); }
+.gi-grupo-cant { font-size: 11px; font-weight: 700; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #141414; color: #FFB800; }
 
-.gi-grupo-row  { background: rgba(255,184,0,.06); }
-.gi-grupo-cell { padding: 7px 14px !important; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.06) !important; }
-.gi-grupo-name { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: var(--indigo); }
-.gi-grupo-count{ font-size: 11px; color: rgba(var(--v-theme-on-surface),.4); margin-left: 8px; }
+.gi-prod-row { border-bottom: 1px solid rgba(var(--v-theme-on-surface),.05); transition: background .12s; }
+.gi-table tbody tr.gi-prod-row:hover, .gi-table tbody tr.gi-prod-row[data-foco] { background: rgba(255,184,0,.07) !important; }
+.gi-table tbody tr.gi-prod-row:hover > td, .gi-table tbody tr.gi-prod-row:nth-child(even) > td { background: transparent !important; }
+.gi-prod-highlighted { background: rgba(255,184,0,.1) !important; box-shadow: inset 3px 0 0 #FFB800; }
+.gi-table tbody tr.gi-prod-row > td { padding: 6px 16px !important; vertical-align: middle; height: auto !important; }
 
-.gi-prod-row { border-bottom: 1px solid rgba(var(--v-theme-on-surface),.04); transition: background .1s; }
-.gi-prod-row:hover { background: rgba(var(--v-theme-on-surface),.02); }
-.gi-prod-highlighted { background: rgba(8,145,178,.04) !important; }
-.gi-prod-highlighted:hover { background: rgba(8,145,178,.07) !important; }
-.gi-table tbody td { padding: 7px 14px; }
-
-.th-cod  { width: 90px; }
-.th-nom  { width: 220px; }
-.th-desc { }
-.th-und  { width: 80px; }
-.th-cant { width: 140px; text-align: right; }
-.td-desc { font-size: 12px; color: rgba(var(--v-theme-on-surface), .55); }
-.td-nom  { font-weight: 500; }
+.th-cod  { width: 100px; }
+.th-und  { width: 90px; }
+.th-cant { width: 150px; text-align: right !important; }
+.td-nom  { font-weight: 600; }
+.td-desc { font-size: 11.5px; font-weight: 400; color: rgba(var(--v-theme-on-surface),.5); margin-top: 1px; }
 .td-cant { text-align: right; }
 
 .gi-cant-input {
-  width: 110px; padding: 5px 10px;
-  border: 1px solid rgba(var(--v-theme-on-surface),.15);
-  border-radius: 6px;
-  background: rgba(var(--v-theme-on-surface),.03);
+  width: 116px; padding: 6px 10px;
+  border: 1.5px solid rgba(var(--v-theme-on-surface),.14);
+  border-radius: 8px;
+  background: rgb(var(--v-theme-surface));
   color: rgb(var(--v-theme-on-surface));
-  font-size: 13px; text-align: right; outline: none;
-  transition: border-color .15s, background .15s;
+  font-size: 13.5px; font-family: var(--font-numeric); text-align: right; outline: none;
+  transition: border-color .15s, background .15s, box-shadow .15s;
 }
-.gi-cant-input:focus { border-color: var(--indigo); background: rgba(8,145,178,.06); }
-.gi-cant-active { border-color: var(--indigo); background: rgba(8,145,178,.08); font-weight: 600; color: var(--indigo); }
-.gi-cant-input { text-align: right; }
+.gi-cant-input:focus { border-color: #FFB800; box-shadow: 0 0 0 3px rgba(255,184,0,.22); }
+.gi-cant-active { border-color: #C88A00; background: rgba(255,184,0,.12); font-weight: 700; color: #9A6A00; }
+.v-theme--dark .gi-cant-active { color: #FFCB3D; }
 
 .gi-empty { text-align: center !important; padding: 40px !important; }
 
-/* Footer */
-.gi-footer      { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; flex-wrap: wrap; gap: 12px; }
-.gi-footer-info { display: flex; align-items: center; font-size: 13px; }
+/* Barra inferior fija */
+.gi-footer {
+  position: sticky; bottom: 12px; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 12px 14px 12px 16px; border-radius: 16px;
+  background: #141414; color: #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.06);
+  border: 1px solid rgba(255,184,0,.25);
+}
+.gi-footer-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.gi-footer-tipo {
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
+  padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+  background: color-mix(in srgb, var(--tc) 22%, transparent); color: #fff;
+  border: 1px solid color-mix(in srgb, var(--tc) 70%, transparent);
+}
+.gi-footer-tipo[style*="#171717"] { background: rgba(255,184,0,.15); border-color: #FFB800; color: #FFB800; }
+.gi-footer-main { font-size: 13.5px; color: rgba(255,255,255,.85); }
+.gi-footer-main strong { color: #FFB800; font-family: var(--font-numeric); }
+.gi-footer-sub  { font-size: 11.5px; color: rgba(255,255,255,.5); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gi-footer-btns { display: flex; align-items: center; gap: 10px; }
+.gi-footer .gi-btn-guardar { font-weight: 700; letter-spacing: .3px; }
+
+/* Historial */
+.gi-hist-head { background: #141414; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #FFB800; }
+.gi-hist-icon { width: 36px; height: 36px; border-radius: 10px; background: #FFB800; color: #141414; display: flex; align-items: center; justify-content: center; }
+.gi-hist-title { color: #fff; font-size: 15px; font-weight: 700; }
+.gi-dlg-dark { background: #141414 !important; border-bottom: 2px solid #FFB800 !important; }
+.gi-dlg-dark .ocr-dlg-title { color: #fff; }
+.gi-dlg-dark .ocr-dlg-sub { color: rgba(255,255,255,.6); }
 
 /* Badges */
-.badge-cod { background: rgba(6,182,212,.15); color: var(--indigo); padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 12px; font-family: var(--font-numeric); }
-.badge-und { background: rgba(255,184,0,.12); color: var(--indigo); padding: 2px 7px; border-radius: 5px; font-size: 12px; font-weight: 600; }
+.badge-cod { background: rgba(var(--v-theme-on-surface),.07); color: rgb(var(--v-theme-on-surface)); padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 12px; font-family: var(--font-numeric); }
+.badge-und { background: rgba(255,184,0,.16); color: #9A6A00; padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
+.v-theme--dark .badge-und { color: #FFCB3D; }
+
+@media (max-width: 900px) {
+  .gi-tipos { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .gi-container { padding: 14px; }
+  .gi-footer { bottom: 8px; }
+  .gi-footer-btns { width: 100%; justify-content: flex-end; }
+}
 
 /* Popup Productos Bodega Maestra */
 .popup-grupo-header { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: var(--indigo); padding: 8px 4px 4px; }
