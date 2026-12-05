@@ -1197,3 +1197,21 @@
 .tnf-std.tnf-std .tn-table tbody tr:hover td { background: rgba(255,184,0,.09) !important; }
 .tnf-std.tnf-std .tn-etiqueta { color: #141414 !important; font-weight: 800 !important; }
 .tnf-std.tnf-std .chip-warn { background: #141414 !important; color: #FFB800 !important; font-weight: 800; }
+
+/* ===== Horario Semanal (.hsm-std) ===== */
+.hsm-std.hsm-std .ccosto-titulo-bar { background: #141414 !important; border: 0 !important; border-bottom: 3px solid #FFB800 !important; border-radius: 12px 12px 0 0 !important; padding: 10px 16px !important; }
+.hsm-std.hsm-std .ccosto-nombre { color: #fff !important; font-weight: 800 !important; letter-spacing: .08em; text-transform: uppercase; }
+.hsm-std.hsm-std .ccosto-codigo { background: #FFB800 !important; color: #141414 !important; font-weight: 800 !important; border-radius: 999px !important; }
+.hsm-std.hsm-std .ccosto-dot { display: none; }
+.hsm-std.hsm-std .ccosto-resumen { color: rgba(255,255,255,.75) !important; font-weight: 600; }
+.hsm-std.hsm-std .ccosto-titulo-bar .v-btn:not(.text-error) { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; border: 0 !important; font-weight: 800; }
+.hsm-std.hsm-std .ccosto-titulo-bar .v-btn.text-error { background: #fff !important; color: #c62828 !important; border: 0 !important; font-weight: 800; }
+.hsm-std.hsm-std .ccosto-titulo-bar .v-btn .v-icon { color: inherit !important; }
+.hsm-std.hsm-std .nom-card { border-radius: 0 0 12px 12px !important; overflow: hidden; }
+.hsm-std.hsm-std .sg-header-emp, .hsm-std.hsm-std .sg-header-dia { background: #2a2a2a !important; color: #fff !important; font-weight: 700 !important; letter-spacing: .09em !important; border-bottom: 3px solid #FFB800 !important; border-right: 1px solid rgba(255,255,255,.12) !important; }
+.hsm-std.hsm-std .sg-header-dia div { color: #fff !important; }
+.hsm-std.hsm-std .sg-header-dia .v-icon { color: #FFB800 !important; }
+.hsm-std.hsm-std .sg-emp-nombre { color: #141414 !important; font-weight: 800 !important; }
+.hsm-std.hsm-std .sg-turno-cell:hover { background: rgba(255,184,0,.14) !important; }
+.hsm-std.hsm-std .sg-turno-horas { color: #141414 !important; font-weight: 700 !important; }
+.hsm-std.hsm-std .estado-borrador { background: #141414 !important; color: #FFB800 !important; box-shadow: none !important; font-weight: 800; }
