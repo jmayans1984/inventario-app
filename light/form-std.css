@@ -30,3 +30,53 @@
 .mf-contados b { color: #FFB800; font-size: 18px; margin-right: 3px; }
 .mf-guardar { padding: 0 14px !important; height: 42px; min-height: 0 !important; font-size: 13px !important; font-weight: 800; border: 0; border-radius: 11px; background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; white-space: nowrap; }
 .mf-guardar:disabled { opacity: .45; filter: grayscale(.4); }
+
+/* ── Escaneo con cámara / lector (Gestión de Inventario) ── */
+.ge-scan { margin-top: 14px; padding: 10px; background: #141414; border-bottom: 3px solid #FFB800; border-radius: 14px; }
+.ge-cam { display: none; position: relative; height: min(30vh, 230px); border-radius: 12px; overflow: hidden; background: #000; margin-bottom: 8px; }
+.ge-cam.on { display: block; }
+.ge-cam video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ge-reticle { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.ge-reticle span { width: 78%; height: 46%; border: 2px solid #FFB800; border-radius: 12px; box-shadow: 0 0 0 999px rgba(0,0,0,.28); }
+.ge-cam.ok .ge-reticle span { border-color: #22c55e; box-shadow: 0 0 0 999px rgba(34,197,94,.22); }
+.ge-cam-btns { position: absolute; top: 8px; right: 8px; display: flex; gap: 8px; }
+.ge-cam-btns button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(0,0,0,.55); color: #fff; display: grid; place-items: center; cursor: pointer; font-weight: 800; font-size: 12px; }
+.ge-cam-btns button.on { background: #FFB800; color: #141414; }
+.ge-cam-msg { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); max-width: 92%; padding: 5px 12px; border-radius: 999px; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ge-cam.ok .ge-cam-msg { background: #15803d; }
+.ge-cam-on { display: none; width: 100%; margin-bottom: 8px; min-height: 44px; border-radius: 12px; border: 0; background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900); color: #141414; font: inherit; font-size: 14px; font-weight: 800; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.ge-cam:not(.on) + .ge-cam-on { display: flex; }
+.ge-entrada { display: flex; gap: 6px; }
+.ge-entrada input { flex: 1; min-width: 0; height: 42px; padding: 0 12px; border: 0; border-radius: 10px; background: #fff; color: #141414; font-size: 14px; }
+.ge-entrada input:focus { outline: 0; box-shadow: 0 0 0 3px rgba(255,184,0,.5); }
+.ge-entrada .mf-btn-am { height: 42px; padding: 0 16px !important; }
+.ge-ultimo { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.75); font-size: 12.5px; line-height: 1.3; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.ge-ultimo b { color: #fff; }
+.ge-ultimo.ok { background: rgba(34,197,94,.18); color: #fff; }
+.ge-ultimo.warn { background: rgba(239,68,68,.22); color: #fff; }
+.ge-mas { color: #FFB800; font-weight: 800; }
+.ge-tot { color: rgba(255,255,255,.85); font-weight: 700; }
+.ge-undo { margin-left: auto; height: 28px; padding: 0 10px; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; background: transparent; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+#gridProductos tr.ge-flash td { animation: geFlash 1.2s ease-out; }
+@keyframes geFlash { from { background: rgba(34,197,94,.45); } to { background: transparent; } }
+
+/* Hoja para asociar un código nuevo a un producto */
+.ge-sheet { display: none; position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.55); align-items: flex-end; justify-content: center; }
+.ge-sheet.open { display: flex; }
+.ge-hoja { width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto; background: #141414; color: #fff; border-radius: 18px 18px 0 0; border-top: 3px solid #FFB800; padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); }
+.ge-hoja-t { font-weight: 800; font-size: 16px; }
+.ge-hoja-s { margin: 4px 0 10px; font-size: 12.5px; color: rgba(255,255,255,.75); line-height: 1.35; }
+.ge-hoja-cod { font-family: var(--font-numeric, monospace); color: #FFB800; font-weight: 800; }
+.ge-busca { width: 100%; height: 42px; padding: 0 12px; border: 0; border-radius: 10px; background: #fff; color: #141414; font-size: 14px; box-sizing: border-box; }
+.ge-lista { margin-top: 8px; max-height: 46vh; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+.ge-item { display: flex; gap: 8px; align-items: center; text-align: left; padding: 9px 10px; border: 0; border-radius: 9px; background: rgba(255,255,255,.08); color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+.ge-item-cod { color: #FFB800; font-weight: 800; font-size: 11px; min-width: 52px; }
+.ge-item-nom { font-weight: 700; line-height: 1.15; }
+.ge-vacio { padding: 14px; text-align: center; color: rgba(255,255,255,.6); }
+.ge-factores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.ge-fac { height: 52px; border: 0; border-radius: 12px; background: rgba(255,255,255,.1); color: #fff; font-size: 18px; font-weight: 800; cursor: pointer; }
+.ge-fac:active { background: #FFB800; color: #141414; }
+.ge-otro { display: flex; gap: 6px; margin-bottom: 10px; }
+.ge-otro input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: #fff; color: #141414; font-size: 16px; }
+.ge-ok { height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900); color: #141414; font-weight: 800; cursor: pointer; }
+.ge-cancelar { width: 100%; height: 44px; border: 0; border-radius: 10px; background: #dc2626; color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; }

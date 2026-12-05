@@ -98,6 +98,7 @@ async function cargarProductos() {
 
         cantidades = {};
         busquedaProducto = '';
+        if (window.gesReiniciarHistorial) window.gesReiniciarHistorial();
         renderProductos();
     } catch (e) {
         console.error('Error cargando productos:', e);
@@ -225,7 +226,27 @@ function renderFormulario() {
             </div>
         </div>
 
-        <div class="table-container" style="margin-top:20px">
+        <div class="ge-scan" id="geScan">
+            <div class="ge-cam" id="geCam">
+                <video id="geVideo" autoplay muted playsinline></video>
+                <div class="ge-reticle"><span></span></div>
+                <div class="ge-cam-btns">
+                    <button type="button" id="geZoom" onclick="gesCamZoom()" aria-label="Zoom" hidden>1×</button>
+                    <button type="button" id="geTorch" onclick="gesCamLinterna()" aria-label="Linterna" hidden><i data-icono="rayo"></i></button>
+                    <button type="button" onclick="gesCamApagar()" aria-label="Cerrar cámara"><i data-icono="equis"></i></button>
+                </div>
+                <div class="ge-cam-msg" id="geCamMsg">Apunta al código de barras</div>
+            </div>
+            <button type="button" class="ge-cam-on" onclick="gesCamEncender()"><i data-icono="camara"></i> Escanear con la cámara del celular</button>
+            <div class="ge-entrada">
+                <input type="text" id="geCodigo" placeholder="Código de barras (lector Bluetooth o escribir)"
+                    inputmode="text" autocomplete="off" onkeydown="gesCodigoKey(event)">
+                <button type="button" class="mf-btn-am" onclick="gesEnviarCodigo()">Sumar</button>
+            </div>
+            <div class="ge-ultimo" id="geUltimo">Cada código escaneado suma a la cantidad del producto.</div>
+        </div>
+
+        <div class="table-container" style="margin-top:14px">
             <div class="mf-prodbar">
                 <span class="mf-prodtit">Productos de Inventario</span>
                 <div class="mf-prodtools">
@@ -249,6 +270,8 @@ function renderFormulario() {
 
     document.getElementById('gestionContent').innerHTML = html;
     actualizarFooter();
+    if (window.hidratarIconos) try { window.hidratarIconos(document.getElementById('gestionContent')); } catch (e) {}
+    if (window.gesIniciarEscaneo) window.gesIniciarEscaneo();
 }
 
 function onTipoOpChange() {
