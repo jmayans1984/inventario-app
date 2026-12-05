@@ -1046,3 +1046,19 @@
 .rcp-std.rcp-std .ing-dlg-footer { background: #fff !important; border-top: 1px solid rgba(0,0,0,.1) !important; }
 .rcp-std.rcp-std .ing-dlg-footer .v-btn { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; }
 .rcp-std.rcp-std .subprod-expand { background: #fafaf8 !important; }
+
+/* ajuste: alturas iguales y texto centrado verticalmente (panel de ingredientes) */
+.rcp-std.rcp-std .exp-add-bar > .v-input { flex: 1 1 200px; }
+.rcp-std.rcp-std .exp-add-bar > .v-input:has(input[type=number]) { flex: 0 0 90px !important; width: 90px !important; max-width: 90px !important; }
+.rcp-std.rcp-std .exp-add-bar .v-field { height: 36px !important; min-height: 36px !important; }
+.rcp-std.rcp-std .exp-add-bar .v-field__field { height: 36px; align-items: center; }
+.rcp-std.rcp-std .exp-add-bar .v-field__input { min-height: 0 !important; height: 36px !important; padding: 0 12px !important; display: flex; align-items: center; }
+.rcp-std.rcp-std .exp-add-bar input { height: 36px !important; min-height: 0 !important; padding: 0 !important; line-height: 36px; }
+.rcp-std.rcp-std .exp-add-bar input[type=number] { text-align: center !important; }
+.rcp-std.rcp-std .exp-add-bar .v-field__append-inner, .rcp-std.rcp-std .exp-add-bar .v-field__clearable { align-items: center; padding: 0 8px; }
+.rcp-std.rcp-std .exp-add-bar .v-btn:not(.v-btn-toggle .v-btn) { height: 36px !important; }
+.rcp-std.rcp-std .exp-add-bar .v-btn-toggle { height: 36px !important; align-items: center; }
+.rcp-std.rcp-std .cant-field .v-field { height: 32px !important; min-height: 32px !important; }
+.rcp-std.rcp-std .cant-field .v-field__field { height: 32px; align-items: center; }
+.rcp-std.rcp-std .cant-field .v-field__input { min-height: 0 !important; height: 32px !important; padding: 0 8px !important; display: flex; align-items: center; justify-content: center; }
+.rcp-std.rcp-std .cant-field input { height: 32px !important; min-height: 0 !important; padding: 0 !important; line-height: 32px; text-align: center !important; }
