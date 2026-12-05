@@ -11,6 +11,7 @@
     const FORMATOS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf', 'codabar'];
     const AUSENTE_MS = 250;                        // ms sin ver el código y ya cuenta de nuevo (aparta la caja y acerca la siguiente)
     const REPETIR_MS = 1100;                       // ms con el MISMO código quieto a la vista y cuenta otro (varias unidades iguales)
+    const INACTIVO_MS = 30000;                     // sin leer nada en 30 s: se apaga la cámara
     const ESPERA_ENTRE = 450;                      // ms mínimos entre dos lecturas cualesquiera
 
     const C = { stream: null, activa: false, detector: null, reader: null, timer: null, ultimo: '', ultimoT: 0, lectura: 0, linterna: false, msgT: null, iniciando: false, reanudar: false };
@@ -28,6 +29,17 @@
         m.textContent = txt; cam.classList.toggle('ok', !!ok);
         clearTimeout(C.msgT);
         C.msgT = setTimeout(() => { m.textContent = 'Apunta al código de barras'; cam.classList.remove('ok'); }, ms || 1300);
+    }
+
+    function armarInactividad() {
+        clearTimeout(C.idle);
+        if (!C.activa) return;
+        C.idle = setTimeout(() => {
+            if (!C.activa) return;
+            if (bloqueada()) { armarInactividad(); return; }     // hay un popup abierto: espera
+            detener(false);
+            if (typeof showFeedback === 'function') showFeedback('warn', 'Cámara apagada por inactividad (30 s). Toca "Usar la cámara" para seguir.');
+        }, INACTIVO_MS);
     }
 
     function pitido() {
@@ -56,6 +68,7 @@
         if (ahora - C.lectura < ESPERA_ENTRE) return;
         if (cod === C.ultimo && ahora - C.ultimoT < AUSENTE_MS && ahora - C.lectura < REPETIR_MS) { C.ultimoT = ahora; return; }   // sigue apuntando al mismo
         C.ultimo = cod; C.ultimoT = ahora; C.lectura = ahora;
+        armarInactividad();
         pitido(); try { navigator.vibrate && navigator.vibrate(45); } catch (e) {}
         mensaje(cod, true);
         if (typeof registrarScanLocal === 'function') registrarScanLocal(cod);
@@ -84,6 +97,7 @@
             } catch (e) {}
             await arrancarLector(stream, v);
             guarda(true); aplicarAltura(); setTimeout(aplicarAltura, 200);
+            armarInactividad();
         } catch (e) {
             detener(false);
             aviso(e && e.name === 'NotAllowedError' ? 'Permiso de cámara denegado: actívalo en la configuración del navegador' : 'No se pudo abrir la cámara');
@@ -142,6 +156,7 @@
 
     function detener(recordar) {
         C.activa = false;
+        clearTimeout(C.idle);
         clearTimeout(C.timer); C.timer = null; C.detector = null;
         C.reader = null;
         if (C.stream) { C.stream.getTracks().forEach((t) => t.stop()); C.stream = null; }

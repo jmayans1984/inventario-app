@@ -12,6 +12,7 @@
     'use strict';
     const LS = 'gesCamara';
     const FORMATOS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf', 'codabar'];
+    const INACTIVO_MS = 30000;   // sin leer nada en 30 s: se cierra la cámara
     const AUSENTE_MS = 250, REPETIR_MS = 1100, ESPERA_ENTRE = 450;
 
     const C = { stream: null, activa: false, detector: null, reader: null, timer: null, ultimo: '', ultimoT: 0, lectura: 0,
@@ -53,6 +54,16 @@
             const o = C.audio.createOscillator(), g = C.audio.createGain(); g.gain.value = 0.0001;
             o.connect(g); g.connect(C.audio.destination); o.start(); o.stop(C.audio.currentTime + 0.02);
         } catch (e) {}
+    }
+    function armarInactividad() {
+        clearTimeout(C.idle);
+        if (!C.activa) return;
+        C.idle = setTimeout(() => {
+            if (!C.activa) return;
+            if (hojaAbierta()) { armarInactividad(); return; }
+            window.gesCerrarEscaneo();
+            alert('Cámara cerrada por inactividad (30 s). Toca el icono de cámara para seguir escaneando.');
+        }, INACTIVO_MS);
     }
     function pitido(grave) {
         try {
@@ -263,6 +274,7 @@
         if (ahora - C.lectura < ESPERA_ENTRE) return;
         if (cod === C.ultimo && ahora - C.ultimoT < AUSENTE_MS && ahora - C.lectura < REPETIR_MS) { C.ultimoT = ahora; return; }
         C.ultimo = cod; C.ultimoT = ahora; C.lectura = ahora;
+        armarInactividad();
         leer(cod, 'camara');
     }
 
@@ -286,6 +298,7 @@
             } catch (e) {}
             await arrancarLector(v);
             guarda(true);
+            armarInactividad();
             precargar();
         } catch (e) {
             detener(false);
@@ -341,6 +354,7 @@
 
     function detener(recordar) {
         C.activa = false;
+        clearTimeout(C.idle);
         clearTimeout(C.timer); C.timer = null; C.detector = null; C.reader = null;
         if (C.stream) { C.stream.getTracks().forEach((t) => t.stop()); C.stream = null; }
         const v = $('geVideo'); if (v) v.srcObject = null;
