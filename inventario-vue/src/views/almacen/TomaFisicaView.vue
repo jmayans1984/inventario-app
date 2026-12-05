@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="tf-container">
+    <div class="tf-container lista-std tfs-std">
 
       <PageHeader
         title="Toma Física / Ajuste de Inventario"

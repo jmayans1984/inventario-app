@@ -623,3 +623,29 @@
 .gi-std.gi-std .gi-grid-tools .v-field .v-field__outline { display: none !important; }
 .gi-std.gi-std .gi-grid-tools .v-field, .gi-std.gi-std .gi-grid-tools .v-field * { color: #141414 !important; }
 .gi-std.gi-std .gi-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; border-bottom: 3px solid #FFB800 !important; }
+
+/* ===== Toma Fisica (.tfs-std) ===== */
+.tfs-std.tfs-std .tf-form-card { background: #141414 !important; border: 0 !important; border-bottom: 3px solid #FFB800 !important; border-radius: 12px !important; padding: 12px 16px !important; }
+.tfs-std.tfs-std .tf-form-card .v-field { background: #fff !important; border-radius: 10px !important; overflow: hidden; }
+.tfs-std.tfs-std .tf-form-card .v-field .v-field__outline { display: none !important; }
+.tfs-std.tfs-std .tf-form-card .v-field, .tfs-std.tfs-std .tf-form-card .v-field * { color: #141414 !important; }
+.tfs-std.tfs-std .tf-form-card .v-btn { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; }
+.tfs-std.tfs-std .tf-cierre-row { border-top: 1px solid rgba(255,184,0,.35) !important; }
+.tfs-std.tfs-std .tf-cierre-text strong { color: #FFB800 !important; }
+.tfs-std.tfs-std .tf-cierre-text span { color: rgba(255,255,255,.7) !important; }
+.tfs-std.tfs-std .tf-cierre-text .tf-cierre-on { color: #fff !important; }
+.tfs-std.tfs-std .tf-form-card .v-switch .v-selection-control__input > .v-icon, .tfs-std.tfs-std .tf-form-card .v-switch .v-switch__track { color: #FFB800 !important; }
+.tfs-std.tfs-std .tf-kpi-val { color: #141414 !important; font-weight: 700 !important; }
+.tfs-std.tfs-std .tf-kpi--warn .tf-kpi-val { color: #C88A00 !important; }
+.tfs-std.tfs-std .tf-kpi--ok .tf-kpi-val { color: #1b7f3b !important; }
+.tfs-std.tfs-std .tf-kpis .v-field { background: #fff !important; border-radius: 10px !important; }
+.tfs-std.tfs-std .tf-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; border-bottom: 3px solid #FFB800 !important; }
+.tfs-std.tfs-std .tf-grupo-row td { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800 !important; letter-spacing: .08em; padding: 6px 12px !important; border-top: 14px solid var(--rm-surface, #fff) !important; }
+.tfs-std.tfs-std .tf-grupo-row .v-icon { opacity: 1 !important; color: #141414 !important; }
+.tfs-std.tfs-std .tf-prod-row:hover td { background: rgba(255,184,0,.09) !important; }
+.tfs-std.tfs-std .tf-row-diff td { background: rgba(255,184,0,.07) !important; }
+.tfs-std.tfs-std .badge-cod { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; }
+.tfs-std.tfs-std .badge-und { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 600 !important; }
+.tfs-std.tfs-std .tf-cant-input { background: #fff !important; border: 1px solid rgba(0,0,0,.18) !important; border-radius: 8px !important; outline: 0 !important; }
+.tfs-std.tfs-std .tf-cant-input:focus { border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3) !important; }
+.tfs-std.tfs-std .tf-cant-input.tf-cant-active { background: #FFF8E1 !important; border-color: #141414 !important; }
