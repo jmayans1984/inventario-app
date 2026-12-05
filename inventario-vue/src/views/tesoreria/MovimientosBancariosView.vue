@@ -1,6 +1,6 @@
 ﻿<template>
   <MainLayout>
-    <div class="view-container">
+    <div class="view-container lista-std cnc-std">
       <PageHeader
         title="Movimientos Bancarios"
         description="Registro y control de movimientos bancarios por cuenta"

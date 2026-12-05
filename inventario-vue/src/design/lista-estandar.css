@@ -276,3 +276,12 @@
 .cnc-std.cnc-std .chevron-icon--open { color: #b57f00 !important; }
 /* Botón Conciliar N */
 .cnc-std.cnc-std .v-btn.bg-success { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; }
+
+/* Movimientos Bancarios (reutiliza cnc-std) */
+.cnc-std.cnc-std .cuenta-select { max-width: 520px; flex: 1; }
+.cnc-std.cnc-std .tipo-tab.active { background: #141414 !important; border-color: #141414 !important; color: #FFB800 !important; }
+.cnc-std.cnc-std .tipo-tab.active .v-icon { color: #FFB800 !important; }
+.cnc-std.cnc-std .tipo-tab:not(.active):hover { border-color: #141414 !important; color: #141414 !important; }
+.cnc-std.cnc-std .filtros-bar { margin-bottom: 12px !important; }
+.cnc-std.cnc-std .tabla-wrapper table.data-table { width: 100%; }
+.cnc-std.cnc-std .v-btn.bg-primary { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; }
