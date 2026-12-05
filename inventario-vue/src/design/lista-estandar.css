@@ -914,3 +914,15 @@
 .pvn-std.pvn-std .group-header-row td { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800 !important; letter-spacing: .08em; padding: 6px 12px !important; border: 0 !important; }
 .pvn-std.pvn-std .group-header-row .v-icon { color: #141414 !important; }
 .pvn-std.pvn-std .group-count { background: #141414; color: #FFB800; padding: 1px 10px; border-radius: 999px; margin-left: 8px; font-weight: 700; }
+
+/* ===== Órdenes de Compra Recibidas (.ocr-std) ===== */
+.ocr-std.ocr-std .kpi-row { margin-bottom: 12px !important; }
+.ocr-std.ocr-std .kpi-card { padding: 10px 14px !important; }
+.ocr-std.ocr-std .kpi-icon { background: #141414 !important; border-radius: 12px !important; }
+.ocr-std.ocr-std .kpi-icon .v-icon { color: #FFB800 !important; }
+.ocr-std.ocr-std .kpi-val { color: #141414 !important; font-weight: 700 !important; }
+.ocr-std.ocr-std .tab-btn.active { background: #141414 !important; border-color: #141414 !important; color: #FFB800 !important; }
+.ocr-std.ocr-std .tab-btn.active .tab-count { background: #FFB800 !important; color: #141414 !important; }
+.ocr-std.ocr-std .toolbar .count-badge { background: #FFB800 !important; color: #141414 !important; }
+.ocr-std.ocr-std .crud-table thead th { background: #141414 !important; color: rgba(255,255,255,.95) !important; border-bottom: 3px solid #FFB800 !important; }
+.ocr-std.ocr-std .data-row:hover td { background: rgba(255,184,0,.09) !important; }

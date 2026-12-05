@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="oc-container">
+    <div class="oc-container lista-std pgp-std ocr-std">
 
       <PageHeader
         title="Órdenes de Compra Recibidas"
