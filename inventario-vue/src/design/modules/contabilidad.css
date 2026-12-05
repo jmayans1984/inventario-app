@@ -55,13 +55,20 @@ html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table thead th
   padding: 9px 10px !important; border-bottom: 2px solid #141414 !important;
 }
 html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table thead th * { color: #141414 !important; }
+html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table { border-collapse: separate !important; border-spacing: 0 !important; }
+/* Cada grupo como una tarjeta: separación arriba y banda de título clara con barra dorada */
 html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table .er-row-grupo-header td {
-  background: #141414 !important; color: #FFB800 !important; padding: 7px 10px !important;
-  font-weight: 700 !important; letter-spacing: .1em !important; border: 0 !important;
+  background: rgba(255,184,0,.13) !important; color: #141414 !important;
+  padding: 9px 12px !important; font-weight: 800 !important; letter-spacing: .08em !important;
+  border-top: 22px solid var(--rm-surface, #fff) !important; border-bottom: 1px solid rgba(255,184,0,.45) !important;
+  border-left: 4px solid #FFB800 !important; border-right: 0 !important;
+  box-shadow: none !important;
 }
-html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table .er-row-cuenta td { padding-top: 3px !important; padding-bottom: 3px !important; }
-html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table .er-row-expandible:hover td { background: rgba(255,184,0,.09) !important; }
+html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table tbody > template + tr, html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table .er-row-cuenta td { border-bottom: 1px solid rgba(0,0,0,.05) !important; }
+html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table .er-row-cuenta td { padding-top: 4px !important; padding-bottom: 4px !important; }
+html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table .er-row-expandible:hover td { background: rgba(255,184,0,.07) !important; }
 html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table .er-row-subtotal td {
-  background: rgba(255,184,0,.14) !important; border-top: 1px solid rgba(255,184,0,.6) !important; font-weight: 700;
+  background: transparent !important; font-weight: 800 !important; color: #141414 !important;
+  border-top: 2px solid #141414 !important; border-bottom: 0 !important; padding-top: 6px !important; padding-bottom: 6px !important;
 }
-html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table .er-row-subtotal .td-pct { color: #141414 !important; }
+html.rm-premium[data-rm-module="contabilidad"] .er-std.er-std .er-table .er-row-subtotal .td-pct { color: #8a6200 !important; }
