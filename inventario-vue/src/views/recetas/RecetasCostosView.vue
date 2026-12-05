@@ -10,10 +10,10 @@
         <template #actions>
           <v-select v-model="filtroTipo" :items="tiposFiltro" item-title="label" item-value="val"
             variant="outlined" density="compact" hide-details style="width:200px" />
-          <v-btn color="warning" variant="flat" rounded="lg" :loading="loading" @click="cargar">
+          <v-btn color="primary" variant="flat" rounded="lg" :loading="loading" @click="cargar">
             <v-icon start>mdi-refresh</v-icon>Actualizar
           </v-btn>
-          <v-btn color="#ef4444" variant="flat" rounded="lg" :disabled="!recetas.length"
+          <v-btn color="primary" variant="flat" rounded="lg" :disabled="!recetas.length"
             @click="exportarPDF">
             <v-icon start>mdi-file-pdf-box</v-icon>PDF
           </v-btn>
@@ -46,7 +46,7 @@
 
       <!-- TABLA -->
       <div class="rcv-table-card" ref="tableRef">
-        <v-progress-linear v-if="loading" indeterminate color="#f59e0b" height="3" />
+        <v-progress-linear v-if="loading" indeterminate color="primary" height="3" />
         <v-data-table
           :headers="headers"
           :items="recetas"

@@ -2201,8 +2201,8 @@ function limpiarFormularioImportacion() {
   text-align: center; min-height: 160px;
   display: flex; align-items: center; justify-content: center;
 }
-.drop-zone:hover { border-color: var(--indigo); background: rgba(6,182,212,0.03); }
-.drop-zone--active { border-color: var(--indigo); background: rgba(6,182,212,0.06); }
+.drop-zone:hover { border-color: #C88A00; background: rgba(255,184,0,0.04); }
+.drop-zone--active { border-color: #C88A00; background: rgba(255,184,0,0.08); }
 .drop-zone--loaded { border-style: solid; border-color: var(--success); background: rgba(16,185,129,0.04); }
 
 .drop-content { display: flex; flex-direction: column; align-items: center; gap: 8px; }
@@ -2210,7 +2210,7 @@ function limpiarFormularioImportacion() {
   width: 56px; height: 56px; border-radius: 16px;
   display: flex; align-items: center; justify-content: center; margin-bottom: 4px;
 }
-.drop-icon-blue   { background: linear-gradient(135deg,#3b82f6,#2563eb); }
+.drop-icon-blue   { background: linear-gradient(135deg,#FFB800,#C88A00); }
 .drop-icon-purple { background: linear-gradient(135deg,var(--indigo),var(--indigo)); }
 .drop-title { font-size: 15px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
 .drop-sub   { font-size: 12px; color: rgba(var(--v-theme-on-surface), 0.45); }
@@ -2683,14 +2683,14 @@ function limpiarFormularioImportacion() {
 
 .imp-cfg-fields {
   display: grid;
-  grid-template-columns: auto auto 1fr 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 14px;
   padding: 14px 18px;
   align-items: end;
 }
 
 @media (max-width: 1100px) {
-  .imp-cfg-fields { grid-template-columns: 1fr 1fr 1fr; }
+  .imp-cfg-fields { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
 }
 @media (max-width: 700px) {
   .imp-cfg-fields { grid-template-columns: 1fr 1fr; }

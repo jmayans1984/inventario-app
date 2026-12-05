@@ -26,7 +26,7 @@
 
       <!-- EXPLICACIÓN -->
       <div class="ap-explica">
-        <v-icon size="17" color="#047857">mdi-information-outline</v-icon>
+        <v-icon size="17" color="#C88A00">mdi-information-outline</v-icon>
         <div>
           El costo de una receta se calcula con los precios de la tabla de <strong>artículos</strong>.
           Si un insumo lo compras registrándolo como <strong>producto</strong> (porque lo controlas en bodega),
@@ -52,7 +52,7 @@
         <!-- KPIs -->
         <div class="ap-kpis">
           <div class="ap-kpi">
-            <div class="ap-kpi-accent" style="background:#047857"></div>
+            <div class="ap-kpi-accent" style="background:#C88A00"></div>
             <div class="ap-kpi-lbl">Vínculos activos</div>
             <div class="ap-kpi-val">{{ mapeos.length }}</div>
             <div class="ap-kpi-foot">ítems declarados como el mismo</div>
@@ -202,7 +202,7 @@
       <v-dialog transition="rm-dialog" v-model="dlgNuevo" max-width="560">
         <v-card class="ap-dlg">
           <div class="ap-dlg-head">
-            <v-icon size="19" color="#047857">mdi-link-variant-plus</v-icon>
+            <v-icon size="19" color="#C88A00">mdi-link-variant-plus</v-icon>
             <span>Vincular artículo con producto</span>
           </div>
           <div class="ap-dlg-body">
@@ -236,7 +236,7 @@
               hide-details persistent-placeholder
             />
             <div class="ap-dlg-nota">
-              <v-icon size="14" color="#047857">mdi-information-outline</v-icon>
+              <v-icon size="14" color="#C88A00">mdi-information-outline</v-icon>
               <span>
                 Deja <strong>1</strong> si ambos miden igual. Si la receta gasta kilos y el
                 producto viene en bultos de 25 kilos, pon <strong>25</strong>.
@@ -244,7 +244,7 @@
             </div>
 
             <div v-if="nuevoProductoObj" class="ap-dlg-nota">
-              <v-icon size="14" color="#047857">mdi-function-variant</v-icon>
+              <v-icon size="14" color="#C88A00">mdi-function-variant</v-icon>
               <span>
                 Al vincular, el artículo quedará en
                 <strong>{{ money(nuevoFactorOk ? nuevoProductoObj.precio_costo / nuevoFactor : 0) }}</strong>
@@ -275,7 +275,7 @@
       <v-dialog transition="rm-dialog" v-model="dlgFactor" max-width="520">
         <v-card class="ap-dlg">
           <div class="ap-dlg-head">
-            <v-icon size="19" color="#047857">mdi-scale-balance</v-icon>
+            <v-icon size="19" color="#C88A00">mdi-scale-balance</v-icon>
             <span>{{ conv.modo === 'crear' ? 'Confirmar conversión de unidades' : 'Editar factor de conversión' }}</span>
           </div>
           <div class="ap-dlg-body">
@@ -296,7 +296,7 @@
             <!-- Equivalencias ya registradas en Presentaciones de compra -->
             <div class="ap-pres">
               <div class="ap-pres-lbl">
-                <v-icon size="13" color="#047857">mdi-package-variant-closed</v-icon>
+                <v-icon size="13" color="#C88A00">mdi-package-variant-closed</v-icon>
                 Presentaciones registradas para este artículo
                 <button class="ap-pres-add" @click="abrirNuevaPres">
                   <v-icon size="12">mdi-plus</v-icon> Agregar
@@ -361,7 +361,7 @@
 
             <div class="ap-conv-calc" :class="{ 'ap-conv-calc--bad': !factorOk }">
               <template v-if="factorOk">
-                <v-icon size="15" color="#047857">mdi-function-variant</v-icon>
+                <v-icon size="15" color="#C88A00">mdi-function-variant</v-icon>
                 <span>
                   {{ money(conv.producto_costo) }} ÷ {{ num(conv.factor) }} =
                   <strong>{{ money(costoConvertido) }}</strong> por {{ conv.articulo_und || 'unidad' }}
@@ -784,23 +784,23 @@ onMounted(cargar)
 </script>
 
 <style scoped>
-.ap-wrap { display: flex; flex-direction: column; gap: 16px; }
+.ap-wrap { display: flex; flex-direction: column; gap: 16px; padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 .ap-breadcrumb { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; }
-.bc-root { color: #047857; text-transform: uppercase; }
+.bc-root { color: #C88A00; text-transform: uppercase; }
 .bc-sep, .bc-cat { color: rgba(var(--v-theme-on-surface), 0.35); text-transform: uppercase; }
 .bc-current { color: rgba(var(--v-theme-on-surface), 0.55); text-transform: uppercase; }
 
 .ap-header {
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   padding: 18px 22px; background: rgb(var(--v-theme-surface));
-  border-radius: 14px; border-left: 4px solid #047857;
+  border-radius: 14px; border-left: 4px solid #C88A00;
   box-shadow: 0 2px 12px rgba(0,0,0,0.06);
 }
 .ap-header-left { display: flex; align-items: center; gap: 14px; }
 .ap-icon-wrap {
   width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
-  background: linear-gradient(135deg, #047857, #065f46);
+  background: linear-gradient(135deg, #C88A00, #9A6A00);
   display: flex; align-items: center; justify-content: center;
 }
 .ap-title { font-size: 17px; font-weight: 600; letter-spacing: 0.6px; line-height: 1.2; }
@@ -810,7 +810,7 @@ onMounted(cargar)
 .ap-explica {
   display: flex; align-items: flex-start; gap: 10px;
   padding: 14px 18px; border-radius: 12px; font-size: 12.5px; line-height: 1.6;
-  background: rgba(4,120,87,0.07); border: 1px solid rgba(4,120,87,0.2);
+  background: var(--rm-accent-wash, rgba(255,184,0,.08)); border: 1px solid rgba(200,138,0,0.2);
   color: rgba(var(--v-theme-on-surface), 0.78);
 }
 
@@ -844,7 +844,7 @@ onMounted(cargar)
   transition: background 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
 }
 .ap-tab:hover { background: rgba(var(--v-theme-on-surface), 0.04); }
-.ap-tab.active { background: #047857; border-color: #047857; color: #fff; }
+.ap-tab.active { background: #171717; border-color: #171717; color: #fff; }
 
 /* CARD */
 .ap-card {
@@ -867,7 +867,7 @@ onMounted(cargar)
 .th-num { text-align: right; }
 .th-mini { width: 40px; }
 .ap-table td { padding: 10px 13px; border-bottom: 1px solid rgba(var(--v-theme-on-surface), 0.04); }
-.ap-tr:hover { background: rgba(4,120,87,0.04); }
+.ap-tr:hover { background: rgba(200,138,0,0.04); }
 .td-nom { font-weight: 600; }
 .td-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .td-mini { text-align: center; }
@@ -903,8 +903,8 @@ onMounted(cargar)
 .ap-cand-score {
   flex-shrink: 0; width: 46px; height: 26px; border-radius: 6px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 11px; font-weight: 600; color: #047857;
-  background: linear-gradient(90deg, rgba(4,120,87,0.22) var(--sc), rgba(4,120,87,0.06) var(--sc));
+  font-size: 11px; font-weight: 600; color: #C88A00;
+  background: linear-gradient(90deg, rgba(200,138,0,0.22) var(--sc), rgba(200,138,0,0.06) var(--sc));
 }
 .ap-cand-info { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .ap-cand-nom { font-size: 12.5px; font-weight: 600; }
@@ -930,12 +930,12 @@ onMounted(cargar)
 /* FACTOR DE CONVERSIÓN */
 .ap-explica-fac {
   margin-top: 8px; padding-top: 8px;
-  border-top: 1px solid rgba(4,120,87,0.18);
+  border-top: 1px solid rgba(200,138,0,0.18);
   color: rgba(var(--v-theme-on-surface), 0.68);
 }
 .ap-explica-fac code {
   font-size: 11.5px; padding: 1px 5px; border-radius: 4px;
-  background: rgba(4,120,87,0.12); color: #047857;
+  background: rgba(200,138,0,0.12); color: #C88A00;
 }
 
 .ap-factor {
@@ -977,7 +977,7 @@ onMounted(cargar)
   display: flex; align-items: flex-start; gap: 7px; margin-top: 14px;
   padding: 11px 13px; border-radius: 9px;
   font-size: 12px; line-height: 1.55;
-  background: rgba(4,120,87,0.08); border: 1px solid rgba(4,120,87,0.2);
+  background: rgba(200,138,0,0.08); border: 1px solid rgba(200,138,0,0.2);
   color: rgba(var(--v-theme-on-surface), 0.8);
   font-variant-numeric: tabular-nums;
 }
@@ -1004,20 +1004,20 @@ onMounted(cargar)
   color: rgba(var(--v-theme-on-surface), 0.7);
   transition: background 150ms ease-out, border-color 150ms ease-out;
 }
-.ap-pres-chip:hover { background: rgba(4,120,87,0.1); border-color: rgba(4,120,87,0.35); }
+.ap-pres-chip:hover { background: rgba(200,138,0,0.1); border-color: rgba(200,138,0,0.35); }
 /* La presentación que se llama como la unidad de compra del producto es la que
    dimensionalmente ES el factor. */
 .ap-pres-chip--calza {
-  background: rgba(4,120,87,0.12); border-color: rgba(4,120,87,0.4); color: #047857;
+  background: rgba(200,138,0,0.12); border-color: rgba(200,138,0,0.4); color: #C88A00;
 }
 
 .ap-pres-add {
   margin-left: auto; display: inline-flex; align-items: center; gap: 3px;
   font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 5px; cursor: pointer;
-  background: rgba(4,120,87,0.1); border: 1px solid rgba(4,120,87,0.25); color: #047857;
+  background: rgba(200,138,0,0.1); border: 1px solid rgba(200,138,0,0.25); color: #C88A00;
   transition: background 150ms;
 }
-.ap-pres-add:hover { background: rgba(4,120,87,0.2); }
+.ap-pres-add:hover { background: rgba(200,138,0,0.2); }
 
 .ap-pres-empty {
   font-size: 11px; color: rgba(var(--v-theme-on-surface), 0.35); font-style: italic;
@@ -1025,7 +1025,7 @@ onMounted(cargar)
 
 .ap-pres-form {
   margin-top: 10px; padding: 12px 14px; border-radius: 9px;
-  background: rgba(4,120,87,0.06); border: 1px solid rgba(4,120,87,0.2);
+  background: rgba(200,138,0,0.06); border: 1px solid rgba(200,138,0,0.2);
   display: flex; flex-direction: column; gap: 8px;
 }
 .ap-pres-inp { flex: 1; }
@@ -1039,7 +1039,7 @@ onMounted(cargar)
 }
 .ap-pres-btn-save {
   font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 6px; cursor: pointer;
-  background: #047857; border: 1px solid #047857; color: #fff;
+  background: linear-gradient(135deg, #FFB800, #C88A00); border: 1px solid #C88A00; color: #171717;
   transition: opacity 150ms;
 }
 .ap-pres-btn-save:disabled { opacity: 0.45; cursor: not-allowed; }

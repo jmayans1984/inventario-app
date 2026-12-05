@@ -505,7 +505,7 @@
               Imprimir
             </v-btn>
             <v-spacer />
-            <v-btn color="success" variant="flat" @click="resetFormulario">Aceptar</v-btn>
+            <v-btn color="primary" variant="flat" @click="resetFormulario">Aceptar</v-btn>
           </v-card-actions>
         </v-card>
       </v-dialog>
@@ -1409,7 +1409,7 @@ function fmtFecha(f) {
 </script>
 
 <style scoped>
-.gi-container { padding: 24px; max-width: 1100px; margin: 0 auto; }
+.gi-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 /* Breadcrumb */
 .gi-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }

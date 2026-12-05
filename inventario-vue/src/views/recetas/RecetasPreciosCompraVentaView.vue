@@ -8,13 +8,13 @@
         :crumbs="['Recetas', 'Configuración', 'Precios Compra/Venta']"
       >
         <template #actions>
-          <v-chip v-if="pendientes.size" color="warning" variant="tonal" size="small" prepend-icon="mdi-circle-edit-outline">
+          <v-chip v-if="pendientes.size" color="primary" variant="tonal" size="small" prepend-icon="mdi-circle-edit-outline">
             {{ pendientes.size }} cambio{{ pendientes.size > 1 ? 's' : '' }} sin guardar
           </v-chip>
           <v-btn color="grey" variant="tonal" rounded="lg" :disabled="!pendientes.size" @click="descartarTodo">
             <v-icon start>mdi-close</v-icon>Descartar
           </v-btn>
-          <v-btn color="warning" variant="flat" rounded="lg" :loading="guardandoTodo"
+          <v-btn color="primary" variant="flat" rounded="lg" :loading="guardandoTodo"
             :disabled="!pendientes.size" @click="guardarTodo">
             <v-icon start>mdi-content-save-all-outline</v-icon>Guardar Todo
           </v-btn>
@@ -22,7 +22,7 @@
       </PageHeader>
 
       <!-- TABS -->
-      <v-tabs v-model="tab" color="warning" class="mb-4">
+      <v-tabs v-model="tab" color="primary" class="mb-4">
         <v-tab value="compra" prepend-icon="mdi-cart-outline">Compra (Artículos)</v-tab>
         <v-tab value="venta" prepend-icon="mdi-tag-outline">Venta (Recetas)</v-tab>
       </v-tabs>
@@ -139,7 +139,7 @@
             variant="outlined" density="compact" hide-details clearable style="max-width:300px" />
           <v-select v-model="filtroGrupoV" :items="gruposRecetasFilter" item-title="label" item-value="val"
             variant="outlined" density="compact" hide-details style="max-width:200px" />
-          <v-btn-toggle v-model="filtroTipoV" density="compact" rounded="lg" color="warning">
+          <v-btn-toggle v-model="filtroTipoV" density="compact" rounded="lg" color="primary">
             <v-btn value="TODOS" size="small">Todas</v-btn>
             <v-btn value="NO"    size="small">Recetas</v-btn>
             <v-btn value="SI"    size="small">Subproductos</v-btn>
@@ -161,7 +161,7 @@
 
         <!-- GRID VENTA -->
         <div class="pcv-grid-card">
-          <v-progress-linear v-if="loadingV || guardandoTodo" indeterminate color="warning" height="3" />
+          <v-progress-linear v-if="loadingV || guardandoTodo" indeterminate color="primary" height="3" />
           <div class="pcv-grid-scroll">
             <table class="pcv-grid">
               <thead>

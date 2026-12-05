@@ -8,7 +8,7 @@
         :crumbs="['Almacén', 'Configuración', 'Grupo de Productos']"
       >
         <template #actions>
-          <v-btn color="var(--success)" variant="flat" prepend-icon="mdi-plus" @click="abrirModal()">
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-plus" @click="abrirModal()">
             Nuevo Grupo
           </v-btn>
         </template>
@@ -26,7 +26,7 @@
       <!-- TABLA -->
       <div class="tabla-card">
         <div v-if="loading" class="loading-wrap">
-          <v-progress-circular indeterminate color="var(--success)" size="36" />
+          <v-progress-circular indeterminate color="primary" size="36" />
         </div>
         <table v-else class="crud-table">
           <thead>
@@ -73,7 +73,7 @@
       <v-dialog transition="rm-dialog" v-model="modal" max-width="420">
         <v-card class="modal-card">
           <div class="modal-header">
-            <v-icon color="var(--success)" class="mr-2">mdi-folder-outline</v-icon>
+            <v-icon color="primary" class="mr-2">mdi-folder-outline</v-icon>
             <span>{{ editando ? 'Editar Grupo' : 'Nuevo Grupo' }}</span>
             <v-spacer />
             <v-btn icon="mdi-close" size="small" variant="text" @click="modal = false" />
@@ -126,7 +126,7 @@
           </div>
           <div class="modal-footer">
             <v-btn variant="text" @click="modal = false">Cancelar</v-btn>
-            <v-btn color="var(--success)" variant="flat" :loading="guardando" @click="guardar">
+            <v-btn color="primary" variant="flat" :loading="guardando" @click="guardar">
               {{ editando ? 'Guardar Cambios' : 'Crear Grupo' }}
             </v-btn>
           </div>
@@ -242,7 +242,7 @@ onMounted(cargar)
 </script>
 
 <style scoped>
-.pg-container { padding: 24px; max-width: 900px; margin: 0 auto; }
+.pg-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 .toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 .search-wrap { display: flex; align-items: center; gap: 8px; flex: 1; padding: 8px 12px; background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.1); border-radius: 8px; }
@@ -275,7 +275,7 @@ onMounted(cargar)
 .field-group { margin-bottom: 16px; }
 .field-label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.5); margin-bottom: 6px; }
 .field-input { width: 100%; padding: 9px 12px; border: 1px solid rgba(var(--v-theme-on-surface),.15); border-radius: 8px; font-size: 13px; background: rgba(var(--v-theme-on-surface),.03); color: rgb(var(--v-theme-on-surface)); outline: none; transition: border-color 180ms var(--ease-out); box-sizing: border-box; }
-.field-input:focus { border-color: var(--success); }
+.field-input:focus { border-color: var(--rm-accent, #FFB800); }
 .field-input.field-error { border-color: var(--error); }
 .field-input:disabled { opacity: .55; cursor: not-allowed; }
 .cod-input { text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 2px; font-size: 15px; }
@@ -285,5 +285,5 @@ onMounted(cargar)
 
 .radio-group { display: flex; gap: 20px; }
 .radio-opt { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; color: rgb(var(--v-theme-on-surface)); }
-.radio-opt input[type="radio"] { accent-color: var(--success); width: 15px; height: 15px; }
+.radio-opt input[type="radio"] { accent-color: #C88A00; width: 15px; height: 15px; }
 </style>

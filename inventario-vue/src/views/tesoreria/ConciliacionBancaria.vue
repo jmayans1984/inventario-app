@@ -147,6 +147,7 @@
 </template>
 
 <script setup>
+import PageHeader from '../../components/common/PageHeader.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import { useConciliacionBancariaStore } from '../../stores/conciliacion-bancaria'

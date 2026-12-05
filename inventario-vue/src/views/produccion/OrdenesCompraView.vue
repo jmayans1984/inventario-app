@@ -45,7 +45,7 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-icon" style="background:rgba(34,197,94,.15)">
-            <v-icon color="success">mdi-receipt-text-check-outline</v-icon>
+            <v-icon color="primary">mdi-receipt-text-check-outline</v-icon>
           </div>
           <div>
             <div class="kpi-val">{{ kpiFacturadas }}</div>
@@ -274,7 +274,7 @@
                        location="top">
               <template #activator="{ props }">
                 <span v-bind="props">
-                  <v-btn color="success" variant="flat"
+                  <v-btn color="primary" variant="flat"
                          prepend-icon="mdi-receipt-text-plus-outline"
                          :disabled="parseInt(ocActual?.soportes_count) === 0"
                          @click="modalVer = false; confirmarFactura(ocActual)">
@@ -291,7 +291,7 @@
       <v-dialog transition="rm-dialog" v-model="modalFactura" max-width="460" persistent>
         <v-card class="modal-card">
           <div class="modal-header">
-            <v-icon color="success" class="mr-2">mdi-receipt-text-plus-outline</v-icon>
+            <v-icon color="primary" class="mr-2">mdi-receipt-text-plus-outline</v-icon>
             <span>Generar Factura de Venta</span>
             <v-spacer />
             <v-btn icon="mdi-close" size="small" variant="text" @click="modalFactura = false" />
@@ -324,7 +324,7 @@
           </div>
           <div class="modal-footer">
             <v-btn variant="text" @click="cerrarModalFactura">{{ facturaGenerada ? 'Cerrar' : 'Cancelar' }}</v-btn>
-            <v-btn v-if="!facturaGenerada" color="success" variant="flat" :loading="guardandoFactura" @click="ejecutarFactura">
+            <v-btn v-if="!facturaGenerada" color="primary" variant="flat" :loading="guardandoFactura" @click="ejecutarFactura">
               Generar Factura
             </v-btn>
           </div>
@@ -537,7 +537,7 @@ onMounted(cargar)
 </script>
 
 <style scoped>
-.oc-container { padding: 24px; max-width: 1200px; margin: 0 auto; }
+.oc-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 /* Breadcrumb */
 

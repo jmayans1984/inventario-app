@@ -8,7 +8,7 @@
         :crumbs="['Almacén', 'Configuración', 'Mapeo Subproductos']"
       >
         <template #actions>
-          <v-btn color="success" variant="flat" prepend-icon="mdi-plus" @click="abrirNuevo">
+          <v-btn color="primary" variant="flat" prepend-icon="mdi-plus" @click="abrirNuevo">
             Nuevo Mapeo
           </v-btn>
         </template>
@@ -27,7 +27,7 @@
       <!-- TABLA -->
       <div class="op-card">
         <div v-if="loading" class="op-loading">
-          <v-progress-circular indeterminate color="success" size="40" />
+          <v-progress-circular indeterminate color="primary" size="40" />
         </div>
         <div v-else class="op-table-wrap">
           <table class="op-table">
@@ -75,7 +75,7 @@
       <v-dialog transition="rm-dialog" v-model="dlg" max-width="560" persistent>
         <v-card class="modal-card">
           <div class="modal-header">
-            <v-icon color="success" class="mr-2">mdi-link-variant</v-icon>
+            <v-icon color="primary" class="mr-2">mdi-link-variant</v-icon>
             <span>{{ editando ? 'Editar Mapeo' : 'Nuevo Mapeo' }}</span>
             <v-spacer />
             <v-btn icon="mdi-close" size="small" variant="text" @click="dlg = false" />
@@ -134,7 +134,7 @@
           </div>
           <div class="modal-footer">
             <v-btn variant="text" @click="dlg = false">Cancelar</v-btn>
-            <v-btn color="success" variant="flat" prepend-icon="mdi-content-save-outline"
+            <v-btn color="primary" variant="flat" prepend-icon="mdi-content-save-outline"
               :disabled="!form.codigo_receta || !form.codigo_producto" :loading="guardando" @click="guardar">
               Guardar
             </v-btn>
@@ -255,7 +255,7 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.op-container { padding: 0 0 32px; }
+.op-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 /* BREADCRUMB */
 .breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
@@ -278,7 +278,7 @@ onMounted(() => {
 /* INFO BANNER */
 .info-banner {
   display: flex; align-items: flex-start; gap: 10px;
-  background: rgba(8,145,178,0.06); border: 1px solid rgba(8,145,178,0.2);
+  background: var(--rm-accent-wash, rgba(255,184,0,.08)); border: 1px solid rgba(200,138,0,.25);
   border-radius: 10px; padding: 12px 16px; margin-bottom: 20px;
   font-size: 12.5px; color: rgba(var(--v-theme-on-surface), 0.7); line-height: 1.5;
 }

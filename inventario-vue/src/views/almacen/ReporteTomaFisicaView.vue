@@ -97,7 +97,7 @@
             </v-btn>
             <v-btn
               v-if="filas.length > 0"
-              color="error"
+              color="primary"
               variant="outlined"
               prepend-icon="mdi-file-pdf-box"
               class="ml-2"

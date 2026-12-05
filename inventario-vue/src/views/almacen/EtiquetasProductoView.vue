@@ -24,7 +24,7 @@
 
       <div class="tabla-card">
         <div v-if="loading" class="loading-wrap">
-          <v-progress-circular indeterminate color="var(--success)" size="36" />
+          <v-progress-circular indeterminate color="primary" size="36" />
         </div>
         <table v-else class="crud-table">
           <thead>
@@ -72,7 +72,7 @@
       <v-dialog transition="rm-dialog" v-model="modal" max-width="700" scrollable>
         <v-card class="modal-card">
           <div class="modal-header">
-            <v-icon color="var(--success)" class="mr-2">mdi-label-outline</v-icon>
+            <v-icon color="primary" class="mr-2">mdi-label-outline</v-icon>
             <span>{{ editando ? 'Editar Etiqueta' : 'Nueva Etiqueta' }}</span>
             <v-spacer />
             <v-btn icon="mdi-close" size="small" variant="text" @click="modal = false" />
@@ -274,7 +274,7 @@ onMounted(cargar)
 </script>
 
 <style scoped>
-.pg-container { padding: 24px; max-width: 1100px; margin: 0 auto; }
+.pg-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 .toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 .search-wrap { display: flex; align-items: center; gap: 8px; flex: 1; padding: 8px 12px; background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),.1); border-radius: 8px; }
@@ -311,7 +311,7 @@ onMounted(cargar)
 .field-group { margin-bottom: 14px; }
 .field-label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: rgba(var(--v-theme-on-surface),.5); margin-bottom: 6px; }
 .field-input { width: 100%; padding: 9px 12px; border: 1px solid rgba(var(--v-theme-on-surface),.15); border-radius: 8px; font-size: 13px; background: rgba(var(--v-theme-on-surface),.03); color: rgb(var(--v-theme-on-surface)); outline: none; transition: border-color .2s; box-sizing: border-box; }
-.field-input:focus { border-color: var(--success); }
+.field-input:focus { border-color: var(--rm-accent, #FFB800); }
 .field-input.field-error { border-color: var(--error); }
 .field-input:disabled { opacity: .55; cursor: not-allowed; }
 .field-textarea { resize: vertical; min-height: 72px; font-family: inherit; }
@@ -320,5 +320,5 @@ onMounted(cargar)
 .api-error { background: var(--error-wash); border: 1px solid var(--error); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: var(--error); margin-top: 8px; }
 .radio-group { display: flex; gap: 20px; }
 .radio-opt { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; color: rgb(var(--v-theme-on-surface)); }
-.radio-opt input[type="radio"] { accent-color: var(--success); width: 15px; height: 15px; }
+.radio-opt input[type="radio"] { accent-color: #C88A00; width: 15px; height: 15px; }
 </style>

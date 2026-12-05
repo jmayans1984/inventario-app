@@ -249,7 +249,7 @@ onMounted(cargar)
 </script>
 
 <style scoped>
-.pg-container { padding: 24px; max-width: 900px; margin: 0 auto; }
+.pg-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 .breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 16px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(var(--v-theme-on-surface),.45); }
 .bc-root { color: #C88A00; }

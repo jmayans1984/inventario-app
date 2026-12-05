@@ -17,7 +17,7 @@
       <!-- TABLA DE ÓRDENES -->
       <div class="op-card">
         <div v-if="loading" class="op-loading">
-          <v-progress-circular indeterminate color="var(--success)" size="40" />
+          <v-progress-circular indeterminate color="primary" size="40" />
         </div>
         <div v-else class="op-table-wrap">
           <table class="op-table">
@@ -51,9 +51,9 @@
                   <span :class="o.estado === 'COMPLETADA' ? 'chip-ok' : 'chip-pend'">{{ o.estado }}</span>
                 </td>
                 <td class="tc">
-                  <v-btn icon="mdi-eye-outline" size="x-small" variant="text" color="var(--indigo)" @click="verOrden(o)" />
+                  <v-btn icon="mdi-eye-outline" size="x-small" variant="text" color="primary" @click="verOrden(o)" />
                   <v-btn :icon="o.estado === 'COMPLETADA' ? 'mdi-undo-variant' : 'mdi-check-circle-outline'"
-                    size="x-small" variant="text" color="var(--success)" @click="toggleEstado(o)" />
+                    size="x-small" variant="text" color="primary" @click="toggleEstado(o)" />
                   <v-btn icon="mdi-delete-outline" size="x-small" variant="text" color="error"
                     :loading="eliminando === o.id" @click="eliminar(o)" />
                 </td>
@@ -67,7 +67,7 @@
       <v-dialog transition="rm-dialog" v-model="dlgNueva" max-width="980" persistent>
         <v-card class="modal-card">
           <div class="modal-header">
-            <v-icon color="var(--success)" class="mr-2">mdi-factory</v-icon>
+            <v-icon color="primary" class="mr-2">mdi-factory</v-icon>
             <span>Nueva Orden de Producción</span>
             <v-spacer />
             <v-btn icon="mdi-close" size="small" variant="text" @click="dlgNueva = false" />
@@ -99,7 +99,7 @@
 
             <!-- Loading sugerencia -->
             <div v-if="calculando" class="sug-loading">
-              <v-progress-circular indeterminate color="var(--success)" size="28" />
+              <v-progress-circular indeterminate color="primary" size="28" />
               <span>Calculando consumo de los últimos {{ form.dias }} días...</span>
             </div>
 
@@ -140,7 +140,7 @@
               <!-- Paso 4: materia prima necesaria -->
               <div class="mp-section">
                 <div class="mp-title">
-                  <v-icon size="16" color="var(--success)">mdi-basket-outline</v-icon>
+                  <v-icon size="16" color="primary">mdi-basket-outline</v-icon>
                   Materia prima necesaria para producir {{ fmtNum(form.cantidad) }} {{ sugerencia.receta.und }}
                 </div>
                 <div v-if="!sugerencia.ingredientes.length" class="mp-empty">
@@ -185,7 +185,7 @@
           </div>
           <div class="modal-footer">
             <v-btn variant="text" @click="dlgNueva = false">Cancelar</v-btn>
-            <v-btn color="var(--success)" variant="flat" prepend-icon="mdi-content-save-outline"
+            <v-btn color="primary" variant="flat" prepend-icon="mdi-content-save-outline"
               :disabled="!puedeGuardar" :loading="guardando" @click="guardarOrden">
               Guardar Orden
             </v-btn>
@@ -200,7 +200,7 @@
             <v-icon color="var(--indigo)" class="mr-2">mdi-clipboard-text-outline</v-icon>
             <span>Orden de Producción #{{ ordenVer?.orden?.id }}</span>
             <v-spacer />
-            <v-btn icon="mdi-printer-outline" size="small" variant="text" color="var(--success)" @click="imprimirOrden" />
+            <v-btn icon="mdi-printer-outline" size="small" variant="text" color="primary" @click="imprimirOrden" />
             <v-btn icon="mdi-close" size="small" variant="text" @click="dlgVer = false" />
           </div>
           <div class="modal-body" v-if="ordenVer">
@@ -554,7 +554,7 @@ onMounted(() => {
   background: rgb(var(--v-theme-surface)); color: rgb(var(--v-theme-on-surface));
   outline: none;
 }
-.field-input:focus { border-color: var(--success); }
+.field-input:focus { border-color: var(--rm-accent, #FFB800); }
 .field-select { cursor: pointer; }
 .cant-input { width: 160px; font-weight: 600; font-size: 16px; color: var(--success); }
 

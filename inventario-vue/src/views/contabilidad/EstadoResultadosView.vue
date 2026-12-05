@@ -34,7 +34,7 @@
         <v-btn color="secondary" variant="flat" prepend-icon="mdi-refresh" :loading="loading" rounded="lg" @click="cargar">
           Actualizar
         </v-btn>
-        <v-btn color="error" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf"
+        <v-btn color="primary" variant="flat" prepend-icon="mdi-file-pdf-box" :loading="generandoPdf"
                rounded="lg" :disabled="!data" @click="generarPDF">
           Imprimir PDF
         </v-btn>

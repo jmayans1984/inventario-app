@@ -11,7 +11,7 @@
           <v-btn variant="tonal" @click="abrirAnalisisFaltantes">
             <v-icon start>mdi-chart-line</v-icon>Análisis de Faltantes
           </v-btn>
-          <v-btn color="success" variant="flat" @click="abrirNuevo">
+          <v-btn color="primary" variant="flat" @click="abrirNuevo">
             <v-icon start>mdi-plus</v-icon>Nueva Orden
           </v-btn>
         </template>
@@ -64,7 +64,7 @@
       <!-- TABLA -->
       <div class="db-tabla-wrap">
         <div v-if="loading" class="db-loading">
-          <v-progress-circular indeterminate color="success" size="36" />
+          <v-progress-circular indeterminate color="primary" size="36" />
           <span>Cargando despachos...</span>
         </div>
         <table v-else class="db-table">
@@ -93,7 +93,7 @@
                     <span class="td-oc">{{ d.cliente_nombre || d.destino_nombre || d.orden_compra }}</span>
                   </template>
                   <template v-else>
-                    <v-icon size="14" color="success">mdi-store-outline</v-icon>
+                    <v-icon size="14" color="primary">mdi-store-outline</v-icon>
                     {{ d.cc_destino_nombre || d.cc_destino }}
                   </template>
                 </div>
@@ -103,7 +103,7 @@
               <td class="ta-c"><span class="estado-chip" :class="`est-${d.estado}`">{{ estadoLabel(d.estado) }}</span></td>
               <td class="ta-c">
                 <div class="acc-btns">
-                  <v-btn icon size="x-small" variant="text" color="success" title="Ver / Editar" @click="abrirDetalle(d)">
+                  <v-btn icon size="x-small" variant="text" color="primary" title="Ver / Editar" @click="abrirDetalle(d)">
                     <v-icon>{{ d.estado === 'PENDIENTE' && d.tipo !== 'VENTA' ? 'mdi-pencil' : 'mdi-eye' }}</v-icon>
                   </v-btn>
                   <v-btn icon size="x-small" variant="text" color="#6b7280" title="Imprimir"
@@ -147,7 +147,7 @@
           <v-card-text class="pa-5" style="max-height:75vh;overflow-y:auto">
             <!-- Cabecera de la orden -->
             <div class="form-sheet mb-4">
-              <div class="sheet-hdr"><v-icon size="15" color="success">mdi-information-outline</v-icon><span class="sheet-ttl">Información de la Orden</span></div>
+              <div class="sheet-hdr"><v-icon size="15" color="primary">mdi-information-outline</v-icon><span class="sheet-ttl">Información de la Orden</span></div>
               <v-row dense class="mt-2">
                 <v-col cols="12" sm="3">
                   <CampoFecha v-model="form.fecha" label="Fecha *" density="compact" variant="outlined"
@@ -185,7 +185,7 @@
             <!-- Grid de productos -->
             <div class="form-sheet">
               <div class="sheet-hdr mb-3">
-                <v-icon size="15" color="success">mdi-package-variant</v-icon>
+                <v-icon size="15" color="primary">mdi-package-variant</v-icon>
                 <span class="sheet-ttl">Productos a Despachar</span>
                 <span class="sheet-count">{{ productosConCantidad }} con cantidad</span>
                 <span v-if="totalUnidadesForm > 0" class="sheet-count sheet-count-alt">{{ totalUnidadesForm.toFixed(0) }} und. en total</span>
@@ -258,7 +258,7 @@
                   title="Trae los pedidos que este centro mandó por su enlace. Se habilita cuando ya cargó la lista de productos.">
                   Importar pedido
                 </v-btn>
-                <v-btn v-if="faltantesSinCantidad > 0" size="small" variant="tonal" color="success"
+                <v-btn v-if="faltantesSinCantidad > 0" size="small" variant="tonal" color="primary"
                   prepend-icon="mdi-auto-fix" @click="llenarFaltantes"
                   title="Llena la cantidad sugerida (el faltante) en los productos visibles. Si supera el stock disponible en bodega, la fila queda marcada en rojo.">
                   Llenar {{ faltantesSinCantidad }} faltante{{ faltantesSinCantidad !== 1 ? 's' : '' }}
@@ -277,7 +277,7 @@
 
               <!-- Cargando -->
               <div v-else-if="loadingGrid" class="grid-placeholder">
-                <v-progress-circular indeterminate color="success" size="28" />
+                <v-progress-circular indeterminate color="primary" size="28" />
                 <p>Cargando productos y stock...</p>
               </div>
 
@@ -380,7 +380,7 @@
           <v-card-actions class="pa-4">
             <v-spacer />
             <v-btn variant="text" @click="dlgForm=false" :disabled="guardando">Cancelar</v-btn>
-            <v-btn color="success" variant="elevated" :loading="guardando" @click="guardar"
+            <v-btn color="primary" variant="elevated" :loading="guardando" @click="guardar"
               :disabled="productosConCantidad === 0 || !form.cc_destino">
               {{ editandoId ? 'Guardar Cambios' : 'Crear Orden' }}
             </v-btn>
@@ -533,7 +533,7 @@
 
           <v-divider />
           <v-card-actions class="pa-4">
-            <v-btn variant="tonal" color="success" prepend-icon="mdi-printer-outline" @click="imprimirDespacho(detalleActivo)">
+            <v-btn variant="tonal" color="primary" prepend-icon="mdi-printer-outline" @click="imprimirDespacho(detalleActivo)">
               Imprimir Reporte
             </v-btn>
             <v-btn v-if="puedeEditarCantidades" variant="flat" color="primary" style="color:white"
@@ -544,7 +544,7 @@
             <v-spacer />
             <!-- Completar despacho por VENTA: genera salida por venta y pasa la orden de compra a EN REPARTO -->
             <v-btn v-if="detalleActivo.tipo === 'VENTA' && detalleActivo.estado !== 'COMPLETADO' && detalleActivo.estado !== 'CANCELADO'"
-              variant="flat" color="success" style="color:white" prepend-icon="mdi-truck-check-outline"
+              variant="flat" color="primary" style="color:white" prepend-icon="mdi-truck-check-outline"
               :loading="completandoVenta" @click="completarDespachoVenta(detalleActivo)">
               Despachar (Salida por Venta)
             </v-btn>
@@ -552,7 +552,7 @@
                  la versión light: acá no había con qué cerrar la orden, ni
                  siquiera después de reversarla. -->
             <v-btn v-if="puedeConfirmarDespacho"
-              variant="flat" color="success" style="color:white" prepend-icon="mdi-truck-check-outline"
+              variant="flat" color="primary" style="color:white" prepend-icon="mdi-truck-check-outline"
               :disabled="hayCambiosCantidades || totalDespachado === 0"
               :title="hayCambiosCantidades ? 'Guardá las cantidades antes de confirmar'
                     : totalDespachado === 0 ? 'No hay cantidades despachadas para registrar'
@@ -565,7 +565,7 @@
               :loading="reversando === detalleActivo.id" @click="reversar(detalleActivo)">
               Reversar
             </v-btn>
-            <v-btn variant="flat" color="error" @click="cerrarDetalle" style="color:white">Cerrar</v-btn>
+            <v-btn variant="flat" color="primary" @click="cerrarDetalle">Cerrar</v-btn>
           </v-card-actions>
         </v-card>
       </v-dialog>
@@ -576,7 +576,7 @@
            realmente despachado y no lo requerido. -->
       <v-dialog transition="rm-dialog" v-model="dlgConfirmar" max-width="560" scrollable>
         <v-card rounded="lg" class="dlg-card" v-if="detalleActivo">
-          <div class="dlg-header" style="background:linear-gradient(135deg,#10b981,#059669)">
+          <div class="dlg-header" style="background:linear-gradient(135deg,#2a2112,#171717)">
             <div class="dlg-header-left">
               <div class="dlg-header-icon"><v-icon color="white" size="20">mdi-truck-check-outline</v-icon></div>
               <div>
@@ -649,7 +649,7 @@
             </div>
             <v-spacer />
             <v-btn variant="text" :disabled="confirmandoDespacho" @click="dlgConfirmar=false">Cancelar</v-btn>
-            <v-btn variant="flat" color="success" style="color:white" prepend-icon="mdi-truck-check-outline"
+            <v-btn variant="flat" color="primary" style="color:white" prepend-icon="mdi-truck-check-outline"
               :loading="confirmandoDespacho" @click="confirmarDespacho">
               Confirmar y Registrar
             </v-btn>
@@ -680,7 +680,7 @@
                 </tbody>
               </table>
               <div class="text-right mt-2">
-                <v-btn color="success" variant="flat" @click="aceptarPedido(ped)">Aceptar</v-btn>
+                <v-btn color="primary" variant="flat" @click="aceptarPedido(ped)">Aceptar</v-btn>
               </div>
             </div>
           </v-card-text>
@@ -1852,7 +1852,7 @@ onMounted(async () => {
 .imp-cant { width: 90px; text-align: right; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 6px; font: inherit; }
 .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
 
-.db-container { padding: 24px; max-width: 1200px; margin: 0 auto; }
+.db-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 /* Breadcrumb */
 .db-breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
@@ -1885,7 +1885,7 @@ onMounted(async () => {
 .db-empty { text-align: center !important; padding: 50px 20px !important; color: rgba(var(--v-theme-on-surface),.4); font-size: 13px; }
 .ta-c { text-align: center; }
 
-.badge-id  { background: rgba(4,120,87,.12); color: var(--success); padding: 3px 8px; border-radius: 6px; font-weight: 600; font-size: 12px; font-family: var(--font-numeric); }
+.badge-id  { background: var(--rm-accent-wash, rgba(255,184,0,.12)); color: #9A6A00; padding: 3px 8px; border-radius: 6px; font-weight: 600; font-size: 12px; font-family: var(--font-numeric); }
 .badge-cod { background: rgba(6,182,212,.12); color: var(--indigo); padding: 2px 7px; border-radius: 6px; font-weight: 600; font-size: 11px; font-family: var(--font-numeric); }
 .badge-und { background: rgba(255,184,0,.12); color: var(--indigo); padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 600; }
 .multiplo-hint { font-size: 10px; font-weight: 600; color: var(--indigo); margin-top: 2px; text-align: center; }
@@ -1905,7 +1905,7 @@ onMounted(async () => {
 
 /* Dialog */
 .dlg-card { overflow: visible !important; }
-.dlg-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; background: linear-gradient(135deg,var(--success),var(--success)); }
+.dlg-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; background: linear-gradient(135deg,#2a2112,#171717); }
 
 .ventas-dlg-header { display: flex; align-items: center; padding: 14px 16px; background: linear-gradient(135deg,var(--indigo),var(--indigo)); }
 .ventas-dlg-sub { font-size: 11px; color: rgba(var(--v-theme-on-surface),.5); margin-bottom: 10px; }
@@ -1944,7 +1944,7 @@ onMounted(async () => {
   padding: 5px 11px; border-radius: 20px; cursor: pointer;
   transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out), color 150ms var(--ease-out);
 }
-.gf-chip:hover { border-color: var(--success); color: var(--success); }
+.gf-chip:hover { border-color: #C88A00; color: #9A6A00; }
 .gf-chip-on {
   background: color-mix(in srgb, var(--success) 14%, transparent);
   border-color: var(--success); color: var(--success);
@@ -2017,7 +2017,7 @@ onMounted(async () => {
   font-size: 13px; text-align: right; outline: none;
   transition: border-color .15s, background .15s;
 }
-.pg-cant-input:focus { border-color: var(--success); background: rgba(4,120,87,.06); }
+.pg-cant-input:focus { border-color: var(--rm-accent, #FFB800); background: rgba(4,120,87,.06); }
 .pg-cant-active { border-color: var(--success); background: rgba(4,120,87,.08); font-weight: 600; color: var(--success); }
 
 /* Detalle dialog */

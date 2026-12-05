@@ -9,7 +9,7 @@
       <template #actions>
         <v-btn
           v-if="rows.length > 0"
-          color="error"
+          color="primary"
           variant="flat"
           size="small"
           prepend-icon="mdi-file-pdf-box"

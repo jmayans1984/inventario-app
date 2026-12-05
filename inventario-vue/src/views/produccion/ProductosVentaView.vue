@@ -58,7 +58,7 @@
         <span class="count-badge">{{ filasFiltradas.length }} productos</span>
         <v-spacer />
         <v-btn
-          color="#10b981"
+          color="primary"
           variant="tonal"
           size="small"
           prepend-icon="mdi-refresh"
@@ -289,7 +289,7 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.pg-container { padding: 24px; max-width: 1200px; margin: 0 auto; }
+.pg-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 
 

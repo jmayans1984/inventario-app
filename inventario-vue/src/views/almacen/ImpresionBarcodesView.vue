@@ -97,7 +97,7 @@
                   :model-value="seleccionados.has(p.codigo)"
                   density="compact"
                   hide-details
-                  color="var(--success)"
+                  color="primary"
                   @click.stop="toggleProducto(p.codigo)"
                 />
               </td>
@@ -118,7 +118,7 @@
       <!-- BARRA INFERIOR -->
       <div class="bcv-bottom-bar">
         <v-btn variant="outlined" @click="toggleSeleccionarTodos">☑️ Todos / Ninguno</v-btn>
-        <v-btn color="var(--success)" variant="elevated" :disabled="seleccionados.size === 0" @click="imprimirSeleccionados">
+        <v-btn color="primary" variant="elevated" :disabled="seleccionados.size === 0" @click="imprimirSeleccionados">
           🖨️ Imprimir ({{ seleccionados.size }})
         </v-btn>
       </div>
@@ -248,7 +248,7 @@ onMounted(cargar)
 </script>
 
 <style scoped>
-.bcv-container { padding: 24px; max-width: 1200px; margin: 0 auto; padding-bottom: 90px; }
+.bcv-container { padding: 24px; max-width: 1400px; margin: 0 auto; padding-bottom: 90px; }
 
 .bcv-opciones { display: flex; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
 
@@ -267,7 +267,7 @@ onMounted(cargar)
 .bcv-row { cursor: pointer; border-bottom: 1px solid rgba(var(--v-theme-on-surface),.05); transition: background-color .15s ease, box-shadow .15s ease; }
 .bcv-row:last-child { border-bottom: none; }
 .bcv-row:hover { background: rgba(var(--v-theme-on-surface),.02); }
-.bcv-row.sel { background: var(--success-wash); box-shadow: inset 3px 0 0 var(--success); }
+.bcv-row.sel { background: var(--rm-accent-wash, rgba(255,184,0,.1)); box-shadow: inset 3px 0 0 #FFB800; }
 .bcv-table tbody td { padding: 10px 14px; color: rgb(var(--v-theme-on-surface)); }
 .bcv-th-check { width: 54px; }
 .bcv-th-cod { width: 120px; }
@@ -283,7 +283,7 @@ onMounted(cargar)
 .bcv-und-badge { background: rgba(255,184,0,.12); color: var(--indigo); padding: 2px 7px; border-radius: 5px; font-size: 12px; font-weight: 600; }
 .bcv-empty-dash { color: rgba(var(--v-theme-on-surface),.3); }
 .bcv-chip-on, .bcv-chip-off { display: inline-flex; align-items: center; justify-content: center; min-width: 86px; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-.bcv-chip-on { background: var(--success-wash); color: var(--success); }
+.bcv-chip-on { background: var(--rm-accent-wash, rgba(255,184,0,.12)); color: #9A6A00; }
 .bcv-chip-off { background: rgba(var(--v-theme-on-surface),.05); color: rgba(var(--v-theme-on-surface),.48); }
 
 .bcv-bottom-bar {

@@ -14,14 +14,14 @@
             <v-icon start>mdi-content-save-outline</v-icon>
             Guardar {{ pendientes.size }} precio{{ pendientes.size > 1 ? 's' : '' }}
           </v-btn>
-          <v-btn color="warning" variant="flat" rounded="lg" @click="abrirNuevo">
+          <v-btn color="primary" variant="flat" rounded="lg" @click="abrirNuevo">
             <v-icon start>mdi-plus</v-icon> Nuevo Artículo
           </v-btn>
         </template>
       </PageHeader>
 
       <!-- ALERTA INFO -->
-      <v-alert type="info" variant="tonal" density="compact" class="mb-4" icon="mdi-lightbulb-outline">
+      <v-alert color="primary" variant="tonal" density="compact" class="mb-4 rm-info" icon="mdi-lightbulb-outline">
         Los precios ingresados aquí son los precios de <strong>compra/costo</strong> por unidad.
         Estos precios se usan para calcular el costo de las recetas.
         Las <strong>subrecetas</strong> actualizan su precio automáticamente al recalcular costos.
@@ -48,7 +48,7 @@
 
       <!-- TABLA -->
       <div class="ra-table-card">
-        <v-progress-linear v-if="loading" indeterminate color="#f59e0b" height="3" />
+        <v-progress-linear v-if="loading" indeterminate color="primary" height="3" />
 
         <!-- Vista AGRUPADA (Todos los grupos) -->
         <v-table v-if="filtroGrupo === 'TODOS'" density="compact" class="ra-table">
@@ -71,7 +71,7 @@
                   <div class="d-flex align-center gap-2">
                     <v-icon size="14" color="#d97706">mdi-tag-outline</v-icon>
                     <span class="group-nombre">{{ group.nombre }}</span>
-                    <v-chip size="x-small" color="#f59e0b" variant="tonal" class="ml-1">
+                    <v-chip size="x-small" color="primary" variant="tonal" class="ml-1">
                       {{ group.items.length }}
                     </v-chip>
                   </div>
@@ -370,7 +370,7 @@
         <v-divider />
         <v-card-actions class="pa-4 justify-end gap-2">
           <v-btn variant="text" @click="dlg=false">Cancelar</v-btn>
-          <v-btn color="warning" variant="flat" rounded="lg" :loading="guardando" @click="guardar">
+          <v-btn color="primary" variant="flat" rounded="lg" :loading="guardando" @click="guardar">
             <v-icon start>mdi-content-save-outline</v-icon>
             {{ editando ? 'Guardar' : 'Crear' }}
           </v-btn>
@@ -400,7 +400,7 @@
         <v-divider />
         <v-card-actions class="pa-4 justify-end gap-2">
           <v-btn variant="text" @click="dlgPrecio=false">Cancelar</v-btn>
-          <v-btn color="warning" variant="flat" rounded="lg" :loading="guardandoPrecio" @click="guardarPrecio">
+          <v-btn color="primary" variant="flat" rounded="lg" :loading="guardandoPrecio" @click="guardarPrecio">
             <v-icon start>mdi-check</v-icon>Actualizar
           </v-btn>
         </v-card-actions>

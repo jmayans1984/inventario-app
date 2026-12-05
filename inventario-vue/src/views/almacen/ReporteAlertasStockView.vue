@@ -9,7 +9,7 @@
       >
         <template #actions>
           <v-btn
-            color="var(--error)"
+            color="primary"
             variant="elevated"
             prepend-icon="mdi-magnify"
             :loading="loading"
@@ -17,7 +17,7 @@
           >Generar</v-btn>
           <v-btn
             v-if="grupos.length"
-            color="error"
+            color="primary"
             variant="outlined"
             prepend-icon="mdi-file-pdf-box"
             class="ml-2"
@@ -48,7 +48,7 @@
 
       <!-- SIN ALERTAS -->
       <div v-else-if="grupos.length === 0" class="as-empty-state as-ok">
-        <v-icon size="56" color="var(--success)">mdi-check-circle-outline</v-icon>
+        <v-icon size="56" color="success">mdi-check-circle-outline</v-icon>
         <p style="color:var(--success);font-weight:600">¡Todo en orden!</p>
         <p>No hay productos por debajo del stock mínimo en la Bodega Maestra<span v-if="bodega"> ({{ bodega }})</span>.</p>
       </div>

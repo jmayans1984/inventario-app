@@ -10,7 +10,7 @@
         <v-btn
           v-if="gastos.length > 0"
           size="large"
-          color="error"
+          color="primary"
           variant="flat"
           prepend-icon="mdi-file-pdf-box"
           :loading="generandoPdf"

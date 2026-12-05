@@ -51,7 +51,7 @@
           </div>
           <div class="filtro-group">
             <label class="filtro-label">&nbsp;</label>
-            <v-btn color="warning" variant="flat" rounded="lg" :loading="loading"
+            <v-btn color="primary" variant="flat" rounded="lg" :loading="loading"
               :disabled="!fechaInicio || !fechaFin" @click="consultar" size="large">
               <v-icon start>mdi-magnify</v-icon>Consultar
             </v-btn>

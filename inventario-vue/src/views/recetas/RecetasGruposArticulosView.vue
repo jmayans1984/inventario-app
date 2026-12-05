@@ -8,7 +8,7 @@
         :crumbs="['Recetas', 'Configuración', 'Grupos de Artículos']"
       >
         <template #actions>
-          <v-btn color="warning" variant="flat" rounded="lg" @click="abrirNuevo">
+          <v-btn color="primary" variant="flat" rounded="lg" @click="abrirNuevo">
             <v-icon start>mdi-plus</v-icon> Nuevo Grupo
           </v-btn>
         </template>
@@ -27,7 +27,7 @@
 
       <!-- TABLA -->
       <div class="ga-card">
-        <v-progress-linear v-if="loading" indeterminate color="#f59e0b" height="3" />
+        <v-progress-linear v-if="loading" indeterminate color="primary" height="3" />
 
         <table class="ga-table">
           <thead>
@@ -102,7 +102,7 @@
         <v-divider />
         <v-card-actions class="pa-4 justify-end gap-2">
           <v-btn variant="text" @click="dlg = false">Cancelar</v-btn>
-          <v-btn color="warning" variant="flat" rounded="lg" :loading="guardando" @click="guardar">
+          <v-btn color="primary" variant="flat" rounded="lg" :loading="guardando" @click="guardar">
             <v-icon start>mdi-content-save-outline</v-icon>
             {{ editando ? 'Guardar' : 'Crear' }}
           </v-btn>
@@ -260,7 +260,7 @@ onMounted(cargar)
 </script>
 
 <style scoped>
-.ga-container { padding: 24px; max-width: 900px; margin: 0 auto; }
+.ga-container { padding: 24px; max-width: 1400px; margin: 0 auto; }
 
 .ga-filters { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
 .ga-hint    { display: flex; align-items: center; gap: 4px; }

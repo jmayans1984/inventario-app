@@ -10,7 +10,7 @@
         <template #actions>
           <v-btn
             v-if="datos"
-            color="error"
+            color="primary"
             variant="flat"
             prepend-icon="mdi-file-pdf-box"
             size="small"

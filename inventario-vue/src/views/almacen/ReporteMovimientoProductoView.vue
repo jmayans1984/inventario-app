@@ -69,7 +69,7 @@
 
           <div class="mp-field mp-field--btn">
             <v-btn
-              color="var(--indigo)"
+              color="primary"
               variant="elevated"
               prepend-icon="mdi-magnify"
               :loading="loading"
@@ -79,7 +79,7 @@
             </v-btn>
             <v-btn
               v-if="productosAgrupados.length > 0"
-              color="error"
+              color="primary"
               variant="outlined"
               prepend-icon="mdi-file-pdf-box"
               class="ml-2"
@@ -207,6 +207,7 @@
 </template>
 
 <script setup>
+import PageHeader from '../../components/common/PageHeader.vue'
 import { ref, computed } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import { useAuthStore } from '../../stores/auth'
