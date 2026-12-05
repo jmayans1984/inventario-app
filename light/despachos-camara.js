@@ -42,13 +42,28 @@
         }, INACTIVO_MS);
     }
 
+    // El navegador deja el audio mudo si no se activa desde un toque del usuario (y a veces lo suspende
+    // al apagar/encender la cámara): se prepara en cada encendido y se reanuda antes de cada pitido.
+    function audioListo() {
+        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+        if (!C.audio || C.audio.state === 'closed') C.audio = new AC();
+        if (C.audio.state !== 'running') { try { C.audio.resume(); } catch (e) {} }
+        return C.audio;
+    }
+    function prepararAudio() {
+        try {
+            const a = audioListo(); if (!a) return;
+            const o = a.createOscillator(), g = a.createGain(); g.gain.value = 0.0001;   // sonido casi mudo que "desbloquea" el audio
+            o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + 0.02);
+        } catch (e) {}
+    }
+
     function pitido() {
         try {
-            const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-            C.audio = C.audio || new AC();
-            const o = C.audio.createOscillator(), g = C.audio.createGain();
+            const a = audioListo(); if (!a) return;
+            const o = a.createOscillator(), g = a.createGain();
             o.type = 'sine'; o.frequency.value = 1250; g.gain.value = 0.12;
-            o.connect(g); g.connect(C.audio.destination); o.start(); o.stop(C.audio.currentTime + 0.09);
+            o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + 0.09);
         } catch (e) {}
     }
 
@@ -76,6 +91,7 @@
 
     async function iniciar() {
         if (C.activa || C.iniciando) return;
+        prepararAudio();
         const cam = $('scCam'); if (!cam) return;
         if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) {
             aviso('Este navegador no permite usar la cámara'); return;
@@ -177,7 +193,7 @@
         if (top && s) s.style.setProperty('--sc-top-h', Math.ceil(top.getBoundingClientRect().height) + 'px');
     }
 
-    window.camaraEncender = () => { guarda(true); iniciar(); };
+    window.camaraEncender = () => { prepararAudio(); guarda(true); iniciar(); };
     window.camaraApagar = () => { detener(true); };
     // Zoom óptico/digital del celular: ayuda con códigos pequeños (1× → 2× → 3×)
     async function ponerZoom(z) {
