@@ -1337,5 +1337,6 @@
   .rcb-std.rcb-std .rec-table { border-collapse: separate !important; border-spacing: 0; }
   .rcb-std.rcb-std .rec-table thead th { border-bottom: 3px solid #FFB800 !important; }
   .rcb-std.rcb-std .rec-table tbody tr:first-child td { border-top: 0 !important; }
+  .rcb-std.rcb-std .rec-table thead th { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; border-bottom: 0 !important; }
   .rcb-std.rcb-std .rec-badge { font-weight: 800; }
 }
