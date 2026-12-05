@@ -313,4 +313,5 @@ html.rm-premium .page-body {
   transition: transform 400ms var(--rm-ease-out), filter 400ms var(--rm-ease-out);
   transform-origin: 50% 0;
 }
-html.rm-premium.v-overlay-scroll-blocked .page-body { transform: scale(0.985); filter: saturate(0.85); }
+/* Solo con modales: un transform/filter en .page-body vuelve su contenedor a los paneles laterales (position: fixed) y rompe sus clics */
+html.rm-premium.v-overlay-scroll-blocked .page-body:not(:has(.v-navigation-drawer--active)) { transform: scale(0.985); filter: saturate(0.85); }

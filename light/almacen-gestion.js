@@ -228,10 +228,10 @@ function renderFormulario() {
         <div class="table-container" style="margin-top:20px">
             <div style="padding:16px;border-bottom:1px solid var(--border);font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
                 <span>📦 Productos de Inventario</span>
-                <div style="display:flex;gap:8px;align-items:center;flex:1;justify-content:flex-end;flex-wrap:wrap">
+                <div style="display:flex;gap:8px;align-items:center;flex:1 1 100%;flex-wrap:nowrap">
                     <input type="text" id="buscarProducto" placeholder="🔍 Buscar producto..."
                         oninput="filtrarProductos(this.value)"
-                        style="flex:1;max-width:220px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;background:var(--bg-primary);color:var(--text-primary)">
+                        style="flex:1;min-width:0;max-width:none;padding:9px 12px;border:1px solid var(--border);border-radius:6px;font-size:13px;background:var(--bg-primary);color:var(--text-primary)">
                     <button class="btn btn-secondary" style="font-size:12px;padding:6px 12px" onclick="limpiarCantidades()">Limpiar</button>
                 </div>
             </div>

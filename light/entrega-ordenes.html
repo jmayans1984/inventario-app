@@ -62,7 +62,7 @@
         }
 
         .delivery-code {
-            font-family: 'JetBrains Mono', monospace;
+            font-family:var(--font-numeric);
             font-weight: 700;
             font-size: 1.1rem;
             color: var(--accent);
@@ -173,6 +173,26 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+
+        /* ── Rediseño móvil: tarjetas compactas con UNA acción principal ── */
+        .delivery-container { padding: 6px 12px 24px; }
+        .delivery-header { text-align: left; margin-bottom: 14px; }
+        .delivery-header h1 { font-size: 20px; line-height: 1.2; margin: 6px 0 4px; letter-spacing: -.3px; }
+        .delivery-header p { font-size: 13px; margin: 0; }
+        .delivery-cards { grid-template-columns: 1fr; gap: 12px; }
+        .delivery-card { padding: 14px; gap: 12px; border: 0; box-shadow: var(--shadow-md); background: var(--surface); }
+        .delivery-card:hover { transform: none; }
+        .delivery-card-header { padding-bottom: 10px; }
+        .delivery-code { font-size: 17px; }
+        .delivery-info { gap: 6px; }
+        .delivery-info-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+        .delivery-info-label { font-size: 12px; }
+        .delivery-info-value { font-size: 14px; text-align: right; }
+        .delivery-card .delivery-actions { order: 2; }
+        .delivery-upload-label { order: 1; padding: 14px; font-size: 15px; border-radius: 12px; background: linear-gradient(180deg, #FFC933, #F5B000); color: #1a1a1a; box-shadow: var(--shadow-btn); }
+        .delivery-print-btn { padding: 11px; font-size: 13.5px; border-radius: 10px; }
+        .delivery-card .delivery-print-btn[style] { background: var(--bg-tertiary) !important; color: var(--text-primary) !important; border: 1px solid var(--border) !important; }
+        .delivery-card > div:last-child { order: 1; }
     </style>
 </head>
 <body>

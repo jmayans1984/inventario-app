@@ -160,6 +160,16 @@
                 if (tx.trim() && tx.trim() !== '—' && tx.trim() !== '-') { i.t++; if (tipo === 'money' || tipo === 'qty' || tipo === 'pct') i.n++; }
             }
         });
+        // Tablas anchas → tarjetas en el celular (la CSS lo aplica solo ≤ 640px): cada celda lleva su rótulo
+        if (cab.length >= 5 && !tabla.classList.contains('no-cards') && !tabla.closest('.no-cards')) {
+            tabla.classList.add('rm-cards');
+            var rot = []; for (var h = 0; h < cab.length; h++) rot.push((cab[h].textContent || '').replace(/\s+/g, ' ').trim());
+            filas.forEach(function (f) {
+                var full = f.cells.length === rot.length;
+                f.classList.toggle('rm-sep', f.cells.length === 1);
+                for (var c = 0; c < f.cells.length; c++) { if (full && rot[c]) f.cells[c].setAttribute('data-label', rot[c]); }
+            });
+        }
         cols.forEach(function (i, c) {
             var num = !!i && i.t >= 1 && i.n / i.t >= 0.8;
             if (cab[c] && cab.length === filas[0].cells.length) { if (num) cab[c].setAttribute('data-col', 'num'); else cab[c].removeAttribute('data-col'); }

@@ -139,7 +139,7 @@ function renderizarTarjetasOrdenes(ordenes) {
 
                 <!-- CÓDIGO ORDEN -->
                 <div style="
-                    font-family: 'JetBrains Mono', monospace;
+                    font-family:var(--font-numeric);
                     font-size: 1.3rem;
                     font-weight: 700;
                     color: var(--success);
@@ -163,7 +163,7 @@ function renderizarTarjetasOrdenes(ordenes) {
                     </div>
                     <div>
                         <span style="font-size: 0.85rem; color: var(--text-secondary);">Total</span>
-                        <div style="font-size: 1.2rem; font-weight: 700; color: var(--accent); font-family: 'JetBrains Mono', monospace;">
+                        <div style="font-size: 1.2rem; font-weight: 700; color: var(--accent); font-family:var(--font-numeric);">
                             ${parseFloat(orden.total).toFixed(2)}
                         </div>
                     </div>
@@ -232,11 +232,11 @@ function mostrarModalDetallesOrden(orden, detalles) {
 
         detallesHTML += `
             <tr style="border-bottom: 1px solid var(--border);">
-                <td style="padding: 0.75rem; font-family: 'JetBrains Mono', monospace; font-weight: 600;">${detalle.producto_venta}</td>
+                <td style="padding: 0.75rem; font-family:var(--font-numeric); font-weight: 600;">${detalle.producto_venta}</td>
                 <td style="padding: 0.75rem;">${detalle.producto_nombre || '-'}</td>
                 <td style="padding: 0.75rem; text-align: right;">${parseFloat(detalle.cantidad).toFixed(2)}</td>
-                <td style="padding: 0.75rem; text-align: right; font-family: 'JetBrains Mono', monospace;">${parseFloat(detalle.precio_unitario).toFixed(2)}</td>
-                <td style="padding: 0.75rem; text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 600;">${subtotal.toFixed(2)}</td>
+                <td style="padding: 0.75rem; text-align: right; font-family:var(--font-numeric);">${parseFloat(detalle.precio_unitario).toFixed(2)}</td>
+                <td style="padding: 0.75rem; text-align: right; font-family:var(--font-numeric); font-weight: 600;">${subtotal.toFixed(2)}</td>
             </tr>
         `;
     });
@@ -282,7 +282,7 @@ function mostrarModalDetallesOrden(orden, detalles) {
         <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--border);">
             <div>
                 <span style="font-size: 0.85rem; color: var(--text-secondary);">Código Orden</span>
-                <div style="font-size: 1.1rem; font-weight: 700; color: var(--success); font-family: 'JetBrains Mono', monospace;">${orden.codigo}</div>
+                <div style="font-size: 1.1rem; font-weight: 700; color: var(--success); font-family:var(--font-numeric);">${orden.codigo}</div>
             </div>
             <div>
                 <span style="font-size: 0.85rem; color: var(--text-secondary);">Fecha</span>
@@ -313,7 +313,7 @@ function mostrarModalDetallesOrden(orden, detalles) {
         </div>
 
         <div style="text-align: right; padding-top: 1rem; border-top: 2px solid var(--border);">
-            <div style="font-size: 1.3rem; font-weight: 700; color: var(--accent); font-family: 'JetBrains Mono', monospace;">
+            <div style="font-size: 1.3rem; font-weight: 700; color: var(--accent); font-family:var(--font-numeric);">
                 Total: ${parseFloat(orden.total).toFixed(2)}
             </div>
         </div>
@@ -422,7 +422,7 @@ function mostrarModalEditarOrden(orden, detalles) {
                         style="width: 60px; padding: 0.4rem; text-align: right; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-secondary); color: var(--text-primary);"
                     >
                 </td>
-                <td style="padding: 0.5rem 1rem; text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--text-secondary);">
+                <td style="padding: 0.5rem 1rem; text-align: right; font-family:var(--font-numeric); font-weight: 600; color: var(--text-secondary);">
                     <span class="subtotal-edit" data-idx="${idx}">${(parseFloat(det.cantidad) * parseFloat(det.precio_unitario)).toFixed(2)}</span>
                 </td>
                 <td style="padding: 0.5rem 1rem; text-align: center;">
@@ -472,7 +472,7 @@ function mostrarModalEditarOrden(orden, detalles) {
                         border-radius: 6px;
                         background: var(--bg-secondary);
                         color: var(--text-primary);
-                        font-family: 'JetBrains Mono', monospace;
+                        font-family:var(--font-numeric);
                         font-weight: 600;
                         cursor: not-allowed;
                     ">
@@ -515,7 +515,7 @@ function mostrarModalEditarOrden(orden, detalles) {
                         border-radius: 6px;
                         background: var(--bg-secondary);
                         color: var(--text-primary);
-                        font-family: monospace;
+                        font-family:var(--font-numeric);
                         min-height: 80px;
                         text-transform: uppercase;
                         resize: vertical;
@@ -546,7 +546,7 @@ function mostrarModalEditarOrden(orden, detalles) {
 
                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--bg-secondary); border-radius: 6px;">
                     <span style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">Total:</span>
-                    <span id="totalEditOrden" style="font-size: 1.3rem; font-weight: 700; color: var(--accent); font-family: 'JetBrains Mono', monospace;">0.00</span>
+                    <span id="totalEditOrden" style="font-size: 1.3rem; font-weight: 700; color: var(--accent); font-family:var(--font-numeric);">0.00</span>
                 </div>
             </div>
 
@@ -732,7 +732,7 @@ function mostrarSoporteEntrega(codigo) {
                         border-radius: 6px;
                         background: var(--bg-secondary);
                         color: var(--text-primary);
-                        font-family: 'JetBrains Mono', monospace;
+                        font-family:var(--font-numeric);
                         font-weight: 600;
                         cursor: not-allowed;
                     ">

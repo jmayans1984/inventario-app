@@ -86,15 +86,14 @@ function cambiarLiq(id) {
 // ── Render ────────────────────────────────────────────────────────
 function renderTodo() {
     let html = `
-        <div style="background:linear-gradient(135deg,#1a0a2e,#2d1b69);border-radius:16px;padding:16px;margin-bottom:14px;color:white">
-            <div style="font-size:15px;font-weight:800;margin-bottom:2px">📄 RECIBOS DE PAGO — PAY STUBS</div>
+        <div style="background:var(--surface);box-shadow:var(--shadow-md);border-radius:var(--radius-card);padding:16px;margin-bottom:14px;color:var(--text-primary)">
             ${liqActual ? `<div style="font-size:11px;opacity:.7">${fmtFecha(liqActual.semana_inicio)} — ${fmtFecha(liqActual.semana_fin)}
-                <span style="background:rgba(255,255,255,.15);padding:2px 8px;border-radius:5px;font-size:10px;font-weight:800;margin-left:6px">${liqActual.estado}</span></div>` : ''}
-            <select onchange="cambiarLiq(this.value)" style="width:100%;height:42px;margin-top:10px;padding:0 10px;border-radius:10px;border:none;font-size:14px;background:rgba(255,255,255,.95)">
+                <span style="background:var(--bg-tertiary);padding:2px 8px;border-radius:5px;font-size:10px;font-weight:800;margin-left:6px">${liqActual.estado}</span></div>` : ''}
+            <select onchange="cambiarLiq(this.value)" style="width:100%;height:42px;margin-top:10px;padding:0 10px;border-radius:10px;border:1px solid var(--border-light);font-size:16px;background:var(--bg-primary);color:var(--text-primary)">
                 <option value="">— Seleccionar nómina —</option>
                 ${liquidaciones.map(l => `<option value="${l.id}" ${String(l.id) === String(liqSelId) ? 'selected' : ''}>${fmtFecha(l.semana_inicio)} · ${l.estado}</option>`).join('')}
             </select>
-            ${lineas.length ? `<button onclick="imprimirTodos()" style="width:100%;margin-top:10px;background:rgba(139,92,246,.5);color:white;border:none;padding:11px;border-radius:10px;font-size:13px;font-weight:700">🖨 Imprimir Todos</button>` : ''}
+            ${lineas.length ? `<button onclick="imprimirTodos()" style="width:100%;margin-top:10px;background:#FFB800;color:#1a1a1a;border:none;padding:11px;border-radius:10px;font-size:13px;font-weight:700">🖨 Imprimir Todos</button>` : ''}
         </div>`;
 
     if (liqActual && lineas.length) {

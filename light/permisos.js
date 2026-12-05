@@ -160,6 +160,29 @@
             }
         })
 
+        // Lo que el usuario SÍ puede ver, para quien lo necesite (inicio, buscador, recientes).
+        const modulosOk = Object.keys(SUBMODULOS).filter(m => moduloTieneAlgoActivo(m, bloqueadas));
+        window.rmPermitido = {
+            bloqueadas,
+            modulos: modulosOk,
+            ruta: ruta => !coincide(bloqueadas, ruta),
+            modulo: m => modulosOk.indexOf(m) >= 0,
+        };
+
+        // Barra inferior: solo los módulos permitidos (Inicio siempre).
+        const nav = document.querySelector('.rm-nav');
+        if (nav) {
+            nav.querySelectorAll('.rm-nav__it').forEach(a => {
+                const m = (a.getAttribute('href') || '').replace('.html', '');
+                if (m !== 'principal' && modulosOk.indexOf(m) < 0) a.remove();
+            });
+            const items = [...nav.querySelectorAll('.rm-nav__it')];
+            let on = items.findIndex(a => a.classList.contains('is-on'));
+            if (on < 0) on = 0;
+            nav.style.setProperty('--rm-nav-n', items.length);
+            nav.style.setProperty('--rm-nav-i', on);
+        }
+
         // Inicio: un módulo sin ningún submódulo disponible se oculta entero.
         document.querySelectorAll('[data-modulo]').forEach(el => {
             const modulo = el.getAttribute('data-modulo')
@@ -169,6 +192,7 @@
                 el.remove()
             }
         })
+        document.dispatchEvent(new CustomEvent('rm-permisos'));
     }
 
     document.addEventListener('DOMContentLoaded', aplicarPermisos)

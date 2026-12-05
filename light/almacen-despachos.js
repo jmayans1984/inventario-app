@@ -70,6 +70,15 @@ function mostrarScreen(id) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// Flecha de la barra superior: retrocede un paso dentro del módulo
+window.rmAtras = function () {
+    const a = document.querySelector('.screen.active'), id = a ? a.id.replace('screen-', '') : '';
+    if (id === 'escaneo')      { volverAlDetalle(); return true; }
+    if (id === 'confirmacion') { mostrarScreen('detalle'); return true; }
+    if (id === 'detalle')      { mostrarScreen('lista'); cargarOrdenes(); return true; }
+    return false;
+};
+
 // ══════════════════════════════════════════════════════════════
 // PANTALLA 1 — LISTA DE ÓRDENES
 // ══════════════════════════════════════════════════════════════
@@ -216,7 +225,7 @@ function renderDetalle() {
 
     document.getElementById('detalleContenido').innerHTML = `
         <div class="det-top no-print">
-            <button class="btn btn-secondary" onclick="mostrarScreen('lista');cargarOrdenes()"><i data-icono="volver"></i> Órdenes</button>
+            <span class="det-crumb">Órdenes › Orden #${o.id}</span>
             <span class="estado-badge est-${est}">${estadoLabel(est)}</span>
         </div>
 
@@ -236,6 +245,13 @@ function renderDetalle() {
 
         <div class="det-acciones no-print">${acciones}</div>
 
+        <div class="sc-obs">
+            <label for="detalleObservacionesField">Observaciones del despacho</label>
+            <textarea id="detalleObservacionesField" rows="3"
+                placeholder="Agrega notas o comentarios sobre este despacho..."
+                onchange="guardarObservacionesDetalle()">${o.observaciones || ''}</textarea>
+        </div>
+
         <div style="overflow-x:auto;margin-bottom:16px">
             <table class="det-table">
                 <thead><tr>
@@ -248,12 +264,6 @@ function renderDetalle() {
             </table>
         </div>
 
-        <details class="sc-obs">
-            <summary>Observaciones del despacho</summary>
-            <textarea id="detalleObservacionesField"
-                placeholder="Agrega notas o comentarios sobre este despacho..."
-                onchange="guardarObservacionesDetalle()">${o.observaciones || ''}</textarea>
-        </details>
     `;
     if (window.hidratarIconos) window.hidratarIconos(document.getElementById('detalleContenido'));
 }
@@ -1752,7 +1762,7 @@ function mostrarAsociadorBarcode(barcode) {
 
     const botonCargarTodos = `
         <button onclick="cargarTodosLosProductos()" style="width:100%;padding:12px;margin-bottom:12px;
-                border-radius:12px;border:none;cursor:pointer;background:#3b82f6;color:white;
+                border-radius:12px;border:none;cursor:pointer;background:#52525B;color:white;
                 font-size:13px;font-weight:700">
             📦 Cargar todos los productos de bodega
         </button>
@@ -1870,7 +1880,7 @@ async function seleccionarProductoParaBarcode(productoCodigo) {
     panel.innerHTML = `
       <div style="padding:20px 16px 16px">
         <div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Código escaneado</div>
-        <div style="font-size:15px;font-weight:700;font-family:monospace;margin-bottom:16px">${barcode}</div>
+        <div style="font-size:15px;font-weight:700;font-family:var(--font-numeric);margin-bottom:16px">${barcode}</div>
         <div style="font-size:13px;color:var(--text-secondary);margin-bottom:8px">
           ¿Cuántas <strong>unidades</strong> representa este código de barras?
         </div>
@@ -1902,7 +1912,7 @@ async function seleccionarProductoParaBarcode(productoCodigo) {
                       cursor:pointer;transition:opacity .1s;touch-action:manipulation;user-select:none">${n}</button>`
             ).join('')}
             <button onclick="factorOtroBorrar()" style="padding:0;height:72px;border-radius:14px;border:none;
-                    background:#7c3aed;color:white;font-size:28px;font-weight:700;
+                    background:#171717;color:white;font-size:28px;font-weight:700;
                     cursor:pointer;touch-action:manipulation;user-select:none">⌫</button>
             <button onclick="factorOtroDigit(0)" style="padding:0;height:72px;border-radius:14px;border:1.5px solid var(--border-color);
                     background:var(--bg-card);color:var(--text-primary);font-size:28px;font-weight:700;
@@ -2338,7 +2348,7 @@ function seleccionarProductoManual(codigo) {
                           cursor:pointer;touch-action:manipulation;user-select:none">${n}</button>`
                 ).join('')}
                 <button onclick="manualCantBorrar()" style="padding:0;height:72px;border-radius:14px;border:none;
-                        background:#7c3aed;color:white;font-size:28px;font-weight:700;
+                        background:#171717;color:white;font-size:28px;font-weight:700;
                         cursor:pointer;touch-action:manipulation;user-select:none">⌫</button>
                 <button onclick="manualCantDigit(0)" style="padding:0;height:72px;border-radius:14px;border:1.5px solid var(--border-color);
                         background:var(--bg-card);color:var(--text-primary);font-size:28px;font-weight:700;
@@ -2461,7 +2471,7 @@ async function abrirAnalisisFaltantes() {
     overlay.style.display = 'flex';
 
     const content = document.getElementById('analisisContenido');
-    content.innerHTML = '<div style="text-align:center;padding:40px"><div class="loading-spinner" style="margin:0 auto 16px;border-top-color:#3b82f6"></div><p style="color:var(--text-secondary);font-size:14px">Analizando despachos pendientes...</p></div>';
+    content.innerHTML = '<div style="text-align:center;padding:40px"><div class="loading-spinner" style="margin:0 auto 16px;border-top-color:#52525B"></div><p style="color:var(--text-secondary);font-size:14px">Analizando despachos pendientes...</p></div>';
 
     try {
         const empresa = getEmpresa();
@@ -2529,12 +2539,12 @@ async function abrirAnalisisFaltantes() {
 
         const filas = analisis.map(item => `
             <tr style="${item.ok ? 'background:rgba(16,185,129,.04)' : 'background:rgba(239,68,68,.04)'}">
-                <td style="padding:10px 8px;font-family:monospace;font-size:11px;color:#6366f1;white-space:nowrap">${item.codigo}</td>
+                <td style="padding:10px 8px;font-family:var(--font-numeric);font-size:11px;color:#C88A00;white-space:nowrap">${item.codigo}</td>
                 <td style="padding:10px 8px">
                     <div style="font-weight:600;font-size:13px">${item.nombre}</div>
                     <div style="font-size:11px;color:var(--text-tertiary)">${item.grupo_nombre}</div>
                 </td>
-                <td style="padding:10px 8px;text-align:center;font-size:10px;font-weight:700;color:#3b82f6">${item.und}</td>
+                <td style="padding:10px 8px;text-align:center;font-size:10px;font-weight:700;color:#52525B">${item.und}</td>
                 <td style="padding:10px 8px;text-align:center;font-weight:700;font-size:13px">${item.requerido.toFixed(0)}</td>
                 <td style="padding:10px 8px;text-align:center;font-weight:600;font-size:13px;color:${item.disponible > 0 ? '#10b981' : 'var(--text-tertiary)'}">${item.disponible.toFixed(0)}</td>
                 <td style="padding:10px 8px;text-align:center">
@@ -2613,13 +2623,13 @@ function imprimirFaltantes() {
     let filas = '';
     for (const [, items] of gruposMap) {
         filas += `<tr>
-            <td colspan="5" style="padding:3px 8px;background:#f3f0ff;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#7c3aed;border-bottom:1px solid #e5e7eb">
+            <td colspan="5" style="padding:3px 8px;background:#FFF6DB;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#C88A00;border-bottom:1px solid #e5e7eb">
                 ${items[0].grupo_nombre || 'Sin Grupo'}
             </td>
         </tr>`;
         for (const item of items) {
             filas += `<tr>
-                <td style="padding:4px 8px;border-bottom:1px solid #e5e7eb;font-family:monospace;font-size:10px">${item.codigo}</td>
+                <td style="padding:4px 8px;border-bottom:1px solid #e5e7eb;font-family:var(--font-numeric);font-size:10px">${item.codigo}</td>
                 <td style="padding:4px 8px;border-bottom:1px solid #e5e7eb;font-weight:600;font-size:10px">${item.nombre}</td>
                 <td style="padding:4px 8px;border-bottom:1px solid #e5e7eb;text-align:center;font-size:10px">${item.und}</td>
                 <td style="padding:4px 8px;border-bottom:1px solid #e5e7eb;text-align:center;font-weight:700;font-size:10px">${item.faltante.toFixed(0)}</td>
@@ -2636,10 +2646,10 @@ function imprimirFaltantes() {
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: Arial, sans-serif; font-size: 13px; color: #111; padding: 30px; }
-        .encabezado { border-left: 5px solid #3b82f6; padding: 0 0 0 14px; margin-bottom: 24px; }
+        .encabezado { border-left: 5px solid #52525B; padding: 0 0 0 14px; margin-bottom: 24px; }
         .encabezado h1 { font-size: 20px; font-weight: 800; }
         .encabezado p  { font-size: 12px; color: #555; margin-top: 3px; }
-        .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; background: #3b82f622; color: #3b82f6; }
+        .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; background: #52525B22; color: #52525B; }
         .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; margin-bottom: 20px; }
         .meta-item label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: #6b7280; display: block; }
         .meta-item span  { font-size: 13px; font-weight: 600; margin-top: 2px; display: block; }

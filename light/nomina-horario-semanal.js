@@ -190,7 +190,7 @@ function renderTodo() {
     const esBorrador = semanaActual?.estado === 'BORRADOR';
 
     let html = `
-        <div style="background:linear-gradient(135deg,#0c2340,#1a3a6e);border-radius:16px;padding:16px;margin-bottom:14px;color:white">
+        <div style="background:linear-gradient(135deg,#2B2B2B,#171717);border-radius:16px;padding:16px;margin-bottom:14px;color:white">
             <div style="font-size:16px;font-weight:800;margin-bottom:4px">📅 HORARIO SEMANAL</div>
             ${semanaActual ? `<div style="font-size:12px;opacity:.7">${fmtFecha(semanaActual.semana_inicio)} — ${fmtFecha(semanaActual.semana_fin)}
                 <span style="background:rgba(255,255,255,.15);padding:2px 8px;border-radius:5px;font-size:10px;font-weight:800;margin-left:6px">${semanaActual.estado}</span></div>` : ''}
@@ -199,14 +199,14 @@ function renderTodo() {
                 ${semanas.map(s => `<option value="${s.id}" ${String(s.id) === String(semanaSelId) ? 'selected' : ''}>${fmtFecha(s.semana_inicio)} al ${fmtFecha(s.semana_fin)}</option>`).join('')}
             </select>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
-                <button onclick="abrirNuevaSemana()" style="background:rgba(6,182,212,.3);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">＋ Semana</button>
+                <button onclick="abrirNuevaSemana()" style="background:rgba(82,82,91,.3);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">＋ Semana</button>
                 ${esBorrador ? `
                     <button onclick="generarHorario()" style="background:rgba(16,185,129,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">✨ Plantilla</button>
-                    <button onclick="copiarSemanaAnterior()" style="background:rgba(139,92,246,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">📋 Copiar Ant.</button>
+                    <button onclick="copiarSemanaAnterior()" style="background:rgba(200,138,0,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">📋 Copiar Ant.</button>
                     <button onclick="publicar()" style="background:rgba(245,158,11,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">📤 Publicar</button>
                 ` : ''}
                 ${semanaActual ? `
-                    <button onclick="window.location.href='nomina-reporte-horario.html'" style="background:rgba(139,92,246,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">🖨 Imprimir</button>
+                    <button onclick="window.location.href='nomina-reporte-horario.html'" style="background:rgba(200,138,0,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">🖨 Imprimir</button>
                     <button onclick="borrarSemana()" style="background:rgba(239,68,68,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">🗑 Borrar</button>
                 ` : ''}
             </div>
@@ -224,7 +224,7 @@ function renderTodo() {
         html += `
         <div style="margin-bottom:18px">
             <div style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--bg-secondary);border:1px solid var(--border);border-bottom:none;border-radius:14px 14px 0 0">
-                <span style="width:8px;height:8px;border-radius:50%;background:#06b6d4"></span>
+                <span style="width:8px;height:8px;border-radius:50%;background:#52525B"></span>
                 <span style="font-size:13px;font-weight:800">${cc.nombre}</span>
                 <span style="font-size:10px;color:var(--text-tertiary);margin-left:auto">${emps.length} emp · ${totalHorasCcosto(cc.codigo)}h</span>
             </div>
@@ -241,13 +241,13 @@ function renderTodo() {
                 html += `<tr>
                     <td style="text-align:left;padding:6px 10px;background:var(--bg-secondary)">
                         <div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px">${getNombreDisplay(emp)}</div>
-                        <span style="font-size:8px;font-weight:800;padding:1px 4px;border-radius:3px;background:${emp.tipo_empleado === 'W2' ? 'rgba(139,92,246,.15)' : 'rgba(245,158,11,.15)'};color:${emp.tipo_empleado === 'W2' ? '#8b5cf6' : '#f59e0b'}">${emp.tipo_empleado}</span>
+                        <span style="font-size:8px;font-weight:800;padding:1px 4px;border-radius:3px;background:${emp.tipo_empleado === 'W2' ? 'rgba(200,138,0,.15)' : 'rgba(245,158,11,.15)'};color:${emp.tipo_empleado === 'W2' ? '#8b5cf6' : '#f59e0b'}">${emp.tipo_empleado}</span>
                     </td>`;
                 DIAS.forEach(d => {
                     const t = getTurnoCcosto(emp.id, semanaActual.semana_inicio, d.offset, cc.codigo);
                     let cell;
                     if (t && !t.es_dia_libre) {
-                        cell = `<div style="font-size:9px;font-weight:600;color:#06b6d4">${(t.real_inicio || t.prog_inicio || '—').slice(0,5)}–${(t.real_fin || t.prog_fin || '—').slice(0,5)}</div>
+                        cell = `<div style="font-size:9px;font-weight:600;color:#52525B">${(t.real_inicio || t.prog_inicio || '—').slice(0,5)}–${(t.real_fin || t.prog_fin || '—').slice(0,5)}</div>
                                 <div style="font-size:11px;font-weight:700;${t.ajustado ? 'color:#f59e0b' : ''}">${fmtHoras(t.real_horas ?? t.prog_horas)}h</div>`;
                     } else if (t && t.es_dia_libre) {
                         cell = `<div style="font-size:9px;color:var(--text-tertiary)">${t.ausencia_tipo || 'LIBRE'}</div>`;
@@ -265,7 +265,7 @@ function renderTodo() {
 
         if (semanaActual.estado !== 'CERRADO') {
             html += `<div style="padding:8px 12px;border-top:1px solid var(--border);text-align:right">
-                <button onclick="abrirAgregarEmp('${cc.codigo}')" style="background:rgba(6,182,212,.1);color:#06b6d4;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">＋ Agregar Empleado</button>
+                <button onclick="abrirAgregarEmp('${cc.codigo}')" style="background:rgba(82,82,91,.1);color:#52525B;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">＋ Agregar Empleado</button>
             </div>`;
         }
         html += '</div></div>';
@@ -298,7 +298,7 @@ function renderTodo() {
                 <td style="padding:7px 6px;text-align:center;color:#10b981;font-weight:700">${r.regular.toFixed(1)}h</td>
                 <td style="padding:7px 6px;text-align:center">${r.overtime > 0 ? `<span style="background:rgba(239,68,68,.12);color:#ef4444;font-weight:800;padding:1px 6px;border-radius:5px;font-size:10px">+${r.overtime.toFixed(1)}h</span>` : '—'}</td>
                 <td style="padding:7px 6px;text-align:center;font-weight:700">${r.total.toFixed(1)}h</td>
-                <td style="padding:7px 6px;text-align:center;font-size:10px">${r.es_por_horas ? fmtMoney(r.valor_hora) : '<span style="background:rgba(139,92,246,.1);color:#8b5cf6;padding:1px 5px;border-radius:4px;font-weight:700;font-size:9px">FIJO</span>'}</td>
+                <td style="padding:7px 6px;text-align:center;font-size:10px">${r.es_por_horas ? fmtMoney(r.valor_hora) : '<span style="background:rgba(200,138,0,.1);color:#C88A00;padding:1px 5px;border-radius:4px;font-weight:700;font-size:9px">FIJO</span>'}</td>
                 <td style="padding:7px 10px;text-align:right;font-weight:800;color:#10b981">${fmtMoney(r.totalPagar)}</td>
             </tr>`;
         });
@@ -430,7 +430,7 @@ function renderListaEmpAgregar() {
                 <div style="font-size:13px;font-weight:600">${e.apellido}, ${e.nombre}</div>
                 <div style="font-size:10px;color:var(--text-tertiary)">${e.cargo_nombre || 'Sin cargo'} · ${e.ccosto_nombre || e.ccosto || '—'}</div>
             </div>
-            <span style="font-size:9px;font-weight:800;padding:2px 5px;border-radius:3px;background:${e.tipo_empleado === 'W2' ? 'rgba(139,92,246,.15)' : 'rgba(245,158,11,.15)'};color:${e.tipo_empleado === 'W2' ? '#8b5cf6' : '#f59e0b'}">${e.tipo_empleado}</span>
+            <span style="font-size:9px;font-weight:800;padding:2px 5px;border-radius:3px;background:${e.tipo_empleado === 'W2' ? 'rgba(200,138,0,.15)' : 'rgba(245,158,11,.15)'};color:${e.tipo_empleado === 'W2' ? '#8b5cf6' : '#f59e0b'}">${e.tipo_empleado}</span>
         </div>
     `).join('');
 }

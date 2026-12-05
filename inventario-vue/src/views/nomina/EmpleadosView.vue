@@ -79,7 +79,7 @@
     </div>
 
     <!-- DRAWER FORMULARIO -->
-    <v-navigation-drawer v-model="drawer" location="right" width="640" temporary>
+    <v-dialog v-model="drawer" max-width="900" scrollable class="drw-dialog">
       <div class="drw-wrap">
         <div class="drw-header">
           <span class="drw-title">{{ editando?.id ? 'EDITAR EMPLEADO' : 'NUEVO EMPLEADO' }}</span>
@@ -323,7 +323,7 @@
           </v-btn>
         </div>
       </div>
-    </v-navigation-drawer>
+    </v-dialog>
 
     <!-- Snackbar -->
     <v-snackbar v-model="snack" color="success" timeout="3000" location="bottom right">
@@ -666,7 +666,8 @@ onMounted(cargar)
 .estado-inactivo { background: color-mix(in srgb, var(--error) 12%, transparent); color: var(--error); }
 
 /* DRAWER */
-.drw-wrap { display: flex; flex-direction: column; height: 100%; background: rgb(var(--v-theme-surface)); }
+.drw-wrap { display: flex; flex-direction: column; height: min(82vh, 760px); background: rgb(var(--v-theme-surface)); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+:global(.drw-dialog > .v-overlay__scrim) { background: rgba(15,15,15,.35) !important; opacity: 1 !important; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .drw-header {
   display: flex; align-items: center; justify-content: space-between;
   padding: 14px 18px; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.08);

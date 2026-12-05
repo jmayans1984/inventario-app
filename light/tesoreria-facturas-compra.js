@@ -40,7 +40,7 @@ function cargarFacturasCompra() {
                 </div>
 
                 <div style="display: flex; align-items: flex-end;">
-                    <button onclick="buscarFacturasCompra()" style="width: 100%; padding: 0.7rem 1.5rem; background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: white; border: none; border-radius: 6px; font-size: 0.9rem; font-weight: 700; cursor: pointer; text-transform: uppercase; transition: all 0.3s;">
+                    <button onclick="buscarFacturasCompra()" style="width: 100%; padding: 0.7rem 1.5rem; background: linear-gradient(180deg,#2B2B2B,#171717); color: white; border: none; border-radius: 6px; font-size: 0.9rem; font-weight: 700; cursor: pointer; text-transform: uppercase; transition: all 0.3s;">
                         🔍 Buscar
                     </button>
                 </div>
@@ -129,12 +129,12 @@ function renderFacturasCompra() {
         }
 
         htmlGrid += `
-            <div style="background: var(--bg-secondary); border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border); transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 24px rgba(139,92,246,0.2)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
+            <div style="background: var(--bg-secondary); border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border); transition: all 0.3s; cursor: pointer;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 8px 24px rgba(200,138,0,0.2)'" onmouseout="this.style.transform=''; this.style.boxShadow=''">
                 <!-- HEADER -->
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);">
                     <div>
                         <div style="font-size: 0.7rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.25rem;">Factura</div>
-                        <div style="font-size: 1.1rem; font-weight: 800; font-family: 'Courier New', monospace; color: var(--accent);">${factura.codigo}</div>
+                        <div style="font-size: 1.1rem; font-weight: 800; font-family:var(--font-numeric); color: var(--accent);">${factura.codigo}</div>
                     </div>
                     <div style="background: ${estadoColor}15; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid ${estadoColor}30;">
                         <div style="font-size: ${estadoTexto === 'VENCIDA' ? '1.1rem' : '0.85rem'}; font-weight: 800; color: ${estadoColor};">${estadoIcon} ${estadoTexto}</div>
@@ -156,7 +156,7 @@ function renderFacturasCompra() {
                         <span style="font-size: 1rem;">🧾</span>
                         <div>
                             <div style="font-size: 0.7rem; color: var(--text-secondary);">Orden de Compra</div>
-                            <div style="font-size: 0.85rem; font-weight: 600; font-family: 'Courier New', monospace;">${factura.orden_compra}</div>
+                            <div style="font-size: 0.85rem; font-weight: 600; font-family:var(--font-numeric);">${factura.orden_compra}</div>
                         </div>
                     </div>
                     ` : ''}
@@ -182,7 +182,7 @@ function renderFacturasCompra() {
                     <div style="margin-top: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--border);">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <div style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase;">Total</div>
-                            <div style="font-size: 1.5rem; font-weight: 800; font-family: 'Courier New', monospace; color: var(--accent);">${formatMoneyFC(factura.total)}</div>
+                            <div style="font-size: 1.5rem; font-weight: 800; font-family:var(--font-numeric); color: var(--accent);">${formatMoneyFC(factura.total)}</div>
                         </div>
                     </div>
                 </div>
@@ -196,7 +196,7 @@ function renderFacturasCompra() {
 
                 <!-- BOTONES -->
                 <div style="margin-top: 1rem; display: grid; grid-template-columns: ${factura.estado === 'PENDIENTE' ? '1fr 1fr' : '1fr 1fr'}; gap: 0.75rem;">
-                    <button onclick="verDetalleFactura('${factura.codigo}')" style="width: 100%; padding: 0.75rem; background: rgba(59, 130, 246, 0.1); color: var(--accent); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='rgba(59, 130, 246, 0.2)'" onmouseout="this.style.background='rgba(59, 130, 246, 0.1)'">
+                    <button onclick="verDetalleFactura('${factura.codigo}')" style="width: 100%; padding: 0.75rem; background: rgba(82,82,91,0.1); color: var(--accent); border: 1px solid rgba(82,82,91,0.3); border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='rgba(82,82,91,0.2)'" onmouseout="this.style.background='rgba(82,82,91,0.1)'">
                         👁️ Ver Detalles
                     </button>
                     ${factura.estado === 'PENDIENTE' ? `
@@ -205,7 +205,7 @@ function renderFacturasCompra() {
                     </button>
                     ` : ''}
                     ${factura.estado === 'POR VERIFICAR' || factura.estado === 'PAGADA' ? `
-                    <button onclick="verSoportePago('${factura.codigo}')" style="width: 100%; padding: 0.75rem; background: rgba(59, 130, 246, 0.1); color: var(--info); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='rgba(59, 130, 246, 0.2)'" onmouseout="this.style.background='rgba(59, 130, 246, 0.1)'">
+                    <button onclick="verSoportePago('${factura.codigo}')" style="width: 100%; padding: 0.75rem; background: rgba(82,82,91,0.1); color: var(--info); border: 1px solid rgba(82,82,91,0.3); border-radius: 6px; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='rgba(82,82,91,0.2)'" onmouseout="this.style.background='rgba(82,82,91,0.1)'">
                         🖼️ Ver Soporte
                     </button>
                     ` : ''}
@@ -244,15 +244,15 @@ function renderFacturasCompra() {
             </div>
             <div style="text-align: center;">
                 <div style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.25rem;">Monto Pendiente</div>
-                <div style="font-size: 1.2rem; font-weight: 800; font-family: 'Courier New', monospace; color: var(--warning);">${formatMoneyFC(montoPendiente)}</div>
+                <div style="font-size: 1.2rem; font-weight: 800; font-family:var(--font-numeric); color: var(--warning);">${formatMoneyFC(montoPendiente)}</div>
             </div>
             <div style="text-align: center;">
                 <div style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.25rem;">Monto Vencido</div>
-                <div style="font-size: 1.2rem; font-weight: 800; font-family: 'Courier New', monospace; color: var(--danger);">${formatMoneyFC(montoVencido)}</div>
+                <div style="font-size: 1.2rem; font-weight: 800; font-family:var(--font-numeric); color: var(--danger);">${formatMoneyFC(montoVencido)}</div>
             </div>
             <div style="text-align: center;">
                 <div style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.25rem;">Monto Total</div>
-                <div style="font-size: 1.2rem; font-weight: 800; font-family: 'Courier New', monospace; color: var(--success);">${formatMoneyFC(totalMonto)}</div>
+                <div style="font-size: 1.2rem; font-weight: 800; font-family:var(--font-numeric); color: var(--success);">${formatMoneyFC(totalMonto)}</div>
             </div>
         </div>
     ` + htmlGrid;
@@ -327,7 +327,7 @@ function mostrarModalDetalle(factura, detalle) {
                 <div style="padding: 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start;">
                     <div>
                         <div style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 600; margin-bottom: 0.5rem;">📋 Factura de Compra</div>
-                        <h2 style="font-size: 1.75rem; font-weight: 800; font-family: 'Courier New', monospace; color: var(--accent); margin: 0;">${factura.codigo}</h2>
+                        <h2 style="font-size: 1.75rem; font-weight: 800; font-family:var(--font-numeric); color: var(--accent); margin: 0;">${factura.codigo}</h2>
                     </div>
                     <button onclick="cerrarModalDetalle()" style="background: transparent; border: 2px solid var(--border); color: var(--text-secondary); width: 40px; height: 40px; border-radius: 6px; font-size: 1.5rem; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.color='var(--danger)'; this.style.borderColor='var(--danger)'" onmouseout="this.style.color='var(--text-secondary)'; this.style.borderColor='var(--border)'">✕</button>
                 </div>
@@ -339,7 +339,7 @@ function mostrarModalDetalle(factura, detalle) {
                             <div style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem; font-weight: 600;">Fecha Factura</div>
                             <div style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">${fechaFactura}</div>
                         </div>
-                        ${factura.orden_compra ? `<div><div style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem; font-weight: 600;">Orden de Compra</div><div style="font-size: 0.95rem; font-weight: 700; font-family: 'Courier New', monospace; color: var(--text-primary);">${factura.orden_compra}</div></div>` : ''}
+                        ${factura.orden_compra ? `<div><div style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem; font-weight: 600;">Orden de Compra</div><div style="font-size: 0.95rem; font-weight: 700; font-family:var(--font-numeric); color: var(--text-primary);">${factura.orden_compra}</div></div>` : ''}
                         <div>
                             <div style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem; font-weight: 600;">Vencimiento</div>
                             <div style="font-size: 1rem; font-weight: 700; color: var(--text-primary);">${fechaVence}</div>
@@ -366,7 +366,7 @@ function mostrarModalDetalle(factura, detalle) {
                                 </tr>
                             </thead>
                             <tbody>
-                                ${detalle.map((item, index) => `<tr style="background: ${index % 2 === 0 ? 'rgba(59, 130, 246, 0.05)' : 'transparent'}; border-bottom: 1px solid var(--border);"><td style="padding: 0.65rem 1rem;">${item.producto_nombre}</td><td style="padding: 0.65rem 1rem; text-align: right; font-family: 'Courier New', monospace; font-weight: 600;">${parseFloat(item.cantidad).toFixed(2)}</td><td style="padding: 0.65rem 1rem; text-align: right; font-family: 'Courier New', monospace; font-weight: 600;">${formatMoneyFC(item.precio_unitario)}</td><td style="padding: 0.65rem 1rem; text-align: right; font-family: 'Courier New', monospace; font-weight: 700; color: var(--accent);">${formatMoneyFC(item.subtotal)}</td></tr>`).join('')}
+                                ${detalle.map((item, index) => `<tr style="background: ${index % 2 === 0 ? 'rgba(82,82,91,0.05)' : 'transparent'}; border-bottom: 1px solid var(--border);"><td style="padding: 0.65rem 1rem;">${item.producto_nombre}</td><td style="padding: 0.65rem 1rem; text-align: right; font-family:var(--font-numeric); font-weight: 600;">${parseFloat(item.cantidad).toFixed(2)}</td><td style="padding: 0.65rem 1rem; text-align: right; font-family:var(--font-numeric); font-weight: 600;">${formatMoneyFC(item.precio_unitario)}</td><td style="padding: 0.65rem 1rem; text-align: right; font-family:var(--font-numeric); font-weight: 700; color: var(--accent);">${formatMoneyFC(item.subtotal)}</td></tr>`).join('')}
                             </tbody>
                         </table>
                     </div>
@@ -375,8 +375,8 @@ function mostrarModalDetalle(factura, detalle) {
                 <!-- TOTALES -->
                 <div style="padding: 1.5rem; border-bottom: 1px solid var(--border);">
                     <div style="max-width: 400px; margin-left: auto;">
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);"><span style="color: var(--text-secondary); font-weight: 600;">Subtotal:</span><span style="font-weight: 700; font-family: 'Courier New', monospace; color: var(--text-primary);">${formatMoneyFC(factura.subtotal)}</span></div>
-                        <div style="display: flex; justify-content: space-between; padding: 1rem; background: var(--bg-secondary); border-radius: 6px; border: 1px solid var(--border);"><span style="font-size: 1rem; font-weight: 800; text-transform: uppercase; color: var(--text-primary);">Total:</span><span style="font-size: 1.25rem; font-weight: 800; font-family: 'Courier New', monospace; color: var(--accent);">${formatMoneyFC(factura.total)}</span></div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);"><span style="color: var(--text-secondary); font-weight: 600;">Subtotal:</span><span style="font-weight: 700; font-family:var(--font-numeric); color: var(--text-primary);">${formatMoneyFC(factura.subtotal)}</span></div>
+                        <div style="display: flex; justify-content: space-between; padding: 1rem; background: var(--bg-secondary); border-radius: 6px; border: 1px solid var(--border);"><span style="font-size: 1rem; font-weight: 800; text-transform: uppercase; color: var(--text-primary);">Total:</span><span style="font-size: 1.25rem; font-weight: 800; font-family:var(--font-numeric); color: var(--accent);">${formatMoneyFC(factura.total)}</span></div>
                     </div>
                 </div>
 
@@ -570,7 +570,7 @@ function mostrarModalSoporte(soporte, factura) {
                 <div style="padding: 1.5rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start;">
                     <div>
                         <div style="font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 600; margin-bottom: 0.5rem;">🖼️ Comprobante de Pago</div>
-                        <h2 style="font-size: 1.5rem; font-weight: 800; font-family: 'Courier New', monospace; color: var(--accent); margin: 0;">Factura ${factura}</h2>
+                        <h2 style="font-size: 1.5rem; font-weight: 800; font-family:var(--font-numeric); color: var(--accent); margin: 0;">Factura ${factura}</h2>
                     </div>
                     <button onclick="cerrarModalSoporte()" style="background: transparent; border: 2px solid var(--border); color: var(--text-secondary); width: 40px; height: 40px; border-radius: 6px; font-size: 1.5rem; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.color='var(--danger)'; this.style.borderColor='var(--danger)'" onmouseout="this.style.color='var(--text-secondary)'; this.style.borderColor='var(--border)'">✕</button>
                 </div>

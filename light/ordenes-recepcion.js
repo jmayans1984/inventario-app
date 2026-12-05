@@ -171,11 +171,11 @@ async function cargarProductosOrden(codigo) {
             data.data.forEach(item => {
                 html += `
                     <tr>
-                        <td style="font-family: 'JetBrains Mono', monospace; font-weight: 600;">${item.producto_venta}</td>
+                        <td style="font-family:var(--font-numeric); font-weight: 600;">${item.producto_venta}</td>
                         <td>${item.nombre_producto || item.producto_venta}</td>
-                        <td style="text-align: right; font-family: 'JetBrains Mono', monospace;">${item.cantidad}</td>
-                        <td style="text-align: right; font-family: 'JetBrains Mono', monospace;">${formatearMoneda(item.precio_unitario)}</td>
-                        <td style="text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 700;">${formatearMoneda(item.subtotal)}</td>
+                        <td style="text-align: right; font-family:var(--font-numeric);">${item.cantidad}</td>
+                        <td style="text-align: right; font-family:var(--font-numeric);">${formatearMoneda(item.precio_unitario)}</td>
+                        <td style="text-align: right; font-family:var(--font-numeric); font-weight: 700;">${formatearMoneda(item.subtotal)}</td>
                     </tr>
                 `;
             });

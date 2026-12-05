@@ -127,14 +127,13 @@ function getTurnoCcosto(empId, offset, ccostoId) {
 // ── Render ────────────────────────────────────────────────────────
 function renderTodo() {
     let html = `
-        <div style="background:linear-gradient(135deg,#0c2340,#1a3a6e);border-radius:16px;padding:16px;margin-bottom:14px;color:white">
-            <div style="font-size:15px;font-weight:800;margin-bottom:2px">🕐 HORARIO — PARA PUBLICAR</div>
-            <div style="font-size:11px;opacity:.6">Una hoja por centro de costo al imprimir</div>
-            <select onchange="cambiarSemana(this.value)" style="width:100%;height:42px;margin-top:10px;padding:0 10px;border-radius:10px;border:none;font-size:14px;background:rgba(255,255,255,.95)">
+        <div style="background:var(--surface);box-shadow:var(--shadow-md);border-radius:var(--radius-card);padding:16px;margin-bottom:14px;color:var(--text-primary)">
+            
+            <select onchange="cambiarSemana(this.value)" style="width:100%;height:42px;margin-top:10px;padding:0 10px;border-radius:10px;border:1px solid var(--border-light);font-size:16px;background:var(--bg-primary);color:var(--text-primary)">
                 <option value="">— Seleccionar semana —</option>
                 ${semanas.map(s => `<option value="${s.id}" ${String(s.id) === String(semanaSelId) ? 'selected' : ''}>${fmtFecha(s.semana_inicio)} — ${s.estado}</option>`).join('')}
             </select>
-            ${semanaActual ? `<button onclick="imprimirPDF()" style="width:100%;margin-top:10px;background:rgba(139,92,246,.5);color:white;border:none;padding:11px;border-radius:10px;font-size:13px;font-weight:700">🖨 Imprimir</button>` : ''}
+            ${semanaActual ? `<button onclick="imprimirPDF()" style="width:100%;margin-top:10px;background:#FFB800;color:#1a1a1a;border:none;padding:11px;border-radius:10px;font-size:13px;font-weight:700">🖨 Imprimir</button>` : ''}
         </div>`;
 
     if (!semanaActual || !semanaActual.semana_inicio) {
@@ -149,7 +148,7 @@ function renderTodo() {
         <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px">
             <div style="text-align:center;margin-bottom:12px">
                 <div style="font-size:16px;font-weight:900;letter-spacing:1px">HORARIO DE TRABAJO</div>
-                <div style="font-size:13px;font-weight:800;color:#06b6d4;text-transform:uppercase">${cc.nombre}</div>
+                <div style="font-size:13px;font-weight:800;color:#52525B;text-transform:uppercase">${cc.nombre}</div>
                 <div style="font-size:11px;color:var(--text-tertiary)">${fmtFecha(semanaActual.semana_inicio)} — ${fmtFecha(semanaActual.semana_fin)}</div>
             </div>`;
 
@@ -170,7 +169,7 @@ function renderTodo() {
                     const t = getTurnoCcosto(emp.id, d.offset, cc.codigo);
                     let cell;
                     if (t && !t.es_dia_libre) {
-                        cell = `<div style="font-size:9px;font-weight:700;color:#06b6d4;line-height:1.3">${(t.real_inicio || t.prog_inicio || '').slice(0,5)}<br>${(t.real_fin || t.prog_fin || '').slice(0,5)}</div>
+                        cell = `<div style="font-size:9px;font-weight:700;color:#52525B;line-height:1.3">${(t.real_inicio || t.prog_inicio || '').slice(0,5)}<br>${(t.real_fin || t.prog_fin || '').slice(0,5)}</div>
                                 <div style="font-size:8px;color:var(--text-tertiary)">${fmtHoras(t.real_horas ?? t.prog_horas)}h</div>`;
                     } else if (t && t.es_dia_libre) {
                         cell = `<span style="font-size:8px;color:var(--text-tertiary);font-style:italic;text-transform:uppercase">${t.ausencia_tipo || 'LIBRE'}</span>`;

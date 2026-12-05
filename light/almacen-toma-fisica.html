@@ -101,6 +101,28 @@
             to { opacity: 0; transform: translateX(-50%) translateY(-20px); }
         }
 
+
+        /* ── Móvil: sin zoom al escribir y tabla que cabe en la pantalla ── */
+        html, body { max-width: 100%; overflow-x: clip; }
+        /* iOS Safari hace zoom al enfocar un campo con letra menor a 16px */
+        input, select, textarea, .filter-input, .filter-select { font-size: 16px !important; }
+        .page-wrapper { padding: 10px; }
+        #gridProductos { overflow-x: hidden !important; }
+        #gridProductos .grid-table { table-layout: auto; width: 100%; }
+        #gridProductos .grid-table th, #gridProductos .grid-table td { padding: 8px 6px; }
+        #gridProductos .tf-cod, #gridProductos .tf-und { display: none; }
+        #gridProductos .tf-nom { width: 100%; word-break: normal; overflow-wrap: anywhere; line-height: 1.25; font-size: 14px; }
+        #gridProductos .tf-stk { width: 66px; text-align: right; font-size: 13px; }
+        #gridProductos .tf-fis { width: 96px; min-width: 96px; }
+        #gridProductos .fisico-input { min-width: 80px; }
+        #gridProductos .tf-dif { width: 62px; font-size: 13px; }
+        #gridProductos .tf-und-mini { display: block; font-size: 11px; color: var(--text-tertiary); font-weight: 600; margin-top: 2px; }
+        #gridProductos .fisico-input { height: 42px !important; padding: 0 8px !important; text-align: right; }
+        @media (min-width: 700px) {
+            #gridProductos .tf-cod, #gridProductos .tf-und { display: table-cell; }
+            #gridProductos .tf-und-mini { display: none; }
+            #gridProductos .grid-table { table-layout: auto; }
+        }
     </style>
     <meta name="permiso" content="/almacen/procesos/toma-fisica">
 </head>
@@ -149,6 +171,6 @@
     <script src="header.js"></script>
     <script src="permisos.js"></script>
     <!-- ?v= fuerza la recarga en celulares que tengan cacheada la versión anterior -->
-    <script src="almacen-toma-fisica.js?v=20260731-cierre"></script>
+    <script src="almacen-toma-fisica.js?v=20261204-movil"></script>
 </body>
 </html>

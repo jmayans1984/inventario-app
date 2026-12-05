@@ -113,7 +113,7 @@
         .as-cod {
             font-size: 10px;
             font-weight: 700;
-            font-family: monospace;
+            font-family:var(--font-numeric);
             background: rgba(99,102,241,.1);
             color: #C88A00;
             padding: 2px 7px;
@@ -128,7 +128,7 @@
         .as-und {
             font-size: 10px;
             font-weight: 700;
-            background: rgba(59,130,246,.1);
+            background: rgba(82,82,91,.1);
             color: #C88A00;
             padding: 2px 7px;
             border-radius: 5px;
@@ -160,7 +160,7 @@
         .as-stock-val {
             font-size: 13px;
             font-weight: 700;
-            font-family: monospace;
+            font-family:var(--font-numeric);
         }
         .as-stock-val.val-min  { color: var(--text-secondary); font-weight: 500; }
         /* ámbar para "bajo" — aún hay algo, pero es insuficiente */
@@ -194,7 +194,7 @@
         .barra-cero { background: #ef4444; width: 2px !important; }
         .as-barra-pct {
             font-size: 10px;
-            font-family: monospace;
+            font-family:var(--font-numeric);
             color: var(--text-secondary);
             width: 34px;
             text-align: right;
@@ -244,6 +244,7 @@
     <meta name="permiso" content="/almacen/reportes/alertas-stock">
 </head>
 <body>
+    <div class="mod-hero mod-hero-almacen"><div class="mod-hero-title">Alertas de Stock</div><div class="mod-hero-sub">Productos bajo el mínimo</div></div>
     <div class="as-page" id="asPage">
         <!-- header injected by header.js -->
 

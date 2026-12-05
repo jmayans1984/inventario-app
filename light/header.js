@@ -60,6 +60,15 @@
 
         if (!info.back) return; // principal.html no lleva barra superior
 
+        // Recientes: la pantalla de inicio muestra las últimas 4 que visitó el usuario
+        try {
+            if (/\.html$/.test(page) && !/^(principal|index|entrega-ordenes)/.test(page) && !/^(almacen|contabilidad|tesoreria|nomina|facturacion|inventario)\.html$/.test(page)) {
+                let r = JSON.parse(localStorage.getItem('rm_recientes') || '[]').filter(x => x.url !== page);
+                r.unshift({ url: page, title: info.title, module: info.module || '' });
+                localStorage.setItem('rm_recientes', JSON.stringify(r.slice(0, 6)));
+            }
+        } catch (e) {}
+
         const legacyHeader = document.querySelector('header.header');
         if (legacyHeader) legacyHeader.style.display = 'none';
 
@@ -68,13 +77,17 @@
         topBar.className = 'rm-top';
         topBar.innerHTML = `
             <div class="rm-top__in">
-                <a class="rm-top__back" href="${info.back}" aria-label="Volver">
+                ${page === 'entrega-ordenes.html'
+                  ? `<button class="rm-top__back" type="button" onclick="cerrarSesion()" aria-label="Salir" id="rmAtras" style="color:var(--danger)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></button>`
+                  : `<a class="rm-top__back" href="${info.back}" aria-label="Volver" id="rmAtras">
                     <svg width="9" height="15" viewBox="0 0 9 15" fill="none" aria-hidden="true"><path d="M7.5 1L1.5 7.5L7.5 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </a>
-                ${marca}
+                </a>`}
+                <a class="rm-top__logo" href="principal.html" aria-label="Ir al inicio">${marca}</a>
                 <div class="rm-top__ttl">
                     <div class="rm-top__name">${info.title}</div>
-                    ${info.module ? `<span class="rm-top__chip">${MODULE_LABEL[info.module] || info.module}</span>` : ''}
+                    ${(info.module && info.title !== (MODULE_LABEL[info.module] || info.module)) ? (info.back === info.module + '.html'
+                        ? `<a class="rm-top__chip" href="${info.module}.html" aria-label="Ir a ${MODULE_LABEL[info.module] || info.module}">${MODULE_LABEL[info.module] || info.module} ›</a>`
+                        : `<span class="rm-top__chip">${MODULE_LABEL[info.module] || info.module}</span>`) : ''}
                 </div>
                 <button class="rm-top__btn" onclick="cambiarTema()" aria-label="Cambiar tema">
                     <span class="theme-icon-light">${SVG_SOL}</span>
@@ -84,6 +97,13 @@
         `;
 
         document.body.insertBefore(topBar, document.body.firstChild);
+
+        // La flecha de la barra superior retrocede UN paso: si la página tiene pantallas
+        // internas (lista → detalle → escaneo) registra window.rmAtras y vuelve a la anterior;
+        // si no, sube al menú del módulo.
+        topBar.querySelector('#rmAtras').addEventListener('click', function (e) {
+            try { if (typeof window.rmAtras === 'function' && window.rmAtras() === true) e.preventDefault(); } catch (err) {}
+        });
     }
 
     // ── Búsqueda global ───────────────────────────────────────────
