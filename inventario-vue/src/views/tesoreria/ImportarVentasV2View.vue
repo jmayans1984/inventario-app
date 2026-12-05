@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="ivc-wrap">
+    <div class="ivc-wrap lista-std ivc-std">
 
       <PageHeader
         title="Importar Ventas Consolidado"

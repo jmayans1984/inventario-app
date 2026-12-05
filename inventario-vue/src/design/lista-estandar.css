@@ -138,3 +138,41 @@
 .er-std.er-std .rm-wf__barra--negativo { background: repeating-linear-gradient(135deg, #141414 0 6px, #FFB800 6px 12px) !important; box-shadow: none !important; }
 .er-std.er-std .rm-wf__valor--resta { color: #141414 !important; }
 .er-std.er-std .er-chart-card .er-card-header .v-icon { color: #FFB800 !important; }
+
+/* ── Importar Ventas Consolidado ─────────────────────────────── */
+/* Tarjeta de configuración: banda negra de título */
+.ivc-std.ivc-std .ivc-card { padding: 0 !important; overflow: hidden; }
+.ivc-std.ivc-std .ivc-card > .ivc-card-hdr { background: #141414; margin: 0 !important; padding: 9px 16px; border-bottom: 3px solid #FFB800; }
+.ivc-std.ivc-std .ivc-card-hdr .v-icon { color: #FFB800 !important; }
+.ivc-std.ivc-std .ivc-card-ttl { color: #fff !important; font-weight: 700 !important; letter-spacing: .09em !important; font-size: 11.5px !important; }
+.ivc-std.ivc-std .ivc-card-sub { color: rgba(255,255,255,.55) !important; }
+.ivc-std.ivc-std .ivc-card > :not(.ivc-card-hdr) { margin-left: 16px; margin-right: 16px; }
+.ivc-std.ivc-std .ivc-card > .ivc-cfg-grid, .ivc-std.ivc-std .ivc-card > .ivc-res-wrap { margin-top: 14px; }
+.ivc-std.ivc-std .ivc-card > :last-child { margin-bottom: 14px; }
+.ivc-std.ivc-std .ivc-label, .ivc-std.ivc-std .ivc-label-sm { font-weight: 700 !important; letter-spacing: .08em !important; }
+
+/* Tarjeta por sede: acento dorado, total en tinta */
+.ivc-std.ivc-std .ivc-sede { border-left: 4px solid #FFB800 !important; }
+.ivc-std.ivc-std .ivc-sede-off { border-left-color: rgba(0,0,0,.2) !important; }
+.ivc-std.ivc-std .ivc-sede-mal { border-left-color: #d32f2f !important; }
+.ivc-std.ivc-std .ivc-check input, .ivc-std.ivc-std .ivc-check-inline input { accent-color: #FFB800 !important; }
+.ivc-std.ivc-std .ivc-sede-loc { text-transform: uppercase; letter-spacing: .04em; font-weight: 700 !important; }
+.ivc-std.ivc-std .ivc-sede-total-val { color: #141414 !important; font-weight: 700 !important; border-bottom: 3px solid #FFB800; padding-bottom: 1px; }
+.ivc-std.ivc-std .ivc-grupo-ttl { display: inline-block; background: #141414; color: #FFB800 !important; padding: 2px 8px; border-radius: 4px; font-weight: 700 !important; letter-spacing: .1em !important; }
+.ivc-std.ivc-std .ivc-mini-val { font-weight: 700 !important; }
+.ivc-std.ivc-std .ivc-sede-aviso-info { background: rgba(255,184,0,.12) !important; color: #6b4a00 !important; }
+
+/* Resumen del día: encabezado negro, grupos dorados */
+.ivc-std.ivc-std .ivc-res-tabla thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 8px 10px !important; border-bottom: 3px solid #FFB800 !important; }
+.ivc-std.ivc-std .ivc-res-grupo td { background: rgba(255,184,0,.14) !important; color: #141414 !important; font-weight: 800 !important; letter-spacing: .09em !important; padding: 5px 10px !important; border-top: 10px solid #fff; }
+.ivc-std.ivc-std .ivc-res-tabla td { padding-top: 3px; padding-bottom: 3px; }
+.ivc-std.ivc-std .ivc-res-destacada td { background: rgba(255,184,0,.1) !important; font-weight: 800 !important; border-top: 1px solid rgba(20,20,20,.5); }
+.ivc-std.ivc-std .ivc-res-sedes-ttl { background: #141414; color: #FFB800 !important; display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: 700 !important; letter-spacing: .1em !important; }
+
+/* Barra inferior: negra, total dorado y botón amarillo */
+.ivc-std.ivc-std .ivc-footer { background: #141414 !important; border: 0 !important; border-top: 3px solid #FFB800 !important; }
+.ivc-std.ivc-std .ivc-footer-lbl { color: rgba(255,255,255,.55) !important; font-weight: 700 !important; }
+.ivc-std.ivc-std .ivc-footer-val { color: #fff !important; }
+.ivc-std.ivc-std .ivc-footer-val-big { color: #FFB800 !important; }
+.ivc-std.ivc-std .ivc-footer .v-btn--variant-flat:not(.v-btn--disabled) { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; font-weight: 800; }
+.ivc-std.ivc-std .ivc-footer .v-btn--disabled { opacity: .45 !important; }
