@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="ca-wrap">
+    <div class="ca-wrap lista-std cas-std">
 
       <PageHeader
         title="Control de Asistencia"

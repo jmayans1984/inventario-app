@@ -1167,3 +1167,21 @@
 .nmc-std.nmc-std .cfg-hint { color: #666 !important; }
 .nmc-std.nmc-std .drw-input, .nmc-std.nmc-std .drw-select { background: #fff !important; border: 1px solid rgba(0,0,0,.18) !important; border-radius: 8px !important; height: 36px !important; }
 .nmc-std.nmc-std .drw-input:focus, .nmc-std.nmc-std .drw-select:focus { outline: 0 !important; border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3) !important; }
+
+/* ===== Control de Asistencia (.cas-std) ===== */
+.cas-std.cas-std .v-btn.bg-secondary { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; height: 36px !important; }
+.cas-std.cas-std .ca-tab { background: #fff !important; color: #141414 !important; border: 1px solid rgba(0,0,0,.18) !important; border-radius: 10px !important; font-weight: 700; }
+.cas-std.cas-std .ca-tab.active { background: #141414 !important; border-color: #141414 !important; color: #FFB800 !important; font-weight: 800; }
+.cas-std.cas-std .ca-tab.active .v-icon { color: #FFB800 !important; }
+.cas-std.cas-std .ca-tab-badge { background: #FFB800 !important; color: #141414 !important; font-weight: 800; border-radius: 999px; }
+.cas-std.cas-std .ca-card { border-radius: 12px; overflow: hidden; }
+.cas-std.cas-std .ca-card-head { background: #141414 !important; border: 0 !important; padding: 10px 16px !important; }
+.cas-std.cas-std .ca-card-sub { color: rgba(255,255,255,.85) !important; font-size: 12px !important; font-weight: 600; }
+.cas-std.cas-std .ca-card-head .v-field, .cas-std.cas-std .ca-card-head input, .cas-std.cas-std .ca-input-fecha { background: #fff !important; color: #141414 !important; border-radius: 10px !important; }
+.cas-std.cas-std .ca-card-head .v-field .v-field__outline { display: none !important; }
+.cas-std.cas-std .ca-card-head .v-field *, .cas-std.cas-std .ca-card-head .v-icon { color: #141414 !important; }
+.cas-std.cas-std .ca-table thead, .cas-std.cas-std .ca-table thead tr { background: #141414 !important; }
+.cas-std.cas-std .ca-table th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 9px 14px !important; border-bottom: 3px solid #FFB800 !important; }
+.cas-std.cas-std .ca-table tbody td { padding-top: 6px !important; padding-bottom: 6px !important; }
+.cas-std.cas-std .ca-table tbody tr:hover td { background: rgba(255,184,0,.09) !important; }
+.cas-std.cas-std .ca-hora { color: #141414 !important; font-weight: 700; }
