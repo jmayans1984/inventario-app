@@ -1257,3 +1257,27 @@
 .liq-std.liq-std .expand-row.abierto .expand-anim { animation: liqDespliega 1200ms cubic-bezier(.4,0,.2,1) both; }
 @keyframes liqDespliega { from { max-height: 0; opacity: 0; } to { max-height: 800px; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .liq-std.liq-std .expand-row.abierto .expand-anim { animation: none; } }
+
+/* ===== Gestión de Propinas (.prp-std) ===== */
+.prp-std.prp-std .kpi-grid { gap: 12px !important; margin-bottom: 14px !important; }
+.prp-std.prp-std .kpi-grid .kpi-card { display: grid !important; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; padding: 10px 14px !important; }
+.prp-std.prp-std .kpi-grid .kpi-top { grid-row: 1 / span 3; margin: 0 !important; }
+.prp-std.prp-std .kpi-grid .kpi-icon-wrap { background: #141414 !important; border-radius: 12px !important; width: 40px !important; height: 40px !important; box-shadow: none !important; border: 0 !important; }
+.prp-std.prp-std .kpi-grid .kpi-icon-wrap .v-icon { color: #FFB800 !important; }
+.prp-std.prp-std .kpi-grid .kpi-card::before, .prp-std.prp-std .kpi-grid .kpi-card::after { display: none !important; }
+.prp-std.prp-std .kpi-grid .kpi-value { color: #141414 !important; font-weight: 700 !important; }
+.prp-std.prp-std .nom-card { border-radius: 12px; }
+.prp-std.prp-std .nom-table thead, .prp-std.prp-std .nom-table thead tr { background: #141414 !important; }
+.prp-std.prp-std .nom-table th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 9px 10px !important; border-bottom: 3px solid #FFB800 !important; }
+.prp-std.prp-std .nom-card > .nom-table, .prp-std.prp-std .nom-card { overflow: hidden; }
+.prp-std.prp-std .nom-row td { padding-top: 7px !important; padding-bottom: 7px !important; }
+.prp-std.prp-std .nom-row:hover td { background: rgba(255,184,0,.09) !important; }
+.prp-std.prp-std .nom-row .v-icon { color: #141414 !important; }
+.prp-std.prp-std .expand-row td { background: #fffaf0 !important; border-bottom: 2px solid #FFB800 !important; }
+.prp-std.prp-std .footer-row td { background: #FFF1C7 !important; border-top: 2px solid #141414 !important; font-weight: 800; color: #141414; }
+.prp-std.prp-std .aviso-sin-repartir { background: rgba(255,184,0,.14) !important; border-left: 4px solid #141414 !important; border-radius: 10px !important; color: #141414 !important; }
+.prp-std.prp-std .aviso-sin-repartir .v-icon { color: #141414 !important; }
+.prp-std.prp-std .historial-chip { background: #fff !important; border: 1px solid rgba(0,0,0,.18) !important; color: #141414 !important; }
+.prp-std.prp-std .historial-chip:hover { background: rgba(255,184,0,.14) !important; }
+.prp-std.prp-std .historial-chip.activo { background: #141414 !important; border-color: #141414 !important; color: #FFB800 !important; }
+.prp-std.prp-std .v-btn.bg-secondary { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; }
