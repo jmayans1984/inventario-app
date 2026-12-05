@@ -282,11 +282,11 @@
                       <v-progress-linear v-if="rowLoading[item.codigo]" indeterminate color="teal" height="2" />
                       <div class="exp-add-bar">
                         <v-autocomplete v-model="rowProdSel[item.codigo]" :items="prodCatalogo"
-                          item-title="nombre" return-object label="Buscar producto con control..."
+                          item-title="nombre" return-object placeholder="Buscar producto con control..."
                           density="compact" variant="outlined" hide-details clearable
                           :loading="loadingProdCatalogo" style="flex:1;min-width:200px"
                           @update:search="buscarProdCatalogo" />
-                        <v-text-field v-model="rowProdCant[item.codigo]" label="Cant." type="number"
+                        <v-text-field v-model="rowProdCant[item.codigo]" placeholder="Cant." type="number"
                           min="0.01" step="0.01" density="compact" variant="outlined" hide-details
                           style="width:90px;flex-shrink:0"
                           @blur="rowProdCant[item.codigo]=parseFloat(parseFloat(rowProdCant[item.codigo]||0).toFixed(2))" />
