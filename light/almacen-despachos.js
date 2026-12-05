@@ -1836,7 +1836,7 @@ async function cargarTodosLosProductos() {
                     font-size:13px;font-weight:700">
                 ← Volver a productos de la orden
             </button>
-            <input id="bsBuscarProd" type="text" placeholder="🔍 Buscar producto..." autocomplete="off"
+            <input id="bsBuscarProd" type="text" placeholder="Buscar producto..." autocomplete="off"
                    oninput="filtrarCatalogoProductos()"
                    style="width:100%;padding:12px;margin-bottom:12px;border-radius:12px;border:1px solid var(--border-color);
                           background:var(--bg-input);color:var(--text-primary);font-size:14px;box-sizing:border-box">
@@ -2227,7 +2227,7 @@ async function abrirCatalogoManual() {
     panel.innerHTML = `
         <div class="bs-header">
             <div class="bs-drag"></div>
-            <div class="bs-title">📋 Agregar producto manualmente</div>
+            <div class="bs-title">Agregar producto manualmente</div>
             <div class="bs-subtitle">Selecciona un producto de la Bodega Maestra para agregarlo al despacho</div>
         </div>
         <div class="bs-list" id="bsListManual">
@@ -2271,7 +2271,7 @@ async function cargarCatalogoManual() {
         const gruposOrdenados = Object.keys(grupos).sort();
 
         const buscador = `
-            <input id="bsBuscarManual" type="text" placeholder="🔍 Buscar producto..." autocomplete="off"
+            <input id="bsBuscarManual" type="text" placeholder="Buscar producto..." autocomplete="off"
                    oninput="filtrarCatalogoManual()"
                    style="width:100%;padding:12px;margin-bottom:12px;border-radius:12px;border:1px solid var(--border-color);
                           background:var(--bg-input);color:var(--text-primary);font-size:14px;box-sizing:border-box">
@@ -2282,7 +2282,7 @@ async function cargarCatalogoManual() {
             const filas = grupo.items.map(p => `
                 <div class="bs-item bs-prod-item-manual" data-nombre="${(p.nombre||'').toLowerCase()}" data-cod="${p.codigo}"
                      onclick="seleccionarProductoManual('${p.codigo}')">
-                    <div class="bs-item-icon">📦</div>
+                    <div class="bs-item-icon"><i data-icono="almacen"></i></div>
                     <div>
                         <div class="bs-item-name">${p.nombre}</div>
                         <div class="bs-item-cod">${p.codigo}${p.und ? ' · ' + p.und : ''}</div>
@@ -2292,6 +2292,7 @@ async function cargarCatalogoManual() {
             return header + filas;
         }).join('');
         lista.innerHTML = buscador + `<div id="bsProdContainerManual">${items}</div>`;
+        if (window.hidratarIconos) window.hidratarIconos(lista);
     } catch(e) {
         lista.innerHTML = '<div style="padding:20px;text-align:center">❌ Error cargando productos: ' + e.message + '</div>';
     }
