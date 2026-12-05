@@ -1,5 +1,6 @@
 <template>
   <MainLayout>
+    <div class="lista-std">
     <PageHeader
       title="Gestión de Gastos"
       description="Registra y controla los gastos de tu empresa"
@@ -53,6 +54,7 @@
       @guardar="handleGuardar"
       @close="gastoEditando = null"
     />
+    </div>
   </MainLayout>
 </template>
 

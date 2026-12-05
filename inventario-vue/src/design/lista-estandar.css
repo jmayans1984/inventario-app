@@ -59,3 +59,14 @@
 /* Sin casillas de selección: se elimina de a uno con la papelera */
 .lista-std.lista-std .th-checkbox,
 .lista-std.lista-std .td-checkbox { display: none !important; }
+
+/* Gestión de Gastos (tabla propia .data-table) */
+.lista-std.lista-std .data-table thead th { padding: 0 !important; height: 38px; background: #141414 !important; border-bottom: 3px solid #FFB800 !important; }
+.lista-std.lista-std .data-table .th-inner { padding: 9px 8px !important; font-size: 10.5px !important; font-weight: 700 !important; letter-spacing: .09em !important; color: rgba(255,255,255,.92) !important; background: transparent !important; }
+.lista-std.lista-std .data-table .th-inner:hover { background: #232323 !important; }
+.lista-std.lista-std .data-table .sort-icon-inactive { color: #FFB800 !important; }
+.lista-std.lista-std .data-table tbody tr { height: 32px; }
+.lista-std.lista-std .data-table tbody td { padding: 2px 8px !important; line-height: 1.2; font-size: 12.5px !important; }
+.lista-std.lista-std .data-table .badge-codigo { background: none !important; padding: 0 !important; border-radius: 0 !important; font-size: 12.5px; }
+.lista-std.lista-std .data-table .badge-centro, .lista-std.lista-std .data-table .badge-forma-pago { padding-top: 1px !important; padding-bottom: 1px !important; }
+.lista-std.lista-std .data-table tbody .v-btn--icon { width: 26px !important; height: 26px !important; }
