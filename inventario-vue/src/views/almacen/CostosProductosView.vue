@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="cp-container">
+    <div class="cp-container lista-std cpc-std">
 
       <PageHeader
         title="Actualizar Precio de Costo"

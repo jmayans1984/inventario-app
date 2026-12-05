@@ -462,3 +462,23 @@
 .rvp-std.rvp-std .filters-panel .v-field__overlay { background: transparent !important; opacity: 0 !important; border-radius: 10px !important; }
 .rvp-std.rvp-std .filters-panel .v-field__outline { display: none !important; }
 .rvp-std.rvp-std .filters-panel .date-input { border-radius: 10px !important; background: #fff !important; }
+
+/* ── Actualizar Precio de Costo (Almacén) ────────────────────── */
+.cpc-std.cpc-std .cp-controles { background: #141414 !important; border: 0 !important; border-bottom: 3px solid #FFB800 !important; border-radius: 12px; padding: 10px 16px !important; }
+.cpc-std.cpc-std .cp-controles, .cpc-std.cpc-std .cp-controles label, .cpc-std.cpc-std .cp-controles .v-label, .cpc-std.cpc-std .cp-controles .v-btn { color: #fff !important; }
+.cpc-std.cpc-std .cp-controles .v-btn .v-icon, .cpc-std.cpc-std .cp-controles input[type=checkbox] { accent-color: #FFB800; }
+.cpc-std.cpc-std .cp-controles .cp-search, .cpc-std.cpc-std .cp-controles .cp-search-input { background: #fff !important; color: #141414 !important; border-radius: 10px !important; }
+.cpc-std.cpc-std .cp-controles .v-field { background: #fff !important; border-radius: 10px !important; overflow: hidden; }
+.cpc-std.cpc-std .cp-controles .v-field .v-field__outline { display: none !important; }
+.cpc-std.cpc-std .cp-controles .v-field, .cpc-std.cpc-std .cp-controles .v-field * { color: #141414 !important; }
+.cpc-std.cpc-std .cp-controles .v-field-label { color: #666 !important; }
+.cpc-std.cpc-std .cp-hint { background: rgba(255,184,0,.14) !important; color: #141414 !important; }
+.cpc-std.cpc-std .cp-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 9px 10px !important; border-bottom: 3px solid #FFB800 !important; }
+.cpc-std.cpc-std .grupo-header td { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; padding: 6px 12px !important; border-top: 14px solid var(--rm-surface, #fff) !important; border-bottom: 0 !important; }
+.cpc-std.cpc-std .grupo-badge { color: #141414 !important; font-weight: 800 !important; letter-spacing: .08em; background: none !important; }
+.cpc-std.cpc-std .grupo-count { background: #141414 !important; color: #FFB800 !important; }
+.cpc-std.cpc-std .cp-row td { padding-top: 2px !important; padding-bottom: 2px !important; }
+.cpc-std.cpc-std .cp-row:hover td { background: rgba(255,184,0,.09) !important; }
+.cpc-std.cpc-std .badge-cod { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; }
+.cpc-std.cpc-std .badge-und { background: none !important; padding: 0 !important; }
+.cpc-std.cpc-std .costo-input:focus { border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.25) !important; }
