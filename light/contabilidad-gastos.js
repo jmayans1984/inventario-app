@@ -280,3 +280,42 @@ document.getElementById('formGasto').addEventListener('submit', async (e) => {
         alert('❌ Error al guardar el gasto');
     }
 });
+
+
+// ================================================================
+// ESCÁNER DE FACTURAS CON IA (el mismo de la Oficina virtual)
+// ================================================================
+
+const OFICINA_URL = 'https://oficina-production-7183.up.railway.app/';
+let escanerRegistro = false;
+
+function temaOscuro() {
+    return document.documentElement.getAttribute('data-theme') === 'dark';
+}
+
+function abrirEscaner() {
+    const frame = document.getElementById('escFrame');
+    escanerRegistro = false;
+    frame.src = OFICINA_URL + '?escaner=1';
+    document.getElementById('escOverlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+}
+
+function cerrarEscaner() {
+    document.getElementById('escOverlay').classList.remove('show');
+    document.getElementById('escFrame').src = 'about:blank';
+    document.body.style.overflow = '';
+    if (escanerRegistro) {
+        escanerRegistro = false;
+        alert('✅ Factura registrada: se creó el gasto desde el escáner');
+        cargarSiguienteCodigo();
+    }
+}
+
+window.addEventListener('message', (e) => {
+    const frame = document.getElementById('escFrame');
+    if (!frame || e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.ofi === 'listo') frame.contentWindow.postMessage({ ofi: 'tema', oscuro: temaOscuro() }, '*');
+    else if (e.data.ofi === 'escaner-registrado') escanerRegistro = true;
+    else if (e.data.ofi === 'escaner-cerrado') cerrarEscaner();
+});

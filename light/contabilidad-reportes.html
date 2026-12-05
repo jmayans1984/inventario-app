@@ -48,6 +48,27 @@
                 </div>
             </div>
 
+            <!-- BUSCADOR POR CAMPO (filtra lo ya cargado) -->
+            <div id="buscadorBox" style="display:none; padding: 0 1rem 1rem;">
+                <label class="filter-label">Buscar un gasto</label>
+                <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
+                    <select id="campoBusqueda" class="filter-select" style="flex:0 0 150px;" onchange="pintarGastos()">
+                        <option value="todos">Todos los campos</option>
+                        <option value="codigo">Código</option>
+                        <option value="factura">Factura</option>
+                        <option value="proveedor">Proveedor</option>
+                        <option value="concepto">Concepto</option>
+                        <option value="cuenta">Cuenta contable</option>
+                        <option value="ccosto">Centro de costo</option>
+                        <option value="forma_pago">Forma de pago</option>
+                        <option value="fecha">Fecha</option>
+                        <option value="total">Total</option>
+                    </select>
+                    <input type="search" id="textoBusqueda" class="filter-input" style="flex:1 1 160px;" placeholder="Escribe para buscar..." oninput="pintarGastos()" autocomplete="off">
+                </div>
+                <div id="busquedaInfo" style="margin-top:.4rem; font-size:.8rem; color: var(--text-secondary);"></div>
+            </div>
+
             <!-- TABLA -->
             <div style="overflow-x: auto;">
                 <table class="grid-table" style="font-size: 0.85rem;">
