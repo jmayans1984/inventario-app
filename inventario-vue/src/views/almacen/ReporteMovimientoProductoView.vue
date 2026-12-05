@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="mp-container">
+    <div class="mp-container lista-std mps-std">
 
       <PageHeader
         title="Movimiento por Producto"
