@@ -237,3 +237,4 @@ body.en-escaneo #versionBadge { display: none; }
 /* ── Barra inferior: rojo (deshacer) y amarillo (terminar) ── */
 .sc-bottom .btn-cancelar-scan { background: linear-gradient(180deg,#e5484d,#c62828 60%,#a51f1f) !important; color: #fff !important; border: 0 !important; font-weight: 800; border-radius: 12px; }
 .sc-bottom .btn-finalizar { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; border: 0; border-radius: 12px; }
+.sc-bottom .btn-cancelar-scan { white-space: nowrap; }
