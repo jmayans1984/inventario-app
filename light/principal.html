@@ -45,6 +45,7 @@
         .hm-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
         .hm-chip:active { transform: scale(.96); }
         /* ── Bento ── */
+        .hm-t[data-modulo] { visibility: hidden; }
         .hm-bento { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-flow: dense; gap: 12px; padding: 0 16px; }
         .hm-t { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; min-height: 132px; padding: 16px; border-radius: 24px; text-decoration: none; color: var(--text-primary); background: var(--surface); box-shadow: 0 0 0 1px var(--border-light), var(--shadow-md); transition: transform 380ms var(--spring); animation: rm-rise var(--d-page) var(--ease-out) both; }
         .hm-t:active { transform: scale(.96); }
@@ -53,7 +54,8 @@
         .hm-t .hm-n { font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
         .hm-t .hm-d { margin-top: 2px; font-size: 12px; color: var(--text-tertiary); line-height: 1.3; }
         .hm-t .hm-go { position: absolute; right: 14px; top: 14px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-tertiary); color: var(--text-secondary); }
-        .hm-t.gr { grid-column: span 2; min-height: 150px; background: linear-gradient(150deg, #FFCB3D, #FFB800 55%, #E5A400); color: #171717; box-shadow: 0 18px 36px -16px rgba(200,138,0,.85); }
+        .hm-t.wide { grid-column: span 2; min-height: 150px; }
+        .hm-t.gr { background: linear-gradient(150deg, #FFCB3D, #FFB800 55%, #E5A400); color: #171717; box-shadow: 0 18px 36px -16px rgba(200,138,0,.85); }
         .hm-t.gr .hm-d { color: rgba(23,23,23,.7); }
         .hm-t.gr .hm-ic { background: #171717; color: var(--accent); }
         .hm-t.gr .hm-go { background: rgba(23,23,23,.14); color: #171717; }
@@ -104,7 +106,7 @@
 
         <div class="hm-sec">Módulos</div>
         <div class="hm-bento" id="modulesGrid">
-            <a class="hm-t gr" href="almacen.html" data-modulo="almacen">
+            <a class="hm-t gr wide" href="almacen.html" data-modulo="almacen">
                 <div class="hm-ic"><i data-icono="almacen"></i></div>
                 <span class="hm-go">›</span>
                 <div><div class="hm-n">Almacén</div><div class="hm-d">Inventario, despachos, toma física y órdenes de compra</div></div>
@@ -163,24 +165,35 @@
         const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+        const MOD_DE = u => (u.split('-')[0] || '').replace('.html', '');
+        const OK = u => { const p = window.rmPermitido; if (!p) return true; const m = MOD_DE(u); return m === 'inventario' ? p.ruta('/inventario') : p.modulo(m); };
+
         document.getElementById('hmQ').addEventListener('input', e => {
             const q = norm(e.target.value.trim()), box = document.getElementById('hmRes');
             if (!q) { box.classList.remove('on'); box.innerHTML = ''; return; }
-            const r = PANTALLAS.filter(p => norm(p[0] + ' ' + p[1]).includes(q)).slice(0, 6);
+            const r = PANTALLAS.filter(p => OK(p[2]) && norm(p[0] + ' ' + p[1]).includes(q)).slice(0, 6);
             box.innerHTML = r.length
                 ? r.map(p => `<a href="${p[2]}"><span><b>${esc(p[0])}</b><small>${esc(p[1])}</small></span></a>`).join('')
                 : '<div class="hm-vacio">Sin resultados</div>';
             box.classList.add('on');
         });
 
-        (function recientes() {
+        function recientes() {
             try {
-                const r = JSON.parse(localStorage.getItem('rm_recientes') || '[]').slice(0, 5);
+                const r = JSON.parse(localStorage.getItem('rm_recientes') || '[]').filter(x => OK(x.url)).slice(0, 5);
                 if (!r.length) return;
                 document.getElementById('hmRec').innerHTML = r.map(x => `<a class="hm-chip" href="${esc(x.url)}"><i></i>${esc(x.title)}</a>`).join('');
                 document.getElementById('hmRecWrap').style.display = '';
             } catch (e) {}
-        })();
+        }
+
+        // Cuando llegan los permisos: recientes filtrados y mosaico ajustado a lo que queda
+        document.addEventListener('rm-permisos', () => {
+            recientes();
+            const t = [...document.querySelectorAll('#modulesGrid .hm-t')];
+            t.forEach(x => x.classList.remove('wide'));
+            if (t.length % 2 === 1) t[0].classList.add('wide');
+        });
 
         const h = new Date().getHours();
         document.getElementById('saludo').textContent = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';

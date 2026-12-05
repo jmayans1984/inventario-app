@@ -317,14 +317,14 @@ a { -webkit-tap-highlight-color: transparent; }
 .rm-nav {
     position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 90;
     height: 62px; padding: 6px; border-radius: 22px;
-    display: grid; grid-template-columns: repeat(5, 1fr);
+    display: grid; grid-template-columns: repeat(var(--rm-nav-n, 5), 1fr);
     background: var(--glass);
     -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%);
     box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,.6);
     animation: rm-rise var(--d-page) var(--ease-out) 120ms both;
 }
 .rm-nav__ind {
-    position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / 5); border-radius: 16px;
+    position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px) / var(--rm-nav-n, 5)); border-radius: 16px;
     background: linear-gradient(180deg, #FFCB3D 0%, #FFB800 55%, #F2AE00 100%);
     box-shadow: var(--shadow-btn);
     transform: translate3d(calc(var(--rm-nav-i, 0) * 100%), 0, 0);
