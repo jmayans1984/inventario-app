@@ -455,3 +455,10 @@
 .prd-std.prd-std .prd-row:hover td { background: rgba(255,184,0,.09) !important; }
 .prd-std.prd-std .badge-cod { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; }
 .prd-std.prd-std .badge-und { background: none !important; padding: 0 !important; }
+
+/* Ventas por período / por productos: listbox redondeado como en Movimiento por Cuentas */
+.rvp-std.rvp-std .filters-panel .v-input, .rvp-std.rvp-std .filters-panel .v-input__control { border-radius: 10px !important; overflow: hidden; }
+.rvp-std.rvp-std .filters-panel .v-field { background: #fff !important; border-radius: 10px !important; overflow: hidden !important; box-shadow: none !important; }
+.rvp-std.rvp-std .filters-panel .v-field__overlay { background: transparent !important; opacity: 0 !important; border-radius: 10px !important; }
+.rvp-std.rvp-std .filters-panel .v-field__outline { display: none !important; }
+.rvp-std.rvp-std .filters-panel .date-input { border-radius: 10px !important; background: #fff !important; }
