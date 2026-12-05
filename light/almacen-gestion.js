@@ -227,6 +227,10 @@ function renderFormulario() {
         </div>
 
         <div class="ge-scan" id="geScan">
+            <div class="ge-scan-top">
+                <span class="ge-resumen" id="geResumen"></span>
+                <button type="button" class="mf-btn-am" onclick="gesCerrarEscaneo()">Listo</button>
+            </div>
             <div class="ge-cam" id="geCam">
                 <video id="geVideo" autoplay muted playsinline></video>
                 <div class="ge-reticle"><span></span></div>
@@ -237,7 +241,6 @@ function renderFormulario() {
                 </div>
                 <div class="ge-cam-msg" id="geCamMsg">Apunta al código de barras</div>
             </div>
-            <button type="button" class="ge-cam-on" onclick="gesCamEncender()"><i data-icono="camara"></i> Escanear con la cámara del celular</button>
             <div class="ge-entrada">
                 <input type="text" id="geCodigo" placeholder="Código de barras (lector Bluetooth o escribir)"
                     inputmode="text" autocomplete="off" onkeydown="gesCodigoKey(event)">
@@ -269,6 +272,7 @@ function renderFormulario() {
     `;
 
     document.getElementById('gestionContent').innerHTML = html;
+    if (window.hidratarIconos) try { window.hidratarIconos(document); } catch (e) {}
     actualizarFooter();
     if (window.hidratarIconos) try { window.hidratarIconos(document.getElementById('gestionContent')); } catch (e) {}
     if (window.gesIniciarEscaneo) window.gesIniciarEscaneo();

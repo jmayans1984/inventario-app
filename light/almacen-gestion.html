@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Gestión de Inventario - Almacén</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="form-std.css?v=2">
+    <link rel="stylesheet" href="form-std.css?v=3">
     <style>
         .loading-overlay {
             display: none;
@@ -97,6 +97,7 @@
         <span class="mod-hero-icon">📝</span>
         <div class="mod-hero-title">Gestión de Inventario</div>
         <div class="mod-hero-sub">Entradas · Salidas · Bajas · Traslados</div>
+        <button type="button" class="ge-hero-cam" onclick="gesAbrirEscaneo()" aria-label="Escanear con la cámara"><i data-icono="camara"></i></button>
     </div>
 
     <div class="page-wrapper">
@@ -130,6 +131,6 @@
     <script src="header.js"></script>
     <script src="permisos.js"></script>
     <script src="almacen-gestion.js?v=2"></script>
-    <script src="gestion-escaneo.js?v=1"></script>
+    <script src="gestion-escaneo.js?v=2"></script>
 </body>
 </html>

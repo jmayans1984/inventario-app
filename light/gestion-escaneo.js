@@ -25,8 +25,7 @@
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const tactil = () => ('ontouchstart' in window) || (navigator.maxTouchPoints || 0) > 0;
-    const quiere = () => { try { const v = localStorage.getItem(LS); return v === null ? false : v === '1'; } catch (e) { return false; } };
-    const guarda = (v) => { try { localStorage.setItem(LS, v ? '1' : '0'); } catch (e) {} };
+        const guarda = (v) => { try { localStorage.setItem(LS, v ? '1' : '0'); } catch (e) {} };
     const empresa = () => localStorage.getItem('empresaActual') || '';
     const hojaAbierta = () => { const h = $('geSheet'); return !!(h && h.classList.contains('open')); };
     const listo = () => Array.isArray(window.productos || productos) && (window.productos || productos).length > 0;
@@ -318,8 +317,20 @@
         C.zoom = z; try { localStorage.setItem('despZoom', String(z)); } catch (e) {}
         const zb = $('geZoom'); if (zb) zb.textContent = (Math.round(z * 10) / 10) + '×';
     }
-    window.gesCamEncender = () => { guarda(true); iniciar(); };
-    window.gesCamApagar = () => detener(true);
+    function etiquetaCC(cod) { const o = document.querySelector(`#ccOrigen option[value="${cod}"]`); return o ? o.textContent : cod; }
+    window.gesAbrirEscaneo = function () {
+        const tipo = $('tipoOp') && $('tipoOp').value, cc = $('ccOrigen') && $('ccOrigen').value;
+        if (!tipo || !cc || !listo()) { alert('Primero elige el tipo de operación y el centro de costo.'); return; }
+        if (tipo === 'TRASLADO' && !($('ccDestino') && $('ccDestino').value)) { alert('Elige también el CC destino del traslado.'); return; }
+        const t = $('tipoOp').selectedOptions[0].textContent.trim();
+        const r = $('geResumen'); if (r) r.textContent = t + ' · ' + etiquetaCC(cc);
+        document.body.classList.add('ge-escaneando');
+        window.scrollTo(0, 0);
+        aviso('Cada código escaneado suma a la cantidad del producto.', '');
+        iniciar();
+    };
+    window.gesCerrarEscaneo = function () { detener(false); document.body.classList.remove('ge-escaneando'); };
+    window.gesCamApagar = () => window.gesCerrarEscaneo();
     window.gesCamZoom = () => { const z = C.zoom || 1, max = (C.zoomCaps && C.zoomCaps.max) || 1; ponerZoom(z < 1.9 ? 2 : z < 2.9 ? Math.min(3, max) : 1); };
     window.gesCamLinterna = async () => {
         try {
@@ -333,12 +344,11 @@
     window.gesIniciarEscaneo = function () {
         historial = [];
         precargar();
-        if (quiere()) iniciar();
     };
 
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) { if (C.activa) { detener(false); C.reanudar = true; } }
-        else if (C.reanudar) { C.reanudar = false; iniciar(); }
+        else if (C.reanudar && document.body.classList.contains('ge-escaneando')) { C.reanudar = false; iniciar(); }
     });
     window.addEventListener('pagehide', () => detener(false));
     // Al cambiar de centro de costo la lista de productos cambia: el historial de "deshacer" ya no aplica

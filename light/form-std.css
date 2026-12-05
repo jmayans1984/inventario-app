@@ -80,3 +80,16 @@
 .ge-otro input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: #fff; color: #141414; font-size: 16px; }
 .ge-ok { height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900); color: #141414; font-weight: 800; cursor: pointer; }
 .ge-cancelar { width: 100%; height: 44px; border: 0; border-radius: 10px; background: #dc2626; color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; }
+
+/* ── Modo escaneo: solo cámara + lista (se oculta el formulario) ── */
+.ge-hero-cam { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); z-index: 2; width: 46px; height: 46px; border: 0; border-radius: 14px; background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900); color: #141414; display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 12px rgba(255,184,0,.35); }
+.ge-hero-cam svg, .ge-hero-cam i { width: 24px; height: 24px; }
+.ge-scan { display: none; margin-top: 0; }
+body.ge-escaneando .ge-scan { display: block; }
+body.ge-escaneando #gestionContent .mf-form { display: none !important; }
+body.ge-escaneando .mod-hero-sub { display: none; }
+body.ge-escaneando .ge-hero-cam { display: none; }
+body.ge-escaneando .ge-cam { height: min(42vh, 330px); }
+.ge-scan-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.ge-resumen { color: #FFB800; font-weight: 800; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; line-height: 1.2; }
+.ge-scan-top .mf-btn-am { flex: none; }
