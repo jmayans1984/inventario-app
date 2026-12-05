@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="vv-container">
+    <div class="vv-container lista-std rcp-std">
 
       <PageHeader
         title="Valoración de Recetas por Ventas"

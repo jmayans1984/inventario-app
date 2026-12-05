@@ -976,3 +976,31 @@
 .rcp-std.rcp-std :is(.precio-inline-wrap,.pv-input-wrap) { background: #fff !important; border: 1px solid rgba(0,0,0,.18) !important; border-radius: 8px !important; }
 .rcp-std.rcp-std :is(.precio-inline,.pv-input,.pv-input:focus,.precio-inline:focus) { border: 0 !important; outline: 0 !important; box-shadow: none !important; background: transparent !important; }
 .rcp-std.rcp-std :is(.precio-inline-wrap,.pv-input-wrap):focus-within { border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3) !important; }
+
+/* ===== Recetas: Gestión de Costos, Fichas Técnicas, Valoración por Ventas (extiende .rcp-std) ===== */
+.rcp-std.rcp-std :is(.rf-filters,.vv-filtros-card,.vv-table-toolbar,.rg-table-header) { background: #141414 !important; border: 0 !important; border-bottom: 3px solid #FFB800 !important; border-radius: 12px; padding: 10px 16px !important; margin-bottom: 14px; }
+.rcp-std.rcp-std :is(.vv-table-toolbar,.rg-table-header) { border-radius: 12px 12px 0 0; margin-bottom: 0; }
+.rcp-std.rcp-std :is(.rf-filters,.vv-filtros-card,.vv-table-toolbar,.rg-table-header) .v-field { background: #fff !important; border-radius: 10px !important; overflow: hidden; }
+.rcp-std.rcp-std :is(.rf-filters,.vv-filtros-card,.vv-table-toolbar,.rg-table-header) .v-field .v-field__outline { display: none !important; }
+.rcp-std.rcp-std :is(.rf-filters,.vv-filtros-card,.vv-table-toolbar,.rg-table-header) .v-field, .rcp-std.rcp-std :is(.rf-filters,.vv-filtros-card,.vv-table-toolbar,.rg-table-header) .v-field * { color: #141414 !important; }
+.rcp-std.rcp-std :is(.filtro-label,.rg-table-title,.vv-table-toolbar .text-caption) { color: rgba(255,255,255,.88) !important; }
+.rcp-std.rcp-std .rg-table-title { font-weight: 800; letter-spacing: .04em; }
+.rcp-std.rcp-std .vv-filtros-card .v-btn { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; }
+.rcp-std.rcp-std .sel-badge { background: #FFB800 !important; color: #141414 !important; padding: 3px 12px; border-radius: 999px; font-weight: 800; }
+.rcp-std.rcp-std .rf-thead { background: #141414 !important; color: rgba(255,255,255,.92) !important; border-bottom: 3px solid #FFB800 !important; border-radius: 12px 12px 0 0; }
+.rcp-std.rcp-std .rf-thead > div { color: rgba(255,255,255,.92) !important; font-weight: 700; letter-spacing: .09em; }
+.rcp-std.rcp-std .rf-row:hover { background: rgba(255,184,0,.09) !important; }
+.rcp-std.rcp-std .rf-row--sel { background: rgba(255,184,0,.18) !important; }
+.rcp-std.rcp-std .mono-cod { color: #141414 !important; font-weight: 700; }
+.rcp-std.rcp-std .rf-table-wrap, .rcp-std.rcp-std .rg-table-card, .rcp-std.rcp-std .vv-table-card { border-radius: 12px; overflow: hidden; }
+.rcp-std.rcp-std .vv-table thead tr { background: #141414 !important; }
+.rcp-std.rcp-std .vv-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; border-bottom: 3px solid #FFB800 !important; }
+.rcp-std.rcp-std .vv-table tbody tr:hover td { background: rgba(255,184,0,.09) !important; }
+.rcp-std.rcp-std .rg-table-card :is(.v-data-table__th,thead th) { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; border-bottom: 3px solid #FFB800 !important; }
+.rcp-std.rcp-std .rg-table-card thead .v-icon { color: #FFB800 !important; }
+.rcp-std.rcp-std .rg-table-card tbody tr:hover td { background: rgba(255,184,0,.09) !important; }
+.rcp-std.rcp-std .vv-container .v-alert, .rcp-std.rcp-std.vv-container .v-alert { background: rgba(255,184,0,.14) !important; border-left: 3px solid #141414 !important; color: #141414 !important; }
+.rcp-std.rcp-std.vv-container .v-alert .v-icon { color: #141414 !important; }
+.rcp-std.rcp-std .rg-container .v-alert:not(.v-alert--variant-tonal.bg-success) { }
+.rcp-std.rcp-std.rg-container > .v-alert, .rcp-std.rcp-std.rg-container .v-alert:first-of-type { background: rgba(255,184,0,.14) !important; border-left: 3px solid #141414 !important; color: #141414 !important; }
+.rcp-std.rcp-std.rg-container .v-alert .v-icon { color: #141414 !important; }

@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="rf-container">
+    <div class="rf-container lista-std rcp-std">
 
       <PageHeader
         title="Fichas Técnicas"

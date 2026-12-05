@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="rg-container">
+    <div class="rg-container lista-std rcp-std">
 
       <PageHeader
         title="Gestión de Costos"
