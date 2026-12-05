@@ -210,7 +210,7 @@
 
     <!-- Dialog nueva semana -->
     <v-dialog transition="rm-dialog" v-model="dlgNuevaSemana" max-width="380">
-      <v-card rounded="lg">
+      <v-card rounded="lg" class="hs-dlg">
         <v-card-title class="pa-4" style="font-size:15px;font-weight:600">Nueva Semana</v-card-title>
         <v-card-text>
           <div class="drw-field mb-3">
@@ -231,7 +231,7 @@
 
     <!-- Dialog AGREGAR EMPLEADO al centro -->
     <v-dialog transition="rm-dialog" v-model="dlgAgregarEmp" max-width="420" scrollable>
-      <v-card rounded="lg">
+      <v-card rounded="lg" class="hs-dlg">
         <v-card-title class="pa-4 d-flex align-center justify-space-between" style="font-size:14px;font-weight:600">
           <span>Agregar a {{ ccostoNombreActual }}</span>
           <v-btn icon="mdi-close" size="x-small" variant="text" @click="dlgAgregarEmp=false"/>
@@ -260,7 +260,7 @@
 
     <!-- Dialog editar/crear turno -->
     <v-dialog transition="rm-dialog" v-model="dlgEditar" max-width="380">
-      <v-card rounded="lg" v-if="turnoEdit">
+      <v-card rounded="lg" class="hs-dlg" v-if="turnoEdit">
         <v-card-title class="pa-4 pb-2" style="font-size:14px;font-weight:600">
           {{ editEmp?.apellido }}, {{ editEmp?.nombre }}
           <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.45);font-weight:400;margin-top:2px">
@@ -319,7 +319,7 @@
 
     <!-- Dialog editar día masivamente -->
     <v-dialog transition="rm-dialog" v-model="dlgEditarDiaMasivo" max-width="380">
-      <v-card rounded="lg">
+      <v-card rounded="lg" class="hs-dlg">
         <v-card-title class="pa-4 pb-2" style="font-size:14px;font-weight:600">
           Editar horario masivamente
         </v-card-title>
@@ -352,7 +352,7 @@
 
     <!-- Dialog IMPRIMIR -->
     <v-dialog transition="rm-dialog" v-model="dlgImprimir" max-width="460">
-      <v-card rounded="lg">
+      <v-card rounded="lg" class="hs-dlg">
         <v-card-title class="pa-4 d-flex align-center justify-space-between" style="font-size:14px;font-weight:600">
           <span><v-icon size="16" class="mr-1">mdi-printer-settings</v-icon> Opciones de Impresión</span>
           <v-btn icon="mdi-close" size="x-small" variant="text" @click="dlgImprimir=false"/>
@@ -447,7 +447,7 @@
 
     <!-- Dialog SELECCIONAR PLANTILLA -->
     <v-dialog transition="rm-dialog" v-model="dlgSeleccionarPlantilla" max-width="420">
-      <v-card rounded="lg">
+      <v-card rounded="lg" class="hs-dlg">
         <v-card-title class="pa-4 d-flex align-center justify-space-between" style="font-size:14px;font-weight:600">
           <span><v-icon size="16" class="mr-1">mdi-calendar-check</v-icon> Seleccionar Plantilla de Horario</span>
           <v-btn icon="mdi-close" size="x-small" variant="text" @click="dlgSeleccionarPlantilla=false"/>
@@ -477,7 +477,7 @@
 
     <!-- Dialog PLANTILLAS POR CC -->
     <v-dialog transition="rm-dialog" v-model="dlgPlantillaParaCC" max-width="340">
-      <v-card rounded="lg">
+      <v-card rounded="lg" class="hs-dlg">
         <v-card-title class="pa-4" style="font-size:14px;font-weight:600">
           <v-icon size="16" class="mr-1">mdi-file-document</v-icon> {{ ccActualSeleccionado?.nombre || 'Selecciona Plantilla' }}
         </v-card-title>

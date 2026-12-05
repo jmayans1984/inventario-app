@@ -1215,3 +1215,16 @@
 .hsm-std.hsm-std .sg-turno-cell:hover { background: rgba(255,184,0,.14) !important; }
 .hsm-std.hsm-std .sg-turno-horas { color: #141414 !important; font-weight: 700 !important; }
 .hsm-std.hsm-std .estado-borrador { background: #141414 !important; color: #FFB800 !important; box-shadow: none !important; font-weight: 800; }
+
+/* Horario Semanal: ventanas (turno, día masivo, etc.) */
+.hs-dlg.hs-dlg { overflow: hidden; }
+.hs-dlg.hs-dlg > .v-card-title { background: #141414 !important; color: #fff !important; font-weight: 800 !important; letter-spacing: .06em; text-transform: uppercase; padding: 14px 20px !important; border-bottom: 3px solid #FFB800; }
+.hs-dlg.hs-dlg > .v-card-title > div { color: rgba(255,255,255,.65) !important; text-transform: none; letter-spacing: 0; }
+.hs-dlg.hs-dlg .drw-field label { color: #141414 !important; font-weight: 700 !important; }
+.hs-dlg.hs-dlg .drw-input, .hs-dlg.hs-dlg .drw-select { background: #fff !important; border: 1px solid rgba(0,0,0,.18) !important; border-radius: 8px !important; height: 38px !important; color: #141414 !important; }
+.hs-dlg.hs-dlg .drw-input:focus, .hs-dlg.hs-dlg .drw-select:focus { outline: 0 !important; border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3) !important; }
+.hs-dlg.hs-dlg input[type=checkbox] { accent-color: #FFB800; width: 18px; height: 18px; }
+.hs-dlg.hs-dlg .horas-calculadas { background: #FFF1C7 !important; border-left: 4px solid #141414; border-radius: 8px !important; color: #141414 !important; font-weight: 800; padding: 8px 12px !important; }
+.hs-dlg.hs-dlg .horas-calculadas .v-icon { color: #141414 !important; }
+.hs-dlg.hs-dlg .v-card-actions { border-top: 1px solid rgba(0,0,0,.1); }
+.hs-dlg.hs-dlg .v-card-actions .v-btn.bg-secondary, .hs-dlg.hs-dlg .v-card-actions .v-btn.bg-primary { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; }
