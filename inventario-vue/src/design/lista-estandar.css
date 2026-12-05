@@ -428,3 +428,11 @@
 .rvp-std.rvp-std .badge-cod { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; }
 .rvp-std.rvp-std .pct-bar { background: #FFB800 !important; }
 .rvp-std.rvp-std .pct-val { color: #141414 !important; font-weight: 700 !important; }
+
+/* Campos blancos dentro de bandas negras: esquinas redondeadas parejas con el borde */
+.lista-std .v-field { border-radius: 10px !important; }
+.lista-std .v-field .v-field__overlay, .lista-std .v-field .v-field__outline { border-radius: 10px !important; }
+.rvp-std.rvp-std .filters-panel .v-field, .cnc-std.cnc-std .cuenta-select .v-field { background: #fff !important; border-radius: 10px !important; overflow: hidden; }
+.rvp-std.rvp-std .filters-panel .v-field__outline__start, .cnc-std.cnc-std .cuenta-select .v-field__outline__start { border-radius: 10px 0 0 10px !important; }
+.rvp-std.rvp-std .filters-panel .v-field__outline__end, .cnc-std.cnc-std .cuenta-select .v-field__outline__end { border-radius: 0 10px 10px 0 !important; }
+.rvp-std.rvp-std .filters-panel .v-field__outline { color: transparent !important; }
