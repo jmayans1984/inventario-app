@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="kc-container">
+    <div class="kc-container lista-std kcd-std">
 
       <div class="no-print">
         <PageHeader

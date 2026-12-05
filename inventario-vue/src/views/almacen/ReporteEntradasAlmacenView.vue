@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="ea-container">
+    <div class="ea-container lista-std eal-std">
 
       <PageHeader
         title="Entradas de Almacén"

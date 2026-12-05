@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="pa-container">
+    <div class="pa-container lista-std pag-std">
       <PageHeader
         title="Predicción de Agotamiento"
         description="Cuándo se acabará el stock de cada producto en bodega maestra"

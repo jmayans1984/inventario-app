@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="rc-container">
+    <div class="rc-container lista-std tfr-std">
 
       <PageHeader
         title="Faltantes y Sobrantes (Toma Física)"
