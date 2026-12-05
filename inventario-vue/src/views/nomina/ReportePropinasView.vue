@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="nom-wrap">
+    <div class="nom-wrap lista-std rpp-std">
 
       <PageHeader
         title="Reporte de Propinas Pagadas"
