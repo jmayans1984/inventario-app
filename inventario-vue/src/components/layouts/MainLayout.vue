@@ -931,6 +931,10 @@ const handleLogout = () => {
 <style scoped>
 /* ─── SIDEBAR (rediseño: panel claro, gerencial; tokens en src/design) ─── */
 .sidebar {
+  /* Siempre fijo: el v-layout anidado lo deja en 'absolute' y subia con el scroll de la pagina */
+  position: fixed !important;
+  top: 0 !important;
+  height: 100vh !important;
   --sb-bg: #FFFFFF;
   --sb-surface: #F6F7F9;
   --sb-hover: #F3F4F6;
