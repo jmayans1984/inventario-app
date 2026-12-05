@@ -543,3 +543,23 @@
 .cst-std.cst-std .input-wrap-minimo:focus-within { border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3) !important; }
 .cst-std.cst-std .cst-table th:nth-child(6) { text-align: center !important; }
 .cst-std.cst-std .cst-table th:nth-child(7) { text-align: center !important; }
+
+/* ===== Impresion de Codigos de Barras (.bcv-std) ===== */
+.bcv-std.bcv-std .bcv-opciones { background: #141414 !important; border-radius: 12px 12px 0 0; padding: 10px 16px !important; margin-bottom: 0 !important; }
+.bcv-std.bcv-std .bcv-filtros { background: #141414 !important; border-bottom: 3px solid #FFB800 !important; border-radius: 0 0 12px 12px; padding: 4px 16px 10px !important; margin-bottom: 12px !important; }
+.bcv-std.bcv-std .bcv-opciones .v-field { background: #fff !important; border-radius: 10px !important; overflow: hidden; }
+.bcv-std.bcv-std .bcv-opciones .v-field .v-field__outline { display: none !important; }
+.bcv-std.bcv-std .bcv-opciones .v-field, .bcv-std.bcv-std .bcv-opciones .v-field * { color: #141414 !important; }
+.bcv-std.bcv-std .bcv-search { background: #fff !important; border: 0 !important; border-radius: 10px !important; }
+.bcv-std.bcv-std .bcv-search-input, .bcv-std.bcv-std .bcv-search .v-icon { color: #141414 !important; }
+.bcv-std.bcv-std .bcv-filtros .v-btn { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; border-radius: 10px; }
+.bcv-std.bcv-std .bcv-table thead th { background: #141414 !important; color: rgba(255,255,255,.92) !important; font-weight: 700 !important; letter-spacing: .09em !important; padding: 9px 12px !important; border-bottom: 3px solid #FFB800 !important; }
+.bcv-std.bcv-std .bcv-table td { padding-top: 4px !important; padding-bottom: 4px !important; }
+.bcv-std.bcv-std .bcv-row:hover td { background: rgba(255,184,0,.09) !important; }
+.bcv-std.bcv-std .bcv-row.sel td { background: rgba(255,184,0,.14) !important; }
+.bcv-std.bcv-std .bcv-cod-badge { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 700 !important; }
+.bcv-std.bcv-std .bcv-und-badge { background: none !important; padding: 0 !important; color: #141414 !important; font-weight: 600 !important; }
+.bcv-std.bcv-std .bcv-chip-on { background: #141414 !important; color: #FFB800 !important; }
+.bcv-std.bcv-std input[type=checkbox] { accent-color: #FFB800; }
+.bcv-std.bcv-std .bcv-bottom-bar .v-btn.bg-primary { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; }
+.bcv-std.bcv-std .bcv-bottom-bar .v-btn--variant-outlined { border-color: #141414 !important; color: #141414 !important; }

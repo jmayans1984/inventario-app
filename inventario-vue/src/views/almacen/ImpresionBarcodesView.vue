@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="bcv-container">
+    <div class="bcv-container lista-std bcv-std">
 
       <PageHeader
         title="Impresión de Códigos de Barras"
