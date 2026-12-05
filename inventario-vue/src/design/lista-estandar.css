@@ -365,3 +365,42 @@
 .rcb-std.rcb-std .rc-table-chips .chip-red { background: #fbdcdc !important; color: #a31b1b !important; }
 .rcb-std.rcb-std .rc-table-chips .chip-gray { background: #e8e8e8 !important; color: #141414 !important; }
 .rcb-std.rcb-std .rc-table-chips .chip .v-icon { color: inherit !important; }
+
+/* ── Reporte Movimiento por Cuentas ──────────────────────────── */
+.rmc-std.rmc-std .rm-filtros-panel { background: #141414 !important; border: 0 !important; border-bottom: 3px solid #FFB800 !important; padding: 10px 16px !important; }
+.rmc-std.rmc-std .filtro-label { color: #FFB800 !important; font-weight: 700 !important; letter-spacing: .09em !important; }
+.rmc-std.rmc-std .filtro-icon-wrap { background: #FFB800 !important; }
+.rmc-std.rmc-std .filtro-icon-wrap .v-icon { color: #141414 !important; }
+.rmc-std.rmc-std .filtro-sep { background: rgba(255,255,255,.2) !important; }
+.rmc-std.rmc-std .rm-select, .rmc-std.rmc-std .rm-date { background: #fff !important; }
+.rmc-std.rmc-std .rm-cuenta-badge { background: #FFB800 !important; color: #141414 !important; border-color: #FFB800 !important; }
+.rmc-std.rmc-std .rm-cuenta-badge .v-icon { color: #141414 !important; }
+.rmc-std.rmc-std .filtro-btn-wrap .v-btn { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; }
+/* KPIs compactos */
+.rmc-std.rmc-std .rm-kpis { gap: 12px !important; margin-bottom: 14px; }
+.rmc-std.rmc-std .rm-kpis .kpi-decoration, .rmc-std.rmc-std .rm-kpis .kpi-badge { display: none !important; }
+.rmc-std.rmc-std .rm-kpis .kpi-inner { display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; align-items: center; padding: 10px 14px !important; }
+.rmc-std.rmc-std .rm-kpis .kpi-top { grid-row: 1 / span 4; margin: 0 !important; }
+.rmc-std.rmc-std .rm-kpis .kpi-icon-wrap { width: 40px !important; height: 40px !important; background: #141414 !important; border-radius: 12px !important; box-shadow: none !important; }
+.rmc-std.rmc-std .rm-kpis .kpi-icon-wrap .v-icon { color: #FFB800 !important; }
+.rmc-std.rmc-std .rm-kpis .kpi-value { font-size: 21px !important; font-weight: 800 !important; margin: 0 !important; color: #141414 !important; }
+.rmc-std.rmc-std .rm-kpis .kpi-ingresos .kpi-value { color: #1b7f3b !important; }
+.rmc-std.rmc-std .rm-kpis .kpi-egresos .kpi-value { color: #c62828 !important; }
+.rmc-std.rmc-std .rm-kpis .kpi-label { order: -1; margin: 0 !important; font-weight: 700 !important; letter-spacing: .09em !important; }
+/* Barra resumen */
+.rmc-std.rmc-std .rm-resumen-bar { border-bottom: 3px solid #FFB800; margin-bottom: 14px !important; }
+/* Tabla */
+.rmc-std.rmc-std .rm-table-card { overflow: hidden; }
+.rmc-std.rmc-std .rm-table-header { background: #141414 !important; border-bottom: 3px solid #FFB800 !important; }
+.rmc-std.rmc-std .rm-table-title { color: #fff !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: .08em; font-size: 12.5px !important; }
+.rmc-std.rmc-std .rm-table-sub { color: rgba(255,255,255,.6) !important; }
+.rmc-std.rmc-std .rm-table-icon { background: #FFB800 !important; }
+.rmc-std.rmc-std .rm-table-icon .v-icon { color: #141414 !important; }
+.rmc-std.rmc-std .rm-table-chips .chip { border: 0 !important; font-weight: 800 !important; }
+.rmc-std.rmc-std .rm-table-chips .chip-green { background: #d9f2e1 !important; color: #14632d !important; }
+.rmc-std.rmc-std .rm-table-chips .chip-red { background: #fbdcdc !important; color: #a31b1b !important; }
+.rmc-std.rmc-std .rm-table-chips .chip-gray { background: #e8e8e8 !important; color: #141414 !important; }
+.rmc-std.rmc-std .rm-table-chips .chip .v-icon { color: inherit !important; }
+.rmc-std.rmc-std .rm-tabla thead th { background: linear-gradient(180deg, #FFC62E, #FFB800 55%, #F2A900) !important; color: #141414 !important; font-weight: 800 !important; letter-spacing: .09em !important; padding: 8px 12px !important; border-bottom: 2px solid #141414 !important; }
+.rmc-std.rmc-std .rm-tabla tbody td { padding: 4px 12px !important; }
+.rmc-std.rmc-std .rm-tabla tbody tr:hover td { background: rgba(255,184,0,.09) !important; }

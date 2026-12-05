@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="rm-wrap">
+    <div class="rm-wrap lista-std rmc-std">
 
       <PageHeader
         title="Movimiento por Cuentas"
