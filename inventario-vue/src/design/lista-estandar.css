@@ -1334,5 +1334,8 @@
   .rcb-std.rcb-std .rec-net-footer { padding: 6px 14px !important; }
   .rcb-std.rcb-std .rec-net-amount { font-size: 18px !important; line-height: 1.1; }
   .rcb-std.rcb-std .recibos-grid { gap: 12px !important; }
+  .rcb-std.rcb-std .rec-table { border-collapse: separate !important; border-spacing: 0; }
+  .rcb-std.rcb-std .rec-table thead th { border-bottom: 3px solid #FFB800 !important; }
+  .rcb-std.rcb-std .rec-table tbody tr:first-child td { border-top: 0 !important; }
   .rcb-std.rcb-std .rec-badge { font-weight: 800; }
 }
