@@ -1879,9 +1879,11 @@ watch(() => props.open, async (val) => {
 
 // ─── Verificación de factura duplicada ────────────────
 const dlgFacturaDuplicada = ref(false)
+const verificando = ref(false)
 const facturasDuplicadas  = ref([])
 
 async function handleSubmit() {
+  if (guardando.value || verificando.value) return   // evita guardar dos veces por doble clic/toque
   const err = validarPaso(0) || validarPaso(1)
   if (err) { errorMsg.value = err; return }
 
@@ -1900,6 +1902,7 @@ async function handleSubmit() {
 
   const factura = form.value.factura.trim()
   if (factura && form.value.proveedor) {
+    verificando.value = true
     try {
       const chk = await gestionGastosService.verificarFactura({
         proveedor: form.value.proveedor,
@@ -1913,6 +1916,8 @@ async function handleSubmit() {
       }
     } catch (e) {
       console.error('Error verificando factura duplicada:', e)
+    } finally {
+      verificando.value = false
     }
   }
 
@@ -1920,12 +1925,14 @@ async function handleSubmit() {
 }
 
 async function continuarGuardarDeTodosModos() {
+  if (guardando.value) return
   dlgFacturaDuplicada.value = false
   await guardarGasto()
 }
 
 // ─── Guardar ─────────────────────────────────────────
 async function guardarGasto() {
+  if (guardando.value) return
   guardando.value = true
   try {
     let resultado
