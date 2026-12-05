@@ -127,14 +127,13 @@ function getTurnoCcosto(empId, offset, ccostoId) {
 // ── Render ────────────────────────────────────────────────────────
 function renderTodo() {
     let html = `
-        <div style="background:linear-gradient(135deg,#2B2B2B,#171717);border-radius:16px;padding:16px;margin-bottom:14px;color:white">
-            <div style="font-size:15px;font-weight:800;margin-bottom:2px">🕐 HORARIO — PARA PUBLICAR</div>
-            <div style="font-size:11px;opacity:.6">Una hoja por centro de costo al imprimir</div>
-            <select onchange="cambiarSemana(this.value)" style="width:100%;height:42px;margin-top:10px;padding:0 10px;border-radius:10px;border:none;font-size:14px;background:rgba(255,255,255,.95)">
+        <div style="background:var(--surface);box-shadow:var(--shadow-md);border-radius:var(--radius-card);padding:16px;margin-bottom:14px;color:var(--text-primary)">
+            
+            <select onchange="cambiarSemana(this.value)" style="width:100%;height:42px;margin-top:10px;padding:0 10px;border-radius:10px;border:1px solid var(--border-light);font-size:16px;background:var(--bg-primary);color:var(--text-primary)">
                 <option value="">— Seleccionar semana —</option>
                 ${semanas.map(s => `<option value="${s.id}" ${String(s.id) === String(semanaSelId) ? 'selected' : ''}>${fmtFecha(s.semana_inicio)} — ${s.estado}</option>`).join('')}
             </select>
-            ${semanaActual ? `<button onclick="imprimirPDF()" style="width:100%;margin-top:10px;background:rgba(200,138,0,.5);color:white;border:none;padding:11px;border-radius:10px;font-size:13px;font-weight:700">🖨 Imprimir</button>` : ''}
+            ${semanaActual ? `<button onclick="imprimirPDF()" style="width:100%;margin-top:10px;background:#FFB800;color:#1a1a1a;border:none;padding:11px;border-radius:10px;font-size:13px;font-weight:700">🖨 Imprimir</button>` : ''}
         </div>`;
 
     if (!semanaActual || !semanaActual.semana_inicio) {
