@@ -1,6 +1,6 @@
 <template>
   <MainLayout>
-    <div class="ap-wrap">
+    <div class="ap-wrap lista-std apm-std">
 
       <PageHeader
         title="Artículos ↔ Productos"
@@ -52,13 +52,13 @@
         <!-- KPIs -->
         <div class="ap-kpis">
           <div class="ap-kpi">
-            <div class="ap-kpi-accent" style="background:#C88A00"></div>
+            <div class="ap-kpi-ico"><v-icon size="20">mdi-link-variant</v-icon></div>
             <div class="ap-kpi-lbl">Vínculos activos</div>
             <div class="ap-kpi-val">{{ mapeos.length }}</div>
             <div class="ap-kpi-foot">ítems declarados como el mismo</div>
           </div>
           <div class="ap-kpi">
-            <div class="ap-kpi-accent" :style="`background:${desalineados.length ? '#ef4444' : '#22c55e'}`"></div>
+            <div class="ap-kpi-ico"><v-icon size="20">mdi-scale-unbalanced</v-icon></div>
             <div class="ap-kpi-lbl">Costos desalineados</div>
             <div class="ap-kpi-val" :style="`color:${desalineados.length ? '#ef4444' : '#22c55e'}`">
               {{ desalineados.length }}
@@ -68,7 +68,7 @@
             </div>
           </div>
           <div class="ap-kpi">
-            <div class="ap-kpi-accent" style="background:#f0a83c"></div>
+            <div class="ap-kpi-ico"><v-icon size="20">mdi-lightbulb-on-outline</v-icon></div>
             <div class="ap-kpi-lbl">Sugerencias</div>
             <div class="ap-kpi-val" style="color:#f0a83c">{{ sugerencias.length }}</div>
             <div class="ap-kpi-foot">artículos con posible producto gemelo</div>
