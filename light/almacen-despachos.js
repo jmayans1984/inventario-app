@@ -1468,58 +1468,62 @@ function mostrarConfirmacion() {
         return e === parseFloat(i.cant_requerida);
     });
 
-    const filaDiff = (items, cls, prefijo) => items.map(i => {
+    const filaDiff = (items, cls) => items.map(i => {
         const e = parseFloat(i[campo]) || 0;
         const r = parseFloat(i.cant_requerida);
-        return `<div class="diff-item">
-            <div>
-                <div class="diff-nombre">${i.producto_nombre}</div>
-                <div class="diff-nums">${prefijo}: req ${r} · env ${e}</div>
+        const d = Math.round((e - r) * 1000) / 1000;
+        return `<div class="cf-fila">
+            <div class="cf-info">
+                <div class="cf-nom">${i.producto_nombre}</div>
+                <div class="cf-nums">Pedido <b>${r}</b> · Enviado <b>${e}</b></div>
             </div>
-            <span class="${cls}">${e > r ? '+' : ''}${e - r}</span>
+            <span class="cf-dif ${cls}">${d > 0 ? '+' : ''}${d}</span>
         </div>`;
     }).join('');
 
-    document.getElementById('confirmContenido').innerHTML = `
-        <button class="btn btn-secondary no-print" onclick="mostrarScreen('detalle')" style="margin-bottom:14px">
-            ← Volver al detalle
-        </button>
+    const hayDif = faltantes.length || sobrantes.length;
 
-        <div class="det-header-band">
-            <h2>✅ Confirmar Despacho</h2>
-            <p>#${o.id} · ${o.cc_origen_nombre} → ${o.cc_destino_nombre}</p>
-            <p style="margin-top:6px">${fmtFecha(o.fecha)}</p>
+    document.getElementById('confirmContenido').innerHTML = `
+        <button class="cf-volver no-print" onclick="mostrarScreen('detalle')">← Volver al detalle</button>
+
+        <div class="cf-cab">
+            <div class="cf-cab-top">
+                <span class="cf-tit">Confirmar despacho</span>
+                <span class="cf-num">#${o.id}</span>
+            </div>
+            <div class="cf-ruta">${o.cc_origen_nombre} <span>→</span> ${o.cc_destino_nombre}</div>
+            <div class="cf-fecha">${fmtFecha(o.fecha)}</div>
+            <div class="cf-kpis">
+                <div class="cf-kpi falta${faltantes.length ? ' on' : ''}"><b>${faltantes.length}</b><span>Faltan</span></div>
+                <div class="cf-kpi sobra${sobrantes.length ? ' on' : ''}"><b>${sobrantes.length}</b><span>Sobran</span></div>
+                <div class="cf-kpi okk"><b>${ok.length}</b><span>Completos</span></div>
+            </div>
         </div>
 
         ${faltantes.length ? `
-        <div class="confirm-section" style="border-color:rgba(239,68,68,.3)">
-            <div class="confirm-title" style="color:#ef4444">⚠️ Faltantes (${faltantes.length})</div>
-            ${filaDiff(faltantes, 'dif-falta', 'FALTA')}
+        <div class="cf-card falta">
+            <div class="cf-card-t">Faltantes</div>
+            ${filaDiff(faltantes, 'falta')}
         </div>` : ''}
 
         ${sobrantes.length ? `
-        <div class="confirm-section" style="border-color:rgba(245,158,11,.3)">
-            <div class="confirm-title" style="color:#d97706">🔴 Sobrantes (${sobrantes.length})</div>
-            ${filaDiff(sobrantes, 'dif-sobre', 'SOBRA')}
+        <div class="cf-card sobra">
+            <div class="cf-card-t">Sobrantes</div>
+            ${filaDiff(sobrantes, 'sobra')}
         </div>` : ''}
 
         ${ok.length ? `
-        <div class="confirm-section" style="border-color:rgba(16,185,129,.3)">
-            <div class="confirm-title" style="color:#10b981">✅ Sin diferencias (${ok.length})</div>
-            ${ok.map(i => `<div class="diff-item"><div class="diff-nombre">${i.producto_nombre}</div><span class="dif-ok">✓</span></div>`).join('')}
-        </div>` : ''}
+        <details class="cf-card okk cf-det">
+            <summary class="cf-card-t">Sin diferencias <span class="cf-cnt">${ok.length}</span><span class="cf-chev"></span></summary>
+            ${ok.map(i => `<div class="cf-fila cf-fila-ok"><div class="cf-nom">${i.producto_nombre}</div><span class="cf-check">✓</span></div>`).join('')}
+        </details>` : ''}
 
-        ${faltantes.length || sobrantes.length ? `
-        <div style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);border-radius:10px;padding:12px;margin-bottom:14px;font-size:13px;color:#d97706">
-            ⚠️ Hay diferencias. El despacho se registrará con las cantidades escaneadas.
-        </div>` : ''}
+        ${hayDif ? `<div class="cf-aviso">Hay diferencias. El despacho se registrará con las cantidades escaneadas.</div>` : ''}
 
-        <button class="btn-accion btn-confirmar" id="btnConfirmarFinal" onclick="confirmarDespacho()">
-            🚚 Confirmar y Registrar Despacho
-        </button>
-        <button class="btn-accion btn-cancelar-confirm no-print" onclick="mostrarScreen('detalle')">
-            Cancelar
-        </button>
+        <div class="cf-acciones no-print">
+            <button class="cf-btn-ok" id="btnConfirmarFinal" onclick="confirmarDespacho()">Confirmar y registrar despacho</button>
+            <button class="cf-btn-no" onclick="mostrarScreen('detalle')">Cancelar</button>
+        </div>
     `;
 
     mostrarScreen('confirmacion');
