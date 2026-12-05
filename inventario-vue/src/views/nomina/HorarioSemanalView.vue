@@ -24,14 +24,14 @@
             <v-icon size="14" class="mr-1">mdi-plus</v-icon> Nueva Semana
           </v-btn>
           <v-btn v-if="semanaActual && semanaActual.estado==='BORRADOR'"
-                 size="small" color="warning" variant="flat" @click="publicar">
+                 size="small" color="primary" variant="flat" @click="publicar">
             <v-icon size="14" class="mr-1">mdi-send</v-icon> Publicar
           </v-btn>
           <v-btn v-if="semanaActual" size="small" color="secondary" variant="flat"
                  @click="abrirDialogImprimir">
             <v-icon size="14" class="mr-1">mdi-printer</v-icon> Imprimir
           </v-btn>
-          <v-btn v-if="semanaActual" size="small" color="error" variant="outlined"
+          <v-btn v-if="semanaActual" size="small" color="error" variant="text"
                  :loading="borrando" @click="borrarSemana">
             <v-icon size="14" class="mr-1">mdi-trash-can</v-icon> Eliminar Semana
           </v-btn>
@@ -86,20 +86,20 @@
           <div class="nom-card">
             <div v-if="empleadosParaCcosto(cc.codigo).length"
                  class="semana-grid"
-                 :style="`grid-template-columns: 190px repeat(${DIAS.length}, 1fr)`">
+                 :style="`grid-template-columns: 230px repeat(${DIAS.length}, 1fr)`">
               <!-- Header días -->
               <div class="sg-header-emp">EMPLEADO</div>
               <div v-for="d in DIAS" :key="d.offset" class="sg-header-dia">
                 <div style="display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap">
                   <div style="font-size:12px;font-weight:600">{{ d.label }} {{ fmtDiaMes(semanaActual.semana_inicio, d.offset).split('-')[0] }}</div>
-                  <v-icon size="14" style="cursor:pointer;color:var(--indigo)" @click="abrirEditarDiaMasivo(cc.codigo, d.offset, d.label)">mdi-pencil</v-icon>
+                  <v-icon size="14" style="cursor:pointer;color:#C88A00" @click="abrirEditarDiaMasivo(cc.codigo, d.offset, d.label)">mdi-pencil</v-icon>
                 </div>
               </div>
 
               <!-- Filas por empleado -->
               <template v-for="emp in empleadosParaCcosto(cc.codigo)" :key="emp.id">
                 <div class="sg-emp-cell">
-                  <div class="sg-emp-nombre">{{ getNombreDisplay(emp) }}</div>
+                  <div class="sg-emp-nombre" :title="getNombreDisplay(emp)">{{ getNombreDisplay(emp) }}</div>
                   <span class="sg-emp-badge" :class="emp.tipo_empleado==='W2'?'badge-w2':'badge-1099'">
                     {{ emp.tipo_empleado }}
                   </span>
@@ -1277,8 +1277,9 @@ onMounted(cargarSemanas)
 .hs-semana-info { font-size: 12px; color: rgba(var(--v-theme-on-surface),0.6); display: flex; align-items: center; gap: 8px; }
 .nom-card { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),0.07); border-radius: 0 0 12px 12px; overflow: hidden; }
 
-.estado-badge { font-size: 9px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
-.estado-borrador  { background: rgba(var(--v-theme-on-surface),0.12); color: rgba(var(--v-theme-on-surface),0.5); }
+.estado-badge { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; margin-left: 6px; }
+.estado-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.estado-borrador  { background: var(--rm-accent-wash); color: #9A6A00; box-shadow: inset 0 0 0 1px rgba(200,138,0,.25); }
 .estado-publicado { background: var(--success-wash); color: var(--success); }
 .estado-cerrado   { background: var(--error-wash); color: var(--error); }
 
@@ -1292,9 +1293,9 @@ onMounted(cargarSemanas)
   border-bottom: none;
   border-radius: 12px 12px 0 0;
 }
-.ccosto-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--indigo); flex-shrink: 0; }
+.ccosto-dot { width: 4px; height: 18px; border-radius: 2px; background: linear-gradient(180deg,#FFCB3D,#C88A00); box-shadow: 0 0 8px rgba(255,184,0,.45); flex-shrink: 0; }
 .ccosto-nombre { font-size: 13px; font-weight: 600; color: rgb(var(--v-theme-on-surface)); }
-.ccosto-codigo { font-size: 10px; font-weight: 600; color: rgba(var(--v-theme-on-surface),0.35); background: rgba(var(--v-theme-on-surface),0.06); padding: 2px 6px; border-radius: 4px; }
+.ccosto-codigo { font-size: 10px; font-weight: 700; color: #FFB800; background: #171717; padding: 2px 8px; border-radius: 999px; font-family: var(--font-numeric); }
 .ccosto-resumen { font-size: 11px; color: rgba(var(--v-theme-on-surface),0.4); margin-left: auto; }
 .ccosto-vacio { padding: 20px; text-align: center; color: rgba(var(--v-theme-on-surface),0.3); font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 

@@ -18,7 +18,7 @@
           <v-btn size="small" color="secondary" variant="outlined" @click="dlgNueva=true">
             <v-icon size="14" class="mr-1">mdi-plus</v-icon> Nueva Nómina
           </v-btn>
-          <v-btn v-if="liqActual?.estado==='BORRADOR'" size="small" color="secondary" variant="flat"
+          <v-btn v-if="liqActual?.estado==='BORRADOR'" size="small" color="primary" variant="flat"
                  :loading="calculando" @click="calcular">
             <v-icon size="14" class="mr-1">mdi-calculator</v-icon> Calcular
           </v-btn>
@@ -30,7 +30,7 @@
                  @click="$router.push('/nomina/reportes/recibos')">
             <v-icon size="14" class="mr-1">mdi-file-document</v-icon> Ver Recibos
           </v-btn>
-          <v-btn v-if="liqActual?.estado==='APROBADA'" size="small" color="warning" variant="outlined"
+          <v-btn v-if="liqActual?.estado==='APROBADA'" size="small" color="secondary" variant="outlined"
                  @click="dlgDesaprobar=true">
             <v-icon size="14" class="mr-1">mdi-undo-variant</v-icon> Desaprobar
           </v-btn>
@@ -43,17 +43,19 @@
 
       <!-- ── FLUJO DE PASOS ── -->
       <div v-if="liqActual" class="pasos-bar">
-        <div class="paso" :class="{ activo: true, completado: true }">
-          <v-icon size="16">mdi-plus-circle</v-icon> <span>1. Crear</span>
-        </div>
-        <div class="paso-linea"></div>
-        <div class="paso" :class="{ activo: lineas.length > 0, completado: lineas.length > 0 }">
-          <v-icon size="16">mdi-calculator</v-icon> <span>2. Calcular</span>
-        </div>
-        <div class="paso-linea"></div>
-        <div class="paso" :class="{ activo: liqActual.estado==='APROBADA', completado: liqActual.estado==='APROBADA' }">
-          <v-icon size="16">mdi-check-circle</v-icon> <span>3. Aprobar</span>
-        </div>
+        <template v-for="(p, i) in pasosLiq" :key="p.lbl">
+          <div v-if="i" class="paso-linea" :class="{ 'paso-linea-ok': p.ok }"></div>
+          <div class="paso" :class="{ completado: p.ok, actual: p.actual }">
+            <span class="paso-num">
+              <v-icon v-if="p.ok" size="14">mdi-check-bold</v-icon>
+              <template v-else>{{ i + 1 }}</template>
+            </span>
+            <span class="paso-txt">
+              <span class="paso-lbl">{{ p.lbl }}</span>
+              <span class="paso-sub">{{ p.sub }}</span>
+            </span>
+          </div>
+        </template>
       </div>
 
       <!-- ── KPI CARDS ── -->
@@ -426,6 +428,15 @@ const cuentasBancarias = ref([])
 const aprobando       = ref(false)
 
 const dlgDesaprobar   = ref(false)
+const pasosLiq = computed(() => {
+  const calc = lineas.value.length > 0
+  const apr = liqActual.value?.estado === 'APROBADA'
+  return [
+    { lbl: 'Crear', sub: 'Semana abierta', ok: true, actual: false },
+    { lbl: 'Calcular', sub: calc ? `${lineas.value.length} empleados` : 'Procesa las horas', ok: calc, actual: !calc },
+    { lbl: 'Aprobar', sub: apr ? 'Nómina cerrada' : 'Revisa y aprueba', ok: apr, actual: calc && !apr },
+  ]
+})
 const desaprobando    = ref(false)
 
 function toggleExpand(id) {
@@ -586,16 +597,24 @@ onMounted(cargar)
 .nom-card { background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),0.07); border-radius: 14px; }
 
 /* Pasos */
-.pasos-bar { display: flex; align-items: center; gap: 0; background: rgb(var(--v-theme-surface)); border: 1px solid rgba(var(--v-theme-on-surface),0.07); border-radius: 12px; padding: 12px 20px; }
-.paso { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: rgba(var(--v-theme-on-surface),0.3); }
-.paso.activo { color: rgba(var(--v-theme-on-surface),0.6); }
-.paso.completado { color: var(--success); }
-.paso-linea { flex: 1; height: 1px; background: rgba(var(--v-theme-on-surface),0.1); margin: 0 12px; }
+.pasos-bar { display: flex; align-items: center; background: rgb(var(--v-theme-surface)); border-radius: 14px; padding: 14px 22px; box-shadow: var(--rm-e1), var(--rm-inner-hi); }
+.paso { display: flex; align-items: center; gap: 10px; color: rgba(var(--v-theme-on-surface),.4); }
+.paso-num { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; font-size: 12px; font-weight: 700;
+  background: rgba(var(--v-theme-on-surface),.06); color: rgba(var(--v-theme-on-surface),.45); box-shadow: inset 0 0 0 1px rgba(var(--v-theme-on-surface),.1); }
+.paso.completado .paso-num { background: linear-gradient(180deg,#FFCB3D,#FFB800 60%,#F2AE00); color: #171717; box-shadow: 0 6px 14px -6px rgba(200,138,0,.8); }
+.paso.actual .paso-num { background: #171717; color: #FFB800; box-shadow: 0 0 0 4px rgba(255,184,0,.18); }
+.paso-txt { display: flex; flex-direction: column; line-height: 1.2; }
+.paso-lbl { font-size: 12.5px; font-weight: 700; color: rgba(var(--v-theme-on-surface),.5); }
+.paso.completado .paso-lbl, .paso.actual .paso-lbl { color: rgba(var(--v-theme-on-surface),.9); }
+.paso-sub { font-size: 10.5px; color: rgba(var(--v-theme-on-surface),.45); }
+.paso-linea { flex: 1; height: 2px; border-radius: 2px; background: rgba(var(--v-theme-on-surface),.08); margin: 0 16px; }
+.paso-linea-ok { background: linear-gradient(90deg,#FFB800,#C88A00); }
 
 /* Estado badges */
-.estado-badge { font-size: 9px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
-.estado-borrador { background: color-mix(in srgb, #94a3b8 15%, transparent); color: #94a3b8; }
-.estado-aprobada { background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); }
+.estado-badge { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; }
+.estado-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.estado-borrador { background: var(--rm-accent-wash); color: #9A6A00; box-shadow: inset 0 0 0 1px rgba(200,138,0,.25); }
+.estado-aprobada { background: color-mix(in srgb, var(--success) 10%, transparent); color: var(--success); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--success) 25%, transparent); }
 .estado-pagada   { background: color-mix(in srgb, var(--indigo) 15%, transparent); color: var(--indigo); }
 
 /* KPI */
