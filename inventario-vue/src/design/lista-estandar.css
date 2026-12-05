@@ -55,3 +55,7 @@
 .lista-std.lista-std .codigo-badge { border: 0 !important; box-shadow: none !important; text-decoration: none !important; }
 .lista-std.lista-std table thead th { padding-top: 6px !important; padding-bottom: 6px !important; height: 40px; }
 .lista-std.lista-std table thead .v-selection-control, .lista-std.lista-std table thead .v-input__control { min-height: 26px !important; height: 26px !important; }
+
+/* Sin casillas de selección: se elimina de a uno con la papelera */
+.lista-std.lista-std .th-checkbox,
+.lista-std.lista-std .td-checkbox { display: none !important; }
