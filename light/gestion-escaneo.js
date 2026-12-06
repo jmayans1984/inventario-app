@@ -50,7 +50,7 @@
     // Un <audio> con un pitido WAV incrustado es mucho más fiable en el celular que WebAudio, que el
     // navegador suspende al apagar/encender la cámara. Se "desbloquea" con cualquier toque del usuario y
     // WebAudio queda solo de respaldo si el <audio> falla.
-    const SND = { els: {}, ctx: null };
+    const SND = { els: {}, ctx: null, desbloqueado: false };
     function wavBeep(freq, seg) {
         const sr = 22050, n = Math.floor(sr * seg), buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
         const w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
@@ -69,13 +69,19 @@
         if (!SND.els[clave]) { const a = new Audio(wavBeep(freq, seg)); a.preload = 'auto'; SND.els[clave] = a; }
         return SND.els[clave];
     }
+    // El "desbloqueo" (reproducir en mudo y pausar) solo se hace UNA vez. Antes se repetía con cada toque
+    // y su pausa asíncrona cortaba el pitido real que justo acababa de empezar (el primero "se perdía").
     function desbloquearAudio() {
         try {
-            [['ok', 1250, 0.10], ['mal', 420, 0.25]].forEach(([c, f, s]) => {
-                const a = elSonido(c, f, s); a.muted = true;
-                const p = a.play(); const fin = () => { a.pause(); a.currentTime = 0; a.muted = false; };
-                if (p && p.then) p.then(fin).catch(() => { a.muted = false; }); else fin();
-            });
+            if (!SND.desbloqueado) {
+                [['ok', 1250, 0.10], ['mal', 420, 0.25]].forEach(([c, f, s]) => {
+                    const a = elSonido(c, f, s); if (a._real) return;
+                    a.muted = true;
+                    const p = a.play();
+                    const fin = () => { if (!a._real) { a.pause(); a.currentTime = 0; a.muted = false; } SND.desbloqueado = true; };
+                    if (p && p.then) p.then(fin).catch(() => { if (!a._real) a.muted = false; }); else fin();
+                });
+            }
         } catch (e) {}
         try {
             const AC = window.AudioContext || window.webkitAudioContext;
@@ -86,9 +92,10 @@
         const clave = grave ? 'mal' : 'ok';
         try {
             const a = elSonido(clave, grave ? 420 : 1250, grave ? 0.25 : 0.10);
+            a._real = true; a.onended = () => { a._real = false; };
             a.muted = false; a.volume = 1; a.currentTime = 0;
             const p = a.play();
-            if (p && p.catch) p.catch(() => respaldoWebAudio(grave));
+            if (p && p.catch) p.catch(() => { a._real = false; respaldoWebAudio(grave); });
         } catch (e) { respaldoWebAudio(grave); }
     }
     function respaldoWebAudio(grave) {
