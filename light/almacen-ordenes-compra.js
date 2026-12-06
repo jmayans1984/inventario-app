@@ -52,7 +52,7 @@ function getPrecio(p) {
 async function cargarOC() {
     const empresa = getEmpresa();
     document.getElementById('ocContent').innerHTML =
-        '<div style="padding:20px;text-align:center;color:var(--text-secondary)">⏳ Cargando órdenes...</div>';
+        '<div style="padding:20px;text-align:center;color:var(--text-secondary)">Cargando órdenes...</div>';
 
     try {
         const [rProv, rOrd] = await Promise.all([
@@ -74,7 +74,7 @@ async function cargarOC() {
     } catch (e) {
         console.error('Error cargando OC:', e);
         document.getElementById('ocContent').innerHTML =
-            '<div style="padding:20px;text-align:center;color:#ef4444">❌ Error al cargar datos</div>';
+            '<div style="padding:20px;text-align:center;color:#ef4444">Error al cargar datos</div>';
         return;
     }
     renderLista();
@@ -134,7 +134,7 @@ function renderLista() {
                 <div style="font-size:12px;color:var(--text-tertiary)">Proveedor</div>
                 <div style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${proveedor?.nombre || '...'}${listaPrecio ? ` · <span style="color:#C88A00">${listaPrecio.lista}</span>` : ''}</div>
             </div>
-            <button class="btn btn-primary" style="flex-shrink:0;padding:10px 14px" onclick="abrirNuevoPedido()">＋ Nueva</button>
+            <button class="btn-ligero-am" style="flex-shrink:0;width:auto;min-height:42px;padding:0 18px" onclick="abrirNuevoPedido()">+ Nueva</button>
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">
@@ -162,7 +162,7 @@ function renderLista() {
 
     const lista = ordenesFiltradas();
     if (lista.length === 0) {
-        html += '<div style="padding:40px 20px;text-align:center;color:var(--text-tertiary)">📋 No hay órdenes con los filtros seleccionados</div>';
+        html += '<div style="padding:40px 20px;text-align:center;color:var(--text-tertiary)">No hay órdenes con los filtros seleccionados</div>';
     } else {
         lista.forEach(o => {
             const color = estadoColor(o.estado);
@@ -173,15 +173,15 @@ function renderLista() {
                     <span style="background:${color}1a;color:${color};padding:3px 10px;border-radius:6px;font-size:10px;font-weight:800">${o.estado}</span>
                 </div>
                 <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);margin-bottom:4px">
-                    <span>📅 ${fmtFecha(o.fecha)}</span>
-                    <span>🚚 ${o.fecha_entrega ? fmtFecha(o.fecha_entrega) : '—'}</span>
+                    <span>Pedido: ${fmtFecha(o.fecha)}</span>
+                    <span>Entrega: ${o.fecha_entrega ? fmtFecha(o.fecha_entrega) : '—'}</span>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center">
                     <span style="font-family:var(--font-numeric);font-weight:800;font-size:16px;color:#C88A00">${fmt(o.total)}</span>
                     <div style="display:flex;gap:6px">
-                        <button onclick="verDetalle('${o.codigo}')" style="background:rgba(255,184,0,.1);color:#C88A00;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">👁 Ver</button>
-                        <button onclick="abrirSoportes('${o.codigo}')" style="background:rgba(82,82,91,.1);color:#52525B;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">📷</button>
-                        ${o.estado === 'PENDIENTE' ? `<button onclick="abrirEditar('${o.codigo}')" style="background:rgba(245,158,11,.1);color:#f59e0b;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">✏️</button>` : ''}
+                        <button onclick="verDetalle('${o.codigo}')" style="background:rgba(255,184,0,.1);color:#C88A00;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">Ver</button>
+                        <button onclick="abrirSoportes('${o.codigo}')" style="background:rgba(82,82,91,.1);color:#52525B;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">Soportes</button>
+                        ${o.estado === 'PENDIENTE' ? `<button onclick="abrirEditar('${o.codigo}')" style="background:rgba(245,158,11,.1);color:#f59e0b;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">Editar</button>` : ''}
                     </div>
                 </div>
             </div>`;
@@ -202,7 +202,7 @@ async function abrirNuevoPedido() {
     document.getElementById('ocBusqueda').value = '';
     document.getElementById('ocFechaEntrega').value = '';
     document.getElementById('ocObservaciones').value = '';
-    document.getElementById('ocBtnEnviar').textContent = '📤 Enviar';
+    document.getElementById('ocBtnEnviar').textContent = 'Enviar';
 
     if (!productos.length) await cargarProductos();
     cargarStock();
@@ -224,7 +224,7 @@ async function abrirEditar(codigo) {
     document.getElementById('ocBusqueda').value = '';
     document.getElementById('ocFechaEntrega').value = o.fecha_entrega ? String(o.fecha_entrega).substring(0, 10) : '';
     document.getElementById('ocObservaciones').value = o.observaciones || '';
-    document.getElementById('ocBtnEnviar').textContent = '💾 Guardar';
+    document.getElementById('ocBtnEnviar').textContent = 'Guardar';
 
     if (!productos.length) await cargarProductos();
     cargarStock();
