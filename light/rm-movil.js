@@ -28,16 +28,24 @@
 
 
     // Brillo periódico de la insignia (igual que la web: cada 12 s, ~2 s). Respeta "reducir movimiento".
+    // La insignia de cabeceras que cambian con el tema (.rm-ins-tema) usa la "M" negra en claro y blanca en oscuro;
+    // las demás (cabeceras siempre oscuras) usan la "M" blanca.
     (function () {
-        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         var n = 0;
+        function oscuro() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+        function sufijo(im) { return (im.classList.contains('rm-ins-tema') && !oscuro()) ? '-claro' : ''; }
+        function fija(im) { return '../assets/insignia' + sufijo(im) + '.png'; }
+        function anim(im) { return '../assets/insignia-animada' + sufijo(im) + '.webp?r=' + n; }
+        function todas() { return document.querySelectorAll('img[src*="assets/insignia"]'); }
+        function aplicarTema() { todas().forEach(function (im) { if (im.src.indexOf('animada') < 0) im.src = fija(im); }); }
+        new MutationObserver(aplicarTema).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        aplicarTema();
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         function brillar() {
             n++;
-            var imgs = document.querySelectorAll('img[src$="insignia.png"]');
-            imgs.forEach(function (im) { im.src = '../assets/insignia-animada.webp?r=' + n; });
-            setTimeout(function () {
-                imgs.forEach(function (im) { im.src = '../assets/insignia.png'; });
-            }, 2200);
+            var imgs = todas();
+            imgs.forEach(function (im) { im.src = anim(im); });
+            setTimeout(function () { imgs.forEach(function (im) { im.src = fija(im); }); }, 2200);
         }
         setTimeout(brillar, 1500);
         setInterval(brillar, 12000);
