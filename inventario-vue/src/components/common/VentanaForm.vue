@@ -92,8 +92,10 @@ watch(() => props.pasoActual, (nuevo, viejo) => {
   const el = contenidoRef.value
   if (!el) return
   el.classList.remove('vf-paso-der', 'vf-paso-izq')
+  el.style.animation = 'none'
   void el.offsetWidth
-  el.classList.add(nuevo >= viejo ? 'vf-paso-der' : 'vf-paso-izq')
+  el.style.animation = ''
+  requestAnimationFrame(() => el.classList.add(nuevo >= viejo ? 'vf-paso-der' : 'vf-paso-izq'))
 })
 </script>
 
@@ -144,25 +146,27 @@ watch(() => props.pasoActual, (nuevo, viejo) => {
 .vf-step-title { color: #171717; font-size: 13px; font-weight: 700; line-height: 1.2; }
 .vf-step-sub { color: rgba(23,23,23,.65); font-size: 11px; margin-top: 1px; }
 
-/* ── Entrada enfática (transicion="vf-pro") ── */
-.vf-pro .vf-header { animation: vf-cab .5s var(--rm-ease-out, ease-out) both; }
-.vf-pro .vf-linea span { transform-origin: left; animation: vf-linea .7s .15s var(--rm-ease-out, ease-out) both; }
-.vf-pro .vf-step { animation: vf-lado .5s var(--rm-ease-out, ease-out) both; }
-.vf-pro .vf-step:nth-child(2) { animation-delay: .08s; }
-.vf-pro .vf-step:nth-child(3) { animation-delay: .16s; }
-.vf-pro .vf-content { animation: vf-cont .5s .12s var(--rm-ease-out, ease-out) both; }
-.vf-pro .vf-footer { animation: vf-pie .5s .2s var(--rm-ease-out, ease-out) both; }
-.vf-pro .vf-content.vf-paso-der { animation: vf-der .38s var(--rm-ease-out, ease-out) both; }
-.vf-pro .vf-content.vf-paso-izq { animation: vf-izq .38s var(--rm-ease-out, ease-out) both; }
-.vf-pro .vf-step-num { transition: transform .3s var(--rm-spring-soft, ease-out); }
-.vf-pro .vf-step-active .vf-step-num { transform: scale(1.12); }
-@keyframes vf-cab { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+/* ── Entrada enfática (transicion="vf-pro") ──
+   La ventana tarda 0.8 s en entrar; el contenido espera a que ya esté casi
+   en su sitio (delay ≥ .45 s) y se arma por partes, para que se note. */
+.vf-pro .vf-header { animation: vf-cab .7s .2s var(--rm-ease-out, ease-out) both; }
+.vf-pro .vf-linea span { transform-origin: left; animation: vf-linea 1s .45s cubic-bezier(.2,.8,.2,1) both; }
+.vf-pro .vf-step { animation: vf-lado .7s var(--rm-ease-out, ease-out) both; animation-delay: .55s; }
+.vf-pro .vf-step:nth-child(2) { animation-delay: .72s; }
+.vf-pro .vf-step:nth-child(3) { animation-delay: .89s; }
+.vf-pro .vf-content { animation: vf-cont .7s .65s var(--rm-ease-out, ease-out) both; }
+.vf-pro .vf-footer { animation: vf-pie .7s .85s var(--rm-ease-out, ease-out) both; }
+.vf-pro .vf-content.vf-paso-der { animation: vf-der .65s var(--rm-ease-out, ease-out) both; }
+.vf-pro .vf-content.vf-paso-izq { animation: vf-izq .65s var(--rm-ease-out, ease-out) both; }
+.vf-pro .vf-step-num { transition: transform .4s var(--rm-spring-soft, ease-out), background .3s; }
+.vf-pro .vf-step-active .vf-step-num { transform: scale(1.25); }
+@keyframes vf-cab { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: none; } }
 @keyframes vf-linea { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes vf-lado { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
-@keyframes vf-cont { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes vf-pie { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@keyframes vf-der { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
-@keyframes vf-izq { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes vf-lado { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
+@keyframes vf-cont { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes vf-pie { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes vf-der { from { opacity: 0; transform: translateX(90px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes vf-izq { from { opacity: 0; transform: translateX(-90px) scale(.97); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .vf-pro *, .vf-pro { animation: none !important; transition: none !important; }
 }
