@@ -22,7 +22,7 @@ async function buscarDespachos() {
     const empresa = getEmpresa();
 
     const el = document.getElementById('listaDespachos');
-    el.innerHTML = '<div class="empty-state"><div class="empty-icon">⏳</div><p>Cargando despachos...</p></div>';
+    el.innerHTML = '<div class="empty-state"><p>Cargando despachos...</p></div>';
 
     try {
         const url = `${API_BASE}/almacen/despachos?empresa=${empresa}`;
@@ -30,7 +30,7 @@ async function buscarDespachos() {
         const data = await res.json();
         renderDespachos(data.data || []);
     } catch (e) {
-        el.innerHTML = '<div class="empty-state"><div class="empty-icon">❌</div><p>Error cargando despachos</p></div>';
+        el.innerHTML = '<div class="empty-state"><p>Error cargando despachos</p></div>';
     }
 }
 
@@ -38,7 +38,7 @@ function renderDespachos(despachos) {
     const el = document.getElementById('listaDespachos');
 
     if (!despachos.length) {
-        el.innerHTML = '<div class="empty-state"><div class="empty-icon">📭</div><p>No hay despachos</p></div>';
+        el.innerHTML = '<div class="empty-state"><p>No hay despachos</p></div>';
         return;
     }
 
@@ -46,12 +46,10 @@ function renderDespachos(despachos) {
         <div class="inf-item">
             <div class="inf-item-info">
                 <div class="inf-item-id">#${d.id} · ${fmtFecha(d.fecha)}</div>
-                <div class="inf-item-dest">${d.tipo === 'VENTA' ? '🛒' : '🏪'} ${d.destino_nombre || d.cc_destino_nombre || d.cc_destino || d.orden_compra || '—'}</div>
-                <div class="inf-item-meta">${d.total_items} productos · ${parseFloat(d.total_unidades || 0).toFixed(0)} unidades · <span style="color:var(--text-tertiary)">${estadoLabel(d.estado)}</span></div>
+                <div class="inf-item-dest">${d.destino_nombre || d.cc_destino_nombre || d.cc_destino || d.orden_compra || '—'} <span class="inf-tipo ${d.tipo === 'VENTA' ? 'venta' : ''}">${d.tipo === 'VENTA' ? 'Venta' : 'Traslado'}</span></div>
+                <div class="inf-item-meta"><span>${d.total_items} productos</span><span>${parseFloat(d.total_unidades || 0).toFixed(0)} unidades</span><span>${estadoLabel(d.estado)}</span></div>
             </div>
-            <button class="inf-item-btn" onclick="imprimirDespacho(${d.id})">
-                🖨️ Imprimir
-            </button>
+            <button class="inf-item-btn" onclick="imprimirDespacho(${d.id})">Imprimir</button>
         </div>
     `).join('');
 }
