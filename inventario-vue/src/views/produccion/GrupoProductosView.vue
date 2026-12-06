@@ -69,74 +69,66 @@
       </div>
 
       <!-- MODAL CREAR / EDITAR -->
-      <v-dialog transition="rm-dialog" v-model="modal" max-width="420" persistent>
-        <v-card class="modal-card">
-          <div class="modal-header">
-            <v-icon color="primary" class="mr-2">mdi-folder-outline</v-icon>
-            <span>{{ editando ? 'Editar Grupo' : 'Nuevo Grupo' }}</span>
-            <v-spacer />
-            <v-btn icon="mdi-close" size="small" variant="text" @click="modal = false" />
-          </div>
-          <div class="modal-body">
-            <!-- CÓDIGO -->
-            <div class="field-group">
-              <label class="field-label">Código</label>
-              <input
-                v-model="form.codigo"
-                :disabled="editando"
-                type="text"
-                maxlength="10"
-                class="field-input cod-input"
-                :class="{ 'field-error': errores.codigo }"
-                @input="form.codigo = form.codigo.toUpperCase()"
-              />
-              <span v-if="errores.codigo" class="error-txt">{{ errores.codigo }}</span>
-              <span v-if="!editando" class="hint-txt">Generado automáticamente — puedes modificarlo</span>
-            </div>
-            <!-- NOMBRE -->
-            <div class="field-group">
-              <label class="field-label">Nombre *</label>
-              <input
-                v-model="form.nombre"
-                type="text"
-                maxlength="80"
-                placeholder="Nombre del grupo"
-                class="field-input"
-                :class="{ 'field-error': errores.nombre }"
-                @input="form.nombre = form.nombre.toUpperCase()"
-              />
-              <span v-if="errores.nombre" class="error-txt">{{ errores.nombre }}</span>
-            </div>
-            <!-- ACTIVO -->
-            <div class="field-group">
-              <label class="field-label">Estado</label>
-              <div class="radio-group">
-                <label class="radio-opt">
-                  <input type="radio" v-model="form.activo" value="SI" />
-                  <span>Activo</span>
-                </label>
-                <label class="radio-opt">
-                  <input type="radio" v-model="form.activo" value="NO" />
-                  <span>Inactivo</span>
-                </label>
-              </div>
-            </div>
-            <div v-if="msgError" class="api-error">{{ msgError }}</div>
-          </div>
-          <div class="modal-footer">
-            <v-btn variant="text" @click="modal = false">Cancelar</v-btn>
-            <v-btn color="primary" variant="flat" :loading="guardando" @click="guardar">
-              {{ editando ? 'Guardar Cambios' : 'Crear Grupo' }}
-            </v-btn>
-          </div>
-        </v-card>
-      </v-dialog>
+      <VentanaForm :open="modal" :titulo="((editando ? 'Editar Grupo' : 'Nuevo Grupo')).toUpperCase()" paso="Datos" :lateral="false" persistent max-width="420" @update:open="v => modal = v" @cerrar="modal = false">
+      <div class="modal-body">
+                  <!-- CÓDIGO -->
+                  <div class="field-group">
+                    <label class="field-label">Código</label>
+                    <input
+                      v-model="form.codigo"
+                      :disabled="editando"
+                      type="text"
+                      maxlength="10"
+                      class="field-input cod-input"
+                      :class="{ 'field-error': errores.codigo }"
+                      @input="form.codigo = form.codigo.toUpperCase()"
+                    />
+                    <span v-if="errores.codigo" class="error-txt">{{ errores.codigo }}</span>
+                    <span v-if="!editando" class="hint-txt">Generado automáticamente — puedes modificarlo</span>
+                  </div>
+                  <!-- NOMBRE -->
+                  <div class="field-group">
+                    <label class="field-label">Nombre *</label>
+                    <input
+                      v-model="form.nombre"
+                      type="text"
+                      maxlength="80"
+                      placeholder="Nombre del grupo"
+                      class="field-input"
+                      :class="{ 'field-error': errores.nombre }"
+                      @input="form.nombre = form.nombre.toUpperCase()"
+                    />
+                    <span v-if="errores.nombre" class="error-txt">{{ errores.nombre }}</span>
+                  </div>
+                  <!-- ACTIVO -->
+                  <div class="field-group">
+                    <label class="field-label">Estado</label>
+                    <div class="radio-group">
+                      <label class="radio-opt">
+                        <input type="radio" v-model="form.activo" value="SI" />
+                        <span>Activo</span>
+                      </label>
+                      <label class="radio-opt">
+                        <input type="radio" v-model="form.activo" value="NO" />
+                        <span>Inactivo</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div v-if="msgError" class="api-error">{{ msgError }}</div>
+                </div>
+      <template #acciones>
+      <v-btn color="primary" variant="flat" :loading="guardando" @click="guardar">
+                    {{ editando ? 'Guardar Cambios' : 'Crear Grupo' }}
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
     </div>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

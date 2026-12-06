@@ -124,49 +124,41 @@
       </div>
 
       <!-- MODAL MÁRGENES DE VENTA -->
-      <v-dialog transition="rm-dialog" v-model="modalMargenes" max-width="440" persistent>
-        <v-card class="modal-card">
-          <div class="modal-header">
-            <v-icon color="#C88A00" class="mr-2">mdi-percent-outline</v-icon>
-            <span>Márgenes de Venta</span>
-            <v-spacer />
-            <v-btn icon="mdi-close" size="small" variant="text" @click="modalMargenes = false" />
-          </div>
-          <div class="modal-body">
-            <p class="margenes-hint">
-              Porcentaje de margen sobre el precio de costo para cada nivel de precio de venta.
-              Ej: 30 significa que precio_venta = precio_costo / (1 − 0.30).
-            </p>
-            <div class="form-row three">
-              <div class="field-group">
-                <label class="field-label">Margen Venta 1 (%)</label>
-                <input v-model.number="formMargenes.margen_venta1" type="number" min="0" max="99" step="0.01" class="field-input" />
-              </div>
-              <div class="field-group">
-                <label class="field-label">Margen Venta 2 (%)</label>
-                <input v-model.number="formMargenes.margen_venta2" type="number" min="0" max="99" step="0.01" class="field-input" />
-              </div>
-              <div class="field-group">
-                <label class="field-label">Margen Venta 3 (%)</label>
-                <input v-model.number="formMargenes.margen_venta3" type="number" min="0" max="99" step="0.01" class="field-input" />
-              </div>
-            </div>
-            <div v-if="msgErrorMargenes" class="api-error">{{ msgErrorMargenes }}</div>
-          </div>
-          <div class="modal-footer">
-            <v-btn variant="text" @click="modalMargenes = false">Cancelar</v-btn>
-            <v-btn color="#C88A00" variant="flat" :loading="guardandoMargenes" @click="guardarMargenes">
-              Guardar Márgenes
-            </v-btn>
-          </div>
-        </v-card>
-      </v-dialog>
+      <VentanaForm :open="modalMargenes" :titulo="'MÁRGENES DE VENTA'" paso="Datos" :lateral="false" persistent max-width="440" @update:open="v => modalMargenes = v" @cerrar="modalMargenes = false">
+      <div class="modal-body">
+                  <p class="margenes-hint">
+                    Porcentaje de margen sobre el precio de costo para cada nivel de precio de venta.
+                    Ej: 30 significa que precio_venta = precio_costo / (1 − 0.30).
+                  </p>
+                  <div class="form-row three">
+                    <div class="field-group">
+                      <label class="field-label">Margen Venta 1 (%)</label>
+                      <input v-model.number="formMargenes.margen_venta1" type="number" min="0" max="99" step="0.01" class="field-input" />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label">Margen Venta 2 (%)</label>
+                      <input v-model.number="formMargenes.margen_venta2" type="number" min="0" max="99" step="0.01" class="field-input" />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label">Margen Venta 3 (%)</label>
+                      <input v-model.number="formMargenes.margen_venta3" type="number" min="0" max="99" step="0.01" class="field-input" />
+                    </div>
+                  </div>
+                  <div v-if="msgErrorMargenes" class="api-error">{{ msgErrorMargenes }}</div>
+                </div>
+      <template #acciones>
+      <v-btn color="#C88A00" variant="flat" :loading="guardandoMargenes" @click="guardarMargenes">
+                    Guardar Márgenes
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
     </div>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

@@ -71,86 +71,71 @@
       </div>
 
       <!-- MODAL CREAR / EDITAR -->
-      <v-dialog transition="rm-dialog" v-model="modal" max-width="440" persistent>
-        <v-card class="modal-card">
-          <div class="modal-header">
-            <v-icon color="primary" class="mr-2">mdi-list-box-outline</v-icon>
-            <span>{{ editando ? 'Editar Lista' : 'Nueva Lista de Precios' }}</span>
-            <v-spacer />
-            <v-btn icon="mdi-close" size="small" variant="text" @click="modal = false" />
-          </div>
-          <div class="modal-body">
-            <div class="field-group">
-              <label class="field-label">Nombre de la Lista *</label>
-              <input
-                v-model="form.lista"
-                type="text"
-                maxlength="80"
-                placeholder="Ej: PRECIO CONTADO, PRECIO CRÉDITO 30 DÍAS"
-                class="field-input"
-                :class="{ 'field-error': errores.lista }"
-                @input="form.lista = form.lista.toUpperCase()"
-              />
-              <span v-if="errores.lista" class="error-txt">{{ errores.lista }}</span>
-            </div>
-            <div class="field-group">
-              <label class="field-label">Días de Crédito</label>
-              <input
-                v-model.number="form.dias_credito"
-                type="number"
-                min="0"
-                max="365"
-                placeholder="0"
-                class="field-input"
-              />
-              <span class="hint-txt">0 = contado, mayor a 0 = crédito</span>
-            </div>
-            <div class="field-group">
-              <label class="field-label">Estado</label>
-              <div class="radio-group">
-                <label class="radio-opt">
-                  <input type="radio" v-model="form.activo" value="SI" />
-                  <span>Activo</span>
-                </label>
-                <label class="radio-opt">
-                  <input type="radio" v-model="form.activo" value="NO" />
-                  <span>Inactivo</span>
-                </label>
-              </div>
-            </div>
-            <div v-if="msgError" class="api-error">{{ msgError }}</div>
-          </div>
-          <div class="modal-footer">
-            <v-btn variant="text" @click="modal = false">Cancelar</v-btn>
-            <v-btn color="primary" variant="flat" :loading="guardando" @click="guardar">
-              {{ editando ? 'Guardar Cambios' : 'Crear Lista' }}
-            </v-btn>
-          </div>
-        </v-card>
-      </v-dialog>
+      <VentanaForm :open="modal" :titulo="((editando ? 'Editar Lista' : 'Nueva Lista de Precios')).toUpperCase()" paso="Datos" :lateral="false" persistent max-width="440" @update:open="v => modal = v" @cerrar="modal = false">
+      <div class="modal-body">
+                  <div class="field-group">
+                    <label class="field-label">Nombre de la Lista *</label>
+                    <input
+                      v-model="form.lista"
+                      type="text"
+                      maxlength="80"
+                      placeholder="Ej: PRECIO CONTADO, PRECIO CRÉDITO 30 DÍAS"
+                      class="field-input"
+                      :class="{ 'field-error': errores.lista }"
+                      @input="form.lista = form.lista.toUpperCase()"
+                    />
+                    <span v-if="errores.lista" class="error-txt">{{ errores.lista }}</span>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label">Días de Crédito</label>
+                    <input
+                      v-model.number="form.dias_credito"
+                      type="number"
+                      min="0"
+                      max="365"
+                      placeholder="0"
+                      class="field-input"
+                    />
+                    <span class="hint-txt">0 = contado, mayor a 0 = crédito</span>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label">Estado</label>
+                    <div class="radio-group">
+                      <label class="radio-opt">
+                        <input type="radio" v-model="form.activo" value="SI" />
+                        <span>Activo</span>
+                      </label>
+                      <label class="radio-opt">
+                        <input type="radio" v-model="form.activo" value="NO" />
+                        <span>Inactivo</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div v-if="msgError" class="api-error">{{ msgError }}</div>
+                </div>
+      <template #acciones>
+      <v-btn color="primary" variant="flat" :loading="guardando" @click="guardar">
+                    {{ editando ? 'Guardar Cambios' : 'Crear Lista' }}
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- CONFIRM ELIMINAR -->
-      <v-dialog transition="rm-dialog" v-model="confirmModal" max-width="360">
-        <v-card class="modal-card">
-          <div class="modal-header">
-            <v-icon color="#ef4444" class="mr-2">mdi-alert-circle-outline</v-icon>
-            <span>Eliminar Lista</span>
-          </div>
-          <div class="modal-body">
-            <p>¿Eliminar la lista <strong>{{ eliminando?.lista }}</strong>? Esta acción no se puede deshacer.</p>
-          </div>
-          <div class="modal-footer">
-            <v-btn variant="text" @click="confirmModal = false">Cancelar</v-btn>
-            <v-btn color="error" variant="flat" :loading="guardando" @click="eliminar">Eliminar</v-btn>
-          </div>
-        </v-card>
-      </v-dialog>
+      <VentanaForm :open="confirmModal" :titulo="'ELIMINAR LISTA'" paso="Datos" :lateral="false" max-width="360" @update:open="v => confirmModal = v" @cerrar="confirmModal = false">
+      <div class="modal-body">
+                  <p>¿Eliminar la lista <strong>{{ eliminando?.lista }}</strong>? Esta acción no se puede deshacer.</p>
+                </div>
+      <template #acciones>
+      <v-btn color="error" variant="flat" :loading="guardando" @click="eliminar">Eliminar</v-btn>
+      </template>
+      </VentanaForm>
 
     </div>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

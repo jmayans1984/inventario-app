@@ -142,33 +142,26 @@
     </div>
 
     <!-- ── DIALOG MARCAR PAGADO ── -->
-    <v-dialog transition="rm-dialog" v-model="dlgPagar" max-width="440">
-      <v-card rounded="lg">
-        <v-card-title class="pa-4 pb-2" style="font-size:15px;font-weight:600">
-          <v-icon size="18" color="success" class="mr-2">mdi-check-circle</v-icon>
-          Marcar Propinas como Pagadas
-        </v-card-title>
-        <v-card-text class="pa-4 pt-0">
-          <p style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.6)">
-            Vas a marcar como <strong>PAGADO</strong> el reparto de propinas de <strong>{{ nombreMes(mesSel) }} {{ anioSel }}</strong>
-            por un total de <strong style="color:var(--success)">{{ fmtMoney(registro?.total_propinas) }}</strong>.
-          </p>
-          <div class="aviso-sin-repartir mt-3" style="margin:0">
-            <v-icon size="14" color="warning">mdi-information</v-icon>
-            <span>Una vez pagado, no se podrá regenerar ni eliminar este mes.</span>
-          </div>
-        </v-card-text>
-        <v-card-actions class="pa-4 pt-0">
-          <v-spacer></v-spacer>
-          <v-btn size="small" variant="text" @click="dlgPagar=false">Cancelar</v-btn>
-          <v-btn size="small" color="success" variant="flat" :loading="pagando" @click="confirmarPagar">Confirmar Pago</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaForm :open="dlgPagar" :titulo="'MARCAR PROPINAS COMO PAGADAS'" paso="Datos" :lateral="false" max-width="440" @update:open="v => dlgPagar = v" @cerrar="dlgPagar=false">
+    <div class="pa-4 pt-0">
+              <p style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.6)">
+                Vas a marcar como <strong>PAGADO</strong> el reparto de propinas de <strong>{{ nombreMes(mesSel) }} {{ anioSel }}</strong>
+                por un total de <strong style="color:var(--success)">{{ fmtMoney(registro?.total_propinas) }}</strong>.
+              </p>
+              <div class="aviso-sin-repartir mt-3" style="margin:0">
+                <v-icon size="14" color="warning">mdi-information</v-icon>
+                <span>Una vez pagado, no se podrá regenerar ni eliminar este mes.</span>
+              </div>
+            </div>
+    <template #acciones>
+    <v-btn size="small" color="success" variant="flat" :loading="pagando" @click="confirmarPagar">Confirmar Pago</v-btn>
+    </template>
+    </VentanaForm>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

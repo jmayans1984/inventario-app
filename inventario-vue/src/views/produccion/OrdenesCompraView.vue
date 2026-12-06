@@ -152,221 +152,195 @@
       </div>
 
       <!-- ===== MODAL VER DETALLE ===== -->
-      <v-dialog transition="rm-dialog" v-model="modalVer" max-width="640" scrollable>
-        <v-card class="modal-card">
-          <div class="modal-header">
-            <v-icon color="primary" class="mr-2">mdi-clipboard-text-outline</v-icon>
-            <span>Detalle — {{ ocActual?.codigo }}</span>
-            <v-spacer />
-            <v-btn icon="mdi-close" size="small" variant="text" @click="modalVer = false" />
-          </div>
-          <div class="modal-body" v-if="ocActual">
-            <!-- Info cabecera -->
-            <div class="det-grid">
-              <div class="det-field">
-                <span class="det-lbl">Empresa Cliente</span>
-                <span class="det-val">{{ ocActual.empresa_nombre || ocActual.empresa }}</span>
-              </div>
-              <div class="det-field">
-                <span class="det-lbl">Fecha</span>
-                <span class="det-val">{{ fmtFecha(ocActual.fecha) }}</span>
-              </div>
-              <div class="det-field">
-                <span class="det-lbl">Tipo Precio</span>
-                <span class="det-val">{{ ocActual.tipo_precio }}</span>
-              </div>
-              <div class="det-field">
-                <span class="det-lbl">Días Crédito</span>
-                <span class="det-val">{{ ocActual.dias_credito }}</span>
-              </div>
-              <div class="det-field">
-                <span class="det-lbl">Fecha Entrega</span>
-                <span class="det-val">{{ ocActual.fecha_entrega ? fmtFecha(ocActual.fecha_entrega) : '—' }}</span>
-              </div>
-              <div class="det-field">
-                <span class="det-lbl">Estado</span>
-                <span :class="chipClass(ocActual.estado)">{{ ocActual.estado }}</span>
-              </div>
-              <div class="det-field full-width" v-if="ocActual.observaciones">
-                <span class="det-lbl">Observaciones</span>
-                <span class="det-val">{{ ocActual.observaciones }}</span>
-              </div>
-            </div>
-
-            <!-- Tabla de productos -->
-            <div class="prod-section">
-              <div class="prod-header">Productos de la Orden</div>
-              <div v-if="loadingDetalles" class="loading-wrap-sm">
-                <v-progress-circular indeterminate color="primary" size="24" />
-              </div>
-              <table v-else class="prod-table">
-                <thead>
-                  <tr>
-                    <th>CÓDIGO</th>
-                    <th>PRODUCTO</th>
-                    <th class="col-right">CANT</th>
-                    <th class="col-right">P. UNIT</th>
-                    <th class="col-right">SUBTOTAL</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-if="detallesActuales.length === 0">
-                    <td colspan="5" class="empty-row">Sin productos</td>
-                  </tr>
-                  <tr v-for="d in detallesActuales" :key="d.id">
-                    <td><span class="cod-sm">{{ d.producto_venta }}</span></td>
-                    <td>{{ d.nombre_producto || d.producto_nombre }}</td>
-                    <td class="col-right">{{ d.cantidad }}</td>
-                    <td class="col-right">{{ fmtMonto(d.precio_unitario) }}</td>
-                    <td class="col-right fw-bold">{{ fmtMonto(d.subtotal) }}</td>
-                  </tr>
-                </tbody>
-                <tfoot>
-                  <tr class="total-row">
-                    <td colspan="4" class="col-right fw-bold">TOTAL</td>
-                    <td class="col-right fw-bold total-val">{{ fmtMonto(ocActual.total) }}</td>
-                  </tr>
-                </tfoot>
-              </table>
-            </div>
-
-            <!-- Soportes de Entrega -->
-            <div class="prod-section">
-              <div class="prod-header" style="display:flex;align-items:center;gap:8px;">
-                <span>Soportes de Entrega</span>
-                <span v-if="!loadingSoportes" class="soporte-count">{{ soportesEntrega.length }}</span>
-              </div>
-              <div v-if="loadingSoportes" class="loading-wrap-sm">
-                <v-progress-circular indeterminate color="primary" size="24" />
-              </div>
-              <div v-else-if="soportesEntrega.length === 0" class="soporte-empty">
-                <v-icon size="28" color="rgba(var(--v-theme-on-surface),.2)">mdi-image-off-outline</v-icon>
-                <span>Sin soportes de entrega</span>
-              </div>
-              <div v-else class="soporte-grid">
-                <div
-                  v-for="s in soportesEntrega"
-                  :key="s.id"
-                  class="soporte-thumb"
-                  @click="abrirSoporte(s)"
-                >
-                  <img
-                    v-if="s.archivo_data && !s.archivo_data.includes('application/pdf')"
-                    :src="s.archivo_data"
-                    :alt="s.nombre_archivo"
-                    class="thumb-img"
-                  />
-                  <div v-else class="thumb-pdf">
-                    <v-icon size="32" color="error">mdi-file-pdf-box</v-icon>
+      <VentanaForm :open="modalVer" :titulo="('Detalle — ' + (ocActual?.codigo)).toUpperCase()" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="640" @update:open="v => modalVer = v" @cerrar="modalVer = false">
+      <div class="modal-body" v-if="ocActual">
+                  <!-- Info cabecera -->
+                  <div class="det-grid">
+                    <div class="det-field">
+                      <span class="det-lbl">Empresa Cliente</span>
+                      <span class="det-val">{{ ocActual.empresa_nombre || ocActual.empresa }}</span>
+                    </div>
+                    <div class="det-field">
+                      <span class="det-lbl">Fecha</span>
+                      <span class="det-val">{{ fmtFecha(ocActual.fecha) }}</span>
+                    </div>
+                    <div class="det-field">
+                      <span class="det-lbl">Tipo Precio</span>
+                      <span class="det-val">{{ ocActual.tipo_precio }}</span>
+                    </div>
+                    <div class="det-field">
+                      <span class="det-lbl">Días Crédito</span>
+                      <span class="det-val">{{ ocActual.dias_credito }}</span>
+                    </div>
+                    <div class="det-field">
+                      <span class="det-lbl">Fecha Entrega</span>
+                      <span class="det-val">{{ ocActual.fecha_entrega ? fmtFecha(ocActual.fecha_entrega) : '—' }}</span>
+                    </div>
+                    <div class="det-field">
+                      <span class="det-lbl">Estado</span>
+                      <span :class="chipClass(ocActual.estado)">{{ ocActual.estado }}</span>
+                    </div>
+                    <div class="det-field full-width" v-if="ocActual.observaciones">
+                      <span class="det-lbl">Observaciones</span>
+                      <span class="det-val">{{ ocActual.observaciones }}</span>
+                    </div>
                   </div>
-                  <div class="thumb-info">
-                    <span class="thumb-num">Soporte #{{ s.numero_soporte || s.id }}</span>
-                    <span class="thumb-fecha">{{ fmtFecha(s.fecha_subida) }}</span>
+
+                  <!-- Tabla de productos -->
+                  <div class="prod-section">
+                    <div class="prod-header">Productos de la Orden</div>
+                    <div v-if="loadingDetalles" class="loading-wrap-sm">
+                      <v-progress-circular indeterminate color="primary" size="24" />
+                    </div>
+                    <table v-else class="prod-table">
+                      <thead>
+                        <tr>
+                          <th>CÓDIGO</th>
+                          <th>PRODUCTO</th>
+                          <th class="col-right">CANT</th>
+                          <th class="col-right">P. UNIT</th>
+                          <th class="col-right">SUBTOTAL</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr v-if="detallesActuales.length === 0">
+                          <td colspan="5" class="empty-row">Sin productos</td>
+                        </tr>
+                        <tr v-for="d in detallesActuales" :key="d.id">
+                          <td><span class="cod-sm">{{ d.producto_venta }}</span></td>
+                          <td>{{ d.nombre_producto || d.producto_nombre }}</td>
+                          <td class="col-right">{{ d.cantidad }}</td>
+                          <td class="col-right">{{ fmtMonto(d.precio_unitario) }}</td>
+                          <td class="col-right fw-bold">{{ fmtMonto(d.subtotal) }}</td>
+                        </tr>
+                      </tbody>
+                      <tfoot>
+                        <tr class="total-row">
+                          <td colspan="4" class="col-right fw-bold">TOTAL</td>
+                          <td class="col-right fw-bold total-val">{{ fmtMonto(ocActual.total) }}</td>
+                        </tr>
+                      </tfoot>
+                    </table>
+                  </div>
+
+                  <!-- Soportes de Entrega -->
+                  <div class="prod-section">
+                    <div class="prod-header" style="display:flex;align-items:center;gap:8px;">
+                      <span>Soportes de Entrega</span>
+                      <span v-if="!loadingSoportes" class="soporte-count">{{ soportesEntrega.length }}</span>
+                    </div>
+                    <div v-if="loadingSoportes" class="loading-wrap-sm">
+                      <v-progress-circular indeterminate color="primary" size="24" />
+                    </div>
+                    <div v-else-if="soportesEntrega.length === 0" class="soporte-empty">
+                      <v-icon size="28" color="rgba(var(--v-theme-on-surface),.2)">mdi-image-off-outline</v-icon>
+                      <span>Sin soportes de entrega</span>
+                    </div>
+                    <div v-else class="soporte-grid">
+                      <div
+                        v-for="s in soportesEntrega"
+                        :key="s.id"
+                        class="soporte-thumb"
+                        @click="abrirSoporte(s)"
+                      >
+                        <img
+                          v-if="s.archivo_data && !s.archivo_data.includes('application/pdf')"
+                          :src="s.archivo_data"
+                          :alt="s.nombre_archivo"
+                          class="thumb-img"
+                        />
+                        <div v-else class="thumb-pdf">
+                          <v-icon size="32" color="error">mdi-file-pdf-box</v-icon>
+                        </div>
+                        <div class="thumb-info">
+                          <span class="thumb-num">Soporte #{{ s.numero_soporte || s.id }}</span>
+                          <span class="thumb-fecha">{{ fmtFecha(s.fecha_subida) }}</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <v-btn variant="text" @click="modalVer = false">Cerrar</v-btn>
-            <v-tooltip v-if="ocActual?.estado === 'ENTREGADA'"
-                       :text="parseInt(ocActual?.soportes_count) === 0 ? 'Debe tener al menos 1 soporte de entrega' : 'Generar Factura'"
-                       location="top">
-              <template #activator="{ props }">
-                <span v-bind="props">
-                  <v-btn color="primary" variant="flat"
-                         prepend-icon="mdi-receipt-text-plus-outline"
-                         :disabled="parseInt(ocActual?.soportes_count) === 0"
-                         @click="modalVer = false; confirmarFactura(ocActual)">
-                    Generar Factura
-                  </v-btn>
-                </span>
-              </template>
-            </v-tooltip>
-          </div>
-        </v-card>
-      </v-dialog>
+      <template #acciones>
+      <v-tooltip v-if="ocActual?.estado === 'ENTREGADA'"
+                             :text="parseInt(ocActual?.soportes_count) === 0 ? 'Debe tener al menos 1 soporte de entrega' : 'Generar Factura'"
+                             location="top">
+                    <template #activator="{ props }">
+                      <span v-bind="props">
+                        <v-btn color="primary" variant="flat"
+                               prepend-icon="mdi-receipt-text-plus-outline"
+                               :disabled="parseInt(ocActual?.soportes_count) === 0"
+                               @click="modalVer = false; confirmarFactura(ocActual)">
+                          Generar Factura
+                        </v-btn>
+                      </span>
+                    </template>
+                  </v-tooltip>
+      </template>
+      </VentanaForm>
 
       <!-- ===== MODAL GENERAR FACTURA ===== -->
-      <v-dialog transition="rm-dialog" v-model="modalFactura" max-width="460" persistent>
-        <v-card class="modal-card">
-          <div class="modal-header">
-            <v-icon color="primary" class="mr-2">mdi-receipt-text-plus-outline</v-icon>
-            <span>Generar Factura de Venta</span>
-            <v-spacer />
-            <v-btn icon="mdi-close" size="small" variant="text" @click="modalFactura = false" />
-          </div>
-          <div class="modal-body">
-            <div class="confirm-msg">
-              <p>Se generará una <strong>Factura de Venta</strong> para la orden
-              <strong>{{ ocActual?.codigo }}</strong>.</p>
-              <div class="fact-preview">
-                <div class="fp-row">
-                  <span>Cliente:</span>
-                  <strong>{{ ocActual?.empresa_nombre || ocActual?.empresa }}</strong>
+      <VentanaForm :open="modalFactura" :titulo="'GENERAR FACTURA DE VENTA'" paso="Datos" :lateral="false" persistent cancelar-texto="Cerrar" max-width="460" @update:open="v => modalFactura = v" @cerrar="cerrarModalFactura">
+      <div class="modal-body">
+                  <div class="confirm-msg">
+                    <p>Se generará una <strong>Factura de Venta</strong> para la orden
+                    <strong>{{ ocActual?.codigo }}</strong>.</p>
+                    <div class="fact-preview">
+                      <div class="fp-row">
+                        <span>Cliente:</span>
+                        <strong>{{ ocActual?.empresa_nombre || ocActual?.empresa }}</strong>
+                      </div>
+                      <div class="fp-row">
+                        <span>Total Factura:</span>
+                        <strong class="fp-total">{{ fmtMonto(ocActual?.total) }}</strong>
+                      </div>
+                      <div class="fp-row">
+                        <span>Estado inicial:</span>
+                        <span class="chip-pendiente">PENDIENTE</span>
+                      </div>
+                    </div>
+                    <p class="sub-note">La orden quedará marcada como <span class="chip-facturada">FACTURADA</span>. El cliente podrá ver y pagar esta factura desde su módulo de Tesorería.</p>
+                  </div>
+                  <div v-if="facturaGenerada" class="success-box">
+                    <v-icon color="success" size="20">mdi-check-circle</v-icon>
+                    Factura <strong>{{ facturaGenerada }}</strong> generada exitosamente
+                  </div>
+                  <div v-if="errFactura" class="api-error mt-3">{{ errFactura }}</div>
                 </div>
-                <div class="fp-row">
-                  <span>Total Factura:</span>
-                  <strong class="fp-total">{{ fmtMonto(ocActual?.total) }}</strong>
-                </div>
-                <div class="fp-row">
-                  <span>Estado inicial:</span>
-                  <span class="chip-pendiente">PENDIENTE</span>
-                </div>
-              </div>
-              <p class="sub-note">La orden quedará marcada como <span class="chip-facturada">FACTURADA</span>. El cliente podrá ver y pagar esta factura desde su módulo de Tesorería.</p>
-            </div>
-            <div v-if="facturaGenerada" class="success-box">
-              <v-icon color="success" size="20">mdi-check-circle</v-icon>
-              Factura <strong>{{ facturaGenerada }}</strong> generada exitosamente
-            </div>
-            <div v-if="errFactura" class="api-error mt-3">{{ errFactura }}</div>
-          </div>
-          <div class="modal-footer">
-            <v-btn variant="text" @click="cerrarModalFactura">{{ facturaGenerada ? 'Cerrar' : 'Cancelar' }}</v-btn>
-            <v-btn v-if="!facturaGenerada" color="primary" variant="flat" :loading="guardandoFactura" @click="ejecutarFactura">
-              Generar Factura
-            </v-btn>
-          </div>
-        </v-card>
-      </v-dialog>
+      <template #acciones>
+      <v-btn v-if="!facturaGenerada" color="primary" variant="flat" :loading="guardandoFactura" @click="ejecutarFactura">
+                    Generar Factura
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- ===== MODAL PREVISUALIZAR SOPORTE ===== -->
-      <v-dialog transition="rm-dialog" v-model="modalSoporte" max-width="720">
-        <v-card class="modal-card">
-          <div class="modal-header">
-            <v-icon color="primary" class="mr-2">mdi-image-outline</v-icon>
-            <span>{{ soporteActual?.nombre_archivo }}</span>
-            <v-spacer />
-            <span class="soporte-num-badge" v-if="soporteActual">Soporte #{{ soporteActual.numero_soporte || soporteActual.id }}</span>
-            <v-btn icon="mdi-close" size="small" variant="text" class="ml-2" @click="modalSoporte = false" />
-          </div>
-          <div class="soporte-preview-body" v-if="soporteActual">
-            <img
-              v-if="soporteActual.archivo_data && !soporteActual.archivo_data.includes('application/pdf')"
-              :src="soporteActual.archivo_data"
-              :alt="soporteActual.nombre_archivo"
-              class="soporte-full-img"
-            />
-            <div v-else class="soporte-pdf-msg">
-              <v-icon size="64" color="error">mdi-file-pdf-box</v-icon>
-              <p>Archivo PDF — no se puede previsualizar</p>
-            </div>
-            <div class="soporte-meta">
-              <span>Fecha: {{ fmtFechaHora(soporteActual.fecha_subida) }}</span>
-              <a :href="soporteActual.archivo_data" :download="soporteActual.nombre_archivo" class="descargar-link">
-                <v-icon size="16">mdi-download</v-icon> Descargar
-              </a>
-            </div>
-          </div>
-        </v-card>
-      </v-dialog>
+      <VentanaForm :open="modalSoporte" :titulo="((soporteActual?.nombre_archivo)).toUpperCase()" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="720" @update:open="v => modalSoporte = v" @cerrar="modalSoporte = false">
+      <div class="soporte-preview-body" v-if="soporteActual">
+                  <img
+                    v-if="soporteActual.archivo_data && !soporteActual.archivo_data.includes('application/pdf')"
+                    :src="soporteActual.archivo_data"
+                    :alt="soporteActual.nombre_archivo"
+                    class="soporte-full-img"
+                  />
+                  <div v-else class="soporte-pdf-msg">
+                    <v-icon size="64" color="error">mdi-file-pdf-box</v-icon>
+                    <p>Archivo PDF — no se puede previsualizar</p>
+                  </div>
+                  <div class="soporte-meta">
+                    <span>Fecha: {{ fmtFechaHora(soporteActual.fecha_subida) }}</span>
+                    <a :href="soporteActual.archivo_data" :download="soporteActual.nombre_archivo" class="descargar-link">
+                      <v-icon size="16">mdi-download</v-icon> Descargar
+                    </a>
+                  </div>
+                </div>
+      </VentanaForm>
 
     </div>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

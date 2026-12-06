@@ -31,23 +31,19 @@
       </div>
     </div>
 
-    <v-dialog transition="rm-dialog" v-model="dlg" max-width="400">
-      <v-card rounded="lg">
-        <v-card-title class="pa-4" style="font-size:15px;font-weight:600">Nuevo Cargo</v-card-title>
-        <v-card-text>
-          <div class="drw-field"><label>Nombre *</label><input v-model="form.nombre" class="drw-input" /></div>
-          <div class="drw-field mt-2"><label>Descripción</label><input v-model="form.descripcion" class="drw-input" /></div>
-        </v-card-text>
-        <v-card-actions class="pa-4">
-          <v-spacer />
-          <v-btn variant="text" @click="dlg=false">Cancelar</v-btn>
-          <v-btn color="secondary" variant="flat" @click="guardar">Guardar</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaForm :open="dlg" :titulo="'NUEVO CARGO'" paso="Datos" :lateral="false" max-width="400" @update:open="v => dlg = v" @cerrar="dlg=false">
+    <div>
+              <div class="drw-field"><label>Nombre *</label><input v-model="form.nombre" class="drw-input" /></div>
+              <div class="drw-field mt-2"><label>Descripción</label><input v-model="form.descripcion" class="drw-input" /></div>
+            </div>
+    <template #acciones>
+    <v-btn color="secondary" variant="flat" @click="guardar">Guardar</v-btn>
+    </template>
+    </VentanaForm>
   </MainLayout>
 </template>
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

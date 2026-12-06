@@ -332,105 +332,84 @@
     </div>
 
     <!-- DIALOG: NUEVA / EDITAR RECETA -->
-    <v-dialog transition="rm-dialog" v-model="dlgReceta" max-width="500">
-      <v-card rounded="xl" style="overflow:hidden">
+    <VentanaForm :open="dlgReceta" :titulo="((editando ? 'Editar Receta' : 'Nueva Receta')).toUpperCase()" :subtitulo="(editando ? `Cód. ${form.codigo}` : 'Completa los datos de la receta')" paso="Datos" :lateral="false" max-width="500" @update:open="v => dlgReceta = v" @cerrar="dlgReceta=false">
+    <div class="form-dlg-body">
 
-        <!-- Header -->
-        <div class="form-dlg-header">
-          <div class="form-dlg-icon">
-            <v-icon size="18" color="white">mdi-chef-hat</v-icon>
-          </div>
-          <div>
-            <div class="form-dlg-title">{{ editando ? 'Editar Receta' : 'Nueva Receta' }}</div>
-            <div class="form-dlg-sub">{{ editando ? `Cód. ${form.codigo}` : 'Completa los datos de la receta' }}</div>
-          </div>
-        </div>
-
-        <!-- Formulario -->
-        <div class="form-dlg-body">
-
-          <!-- Fila 1: Código + Nombre -->
-          <div class="form-field-label">Identificación</div>
-          <div class="form-row-2" style="grid-template-columns: 140px 1fr">
-            <div>
-              <div class="form-field-sublabel">Código *</div>
-              <v-text-field v-model="form.codigo" placeholder="ej. 5001"
-                variant="outlined" density="compact" hide-details
-                :disabled="editando" :error-messages="errCodigo"
-                class="form-field-sm" />
-            </div>
-            <div>
-              <div class="form-field-sublabel">Nombre *</div>
-              <v-text-field v-model="form.nombre" placeholder="ej. Hamburguesa de Carne"
-                variant="outlined" density="compact" hide-details
-                :error-messages="errNombre" class="form-field-sm" />
-            </div>
-          </div>
-
-          <v-divider class="my-4" />
-
-          <!-- Fila 2: Grupo + Unidad + Precio -->
-          <div class="form-field-label">Clasificación</div>
-          <div class="form-row-3">
-            <div>
-              <div class="form-field-sublabel">Grupo</div>
-              <v-autocomplete v-model="form.grupo_receta"
-                :items="gruposReceta" item-title="nombre" item-value="codigo"
-                placeholder="Sin grupo" variant="outlined" density="compact"
-                hide-details clearable class="form-field-sm" />
-            </div>
-            <div>
-              <div class="form-field-sublabel">Unidad</div>
-              <v-text-field v-model="form.und" placeholder="UND, KG, LT..."
-                variant="outlined" density="compact" hide-details class="form-field-sm" />
-            </div>
-            <div>
-              <div class="form-field-sublabel">Precio Venta</div>
-              <v-text-field v-model="form.precio_venta" type="number" min="0"
-                placeholder="0.00" variant="outlined" density="compact"
-                hide-details prefix="$" class="form-field-sm" />
-            </div>
-          </div>
-
-          <v-divider class="my-4" />
-
-          <!-- Toggle subproducto -->
-          <div class="form-subprod-row" :class="{ 'form-subprod-row--on': form.es_subproducto }"
-            @click="form.es_subproducto = !form.es_subproducto">
-            <div class="form-subprod-left">
-              <v-icon size="18" :color="form.es_subproducto ? '#f59e0b' : 'rgba(var(--v-theme-on-surface),.3)'">
-                mdi-link-variant
-              </v-icon>
-              <div>
-                <div class="form-subprod-title">¿Es subproducto?</div>
-                <div class="form-subprod-desc">Salsas, bases, preparaciones — se puede usar como ingrediente en otras recetas</div>
+              <!-- Fila 1: Código + Nombre -->
+              <div class="form-field-label">Identificación</div>
+              <div class="form-row-2" style="grid-template-columns: 140px 1fr">
+                <div>
+                  <div class="form-field-sublabel">Código *</div>
+                  <v-text-field v-model="form.codigo" placeholder="ej. 5001"
+                    variant="outlined" density="compact" hide-details
+                    :disabled="editando" :error-messages="errCodigo"
+                    class="form-field-sm" />
+                </div>
+                <div>
+                  <div class="form-field-sublabel">Nombre *</div>
+                  <v-text-field v-model="form.nombre" placeholder="ej. Hamburguesa de Carne"
+                    variant="outlined" density="compact" hide-details
+                    :error-messages="errNombre" class="form-field-sm" />
+                </div>
               </div>
+
+              <v-divider class="my-4" />
+
+              <!-- Fila 2: Grupo + Unidad + Precio -->
+              <div class="form-field-label">Clasificación</div>
+              <div class="form-row-3">
+                <div>
+                  <div class="form-field-sublabel">Grupo</div>
+                  <v-autocomplete v-model="form.grupo_receta"
+                    :items="gruposReceta" item-title="nombre" item-value="codigo"
+                    placeholder="Sin grupo" variant="outlined" density="compact"
+                    hide-details clearable class="form-field-sm" />
+                </div>
+                <div>
+                  <div class="form-field-sublabel">Unidad</div>
+                  <v-text-field v-model="form.und" placeholder="UND, KG, LT..."
+                    variant="outlined" density="compact" hide-details class="form-field-sm" />
+                </div>
+                <div>
+                  <div class="form-field-sublabel">Precio Venta</div>
+                  <v-text-field v-model="form.precio_venta" type="number" min="0"
+                    placeholder="0.00" variant="outlined" density="compact"
+                    hide-details prefix="$" class="form-field-sm" />
+                </div>
+              </div>
+
+              <v-divider class="my-4" />
+
+              <!-- Toggle subproducto -->
+              <div class="form-subprod-row" :class="{ 'form-subprod-row--on': form.es_subproducto }"
+                @click="form.es_subproducto = !form.es_subproducto">
+                <div class="form-subprod-left">
+                  <v-icon size="18" :color="form.es_subproducto ? '#f59e0b' : 'rgba(var(--v-theme-on-surface),.3)'">
+                    mdi-link-variant
+                  </v-icon>
+                  <div>
+                    <div class="form-subprod-title">¿Es subproducto?</div>
+                    <div class="form-subprod-desc">Salsas, bases, preparaciones — se puede usar como ingrediente en otras recetas</div>
+                  </div>
+                </div>
+                <v-switch v-model="form.es_subproducto" color="#f59e0b" density="compact"
+                  hide-details @click.stop />
+              </div>
+
+              <!-- Info box cuando es subproducto -->
+              <div v-if="form.es_subproducto" class="form-info-box">
+                <v-icon size="14" color="#f59e0b">mdi-information-outline</v-icon>
+                <span>Al guardar, se registrará en <strong>Artículos</strong> con su costo calculado para usarse como ingrediente.</span>
+              </div>
+
             </div>
-            <v-switch v-model="form.es_subproducto" color="#f59e0b" density="compact"
-              hide-details @click.stop />
-          </div>
-
-          <!-- Info box cuando es subproducto -->
-          <div v-if="form.es_subproducto" class="form-info-box">
-            <v-icon size="14" color="#f59e0b">mdi-information-outline</v-icon>
-            <span>Al guardar, se registrará en <strong>Artículos</strong> con su costo calculado para usarse como ingrediente.</span>
-          </div>
-
-        </div>
-
-        <!-- Footer -->
-        <div class="form-dlg-footer">
-          <v-btn variant="text" @click="dlgReceta=false">
-            <v-icon start size="16">mdi-close</v-icon>Cancelar
-          </v-btn>
-          <v-btn color="primary" variant="flat" rounded="lg" :loading="guardando" @click="guardarReceta">
-            <v-icon start size="16">mdi-content-save-outline</v-icon>
-            {{ editando ? 'Guardar Cambios' : 'Crear Receta' }}
-          </v-btn>
-        </div>
-
-      </v-card>
-    </v-dialog>
+    <template #acciones>
+    <v-btn color="primary" variant="flat" rounded="lg" :loading="guardando" @click="guardarReceta">
+                <v-icon start size="16">mdi-content-save-outline</v-icon>
+                {{ editando ? 'Guardar Cambios' : 'Crear Receta' }}
+              </v-btn>
+    </template>
+    </VentanaForm>
 
     <!-- DIALOG RECALCULAR COSTOS -->
     <v-dialog transition="rm-dialog" v-model="dlgRecalcular" max-width="420" persistent>
@@ -493,6 +472,7 @@
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted, nextTick } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

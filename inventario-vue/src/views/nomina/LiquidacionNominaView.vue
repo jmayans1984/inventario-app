@@ -237,165 +237,143 @@
     </div>
 
     <!-- ── DIALOG APROBAR NÓMINA ── -->
-    <v-dialog transition="rm-dialog" v-model="dlgAprobar" max-width="480">
-      <v-card rounded="lg">
-        <v-card-title class="pa-4 pb-2" style="font-size:15px;font-weight:600">
-          <v-icon size="18" color="success" class="mr-2">mdi-check-circle</v-icon>
-          Aprobar Nómina
-        </v-card-title>
-        <v-card-text class="pa-4 pt-2">
-          <!-- Resumen -->
-          <div class="aprobar-resumen">
-            <div class="aprobar-item"><span>Período</span><span>{{ fmtFecha(liqActual?.semana_inicio) }} — {{ fmtFecha(liqActual?.semana_fin) }}</span></div>
-            <div class="aprobar-item"><span>Bruto empleados</span><span>{{ fmtMoney(liqActual?.total_bruto) }}</span></div>
-            <div class="aprobar-item"><span>Aportes empleador</span><span>{{ fmtMoney(liqActual?.total_aportes_er) }}</span></div>
-            <div class="aprobar-item bold"><span>Costo total empresa</span><span style="color:var(--indigo)">{{ fmtMoney(parseFloat(liqActual?.total_bruto||0)+parseFloat(liqActual?.total_aportes_er||0)) }}</span></div>
-            <div class="aprobar-item neto"><span>NETO A PAGAR empleados</span><span>{{ fmtMoney(liqActual?.total_neto) }}</span></div>
-          </div>
+    <VentanaForm :open="dlgAprobar" :titulo="'APROBAR NÓMINA'" paso="Datos" :lateral="false" max-width="480" @update:open="v => dlgAprobar = v" @cerrar="dlgAprobar=false">
+    <div class="pa-4 pt-2">
+              <!-- Resumen -->
+              <div class="aprobar-resumen">
+                <div class="aprobar-item"><span>Período</span><span>{{ fmtFecha(liqActual?.semana_inicio) }} — {{ fmtFecha(liqActual?.semana_fin) }}</span></div>
+                <div class="aprobar-item"><span>Bruto empleados</span><span>{{ fmtMoney(liqActual?.total_bruto) }}</span></div>
+                <div class="aprobar-item"><span>Aportes empleador</span><span>{{ fmtMoney(liqActual?.total_aportes_er) }}</span></div>
+                <div class="aprobar-item bold"><span>Costo total empresa</span><span style="color:var(--indigo)">{{ fmtMoney(parseFloat(liqActual?.total_bruto||0)+parseFloat(liqActual?.total_aportes_er||0)) }}</span></div>
+                <div class="aprobar-item neto"><span>NETO A PAGAR empleados</span><span>{{ fmtMoney(liqActual?.total_neto) }}</span></div>
+              </div>
 
-          <!-- Info prorrateo si cruza meses -->
-          <div v-if="cruzaMeses" class="prorate-info mt-3">
-            <v-icon size="14" color="warning">mdi-information</v-icon>
-            <span>Esta semana cruza dos meses. El gasto se prorrateará en dos asientos contables.</span>
-          </div>
+              <!-- Info prorrateo si cruza meses -->
+              <div v-if="cruzaMeses" class="prorate-info mt-3">
+                <v-icon size="14" color="warning">mdi-information</v-icon>
+                <span>Esta semana cruza dos meses. El gasto se prorrateará en dos asientos contables.</span>
+              </div>
 
-          <!-- Fecha de pago -->
-          <div class="drw-field mt-3">
-            <label>Fecha de pago (cuando ADP pagó los empleados)</label>
-            <CampoFecha v-model="fechaPagoAprobar" class="drw-input" />
-            <span style="font-size:10px;color:rgba(var(--v-theme-on-surface),0.4);margin-top:3px;display:block">
-              Se usará como fecha en gastos y movimiento bancario. Si no la indicas, se usa la fecha fin del período.
-            </span>
-          </div>
+              <!-- Fecha de pago -->
+              <div class="drw-field mt-3">
+                <label>Fecha de pago (cuando ADP pagó los empleados)</label>
+                <CampoFecha v-model="fechaPagoAprobar" class="drw-input" />
+                <span style="font-size:10px;color:rgba(var(--v-theme-on-surface),0.4);margin-top:3px;display:block">
+                  Se usará como fecha en gastos y movimiento bancario. Si no la indicas, se usa la fecha fin del período.
+                </span>
+              </div>
 
-          <!-- Cuenta bancaria -->
-          <div class="drw-field mt-3">
-            <label>Cuenta bancaria de pago</label>
-            <v-select
-              v-model="bancoSelAprobar"
-              :items="cuentasBancarias"
-              item-value="codigo"
-              item-title="nombre_cta"
-              density="compact"
-              variant="outlined"
-              hide-details
-              clearable
-              placeholder="— Sin registrar movimiento bancario —"
-            >
-              <template #item="{ props, item }">
-                <v-list-item v-bind="props">
-                  <template #title>
+              <!-- Cuenta bancaria -->
+              <div class="drw-field mt-3">
+                <label>Cuenta bancaria de pago</label>
+                <v-select
+                  v-model="bancoSelAprobar"
+                  :items="cuentasBancarias"
+                  item-value="codigo"
+                  item-title="nombre_cta"
+                  density="compact"
+                  variant="outlined"
+                  hide-details
+                  clearable
+                  placeholder="— Sin registrar movimiento bancario —"
+                >
+                  <template #item="{ props, item }">
+                    <v-list-item v-bind="props">
+                      <template #title>
+                        <span style="font-size:12px">{{ item.raw.nombre_cta }}</span>
+                      </template>
+                    </v-list-item>
+                  </template>
+                  <template #selection="{ item }">
                     <span style="font-size:12px">{{ item.raw.nombre_cta }}</span>
                   </template>
-                </v-list-item>
-              </template>
-              <template #selection="{ item }">
-                <span style="font-size:12px">{{ item.raw.nombre_cta }}</span>
-              </template>
-            </v-select>
-            <span style="font-size:10px;color:rgba(var(--v-theme-on-surface),0.4);margin-top:4px;display:block">
-              Si seleccionas una cuenta, se registrará el egreso en MOVIBAN
-            </span>
-          </div>
+                </v-select>
+                <span style="font-size:10px;color:rgba(var(--v-theme-on-surface),0.4);margin-top:4px;display:block">
+                  Si seleccionas una cuenta, se registrará el egreso en MOVIBAN
+                </span>
+              </div>
 
-          <div class="aprobar-advertencia mt-3">
-            <v-icon size="14" color="error">mdi-alert</v-icon>
-            <span>Al aprobar: se creará el gasto en contabilidad, se cerrará la semana del horario y no se podrá modificar la nómina.</span>
-          </div>
-        </v-card-text>
-        <v-card-actions class="pa-4 pt-0">
-          <v-spacer/>
-          <v-btn variant="text" @click="dlgAprobar=false">Cancelar</v-btn>
-          <v-btn color="success" variant="flat" :loading="aprobando" @click="confirmarAprobar">
-            <v-icon size="14" class="mr-1">mdi-check-circle</v-icon> Confirmar y Aprobar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+              <div class="aprobar-advertencia mt-3">
+                <v-icon size="14" color="error">mdi-alert</v-icon>
+                <span>Al aprobar: se creará el gasto en contabilidad, se cerrará la semana del horario y no se podrá modificar la nómina.</span>
+              </div>
+            </div>
+    <template #acciones>
+    <v-btn color="success" variant="flat" :loading="aprobando" @click="confirmarAprobar">
+                <v-icon size="14" class="mr-1">mdi-check-circle</v-icon> Confirmar y Aprobar
+              </v-btn>
+    </template>
+    </VentanaForm>
 
     <!-- ── DIALOG DESAPROBAR NÓMINA ── -->
-    <v-dialog transition="rm-dialog" v-model="dlgDesaprobar" max-width="460">
-      <v-card rounded="lg">
-        <v-card-title class="pa-4 pb-2" style="font-size:15px;font-weight:600">
-          <v-icon size="18" color="warning" class="mr-2">mdi-undo-variant</v-icon>
-          Desaprobar Nómina
-        </v-card-title>
-        <v-card-text class="pa-4 pt-2">
-          <div class="aprobar-resumen">
-            <div class="aprobar-item"><span>Período</span><span>{{ fmtFecha(liqActual?.semana_inicio) }} — {{ fmtFecha(liqActual?.semana_fin) }}</span></div>
-            <div class="aprobar-item"><span>Estado actual</span><span style="color:var(--success);font-weight:600">APROBADA</span></div>
-            <div class="aprobar-item bold"><span>Estado resultante</span><span style="color:var(--warning)">BORRADOR</span></div>
-          </div>
-          <div class="aprobar-advertencia mt-3" style="border-color:color-mix(in srgb, var(--warning) 35%, transparent);background:color-mix(in srgb, var(--warning) 7%, transparent)">
-            <v-icon size="14" color="warning">mdi-alert</v-icon>
-            <span>Esta acción:</span>
-          </div>
-          <ul style="font-size:12px;margin:8px 0 0 18px;line-height:1.8;color:rgba(var(--v-theme-on-surface),.7)">
-            <li>Eliminará los <strong>gastos contables</strong> creados al aprobar</li>
-            <li>Eliminará los <strong>movimientos bancarios</strong> asociados (si los hubo)</li>
-            <li>Reabrirá la semana del horario vinculada</li>
-            <li>La nómina volverá a <strong>BORRADOR</strong> para que puedas recalcularla</li>
-          </ul>
-        </v-card-text>
-        <v-card-actions class="pa-4 pt-0">
-          <v-spacer/>
-          <v-btn variant="text" @click="dlgDesaprobar=false">Cancelar</v-btn>
-          <v-btn color="error" variant="flat" :loading="desaprobando" @click="confirmarDesaprobar">
-            <v-icon size="14" class="mr-1">mdi-undo-variant</v-icon> Confirmar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaForm :open="dlgDesaprobar" :titulo="'DESAPROBAR NÓMINA'" paso="Datos" :lateral="false" max-width="460" @update:open="v => dlgDesaprobar = v" @cerrar="dlgDesaprobar=false">
+    <div class="pa-4 pt-2">
+              <div class="aprobar-resumen">
+                <div class="aprobar-item"><span>Período</span><span>{{ fmtFecha(liqActual?.semana_inicio) }} — {{ fmtFecha(liqActual?.semana_fin) }}</span></div>
+                <div class="aprobar-item"><span>Estado actual</span><span style="color:var(--success);font-weight:600">APROBADA</span></div>
+                <div class="aprobar-item bold"><span>Estado resultante</span><span style="color:var(--warning)">BORRADOR</span></div>
+              </div>
+              <div class="aprobar-advertencia mt-3" style="border-color:color-mix(in srgb, var(--warning) 35%, transparent);background:color-mix(in srgb, var(--warning) 7%, transparent)">
+                <v-icon size="14" color="warning">mdi-alert</v-icon>
+                <span>Esta acción:</span>
+              </div>
+              <ul style="font-size:12px;margin:8px 0 0 18px;line-height:1.8;color:rgba(var(--v-theme-on-surface),.7)">
+                <li>Eliminará los <strong>gastos contables</strong> creados al aprobar</li>
+                <li>Eliminará los <strong>movimientos bancarios</strong> asociados (si los hubo)</li>
+                <li>Reabrirá la semana del horario vinculada</li>
+                <li>La nómina volverá a <strong>BORRADOR</strong> para que puedas recalcularla</li>
+              </ul>
+            </div>
+    <template #acciones>
+    <v-btn color="error" variant="flat" :loading="desaprobando" @click="confirmarDesaprobar">
+                <v-icon size="14" class="mr-1">mdi-undo-variant</v-icon> Confirmar
+              </v-btn>
+    </template>
+    </VentanaForm>
 
     <!-- ── DIALOG NUEVA NÓMINA ── -->
-    <v-dialog transition="rm-dialog" v-model="dlgNueva" max-width="460">
-      <v-card rounded="lg">
-        <v-card-title class="pa-4 pb-2" style="font-size:15px;font-weight:600">
-          Nueva Nómina Semanal
-        </v-card-title>
-        <v-card-text class="pa-4 pt-2">
-          <!-- Vincular a semana -->
-          <div class="drw-field mb-3">
-            <label>Semana del horario (opcional)</label>
-            <select v-model="nuevaLiqSemanaId" class="drw-select" @change="onSemanaChange">
-              <option value="">— Sin vincular a horario —</option>
-              <option v-for="s in semanasDisponibles" :key="s.id" :value="s.id">
-                {{ fmtFecha(s.semana_inicio) }} — {{ fmtFecha(s.semana_fin) }} · {{ s.estado }}
-              </option>
-            </select>
-            <span v-if="nuevaLiqSemanaId" style="font-size:10px;color:var(--success);margin-top:4px">
-              ✅ Las horas se tomarán del horario seleccionado
-            </span>
-          </div>
-          <!-- Fechas -->
-          <div class="drw-grid-2">
-            <div class="drw-field">
-              <label>Inicio de período</label>
-              <CampoFecha v-model="nuevaLiqInicio" class="drw-input" @change="calcNuevaFin" />
+    <VentanaForm :open="dlgNueva" :titulo="'NUEVA NÓMINA SEMANAL'" paso="Datos" :lateral="false" max-width="460" @update:open="v => dlgNueva = v" @cerrar="dlgNueva=false">
+    <div class="pa-4 pt-2">
+              <!-- Vincular a semana -->
+              <div class="drw-field mb-3">
+                <label>Semana del horario (opcional)</label>
+                <select v-model="nuevaLiqSemanaId" class="drw-select" @change="onSemanaChange">
+                  <option value="">— Sin vincular a horario —</option>
+                  <option v-for="s in semanasDisponibles" :key="s.id" :value="s.id">
+                    {{ fmtFecha(s.semana_inicio) }} — {{ fmtFecha(s.semana_fin) }} · {{ s.estado }}
+                  </option>
+                </select>
+                <span v-if="nuevaLiqSemanaId" style="font-size:10px;color:var(--success);margin-top:4px">
+                  ✅ Las horas se tomarán del horario seleccionado
+                </span>
+              </div>
+              <!-- Fechas -->
+              <div class="drw-grid-2">
+                <div class="drw-field">
+                  <label>Inicio de período</label>
+                  <CampoFecha v-model="nuevaLiqInicio" class="drw-input" @change="calcNuevaFin" />
+                </div>
+                <div class="drw-field">
+                  <label>Fin de período</label>
+                  <CampoFecha v-model="nuevaLiqFin" class="drw-input" :readonly="!!nuevaLiqSemanaId" />
+                </div>
+              </div>
+              <div v-if="nuevaLiqInicio && nuevaLiqFin" class="periodo-preview">
+                <v-icon size="14" color="secondary">mdi-calendar-range</v-icon>
+                {{ fmtFecha(nuevaLiqInicio) }} — {{ fmtFecha(nuevaLiqFin) }}
+              </div>
             </div>
-            <div class="drw-field">
-              <label>Fin de período</label>
-              <CampoFecha v-model="nuevaLiqFin" class="drw-input" :readonly="!!nuevaLiqSemanaId" />
-            </div>
-          </div>
-          <div v-if="nuevaLiqInicio && nuevaLiqFin" class="periodo-preview">
-            <v-icon size="14" color="secondary">mdi-calendar-range</v-icon>
-            {{ fmtFecha(nuevaLiqInicio) }} — {{ fmtFecha(nuevaLiqFin) }}
-          </div>
-        </v-card-text>
-        <v-card-actions class="pa-4 pt-0">
-          <v-spacer/>
-          <v-btn variant="text" @click="dlgNueva=false">Cancelar</v-btn>
-          <v-btn color="secondary" variant="flat" :loading="creandoLiq"
-                 :disabled="!nuevaLiqInicio || !nuevaLiqFin"
-                 @click="crearLiq">Crear Nómina</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <template #acciones>
+    <v-btn color="secondary" variant="flat" :loading="creandoLiq"
+                     :disabled="!nuevaLiqInicio || !nuevaLiqFin"
+                     @click="crearLiq">Crear Nómina</v-btn>
+    </template>
+    </VentanaForm>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

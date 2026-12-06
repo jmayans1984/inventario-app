@@ -209,25 +209,20 @@
     </div>
 
     <!-- Dialog nueva semana -->
-    <v-dialog transition="rm-dialog" v-model="dlgNuevaSemana" max-width="380">
-      <v-card rounded="lg" class="hs-dlg">
-        <v-card-title class="pa-4" style="font-size:15px;font-weight:600">Nueva Semana</v-card-title>
-        <v-card-text>
-          <div class="drw-field mb-3">
-            <label>Semana que inicia (Lunes)</label>
-            <CampoFecha v-model="nuevaSemanaInicio" class="drw-input" />
-          </div>
-          <div v-if="nuevaSemanaFin" style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.5)">
-            Período: {{ fmtFecha(nuevaSemanaInicio) }} — {{ fmtFecha(nuevaSemanaFin) }}
-          </div>
-        </v-card-text>
-        <v-card-actions class="pa-4">
-          <v-spacer/>
-          <v-btn variant="text" @click="dlgNuevaSemana=false">Cancelar</v-btn>
-          <v-btn color="secondary" variant="flat" :loading="creandoSemana" @click="crearSemana">Crear</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaForm :open="dlgNuevaSemana" :titulo="'NUEVA SEMANA'" paso="Datos" :lateral="false" max-width="380" @update:open="v => dlgNuevaSemana = v" @cerrar="dlgNuevaSemana=false">
+    <div>
+              <div class="drw-field mb-3">
+                <label>Semana que inicia (Lunes)</label>
+                <CampoFecha v-model="nuevaSemanaInicio" class="drw-input" />
+              </div>
+              <div v-if="nuevaSemanaFin" style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.5)">
+                Período: {{ fmtFecha(nuevaSemanaInicio) }} — {{ fmtFecha(nuevaSemanaFin) }}
+              </div>
+            </div>
+    <template #acciones>
+    <v-btn color="secondary" variant="flat" :loading="creandoSemana" @click="crearSemana">Crear</v-btn>
+    </template>
+    </VentanaForm>
 
     <!-- Dialog AGREGAR EMPLEADO al centro -->
     <v-dialog transition="rm-dialog" v-model="dlgAgregarEmp" max-width="420" scrollable>
@@ -318,37 +313,30 @@
     </v-dialog>
 
     <!-- Dialog editar día masivamente -->
-    <v-dialog transition="rm-dialog" v-model="dlgEditarDiaMasivo" max-width="380">
-      <v-card rounded="lg" class="hs-dlg">
-        <v-card-title class="pa-4 pb-2" style="font-size:14px;font-weight:600">
-          Editar horario masivamente
-        </v-card-title>
-        <v-card-text class="pa-4">
-          <div style="font-size:12px;color:#666;margin-bottom:16px">
-            <strong>{{ ccostoEditDia.nombre }}</strong><br/>
-            {{ diaEditDia }} - {{ fechaEditDia }}
-          </div>
-          <div style="display:flex;gap:12px;margin-bottom:12px">
-            <div style="flex:1">
-              <label style="font-size:11px;font-weight:600;color:#666;text-transform:uppercase;display:block;margin-bottom:4px">Entrada</label>
-              <input v-model="horaEntradaEditDia" type="time" class="drw-input" style="width:100%"/>
+    <VentanaForm :open="dlgEditarDiaMasivo" :titulo="'EDITAR HORARIO MASIVAMENTE'" paso="Datos" :lateral="false" max-width="380" @update:open="v => dlgEditarDiaMasivo = v" @cerrar="dlgEditarDiaMasivo=false">
+    <div class="pa-4">
+              <div style="font-size:12px;color:#666;margin-bottom:16px">
+                <strong>{{ ccostoEditDia.nombre }}</strong><br/>
+                {{ diaEditDia }} - {{ fechaEditDia }}
+              </div>
+              <div style="display:flex;gap:12px;margin-bottom:12px">
+                <div style="flex:1">
+                  <label style="font-size:11px;font-weight:600;color:#666;text-transform:uppercase;display:block;margin-bottom:4px">Entrada</label>
+                  <input v-model="horaEntradaEditDia" type="time" class="drw-input" style="width:100%"/>
+                </div>
+                <div style="flex:1">
+                  <label style="font-size:11px;font-weight:600;color:#666;text-transform:uppercase;display:block;margin-bottom:4px">Salida</label>
+                  <input v-model="horaSalidaEditDia" type="time" class="drw-input" style="width:100%"/>
+                </div>
+              </div>
+              <div style="font-size:11px;color:#999">
+                Se actualizará a {{ empleadosConTurnoEnDia }} empleado(s) que trabajaron este día en este centro
+              </div>
             </div>
-            <div style="flex:1">
-              <label style="font-size:11px;font-weight:600;color:#666;text-transform:uppercase;display:block;margin-bottom:4px">Salida</label>
-              <input v-model="horaSalidaEditDia" type="time" class="drw-input" style="width:100%"/>
-            </div>
-          </div>
-          <div style="font-size:11px;color:#999">
-            Se actualizará a {{ empleadosConTurnoEnDia }} empleado(s) que trabajaron este día en este centro
-          </div>
-        </v-card-text>
-        <v-card-actions class="pa-4">
-          <v-spacer/>
-          <v-btn variant="text" @click="dlgEditarDiaMasivo=false">Cancelar</v-btn>
-          <v-btn color="secondary" variant="flat" :loading="guardandoDiaMasivo" @click="guardarEditarDiaMasivo">Guardar</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <template #acciones>
+    <v-btn color="secondary" variant="flat" :loading="guardandoDiaMasivo" @click="guardarEditarDiaMasivo">Guardar</v-btn>
+    </template>
+    </VentanaForm>
 
     <!-- Dialog IMPRIMIR -->
     <v-dialog transition="rm-dialog" v-model="dlgImprimir" max-width="460">
@@ -495,6 +483,7 @@
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, watch, onMounted, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import MainLayout from '../../components/layouts/MainLayout.vue'
