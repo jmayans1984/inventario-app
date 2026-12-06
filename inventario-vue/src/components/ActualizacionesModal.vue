@@ -1,79 +1,50 @@
 <template>
-  <v-dialog transition="rm-dialog" v-model="mostrar" max-width="650px">
-    <v-card class="rounded-lg">
-      <!-- Header Moderno -->
-      <div class="header-gradient pa-6 text-white">
-        <div class="d-flex align-center gap-3">
-          <div class="header-icon">
-            <v-icon size="32">mdi-rocket-launch</v-icon>
+  <VentanaForm :open="mostrar" :titulo="'ACTUALIZACIONES NOVEDADES DEL SISTEMA'" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="600" @update:open="v => mostrar = v" @cerrar="cerrar">
+  <div class="updates-container pa-6">
+          <div v-if="cargando" class="text-center py-12">
+            <v-progress-circular indeterminate color="primary" size="48" />
+            <div class="mt-4 text-secondary">Cargando actualizaciones...</div>
           </div>
-          <div>
-            <div class="text-h5 font-weight-700">Actualizaciones</div>
-            <div class="text-caption opacity-75">Novedades del sistema</div>
+
+          <div v-else-if="actualizaciones.length === 0" class="text-center py-12">
+            <div class="empty-icon">✨</div>
+            <div class="text-h6 font-weight-600 mt-3">Sin actualizaciones</div>
+            <div class="text-secondary text-sm">Todo está al día</div>
           </div>
-        </div>
-      </div>
 
-      <!-- Contenido -->
-      <v-card-text class="updates-container pa-6">
-        <div v-if="cargando" class="text-center py-12">
-          <v-progress-circular indeterminate color="primary" size="48" />
-          <div class="mt-4 text-secondary">Cargando actualizaciones...</div>
-        </div>
-
-        <div v-else-if="actualizaciones.length === 0" class="text-center py-12">
-          <div class="empty-icon">✨</div>
-          <div class="text-h6 font-weight-600 mt-3">Sin actualizaciones</div>
-          <div class="text-secondary text-sm">Todo está al día</div>
-        </div>
-
-        <div v-else class="actualizaciones-list">
-          <div
-            v-for="(act, idx) in actualizaciones"
-            :key="act.id"
-            class="update-card"
-            :class="{ 'mb-3': idx < actualizaciones.length - 1 }"
-          >
-            <div class="update-card-inner">
-              <div class="update-badge">
-                <v-icon size="20">mdi-star</v-icon>
-              </div>
-
-              <div class="update-content">
-                <div class="d-flex justify-space-between align-start">
-                  <h3 class="update-title">{{ act.titulo }}</h3>
-                  <span class="update-time">{{ formatFecha(act.fecha_creacion) }}</span>
+          <div v-else class="actualizaciones-list">
+            <div
+              v-for="(act, idx) in actualizaciones"
+              :key="act.id"
+              class="update-card"
+              :class="{ 'mb-3': idx < actualizaciones.length - 1 }"
+            >
+              <div class="update-card-inner">
+                <div class="update-badge">
+                  <v-icon size="20">mdi-star</v-icon>
                 </div>
 
-                <!-- El aviso viene con formato. Se pasa SIEMPRE por el
-                     sanitizador antes de pintarlo: v-html con contenido de la
-                     base sin filtrar sería una vía de inyección hacia el panel
-                     de todos los usuarios. -->
-                <div class="update-description aviso-fmt" v-html="limpio(act.mensaje)"></div>
+                <div class="update-content">
+                  <div class="d-flex justify-space-between align-start">
+                    <h3 class="update-title">{{ act.titulo }}</h3>
+                    <span class="update-time">{{ formatFecha(act.fecha_creacion) }}</span>
+                  </div>
+
+                  <!-- El aviso viene con formato. Se pasa SIEMPRE por el
+                       sanitizador antes de pintarlo: v-html con contenido de la
+                       base sin filtrar sería una vía de inyección hacia el panel
+                       de todos los usuarios. -->
+                  <div class="update-description aviso-fmt" v-html="limpio(act.mensaje)"></div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </v-card-text>
-
-      <!-- Footer -->
-      <v-divider />
-      <v-card-actions class="pa-4">
-        <v-spacer />
-        <v-btn
-          variant="elevated"
-          color="primary"
-          @click="cerrar"
-          class="px-6"
-        >
-          Cerrar
-        </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
+  </VentanaForm>
 </template>
 
 <script setup>
+import VentanaForm from './common/VentanaForm.vue'
 import { sanitizarHtml } from '../utils/sanitizarHtml.js'
 import { ref, watch, defineProps, defineEmits } from 'vue'
 import { notificacionesService } from '../services/notificaciones.service'

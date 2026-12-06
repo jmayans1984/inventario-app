@@ -99,113 +99,99 @@
       </div>
 
       <!-- DIÁLOGO DE FORMULARIO -->
-      <v-dialog transition="rm-dialog" v-model="mostrarFormulario" max-width="600">
-        <v-card>
-          <v-card-title class="bg-cyan-50">
-            {{ editando ? 'Editar Tipo de Notificación' : 'Nuevo Tipo de Notificación' }}
-          </v-card-title>
+      <VentanaForm :open="mostrarFormulario" :titulo="((editando ? 'Editar Tipo de Notificación' : 'Nuevo Tipo de Notificación')).toUpperCase()" paso="Datos" :lateral="false" max-width="600" @update:open="v => mostrarFormulario = v" @cerrar="cerrarFormulario">
+      <div class="pt-6">
+                  <div class="form-group">
+                    <label class="form-label">Código (valor)</label>
+                    <v-text-field
+                      v-model="formulario.valor"
+                      placeholder="stock_bajo"
+                      variant="outlined"
+                      density="compact"
+                      :disabled="editando"
+                    />
+                  </div>
 
-          <v-card-text class="pt-6">
-            <div class="form-group">
-              <label class="form-label">Código (valor)</label>
-              <v-text-field
-                v-model="formulario.valor"
-                placeholder="stock_bajo"
-                variant="outlined"
-                density="compact"
-                :disabled="editando"
-              />
-            </div>
+                  <div class="form-group">
+                    <label class="form-label">Etiqueta</label>
+                    <v-text-field
+                      v-model="formulario.label"
+                      placeholder="Stock Bajo (bajo mínimo)"
+                      variant="outlined"
+                      density="compact"
+                    />
+                  </div>
 
-            <div class="form-group">
-              <label class="form-label">Etiqueta</label>
-              <v-text-field
-                v-model="formulario.label"
-                placeholder="Stock Bajo (bajo mínimo)"
-                variant="outlined"
-                density="compact"
-              />
-            </div>
+                  <div class="form-group">
+                    <label class="form-label">Descripción</label>
+                    <v-textarea
+                      v-model="formulario.descripcion"
+                      placeholder="Descripción detallada de este tipo de notificación"
+                      variant="outlined"
+                      density="compact"
+                      rows="3"
+                    />
+                  </div>
 
-            <div class="form-group">
-              <label class="form-label">Descripción</label>
-              <v-textarea
-                v-model="formulario.descripcion"
-                placeholder="Descripción detallada de este tipo de notificación"
-                variant="outlined"
-                density="compact"
-                rows="3"
-              />
-            </div>
+                  <div class="form-group">
+                    <label class="form-label">Icono (MDI)</label>
+                    <v-text-field
+                      v-model="formulario.icon"
+                      placeholder="mdi-alert"
+                      variant="outlined"
+                      density="compact"
+                      hint="Usa iconos de Material Design Icons"
+                    />
+                    <div class="icon-preview-form">
+                      <v-icon :icon="formulario.icon" size="32" color="#C88A00"></v-icon>
+                    </div>
+                  </div>
 
-            <div class="form-group">
-              <label class="form-label">Icono (MDI)</label>
-              <v-text-field
-                v-model="formulario.icon"
-                placeholder="mdi-alert"
-                variant="outlined"
-                density="compact"
-                hint="Usa iconos de Material Design Icons"
-              />
-              <div class="icon-preview-form">
-                <v-icon :icon="formulario.icon" size="32" color="#C88A00"></v-icon>
-              </div>
-            </div>
+                  <div v-if="editando" class="form-group">
+                    <label class="form-label">Estado</label>
+                    <v-select
+                      v-model="formulario.activo"
+                      :items="[
+                        { value: 'SI', title: 'Activo' },
+                        { value: 'NO', title: 'Inactivo' }
+                      ]"
+                      variant="outlined"
+                      density="compact"
+                    />
+                  </div>
 
-            <div v-if="editando" class="form-group">
-              <label class="form-label">Estado</label>
-              <v-select
-                v-model="formulario.activo"
-                :items="[
-                  { value: 'SI', title: 'Activo' },
-                  { value: 'NO', title: 'Inactivo' }
-                ]"
-                variant="outlined"
-                density="compact"
-              />
-            </div>
-
-            <div v-if="errorForm" class="error-message">
-              {{ errorForm }}
-            </div>
-          </v-card-text>
-
-          <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn variant="text" @click="cerrarFormulario">Cancelar</v-btn>
-            <v-btn
-              color="#C88A00"
-              variant="elevated"
-              :loading="guardando"
-              @click="guardar"
-            >
-              {{ editando ? 'Actualizar' : 'Crear' }}
-            </v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
+                  <div v-if="errorForm" class="error-message">
+                    {{ errorForm }}
+                  </div>
+                </div>
+      <template #acciones>
+      <v-btn
+                    color="#C88A00"
+                    variant="elevated"
+                    :loading="guardando"
+                    @click="guardar"
+                  >
+                    {{ editando ? 'Actualizar' : 'Crear' }}
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- DIÁLOGO DE CONFIRMACIÓN -->
-      <v-dialog transition="rm-dialog" v-model="mostrarConfirm" max-width="400">
-        <v-card>
-          <v-card-title class="bg-red-50">Confirmar eliminación</v-card-title>
-          <v-card-text class="pt-4">
-            ¿Estás seguro de que deseas eliminar el tipo de notificación
-            <strong>{{ tipoAEliminar?.label }}</strong>?
-            <br><br>
-            <span style="font-size: 12px; color: #999">
-              Esta acción no se puede deshacer. Las notificaciones de este tipo existentes se conservarán.
-            </span>
-          </v-card-text>
-          <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn variant="text" @click="mostrarConfirm = false">Cancelar</v-btn>
-            <v-btn color="#ef4444" variant="elevated" :loading="eliminando" @click="eliminarTipo">
-              Eliminar
-            </v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
+      <VentanaForm :open="mostrarConfirm" :titulo="'CONFIRMAR ELIMINACIÓN'" paso="Datos" :lateral="false" max-width="400" @update:open="v => mostrarConfirm = v" @cerrar="mostrarConfirm = false">
+      <div class="pt-4">
+                  ¿Estás seguro de que deseas eliminar el tipo de notificación
+                  <strong>{{ tipoAEliminar?.label }}</strong>?
+                  <br><br>
+                  <span style="font-size: 12px; color: #999">
+                    Esta acción no se puede deshacer. Las notificaciones de este tipo existentes se conservarán.
+                  </span>
+                </div>
+      <template #acciones>
+      <v-btn color="#ef4444" variant="elevated" :loading="eliminando" @click="eliminarTipo">
+                    Eliminar
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- SNACKBAR -->
       <v-snackbar v-model="snack.show" :color="snack.color" :timeout="3000" location="bottom right">
@@ -217,6 +203,7 @@
 </template>
 
 <script setup>
+import VentanaForm from '../components/common/VentanaForm.vue'
 import { ref, onMounted } from 'vue'
 import MainLayout from '../components/layouts/MainLayout.vue'
 import { adminNotificacionesService } from '../services/admin-notificaciones.service'

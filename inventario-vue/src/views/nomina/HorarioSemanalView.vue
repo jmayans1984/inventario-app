@@ -432,21 +432,16 @@
     </VentanaForm>
 
     <!-- Dialog PLANTILLAS POR CC -->
-    <v-dialog transition="rm-dialog" v-model="dlgPlantillaParaCC" max-width="340">
-      <v-card rounded="lg" class="hs-dlg">
-        <v-card-title class="pa-4" style="font-size:14px;font-weight:600">
-          <v-icon size="16" class="mr-1">mdi-file-document</v-icon> {{ ccActualSeleccionado?.nombre || 'Selecciona Plantilla' }}
-        </v-card-title>
-        <v-card-text class="pa-4">
-          <select v-if="ccActualSeleccionado" @change="aplicarPlantillaYCerrar" style="width:100%;padding:10px 8px;border:1px solid rgba(var(--v-theme-on-surface),0.2);border-radius:6px;font-size:13px;background:rgb(var(--v-theme-surface));color:rgb(var(--v-theme-on-surface))">
-            <option value="">— Selecciona plantilla —</option>
-            <option v-for="cfg in horarioConfigs" :key="cfg.id" :value="cfg.id">
-              {{ cfg.nombre || 'Plantilla ' + cfg.id }}
-            </option>
-          </select>
-        </v-card-text>
-      </v-card>
-    </v-dialog>
+    <VentanaForm :open="dlgPlantillaParaCC" :titulo="(ccActualSeleccionado?.nombre || 'Selecciona Plantilla').toUpperCase()" paso="Plantilla" :lateral="false" cancelar-texto="Cerrar" max-width="400" @update:open="v => dlgPlantillaParaCC = v" @cerrar="dlgPlantillaParaCC = false">
+    <div class="pa-4">
+              <select v-if="ccActualSeleccionado" @change="aplicarPlantillaYCerrar" style="width:100%;padding:10px 8px;border:1px solid rgba(var(--v-theme-on-surface),0.2);border-radius:6px;font-size:13px;background:rgb(var(--v-theme-surface));color:rgb(var(--v-theme-on-surface))">
+                <option value="">— Selecciona plantilla —</option>
+                <option v-for="cfg in horarioConfigs" :key="cfg.id" :value="cfg.id">
+                  {{ cfg.nombre || 'Plantilla ' + cfg.id }}
+                </option>
+              </select>
+            </div>
+    </VentanaForm>
   </MainLayout>
 </template>
 

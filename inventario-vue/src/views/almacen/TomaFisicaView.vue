@@ -15,64 +15,54 @@
       </PageHeader>
 
       <!-- DIALOG AYUDA -->
-      <v-dialog transition="rm-dialog" v-model="dlgAyuda" max-width="560">
-        <v-card>
-          <v-card-title class="d-flex align-center gap-2 pa-4 pb-2">
-            <v-icon color="primary">mdi-help-circle-outline</v-icon>
-            ¿Cómo funciona la Toma Física?
-          </v-card-title>
-          <v-divider />
-          <v-card-text class="pa-4" style="font-size:14px;line-height:1.7">
+      <VentanaForm :open="dlgAyuda" titulo="¿CÓMO FUNCIONA LA TOMA FÍSICA?" paso="Ayuda" :lateral="false" sin-cancelar max-width="580" @update:open="v => dlgAyuda = v" @cerrar="dlgAyuda = false">
+      <div class="pa-4" style="font-size:14px;line-height:1.7">
 
-            <div class="ayuda-bloque">
-              <div class="ayuda-icon"><v-icon color="primary" size="20">mdi-numeric-1-circle</v-icon></div>
-              <div>
-                <strong>¿Qué hace este módulo?</strong><br>
-                Compara el stock que tiene el sistema con el conteo real que hiciste en bodega.
-                La diferencia se registra automáticamente en el inventario como <em>AJUSTE DE INVENTARIO</em>.
-              </div>
-            </div>
+                  <div class="ayuda-bloque">
+                    <div class="ayuda-icon"><v-icon color="primary" size="20">mdi-numeric-1-circle</v-icon></div>
+                    <div>
+                      <strong>¿Qué hace este módulo?</strong><br>
+                      Compara el stock que tiene el sistema con el conteo real que hiciste en bodega.
+                      La diferencia se registra automáticamente en el inventario como <em>AJUSTE DE INVENTARIO</em>.
+                    </div>
+                  </div>
 
-            <div class="ayuda-bloque">
-              <div class="ayuda-icon"><v-icon color="warning" size="20">mdi-numeric-2-circle</v-icon></div>
-              <div>
-                <strong>Filas sin conteo → se omiten</strong><br>
-                Si dejas un producto en blanco, el sistema <strong>no asume que tiene cero</strong> — simplemente lo omite.
-                En un conteo normal solo se ajustan los productos donde escribiste un conteo físico
-                <em>y</em> ese conteo difiere del stock actual.
-                Con <strong>Cierre de Inventario Final de Periodo</strong> activado se guarda todo lo que digites,
-                cuadre o no, porque ese conteo es el que valoriza el inventario del mes.
-              </div>
-            </div>
+                  <div class="ayuda-bloque">
+                    <div class="ayuda-icon"><v-icon color="warning" size="20">mdi-numeric-2-circle</v-icon></div>
+                    <div>
+                      <strong>Filas sin conteo → se omiten</strong><br>
+                      Si dejas un producto en blanco, el sistema <strong>no asume que tiene cero</strong> — simplemente lo omite.
+                      En un conteo normal solo se ajustan los productos donde escribiste un conteo físico
+                      <em>y</em> ese conteo difiere del stock actual.
+                      Con <strong>Cierre de Inventario Final de Periodo</strong> activado se guarda todo lo que digites,
+                      cuadre o no, porque ese conteo es el que valoriza el inventario del mes.
+                    </div>
+                  </div>
 
-            <div class="ayuda-bloque">
-              <div class="ayuda-icon"><v-icon color="success" size="20">mdi-numeric-3-circle</v-icon></div>
-              <div>
-                <strong>¿Qué fecha usar?</strong><br>
-                Usa la fecha en que <strong>se cerró el inventario</strong>, no la fecha de hoy.
-                <br><br>
-                <em>Ejemplo:</em> Si hoy es 25 de mayo pero el conteo lo hiciste anoche después del
-                cierre de ventas, registra la toma con fecha <strong>24 de mayo</strong>.
-                Así el ajuste queda en el momento exacto del conteo, no después de los movimientos del día siguiente.
-              </div>
-            </div>
+                  <div class="ayuda-bloque">
+                    <div class="ayuda-icon"><v-icon color="success" size="20">mdi-numeric-3-circle</v-icon></div>
+                    <div>
+                      <strong>¿Qué fecha usar?</strong><br>
+                      Usa la fecha en que <strong>se cerró el inventario</strong>, no la fecha de hoy.
+                      <br><br>
+                      <em>Ejemplo:</em> Si hoy es 25 de mayo pero el conteo lo hiciste anoche después del
+                      cierre de ventas, registra la toma con fecha <strong>24 de mayo</strong>.
+                      Así el ajuste queda en el momento exacto del conteo, no después de los movimientos del día siguiente.
+                    </div>
+                  </div>
 
-            <div class="ayuda-bloque">
-              <div class="ayuda-icon"><v-icon color="primary" size="20">mdi-numeric-4-circle</v-icon></div>
-              <div>
-                <strong>¿Qué registra en el inventario?</strong><br>
-                • Diferencia <span style="color:#10b981;font-weight:600">positiva</span> (conteo &gt; sistema) → va a <strong>Entrada</strong><br>
-                • Diferencia <span style="color:#ef4444;font-weight:600">negativa</span> (conteo &lt; sistema) → va a <strong>Salida</strong>
-              </div>
-            </div>
+                  <div class="ayuda-bloque">
+                    <div class="ayuda-icon"><v-icon color="primary" size="20">mdi-numeric-4-circle</v-icon></div>
+                    <div>
+                      <strong>¿Qué registra en el inventario?</strong><br>
+                      • Diferencia <span style="color:#10b981;font-weight:600">positiva</span> (conteo &gt; sistema) → va a <strong>Entrada</strong><br>
+                      • Diferencia <span style="color:#ef4444;font-weight:600">negativa</span> (conteo &lt; sistema) → va a <strong>Salida</strong>
+                    </div>
+                  </div>
 
-          </v-card-text>
-          <v-divider />
-          <v-card-actions class="pa-3 justify-end">
-            <v-btn color="primary" variant="elevated" @click="dlgAyuda = false">Entendido</v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
+                </div>
+      <template #acciones><v-btn color="primary" variant="elevated" @click="dlgAyuda = false">Entendido</v-btn></template>
+      </VentanaForm>
 
       <!-- FORMULARIO CABECERA -->
       <div class="tf-form-card">
@@ -165,16 +155,13 @@
       </v-dialog>
 
       <!-- POPUP: CONFIRMACIÓN -->
-      <v-dialog transition="rm-dialog" v-model="dlgExito" max-width="420" persistent>
-        <v-card class="tf-popup tf-popup--exito">
-          <v-icon color="success" size="48" class="mb-2">mdi-check-circle</v-icon>
-          <div class="tf-popup-title">{{ modoCierre ? 'Cierre de periodo guardado' : 'Ajuste guardado' }}</div>
-          <div class="tf-popup-sub">{{ exitoMsg }}</div>
-          <v-btn color="primary" variant="elevated" class="mt-4" @click="dlgExito = false">
-            Aceptar
-          </v-btn>
-        </v-card>
-      </v-dialog>
+      <VentanaForm :open="dlgExito" :titulo="(modoCierre ? 'Cierre de periodo guardado' : 'Ajuste guardado').toUpperCase()" paso="Resultado" :lateral="false" persistent sin-cancelar max-width="460" @update:open="v => dlgExito = v" @cerrar="dlgExito = false">
+      <div class="pa-5 text-center">
+      <v-icon color="success" size="48" class="mb-2">mdi-check-circle</v-icon>
+      <div class="tf-popup-sub">{{ exitoMsg }}</div>
+      </div>
+      <template #acciones><v-btn color="primary" variant="elevated" @click="dlgExito = false">Aceptar</v-btn></template>
+      </VentanaForm>
 
       <!-- GRID -->
       <div v-if="totalProductos > 0" class="tf-grid-card">

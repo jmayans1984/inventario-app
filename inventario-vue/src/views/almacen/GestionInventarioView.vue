@@ -504,23 +504,16 @@
       </v-alert>
 
       <!-- ══════════════ DIALOG DE ÉXITO ══════════════ -->
-      <v-dialog transition="rm-dialog" v-model="dlgExito" max-width="420">
-        <v-card rounded="lg">
-          <v-card-text class="pa-6" style="text-align:center">
-            <v-icon size="56" color="success" class="mb-3">mdi-check-circle</v-icon>
-            <div style="font-size:18px;font-weight:600;color:#10b981;margin-bottom:8px">¡Guardado correctamente!</div>
-            <div style="font-size:13px;color:rgba(var(--v-theme-on-surface),.6)">{{ exitoMsg }}</div>
-          </v-card-text>
-          <v-divider />
-          <v-card-actions class="pa-4">
-            <v-btn color="primary" variant="tonal" prepend-icon="mdi-printer-outline" @click="imprimirMovimientoActual">
-              Imprimir
-            </v-btn>
-            <v-spacer />
-            <v-btn color="primary" variant="flat" @click="resetFormulario">Aceptar</v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
+      <VentanaForm :open="dlgExito" titulo="GUARDADO CORRECTAMENTE" paso="Resultado" :lateral="false" sin-cancelar max-width="460" @update:open="v => dlgExito = v" @cerrar="dlgExito = false">
+      <div class="pa-5 text-center">
+      <v-icon size="56" color="success" class="mb-3">mdi-check-circle</v-icon>
+      <div style="font-size:13px;color:rgba(var(--v-theme-on-surface),.6)">{{ exitoMsg }}</div>
+      </div>
+      <template #acciones>
+      <v-btn color="primary" variant="tonal" prepend-icon="mdi-printer-outline" @click="imprimirMovimientoActual">Imprimir</v-btn>
+      <v-btn color="primary" variant="elevated" @click="resetFormulario">Aceptar</v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- ══════════════ DIALOG DE CONFLICTO ══════════════ -->
       <VentanaForm :open="dlgConflicto" :titulo="'REGISTROS EXISTENTES'" paso="Datos" :lateral="false" :bloqueado="guardando" max-width="480" @update:open="v => dlgConflicto = v" @cerrar="dlgConflicto=false">
