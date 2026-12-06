@@ -315,7 +315,7 @@
                               <div class="sb-fila">Actual <strong :class="stockPorCodigo[p.codigo] > 0 ? 'stock-pos' : 'stock-zero'">{{ parseFloat(stockPorCodigo[p.codigo] || 0).toFixed(0) }}</strong></div>
                               <div class="sb-fila sb-disp">Disp. <strong :class="stockDisponiblePorCodigo[p.codigo] > 0 ? 'stock-pos' : 'stock-zero'">{{ parseFloat(stockDisponiblePorCodigo[p.codigo] || 0).toFixed(0) }}</strong></div>
                             </td>
-                            <td>
+                            <td class="pg-td-und">
                               <span class="badge-und">{{ p.und }}</span>
                               <div v-if="p.multiplo > 1" class="multiplo-hint" :title="`Se despacha en múltiplos de ${p.multiplo}`">x{{ p.multiplo }}</div>
                             </td>
@@ -1885,18 +1885,25 @@ onMounted(async () => {
 .prod-grid { width: 100%; border-collapse: collapse; font-size: 12px; }
 .prod-grid thead { background: rgba(var(--v-theme-on-surface),.04); }
 .prod-grid thead th { padding: 8px 10px; text-align: left; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; color: rgba(var(--v-theme-on-surface),.5); border-bottom: 1px solid rgba(var(--v-theme-on-surface),.08); }
-.pg-cod   { width: 90px; }
-.pg-nom   { width: 200px; }
-.pg-desc  { }
-.pg-stock-bodega { width: 110px; }
-.sb-fila { font-size: 12px; line-height: 1.25; white-space: nowrap; color: rgba(var(--v-theme-on-surface),.55); }
-.sb-disp { font-size: 11px; color: rgba(var(--v-theme-on-surface),.4); }
-.pg-prod-row td { padding-top: 4px !important; padding-bottom: 4px !important; }
-.pg-und   { width: 60px; }
-.pg-stock { width: 110px; text-align: center !important; }
-.pg-promedio { width: 130px; text-align: center !important; }
+.prod-grid { table-layout: fixed; }
+.prod-grid thead th { text-align: center; vertical-align: middle; line-height: 1.2; padding: 8px 6px; }
+.prod-grid thead th.pg-nom { text-align: left; padding-left: 12px; }
+.pg-nom   { width: auto; }
+.pg-stock-bodega { width: 120px; text-align: center !important; }
+.pg-und   { width: 80px; text-align: center !important; }
+.pg-stock { width: 90px; text-align: center !important; }
+.pg-promedio { width: 120px; text-align: center !important; }
 .pg-faltante { width: 90px; text-align: center !important; }
-.pg-cant  { width: 130px; text-align: right !important; }
+.pg-cant  { width: 120px; text-align: center !important; }
+.sb-fila { font-size: 12px; line-height: 1.3; white-space: nowrap; color: rgba(var(--v-theme-on-surface),.55); }
+.sb-disp { font-size: 11px; color: rgba(var(--v-theme-on-surface),.4); }
+.prod-grid tbody td { padding: 7px 6px; }
+.pg-td-nom { padding-left: 12px !important; line-height: 1.25; }
+.pg-td-stock-bodega { text-align: center; }
+.pg-td-und { text-align: center; white-space: nowrap; }
+.pg-td-und .multiplo-hint { display: inline; margin-left: 4px; }
+.pg-td-cant { text-align: center; }
+.pg-cant-input { width: 90px; text-align: center; }
 .pg-th-hint { display: block; font-size: 9px; font-weight: 600; color: var(--indigo); text-transform: none; letter-spacing: 0; margin-top: 1px; }
 
 .pg-grupo-row  { background: rgba(255,184,0,.06); }
@@ -1913,7 +1920,6 @@ onMounted(async () => {
 .prod-grid tbody td { padding: 6px 10px; vertical-align: middle; }
 .pg-td-nom   { font-weight: 500; }
 .pg-td-desc  { font-size: 11px; color: rgba(var(--v-theme-on-surface),.5); }
-.pg-td-stock-bodega { font-size: 11px; }
 .pg-td-stock { text-align: center; font-family: var(--font-numeric); font-size: 13px; font-weight: 600; }
 .pg-td-promedio { text-align: center; white-space: nowrap; }
 .pg-td-faltante { text-align: center; font-family: var(--font-numeric); font-size: 13px; font-weight: 600; }
