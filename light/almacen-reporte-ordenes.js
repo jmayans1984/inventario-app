@@ -12,39 +12,37 @@ function cargarReporteOrdenes() {
     const contentDiv = document.getElementById('gestionContent');
 
     contentDiv.innerHTML = `
-        <div class="table-container">
-            <div class="filters-container">
-                <div class="filter-group">
-                    <label class="filter-label">Fecha Desde</label>
-                    <input type="date" id="fechaDesdeOrdenes" class="filter-input">
+        <div class="fl-card">
+            <div class="fl-sec">Filtros</div>
+            <div class="fl-campos">
+                <div class="fl-2">
+                    <div class="filter-group">
+                        <label class="filter-label">Fecha desde</label>
+                        <input type="date" id="fechaDesdeOrdenes" class="filter-input">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Fecha hasta</label>
+                        <input type="date" id="fechaHastaOrdenes" class="filter-input">
+                    </div>
                 </div>
-
-                <div class="filter-group">
-                    <label class="filter-label">Fecha Hasta</label>
-                    <input type="date" id="fechaHastaOrdenes" class="filter-input">
-                </div>
-
                 <div class="filter-group">
                     <label class="filter-label">Estado</label>
                     <select id="estadoOrdenes" class="filter-select">
                         <option value="">Todos</option>
-                        <option value="PENDIENTE">PENDIENTE</option>
-                        <option value="ENTREGADA">ENTREGADA</option>
-                        <option value="FACTURADA">FACTURADA</option>
+                        <option value="PENDIENTE">Pendiente</option>
+                        <option value="ENTREGADA">Entregada</option>
+                        <option value="FACTURADA">Facturada</option>
                     </select>
                 </div>
-
-                <div style="display: flex; gap: 1rem;">
-                    <button class="btn btn-primary" onclick="filtrarOrdenesCompra()" style="flex: 1;">🔍 Buscar</button>
-                    <button class="btn btn-secondary" onclick="limpiarFiltrosOrdenes()" style="flex: 1;">🔄 Limpiar</button>
+                <div class="fl-2">
+                    <button class="btn-ligero-am" onclick="filtrarOrdenesCompra()">Buscar</button>
+                    <button class="btn-ligero-no" onclick="limpiarFiltrosOrdenes()">Limpiar</button>
                 </div>
             </div>
+        </div>
 
-            <div id="gridOrdenesCompra" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
-                <div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-secondary);">
-                    Selecciona filtros y presiona Buscar
-                </div>
-            </div>
+        <div id="gridOrdenesCompra">
+            <div class="rp-vacio">Selecciona filtros y presiona Buscar</div>
         </div>
     `;
 
@@ -66,9 +64,7 @@ async function filtrarOrdenesCompra() {
     const grid = document.getElementById('gridOrdenesCompra');
 
     grid.innerHTML = `
-        <div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-secondary);">
-            Cargando órdenes...
-        </div>
+        <div class="rp-vacio">Cargando órdenes...</div>
     `;
 
     try {
@@ -85,17 +81,13 @@ async function filtrarOrdenesCompra() {
             renderizarTarjetasOrdenes(data.data);
         } else {
             grid.innerHTML = `
-                <div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-secondary);">
-                    No se encontraron órdenes de compra
-                </div>
+                <div class="rp-vacio">No se encontraron órdenes de compra</div>
             `;
         }
     } catch (error) {
         console.error('Error filtrando órdenes:', error);
         grid.innerHTML = `
-            <div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--danger);">
-                Error al cargar órdenes
-            </div>
+            <div class="rp-vacio" style="color:var(--danger)">Error al cargar órdenes</div>
         `;
     }
 }
@@ -113,69 +105,24 @@ function renderizarTarjetasOrdenes(ordenes) {
         const fechaFormato = fmtFechaUS(orden.fecha);
         const fechaEntregaFormato = fmtFechaUS(orden.fecha_entrega);
 
+        const pend = orden.estado === 'PENDIENTE';
         html += `
-            <div style="
-                background: var(--bg-secondary);
-                border: 1px solid var(--border);
-                border-radius: 8px;
-                padding: 1.5rem;
-                position: relative;
-                overflow: hidden;
-            ">
-                <!-- ESTADO EN ESQUINA SUPERIOR -->
-                <div style="
-                    position: absolute;
-                    top: 0;
-                    right: 0;
-                    background: ${colorEstado};
-                    color: white;
-                    padding: 0.5rem 1rem;
-                    font-size: 0.8rem;
-                    font-weight: 700;
-                    border-radius: 0 8px 0 8px;
-                ">
-                    ${orden.estado}
+            <div class="fl-card oc-card">
+                <div class="oc-top">
+                    <span class="oc-cod">${orden.codigo}</span>
+                    <span class="oc-est" style="background:${colorEstado}22;color:${colorEstado}">${orden.estado}</span>
                 </div>
-
-                <!-- CÓDIGO ORDEN -->
-                <div style="
-                    font-family:var(--font-numeric);
-                    font-size: 1.3rem;
-                    font-weight: 700;
-                    color: var(--success);
-                    margin-bottom: 1rem;
-                    margin-right: 6rem;
-                ">
-                    ${orden.codigo}
+                <div class="oc-datos">
+                    <div><span>Fecha</span><b>${fechaFormato}</b></div>
+                    <div><span>Entrega</span><b>${fechaEntregaFormato}</b></div>
+                    <div><span>Total</span><b class="k-ambar">${parseFloat(orden.total).toFixed(2)}</b></div>
                 </div>
-
-                <!-- INFORMACIÓN -->
-                <div style="display: grid; gap: 0.75rem; margin-bottom: 1.5rem;">
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                        <div>
-                            <span style="font-size: 0.85rem; color: var(--text-secondary);">Fecha</span>
-                            <div style="font-weight: 600; color: var(--text-primary);">${fechaFormato}</div>
-                        </div>
-                        <div>
-                            <span style="font-size: 0.85rem; color: var(--text-secondary);">Entrega</span>
-                            <div style="font-weight: 600; color: var(--text-primary);">${fechaEntregaFormato}</div>
-                        </div>
-                    </div>
-                    <div>
-                        <span style="font-size: 0.85rem; color: var(--text-secondary);">Total</span>
-                        <div style="font-size: 1.2rem; font-weight: 700; color: var(--accent); font-family:var(--font-numeric);">
-                            ${parseFloat(orden.total).toFixed(2)}
-                        </div>
-                    </div>
-                </div>
-
-                <!-- BOTONES -->
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
-                    <button class="btn btn-primary" onclick="verDetallesOrden('${orden.codigo}')" style="font-size: 0.9rem; padding: 0.5rem;">Ver Detalles</button>
-                    <button class="btn btn-secondary" onclick="mostrarSoporteEntrega('${orden.codigo}')" style="font-size: 0.9rem; padding: 0.5rem;">📦 Soporte</button>
-                    <button class="btn btn-secondary" onclick="editarOrden('${orden.codigo}')" style="font-size: 0.9rem; padding: 0.5rem; ${orden.estado !== 'PENDIENTE' ? 'opacity: 0.5; cursor: not-allowed;' : ''}" ${orden.estado !== 'PENDIENTE' ? 'disabled' : ''}>✏️ Editar</button>
-                    <button class="btn btn-secondary" onclick="verFacturaOrden('${orden.codigo}')" style="font-size: 0.9rem; padding: 0.5rem;">📄 Factura</button>
-                    <button class="btn btn-danger" onclick="eliminarOrden('${orden.codigo}')" style="font-size: 0.9rem; padding: 0.5rem; grid-column: 1/-1;">🗑️ Eliminar</button>
+                <div class="oc-acc">
+                    <button class="oc-b oc-b-pri" onclick="verDetallesOrden('${orden.codigo}')">Ver detalles</button>
+                    <button class="oc-b" onclick="mostrarSoporteEntrega('${orden.codigo}')">Soporte</button>
+                    <button class="oc-b" onclick="verFacturaOrden('${orden.codigo}')">Factura</button>
+                    <button class="oc-b" onclick="editarOrden('${orden.codigo}')" ${pend ? '' : 'disabled'}>Editar</button>
+                    <button class="oc-b oc-b-del" onclick="eliminarOrden('${orden.codigo}')">Eliminar</button>
                 </div>
             </div>
         `;
