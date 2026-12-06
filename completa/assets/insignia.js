@@ -1,1 +1,0 @@
-var e=`/completa/assets/logo-claro.png`,t=`/completa/assets/logo-oscuro.png`,n=`/completa/assets/insignia.png`;export{t as n,e as r,n as t};

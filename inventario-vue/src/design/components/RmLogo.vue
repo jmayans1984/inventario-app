@@ -12,8 +12,10 @@ import animClaro from '../assets/logo-animado-claro.webp'
 import animOscuro from '../assets/logo-animado-oscuro.webp'
 import fijoClaro from '../assets/logo-claro.png'
 import fijoOscuro from '../assets/logo-oscuro.png'
-import insignia from '../assets/insignia.png'
-import insigniaAnimada from '../assets/insignia-animada.webp'
+import insigniaClaroImg from '../assets/insignia.png'
+import insigniaOscuroImg from '../assets/insignia-oscuro.png'
+import insigniaAnimadaClaro from '../assets/insignia-animada.webp'
+import insigniaAnimadaOscuro from '../assets/insignia-animada-oscuro.webp'
 
 const props = defineProps({ compacto: { type: Boolean, default: false } })
 
@@ -34,7 +36,8 @@ function repetir() { if (!reducido) { rep.value++; if (props.compacto) brillar()
 const INTERVALO_MS = 12000
 const DURACION_MS = 2200
 const brillando = ref(false)
-const insigniaAnim = computed(() => `${insigniaAnimada}?r=${rep.value}`)
+const insignia = computed(() => oscuro.value ? insigniaOscuroImg : insigniaClaroImg)
+const insigniaAnim = computed(() => `${oscuro.value ? insigniaAnimadaOscuro : insigniaAnimadaClaro}?r=${rep.value}`)
 let timerCiclo = null, timerFin = null
 function brillar() {
   if (reducido) return
