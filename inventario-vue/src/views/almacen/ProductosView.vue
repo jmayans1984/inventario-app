@@ -302,7 +302,7 @@
 
                     <v-row dense>
                       <!-- Bodega Maestra -->
-                      <v-col cols="12" md="6">
+                      <v-col cols="12">
                         <div class="config-box">
                           <div class="config-label">
                             <v-icon size="18" color="primary">mdi-warehouse</v-icon>
@@ -322,7 +322,7 @@
                       </v-col>
 
                       <!-- Puntos de Venta -->
-                      <v-col cols="12" md="6">
+                      <v-col cols="12">
                         <div class="config-box">
                           <div class="config-label">
                             <v-icon size="18" color="warning">mdi-store-outline</v-icon>
@@ -342,7 +342,7 @@
                       </v-col>
 
                       <!-- Franquicia -->
-                      <v-col cols="12" md="6">
+                      <v-col cols="12">
                         <div class="config-box">
                           <div class="config-label">
                             <v-icon size="18" color="primary">mdi-shopping-outline</v-icon>
@@ -362,7 +362,7 @@
                       </v-col>
 
                       <!-- Múltiplo de Despacho -->
-                      <v-col cols="12" md="6">
+                      <v-col cols="12">
                         <div class="config-box">
                           <div class="config-label">
                             <v-icon size="18" color="info">mdi-package-variant-closed</v-icon>
@@ -985,7 +985,13 @@ onMounted(() => {
 }
 
 .config-box {
-  padding: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+  grid-template-areas: "label ctrl" "hint ctrl";
+  column-gap: 20px;
+  row-gap: 2px;
+  align-items: center;
+  padding: 14px 16px;
   background: rgba(var(--v-theme-on-surface),.05);
   border-radius: 8px;
   border-left: 3px solid rgba(var(--v-theme-on-surface),.2);
@@ -1011,6 +1017,12 @@ onMounted(() => {
   letter-spacing: .3px;
 }
 
+.config-box > .config-label { grid-area: label; margin-bottom: 0; font-size: 13px; }
+.config-box > .config-hint { grid-area: hint; margin-top: 0; font-size: 11px; }
+.config-box > .v-input { grid-area: ctrl; min-width: 0; }
+@media (max-width: 640px) {
+  .config-box { grid-template-columns: 1fr; grid-template-areas: "label" "ctrl" "hint"; row-gap: 6px; }
+}
 .config-hint {
   font-size: 10px;
   color: rgba(var(--v-theme-on-surface),.5);
