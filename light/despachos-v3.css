@@ -315,3 +315,14 @@ body.en-escaneo #versionBadge { display: none; }
 .cf-btn-ok { min-height: 50px; border: 0; border-radius: 12px; background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900); color: #141414; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
 .cf-btn-ok:disabled { opacity: .6; }
 .cf-btn-no { min-height: 44px; border: 0; border-radius: 12px; background: #dc2626; color: #fff; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+
+/* ── Diálogo de confirmación (negro / amarillo) ── */
+.dg-fondo { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 20px; }
+.dg-caja { width: 100%; max-width: 320px; background: #141414; color: #fff; border-bottom: 3px solid #FFB800; border-radius: 16px; padding: 20px 18px 18px; box-shadow: 0 20px 40px rgba(0,0,0,.35); animation: dgSube .25s ease-out; }
+@keyframes dgSube { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.dg-tit { font-size: 17px; font-weight: 800; line-height: 1.25; }
+.dg-msg { margin: 6px 0 18px; font-size: 13px; color: rgba(255,255,255,.7); line-height: 1.35; }
+.dg-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dg-btns button { height: 46px; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.dg-no { background: #dc2626; color: #fff; }
+.dg-si { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900); color: #141414; }
