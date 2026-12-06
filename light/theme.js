@@ -1,3 +1,10 @@
+// Fecha de HOY en hora local del celular (AAAA-MM-DD). toISOString() usa UTC y, de noche,
+// devuelve el día siguiente (después de las 7-8 p. m. en Florida): nunca usarlo para "hoy".
+window.hoyLocal = function (d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+
 // ================================================================
 // MANEJO DE TEMA - DARK / LIGHT MODE
 // ================================================================

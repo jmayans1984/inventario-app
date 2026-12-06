@@ -51,8 +51,8 @@ function cargarReporteOrdenes() {
     // Establecer fechas por defecto (mes actual)
     const hoy = new Date();
     const primerDia = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
-    document.getElementById('fechaDesdeOrdenes').value = primerDia.toISOString().split('T')[0];
-    document.getElementById('fechaHastaOrdenes').value = hoy.toISOString().split('T')[0];
+    document.getElementById('fechaDesdeOrdenes').value = hoyLocal(primerDia);
+    document.getElementById('fechaHastaOrdenes').value = hoyLocal(hoy);
 }
 
 // ================================================================

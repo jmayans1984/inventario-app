@@ -29,7 +29,7 @@ window.addEventListener('load', () => {
 
 async function inicializarFormulario() {
     // Establecer fecha de hoy
-    const hoy = new Date().toISOString().split('T')[0];
+    const hoy = hoyLocal();
     document.getElementById('fecha').value = hoy;
     
     // Cargar datos

@@ -53,7 +53,7 @@ async function initTomaFisica() {
 }
 
 function renderFormulario() {
-    const hoy = new Date().toISOString().slice(0, 10);
+    const hoy = hoyLocal();
     const primerDiaMes = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().slice(0, 10);
 
     document.getElementById('tfContent').innerHTML = `

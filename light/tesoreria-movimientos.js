@@ -7,7 +7,7 @@ const API_BASE = 'https://inventario-app-production-e8c8.up.railway.app/api';
 function cargarFormMovimientos() {
     const contentDiv = document.getElementById('movimientosContent');
     
-    const hoy = new Date().toISOString().split('T')[0];
+    const hoy = hoyLocal();
     
     contentDiv.innerHTML = `
         <div style="background: var(--bg-card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 1rem;">
@@ -176,7 +176,7 @@ async function guardarMovimiento() {
 }
 
 function limpiarFormMovimientos() {
-    document.getElementById('fechaMovimiento').value = new Date().toISOString().split('T')[0];
+    document.getElementById('fechaMovimiento').value = hoyLocal();
     document.getElementById('tipoMovimiento').value = '';
     document.getElementById('cuentaOrigen').value = '';
     document.getElementById('cuentaDestino').value = '';
