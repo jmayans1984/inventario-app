@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Órdenes de Compra - Almacén</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ligero.css?v=5">
     <style>
         /* Modal full-screen móvil */
         .oc-modal {
@@ -17,8 +18,9 @@
         }
         .oc-modal.open { display: flex; }
         .oc-modal-header {
-            background: linear-gradient(135deg, #FFB800, #E5A400);
-            color: white;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border-bottom: 3px solid #FFB800;
             padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
             display: flex;
             align-items: center;
@@ -44,6 +46,8 @@
             cursor: pointer;
             -webkit-tap-highlight-color: transparent;
         }
+        .oc-prod-row { padding: 10px 14px; }
+        .oc-prod-grid-head { background: var(--bg-tertiary); }
         .oc-estado-chip.active { border-color: #C88A00; background: rgba(255,184,0,.1); color: #C88A00; }
 
         /* Grid de productos */
@@ -102,11 +106,10 @@
     </style>
     <meta name="permiso" content="/almacen/procesos/ordenes-compra">
 </head>
-<body>
+<body class="mv-lig">
     <header class="header"></header>
 
     <div class="mod-hero">
-        <span class="mod-hero-icon">🛒</span>
         <div class="mod-hero-title">Órdenes de Compra</div>
         <div class="mod-hero-sub">Solicitudes y seguimiento de pedidos</div>
     </div>
@@ -124,46 +127,46 @@
             </div>
             <div style="text-align:right;flex-shrink:0">
                 <div style="font-size:9px;opacity:.7">TOTAL</div>
-                <div id="ocModalTotal" style="font-size:16px;font-weight:800">$0.00</div>
+                <div id="ocModalTotal" style="font-size:18px;font-weight:800;color:#b87800">$0.00</div>
             </div>
-            <button onclick="cerrarModalOrden()" style="background:rgba(255,255,255,.2);border:none;color:white;width:32px;height:32px;border-radius:50%;font-size:16px;flex-shrink:0">✕</button>
+            <button onclick="cerrarModalOrden()" style="background:var(--bg-tertiary);border:none;color:var(--text-primary);width:34px;height:34px;border-radius:50%;font-size:16px;flex-shrink:0">✕</button>
         </div>
         <div style="padding:10px 14px;background:var(--bg-primary);border-bottom:1px solid var(--border);display:flex;gap:8px;flex-shrink:0">
-            <input type="text" id="ocBusqueda" placeholder="🔍 Buscar producto..." oninput="renderGridProductos()"
-                style="flex:1;height:40px;padding:0 12px;border:1px solid var(--border);border-radius:10px;font-size:16px;background:var(--bg-secondary);color:var(--text-primary)">
+            <input type="text" id="ocBusqueda" placeholder="Buscar producto..." oninput="renderGridProductos()"
+                style="flex:1;height:40px;padding:0 12px;border:1px solid transparent;border-radius:10px;font-size:16px;background:var(--bg-tertiary);color:var(--text-primary)">
             <select id="ocFiltroGrupo" onchange="renderGridProductos()"
-                style="width:120px;height:40px;padding:0 8px;border:1px solid var(--border);border-radius:10px;font-size:13px;background:var(--bg-secondary);color:var(--text-primary)">
+                style="width:120px;height:40px;padding:0 8px;border:1px solid transparent;border-radius:10px;font-size:13px;background:var(--bg-tertiary);color:var(--text-primary)">
                 <option value="">Grupos</option>
             </select>
         </div>
         <div class="oc-modal-body" id="ocGridProductos"></div>
         <div class="oc-modal-footer">
-            <div id="ocAlertaStock" style="display:none;font-size:11px;color:#FFB800;padding-bottom:8px">⚠️ Hay productos que superan el stock disponible. Se agregará una observación automática.</div>
+            <div id="ocAlertaStock" style="display:none;font-size:11px;color:#FFB800;padding-bottom:8px">Hay productos que superan el stock disponible. Se agregará una observación automática.</div>
             <div style="display:flex;gap:8px;margin-bottom:8px">
                 <div style="flex:1">
                     <label style="font-size:10px;font-weight:700;color:var(--text-tertiary);text-transform:uppercase">Fecha entrega *</label>
-                    <input type="date" id="ocFechaEntrega" style="width:100%;height:40px;padding:0 10px;border:1px solid var(--border);border-radius:10px;font-size:14px;background:var(--bg-secondary);color:var(--text-primary)">
+                    <input type="date" id="ocFechaEntrega" style="width:100%;height:40px;padding:0 10px;border:1px solid transparent;border-radius:10px;font-size:14px;background:var(--bg-tertiary);color:var(--text-primary)">
                 </div>
                 <div style="flex:1.4">
                     <label style="font-size:10px;font-weight:700;color:var(--text-tertiary);text-transform:uppercase">Observaciones</label>
-                    <input type="text" id="ocObservaciones" maxlength="200" placeholder="Notas..." style="width:100%;height:40px;padding:0 10px;border:1px solid var(--border);border-radius:10px;font-size:14px;background:var(--bg-secondary);color:var(--text-primary)">
+                    <input type="text" id="ocObservaciones" maxlength="200" placeholder="Notas..." style="width:100%;height:40px;padding:0 10px;border:1px solid transparent;border-radius:10px;font-size:14px;background:var(--bg-tertiary);color:var(--text-primary)">
                 </div>
             </div>
             <div style="display:flex;gap:8px;align-items:center">
                 <span id="ocItemsResumen" style="font-size:12px;color:var(--text-secondary);flex:1"></span>
-                <button class="btn btn-primary" id="ocBtnEnviar" style="padding:10px 18px" onclick="enviarOrden()">📤 Enviar</button>
+                <button class="btn-ligero-am" id="ocBtnEnviar" style="width:auto;padding:0 26px" onclick="enviarOrden()">Enviar</button>
             </div>
         </div>
     </div>
 
     <!-- Modal detalle -->
     <div class="oc-modal" id="ocModalDetalle">
-        <div class="oc-modal-header" style="background:linear-gradient(135deg,#2B2B2B,#171717)">
+        <div class="oc-modal-header">
             <div style="min-width:0">
                 <div id="ocDetTitle" style="font-size:15px;font-weight:800"></div>
                 <div id="ocDetSub" style="font-size:11px;opacity:.8"></div>
             </div>
-            <button onclick="document.getElementById('ocModalDetalle').classList.remove('open')" style="background:rgba(255,255,255,.2);border:none;color:white;width:32px;height:32px;border-radius:50%;font-size:16px;flex-shrink:0">✕</button>
+            <button onclick="document.getElementById('ocModalDetalle').classList.remove('open')" style="background:var(--bg-tertiary);border:none;color:var(--text-primary);width:34px;height:34px;border-radius:50%;font-size:16px;flex-shrink:0">✕</button>
         </div>
         <div class="oc-modal-body" id="ocDetBody" style="padding:14px"></div>
     </div>
@@ -176,11 +179,11 @@
         <img id="ocImagenSrc" style="max-width:95%;max-height:90vh;object-fit:contain;display:block">
     </div>
 
-    <script src="theme.js"></script>
+    <script src="theme.js?v=20261206"></script>
     <script src="campo-fecha.js"></script>
     <script src="rm-movil.js"></script>
     <script src="header.js"></script>
     <script src="permisos.js"></script>
-    <script src="almacen-ordenes-compra.js"></script>
+    <script src="almacen-ordenes-compra.js?v=2"></script>
 </body>
 </html>

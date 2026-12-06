@@ -49,7 +49,7 @@ window.addEventListener('load', () => {
 });
 
 function hoy() {
-    return new Date().toISOString().split('T')[0];
+    return hoyLocal();
 }
 
 function getEmpresa() {

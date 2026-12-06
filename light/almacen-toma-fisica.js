@@ -311,7 +311,7 @@ function renderFormulario() {
             <div class="filter-group">
                 <label class="filter-label">Fecha *</label>
                 <input type="date" id="fecha" class="filter-input"
-                    value="${new Date().toISOString().slice(0, 10)}">
+                    value="${hoyLocal()}">
             </div>
             <div class="filter-group">
                 <label class="filter-label">Centro de Costo *</label>

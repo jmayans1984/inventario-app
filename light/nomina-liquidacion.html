@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Liquidación de Nómina</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ligero.css?v=11">
     <style>
         .lq-modal {
             display: none;
@@ -34,11 +35,10 @@
     </style>
     <meta name="permiso" content="/nomina/procesos/liquidacion">
 </head>
-<body>
+<body class="mv-lig">
     <header class="header"></header>
 
     <div class="mod-hero">
-        <span class="mod-hero-icon">💼</span>
         <div class="mod-hero-title">Liquidación de Nómina</div>
         <div class="mod-hero-sub">Nóminas semanales del personal</div>
     </div>
@@ -54,7 +54,7 @@
             <div style="margin-bottom:12px">
                 <label class="lq-label">Semana del horario (opcional)</label>
                 <select id="lqNuevaSemana" class="lq-input" onchange="onSemanaChange()"></select>
-                <span id="lqSemanaHint" style="display:none;font-size:10px;color:#10b981;margin-top:4px">✅ Las horas se tomarán del horario seleccionado</span>
+                <span id="lqSemanaHint" style="display:none;font-size:10px;color:#10b981;margin-top:4px">Las horas se tomarán del horario seleccionado</span>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
                 <div>
@@ -101,11 +101,11 @@
         </div>
     </div>
 
-    <script src="theme.js"></script>
+    <script src="theme.js?v=20261206"></script>
     <script src="campo-fecha.js"></script>
     <script src="rm-movil.js"></script>
     <script src="header.js"></script>
     <script src="permisos.js"></script>
-    <script src="nomina-liquidacion.js"></script>
+    <script src="nomina-liquidacion.js?v=20261207"></script>
 </body>
 </html>

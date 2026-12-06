@@ -7,63 +7,48 @@ const API_BASE = 'https://inventario-app-production-e8c8.up.railway.app/api';
 function cargarFormMovimientos() {
     const contentDiv = document.getElementById('movimientosContent');
     
-    const hoy = new Date().toISOString().split('T')[0];
+    const hoy = hoyLocal();
     
     contentDiv.innerHTML = `
-        <div style="background: var(--bg-card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 1rem;">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
-                <!-- FECHA -->
-                <div>
-                    <label style="display: block; margin-bottom: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Fecha</label>
-                    <input type="date" id="fechaMovimiento" value="${hoy}" style="width: 100%; padding: 0.7rem; background: var(--bg); border: 2px solid var(--border); border-radius: 6px; color: var(--text); font-size: 0.9rem;">
+        <div class="fl-card">
+            <div class="fl-sec">Movimiento</div>
+            <div class="fl-campos">
+                <div class="fl-2">
+                    <div class="filter-group">
+                        <label class="filter-label">Fecha</label>
+                        <input type="date" id="fechaMovimiento" value="${hoy}" class="filter-input">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Tipo</label>
+                        <select id="tipoMovimiento" onchange="cambiarTipo()" class="filter-select">
+                            <option value="">Seleccione</option>
+                            <option value="ING">Ingreso</option>
+                            <option value="EGR">Egreso</option>
+                            <option value="TRA">Transferencia</option>
+                        </select>
+                    </div>
                 </div>
-
-                <!-- TIPO -->
-                <div>
-                    <label style="display: block; margin-bottom: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Tipo</label>
-                    <select id="tipoMovimiento" onchange="cambiarTipo()" style="width: 100%; padding: 0.7rem; background: var(--bg); border: 2px solid var(--border); border-radius: 6px; color: var(--text); font-size: 0.9rem;">
-                        <option value="">-- Seleccione --</option>
-                        <option value="ING">INGRESO</option>
-                        <option value="EGR">EGRESO</option>
-                        <option value="TRA">TRANSFERENCIA</option>
-                    </select>
+                <div class="filter-group">
+                    <label class="filter-label">Cuenta origen</label>
+                    <select id="cuentaOrigen" class="filter-select"><option value="">Cargando...</option></select>
                 </div>
-
-                <!-- CUENTA ORIGEN -->
-                <div>
-                    <label style="display: block; margin-bottom: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Cuenta Origen</label>
-                    <select id="cuentaOrigen" style="width: 100%; padding: 0.7rem; background: var(--bg); border: 2px solid var(--border); border-radius: 6px; color: var(--text); font-size: 0.9rem;">
-                        <option value="">Cargando...</option>
-                    </select>
+                <div class="filter-group" id="divCuentaDestino" style="display: none;">
+                    <label class="filter-label">Cuenta destino</label>
+                    <select id="cuentaDestino" class="filter-select"><option value="">Seleccione</option></select>
                 </div>
-
-                <!-- CUENTA DESTINO (solo transferencias) -->
-                <div id="divCuentaDestino" style="display: none;">
-                    <label style="display: block; margin-bottom: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Cuenta Destino</label>
-                    <select id="cuentaDestino" style="width: 100%; padding: 0.7rem; background: var(--bg); border: 2px solid var(--border); border-radius: 6px; color: var(--text); font-size: 0.9rem;">
-                        <option value="">-- Seleccione --</option>
-                    </select>
+                <div class="filter-group">
+                    <label class="filter-label">Concepto</label>
+                    <input type="text" id="conceptoMovimiento" placeholder="Descripción del movimiento" class="filter-input" onchange="this.value = this.value.toUpperCase()">
                 </div>
-
-                <!-- VALOR -->
-                <div>
-                    <label style="display: block; margin-bottom: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Valor</label>
-                    <input type="number" id="valorMovimiento" step="0.01" min="0" value="0.00" style="width: 100%; padding: 0.7rem; background: var(--bg); border: 2px solid var(--border); border-radius: 6px; color: var(--text); font-size: 0.9rem; font-family:var(--font-numeric); font-weight: 600; text-align: right;">
+                <div class="fl-total">
+                    <span>Valor</span>
+                    <input type="number" id="valorMovimiento" step="0.01" min="0" value="0.00">
                 </div>
-            </div>
-
-            <!-- CONCEPTO -->
-            <div>
-                <label style="display: block; margin-bottom: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Concepto</label>
-                <input type="text" id="conceptoMovimiento" placeholder="Descripción del movimiento" style="width: 100%; padding: 0.7rem; background: var(--bg); border: 2px solid var(--border); border-radius: 6px; color: var(--text); font-size: 0.9rem; text-transform: uppercase;" onchange="this.value = this.value.toUpperCase()">
             </div>
         </div>
 
-        <!-- BOTÓN GUARDAR -->
-        <div style="margin-top: 1rem;">
-            <button class="btn btn-primary" onclick="guardarMovimiento()" style="width: 100%; padding: 0.9rem 1rem; font-size: 1rem;">
-                💾 Guardar Movimiento
-            </button>
+        <div class="fl-acciones">
+            <button class="btn-ligero-am" onclick="guardarMovimiento()">Guardar movimiento</button>
         </div>
     `;
 
@@ -97,7 +82,7 @@ function cambiarTipo() {
     const divDestino = document.getElementById('divCuentaDestino');
     
     if (tipo === 'TRA') {
-        divDestino.style.display = 'block';
+        divDestino.style.display = 'flex';
     } else {
         divDestino.style.display = 'none';
     }
@@ -176,7 +161,7 @@ async function guardarMovimiento() {
 }
 
 function limpiarFormMovimientos() {
-    document.getElementById('fechaMovimiento').value = new Date().toISOString().split('T')[0];
+    document.getElementById('fechaMovimiento').value = hoyLocal();
     document.getElementById('tipoMovimiento').value = '';
     document.getElementById('cuentaOrigen').value = '';
     document.getElementById('cuentaDestino').value = '';

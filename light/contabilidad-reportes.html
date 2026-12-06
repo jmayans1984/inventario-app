@@ -5,114 +5,74 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Reporte de Gastos - Contabilidad</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ligero.css?v=2">
     <meta name="permiso" content="/contabilidad/reportes/gastos">
 </head>
-<body>
+<body class="mv-lig">
     <!-- HEADER UNIVERSAL -->
 
     <!-- CONTENIDO -->
     <div style="padding: 1rem;">
         <div class="mod-hero mod-hero-contabilidad"><div class="mod-hero-title">Reporte de Gastos</div><div class="mod-hero-sub">Reporte contable</div></div>
 
-        <div class="table-container">
-            <!-- FILTROS -->
-            <div class="filters-container">
-                <div class="filter-group">
-                    <label class="filter-label">Fecha Inicial *</label>
-                    <input type="date" id="fechaInicial" class="filter-input">
-                </div>
-
-                <div class="filter-group">
-                    <label class="filter-label">Fecha Final *</label>
-                    <input type="date" id="fechaFinal" class="filter-input">
-                </div>
-
-                <div class="filter-group">
-                    <label class="filter-label">Centro de Costo</label>
-                    <select id="centroCosto" class="filter-select">
-                        <option value="">Todos</option>
-                    </select>
-                </div>
-
-                <div class="filter-group">
-                    <label class="filter-label">Cuenta Contable</label>
-                    <select id="cuentaContable" class="filter-select">
-                        <option value="">Todas</option>
-                    </select>
-                </div>
-
-                <div class="filter-group full-width">
-                    <button class="btn btn-primary" onclick="cargarReporte()" style="width: 100%;">
-                        🔍 Buscar
-                    </button>
-                </div>
-            </div>
-
-            <!-- BUSCADOR POR CAMPO (filtra lo ya cargado) -->
-            <div id="buscadorBox" style="display:none; padding: 0 1rem 1rem;">
-                <label class="filter-label">Buscar un gasto</label>
-                <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
-                    <select id="campoBusqueda" class="filter-select" style="flex:0 0 150px;" onchange="pintarGastos()">
-                        <option value="todos">Todos los campos</option>
-                        <option value="codigo">Código</option>
-                        <option value="factura">Factura</option>
-                        <option value="proveedor">Proveedor</option>
-                        <option value="concepto">Concepto</option>
-                        <option value="cuenta">Cuenta contable</option>
-                        <option value="ccosto">Centro de costo</option>
-                        <option value="forma_pago">Forma de pago</option>
-                        <option value="fecha">Fecha</option>
-                        <option value="total">Total</option>
-                    </select>
-                    <input type="search" id="textoBusqueda" class="filter-input" style="flex:1 1 160px;" placeholder="Escribe para buscar..." oninput="pintarGastos()" autocomplete="off">
-                </div>
-                <div id="busquedaInfo" style="margin-top:.4rem; font-size:.8rem; color: var(--text-secondary);"></div>
-            </div>
-
-            <!-- TABLA -->
-            <div style="overflow-x: auto;">
-                <table class="grid-table" style="font-size: 0.85rem;">
-                    <thead>
-                        <tr>
-                            <th style="min-width: 80px;">Código</th>
-                            <th style="min-width: 90px;">Fecha</th>
-                            <th style="min-width: 120px;">Proveedor</th>
-                            <th style="min-width: 150px;">Concepto</th>
-                            <th style="min-width: 100px;">C. Costo</th>
-                            <th style="text-align: right; min-width: 90px;">Total</th>
-                        </tr>
-                    </thead>
-                    <tbody id="gridBody">
-                        <tr>
-                            <td colspan="6" style="text-align: center; padding: 3rem; color: var(--text-secondary);">
-                                Selecciona el rango de fechas y presiona Buscar
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <!-- TOTALES -->
-            <div id="totales" style="display: none; padding: 1.5rem; background-color: var(--bg-secondary); border-top: 2px solid var(--border);">
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
-                    <div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem;">Total Gastos:</div>
-                        <div style="font-size: 1.5rem; font-weight: 600; color: var(--text-primary);" id="totalGastos">$0.00</div>
+        <div class="fl-card">
+            <div class="fl-sec">Filtros</div>
+            <div class="fl-campos">
+                <div class="fl-2">
+                    <div class="filter-group">
+                        <label class="filter-label">Fecha inicial *</label>
+                        <input type="date" id="fechaInicial" class="filter-input">
                     </div>
-                    <div>
-                        <div style="color: var(--text-secondary); font-size: 0.9rem;">Cantidad:</div>
-                        <div style="font-size: 1.5rem; font-weight: 600; color: var(--text-primary);" id="cantidadGastos">0</div>
+                    <div class="filter-group">
+                        <label class="filter-label">Fecha final *</label>
+                        <input type="date" id="fechaFinal" class="filter-input">
                     </div>
                 </div>
+                <div class="filter-group">
+                    <label class="filter-label">Centro de costo</label>
+                    <select id="centroCosto" class="filter-select"><option value="">Todos</option></select>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Cuenta contable</label>
+                    <select id="cuentaContable" class="filter-select"><option value="">Todas</option></select>
+                </div>
+                <button class="btn-ligero-am" onclick="cargarReporte()">Buscar</button>
             </div>
         </div>
+
+        <div id="totales" class="rp-totales" style="display:none;">
+            <div><span>Total gastos</span><b id="totalGastos">$0.00</b></div>
+            <div><span>Registros</span><b id="cantidadGastos">0</b></div>
+        </div>
+
+        <div id="buscadorBox" class="fl-card" style="display:none;">
+            <div class="fl-sec">Buscar un gasto</div>
+            <div class="fl-campos">
+                <select id="campoBusqueda" class="filter-select" onchange="pintarGastos()">
+                    <option value="todos">Todos los campos</option>
+                    <option value="codigo">Código</option>
+                    <option value="factura">Factura</option>
+                    <option value="proveedor">Proveedor</option>
+                    <option value="concepto">Concepto</option>
+                    <option value="cuenta">Cuenta contable</option>
+                    <option value="ccosto">Centro de costo</option>
+                    <option value="forma_pago">Forma de pago</option>
+                    <option value="fecha">Fecha</option>
+                    <option value="total">Total</option>
+                </select>
+                <input type="search" id="textoBusqueda" class="filter-input" placeholder="Escribe para buscar..." oninput="pintarGastos()" autocomplete="off">
+                <div id="busquedaInfo" class="rp-info"></div>
+            </div>
+        </div>
+
+        <div id="gridBody"><div class="rp-vacio">Selecciona el rango de fechas y presiona Buscar</div></div>
     </div>
 
-    <script src="theme.js"></script>
+    <script src="theme.js?v=20261206"></script>
     <script src="campo-fecha.js"></script>
     <script src="rm-movil.js"></script>
     <script src="header.js"></script>
     <script src="permisos.js"></script>
-    <script src="contabilidad-reportes.js"></script>
+    <script src="contabilidad-reportes.js?v=2"></script>
 </body>
 </html>

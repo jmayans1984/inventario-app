@@ -1,35 +1,38 @@
-/* Estándar negro/amarillo para pantallas de formulario + grilla de productos (móvil)
+/* Estándar LIGERO para pantallas de formulario + grilla de productos (móvil)
+   Fondo claro, líneas finas y el amarillo solo como acento (botón principal y marcas).
    Uso: .filters-container.mf-form · .mf-prodbar · #gridProductos · .mf-footer */
-#gestionContent .mf-form { background: #141414 !important; border: 0 !important; border-bottom: 3px solid #FFB800 !important; border-radius: 14px !important; padding: 12px 14px !important; gap: 10px; }
-#gestionContent .mf-form .filter-label { color: rgba(255,255,255,.8); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-#gestionContent .mf-form .filter-input, #gestionContent .mf-form .filter-select { height: 42px; background: #fff !important; color: #141414 !important; border: 0 !important; border-radius: 10px !important; }
-#gestionContent .mf-form .filter-input:focus, #gestionContent .mf-form .filter-select:focus { outline: 0; box-shadow: 0 0 0 3px rgba(255,184,0,.5) !important; }
-#gestionContent .mf-form span, #gestionContent .mf-form strong { color: #fff; }
+#gestionContent .mf-form { background: var(--surface, #fff) !important; border: 1px solid rgba(20,20,20,.1) !important; border-radius: 14px !important; padding: 12px 14px !important; gap: 8px; box-shadow: none !important; }
+#gestionContent .mf-form .filter-group { gap: 3px; }
+#gestionContent .mf-form .filter-label { color: #6b6b6b; font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+#gestionContent .mf-form .filter-input, #gestionContent .mf-form .filter-select { height: 40px; background: #f5f5f4 !important; color: #141414 !important; border: 1px solid rgba(20,20,20,.1) !important; border-radius: 10px !important; font-size: 15px; box-shadow: none !important; }
+#gestionContent .mf-form .filter-input:focus, #gestionContent .mf-form .filter-select:focus { outline: 0; background: #fff !important; border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.25) !important; }
 #gestionContent .mf-form input[type="checkbox"] { accent-color: #FFB800; }
 
-#gestionContent .table-container { border-radius: 14px; overflow: hidden; border: 1px solid rgba(20,20,20,.14); }
-.mf-prodbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: #141414; border-bottom: 3px solid #FFB800; }
-.mf-prodtit { color: #fff; font-weight: 800; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
+#gestionContent .table-container { border-radius: 14px; overflow: hidden; border: 1px solid rgba(20,20,20,.1); box-shadow: none; background: var(--surface, #fff); }
+.mf-prodbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px 8px; background: transparent; border-bottom: 1px solid rgba(20,20,20,.08); }
+.mf-prodtit { color: #141414; font-weight: 700; font-size: 14px; }
 .mf-prodtools { display: flex; gap: 6px; align-items: center; flex: 1 1 100%; }
-.mf-prodtools input { flex: 1; min-width: 0; height: 38px; padding: 0 10px; border: 0; border-radius: 9px; background: #fff; color: #141414; }
-.mf-prodtools input:focus { outline: 0; box-shadow: 0 0 0 3px rgba(255,184,0,.5); }
-.mf-btn-am { height: 38px; min-height: 0 !important; padding: 0 12px !important; font-size: 12px; font-weight: 800; border: 0; border-radius: 9px; background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; }
+.mf-prodtools input { flex: 1; min-width: 0; height: 38px; padding: 0 12px; border: 1px solid rgba(20,20,20,.1); border-radius: 10px; background: #f5f5f4; color: #141414; box-shadow: none; }
+.mf-prodtools input:focus { outline: 0; background: #fff; border-color: #FFB800; box-shadow: 0 0 0 3px rgba(255,184,0,.25); }
+.mf-btn-am { height: 38px; min-height: 0 !important; padding: 0 14px !important; font-size: 13px; font-weight: 700; border: 1px solid rgba(20,20,20,.15) !important; border-radius: 10px; background: #fff !important; color: #141414 !important; box-shadow: none !important; }
 
-#gridProductos .grid-table thead { background: #141414; }
-#gridProductos .grid-table th { background: #141414; color: rgba(255,255,255,.9); border-bottom: 3px solid #FFB800; padding: 7px 6px; letter-spacing: .06em; }
-#gridProductos .grid-table td { padding: 5px 6px !important; border-bottom: 1px solid rgba(20,20,20,.08); font-size: 13px; }
-#gridProductos .mf-grupo { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414; padding: 5px 10px !important; font-weight: 800; font-size: 11px; letter-spacing: .09em; text-transform: uppercase; border-bottom: 0 !important; }
-#gridProductos .mf-cod { background: transparent !important; padding: 0 !important; color: #B37A00; font-weight: 800; font-size: 11px; }
-#gridProductos .mf-nom { font-weight: 700; line-height: 1.15; color: #141414; }
-#gridProductos .cant-input { height: 34px; border: 1.5px solid rgba(20,20,20,.2) !important; border-radius: 9px !important; font-weight: 800; text-align: right; background: #fff; }
-#gridProductos .cant-input:focus { outline: 0; border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.3); }
-#gridProductos .grid-table tbody tr:hover td { background: rgba(255,184,0,.09); }
+#gridProductos .grid-table { width: 100%; border-collapse: collapse; }
+#gridProductos .grid-table thead { background: transparent; }
+#gridProductos .grid-table th { background: transparent; color: #8a8a8a; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; border-bottom: 1px solid rgba(20,20,20,.08); padding: 6px 8px; text-align: left; }
+#gridProductos .grid-table th:last-child { text-align: right; }
+#gridProductos .grid-table td { padding: 6px 8px !important; border-bottom: 1px solid rgba(20,20,20,.06); font-size: 14px; vertical-align: middle; }
+#gridProductos .mf-grupo { background: #fff6dc !important; color: #8a5d00; padding: 5px 10px !important; font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; border-bottom: 0 !important; }
+#gridProductos .mf-cod { background: transparent !important; padding: 0 !important; color: #a3a3a3; font-weight: 600; font-size: 11px; }
+#gridProductos .mf-nom { font-weight: 600; line-height: 1.2; color: #141414; }
+#gridProductos .cant-input { height: 36px; width: 74px !important; border: 1px solid rgba(20,20,20,.14) !important; border-radius: 9px !important; font-weight: 700; text-align: right; background: #fff; box-shadow: none; }
+#gridProductos .cant-input:focus { outline: 0; border-color: #FFB800 !important; box-shadow: 0 0 0 3px rgba(255,184,0,.25); }
+#gridProductos .grid-table tbody tr:hover td { background: rgba(255,184,0,.06); }
 
-.mf-footer { margin-top: 14px; padding: 10px 12px; background: #141414; border-bottom: 3px solid #FFB800; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.mf-contados { font-size: 12.5px; color: rgba(255,255,255,.75); line-height: 1.2; }
-.mf-contados b { color: #FFB800; font-size: 18px; margin-right: 3px; }
-.mf-guardar { padding: 0 14px !important; height: 42px; min-height: 0 !important; font-size: 13px !important; font-weight: 800; border: 0; border-radius: 11px; background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; white-space: nowrap; }
-.mf-guardar:disabled { opacity: .45; filter: grayscale(.4); }
+.mf-footer { margin-top: 12px; padding: 10px 12px; background: var(--surface, #fff); border: 1px solid rgba(20,20,20,.1); border-radius: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.mf-contados { font-size: 12.5px; color: #6b6b6b; line-height: 1.2; }
+.mf-contados b { color: #141414; font-size: 18px; margin-right: 3px; }
+.mf-guardar { height: 42px; padding: 0 18px !important; border: 0 !important; border-radius: 11px !important; background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; font-size: 14px; }
+.mf-guardar:disabled { background: #ececea !important; color: #a3a3a3 !important; }
 
 /* ── Escaneo con cámara / lector (Gestión de Inventario) ── */
 .ge-scan { margin-top: 14px; padding: 10px; background: #141414; border-bottom: 3px solid #FFB800; border-radius: 14px; }

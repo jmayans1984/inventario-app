@@ -53,41 +53,44 @@ async function initTomaFisica() {
 }
 
 function renderFormulario() {
-    const hoy = new Date().toISOString().slice(0, 10);
-    const primerDiaMes = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().slice(0, 10);
+    const hoy = hoyLocal();
+    const primerDiaMes = hoyLocal(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
 
     document.getElementById('tfContent').innerHTML = `
-        <div class="filters-container">
-            <div class="filter-group">
-                <label class="filter-label">Fecha Desde *</label>
-                <input type="date" id="tfFechaIni" class="filter-input" value="${primerDiaMes}">
-            </div>
-            <div class="filter-group">
-                <label class="filter-label">Fecha Hasta *</label>
-                <input type="date" id="tfFechaFin" class="filter-input" value="${hoy}">
-            </div>
-            <div class="filter-group">
-                <label class="filter-label">Centros de Costo *</label>
-                <div style="border:1px solid var(--border);border-radius:12px;padding:10px;background:var(--bg-primary);max-height:200px;overflow-y:auto">
-                    <label style="display:flex;align-items:center;gap:8px;padding:6px 4px;cursor:pointer;font-size:14px;font-weight:600;border-bottom:1px solid var(--border)">
-                        <input type="checkbox" id="tfTodos" onchange="toggleTodosCC(this.checked)" style="width:18px;height:18px">
-                        <span>Seleccionar todos</span>
-                    </label>
-                    ${centrosCosto.map(cc => `
-                        <label style="display:flex;align-items:center;gap:8px;padding:6px 4px;cursor:pointer;font-size:14px">
-                            <input type="checkbox" class="tf-cc-check" value="${cc.codigo}" onchange="actualizarSeleccionCC()" style="width:18px;height:18px">
-                            <span>${cc.nombre}</span>
-                        </label>
-                    `).join('')}
+        <div class="fl-card">
+            <div class="fl-sec">Período</div>
+            <div class="fl-2">
+                <div class="filter-group">
+                    <label class="filter-label">Fecha desde *</label>
+                    <input type="date" id="tfFechaIni" class="filter-input" value="${primerDiaMes}">
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Fecha hasta *</label>
+                    <input type="date" id="tfFechaFin" class="filter-input" value="${hoy}">
                 </div>
             </div>
-            <div class="filter-group" style="display:flex;gap:8px">
-                <button class="btn btn-primary" style="flex:1" onclick="generarTomaFisica()">🔍 Generar</button>
-                <button class="btn btn-secondary" id="tfBtnPdf" style="flex:1;display:none" onclick="exportarPDF()">📄 PDF</button>
+        </div>
+        <div class="fl-card">
+            <div class="fl-sec">Centros de costo *</div>
+            <div class="rc-lista">
+                <label class="rc-op rc-op-todos">
+                    <input type="checkbox" id="tfTodos" onchange="toggleTodosCC(this.checked)">
+                    <span>Seleccionar todos</span>
+                </label>
+                ${centrosCosto.map(cc => `
+                    <label class="rc-op">
+                        <input type="checkbox" class="tf-cc-check" value="${cc.codigo}" onchange="actualizarSeleccionCC()">
+                        <span>${cc.nombre}</span>
+                    </label>
+                `).join('')}
             </div>
         </div>
-        <div id="tfError" style="display:none;margin-top:12px;padding:12px;background:rgba(239,68,68,.1);color:#ef4444;border-radius:10px;font-size:13px"></div>
-        <div id="tfReporte" style="margin-top:16px"></div>
+        <div class="fl-acciones">
+            <button class="btn-ligero-am" onclick="generarTomaFisica()">Generar</button>
+            <button class="btn-ligero-no" id="tfBtnPdf" style="display:none" onclick="exportarPDF()">Exportar PDF</button>
+        </div>
+        <div id="tfError" class="rc-error" style="display:none"></div>
+        <div id="tfReporte"></div>
     `;
 }
 
@@ -110,13 +113,13 @@ async function generarTomaFisica() {
     errEl.style.display = 'none';
 
     if (!fechaIni || !fechaFin || !ccostosSeleccionados.length) {
-        errEl.textContent = '❌ Fechas y al menos un Centro de Costo son requeridos';
+        errEl.textContent = 'Fechas y al menos un Centro de Costo son requeridos';
         errEl.style.display = 'block';
         return;
     }
 
     document.getElementById('tfReporte').innerHTML =
-        '<div style="padding:20px;text-align:center;color:var(--text-secondary)">⏳ Generando reporte...</div>';
+        '<div class="rp-vacio">Generando reporte...</div>';
     filas = [];
 
     try {
@@ -133,7 +136,7 @@ async function generarTomaFisica() {
         renderReporte(fechaIni, fechaFin);
     } catch (e) {
         console.error('Error toma física:', e);
-        errEl.textContent = '❌ ' + (e.message || 'Error al generar el reporte');
+        errEl.textContent = (e.message || 'Error al generar el reporte');
         errEl.style.display = 'block';
         document.getElementById('tfReporte').innerHTML = '';
     }
@@ -154,59 +157,40 @@ function totalVariacion() { return filas.reduce((s, p) => s + (parseFloat(p.tota
 
 // ── Render ────────────────────────────────────────────────────────
 function renderReporte(fechaIni, fechaFin) {
-    document.getElementById('tfBtnPdf').style.display = filas.length ? 'block' : 'none';
+    document.getElementById('tfBtnPdf').style.display = filas.length ? 'flex' : 'none';
 
     if (filas.length === 0) {
         document.getElementById('tfReporte').innerHTML =
-            '<div style="padding:40px 20px;text-align:center;color:var(--text-tertiary)">📋 No hay tomas físicas con diferencias para este período y Centro de Costo</div>';
+            '<div class="rp-vacio">No hay tomas físicas con diferencias para este período y Centro de Costo</div>';
         return;
     }
 
-    // KPIs
     const varTotal = totalVariacion();
-    const varColor = varTotal < 0 ? '#d97706' : (varTotal > 0 ? '#059669' : 'inherit');
+    const clsVar = v => v < 0 ? 'k-ambar' : (v > 0 ? 'k-verde' : '');
     let html = `
-        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px">
-            <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center">
-                <div style="font-size:18px;font-weight:800">${filas.length}</div>
-                <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Productos</div>
-            </div>
-            <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center">
-                <div style="font-size:18px;font-weight:800;color:${varColor}">${formatNum(varTotal)}</div>
-                <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Variación</div>
-            </div>
+        <div class="rp-kpis">
+            <div class="rp-kpi"><span>Productos</span><b>${filas.length}</b></div>
+            <div class="rp-kpi"><span>Variación</span><b class="${clsVar(varTotal)}">${formatNum(varTotal)}</b></div>
         </div>
-        <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:12px;text-align:center">
+        <div class="rp-info" style="text-align:center;margin-bottom:12px">
             ${fmtFecha(fechaIni)} → ${fmtFecha(fechaFin)} · ${nombresCcostos()}
         </div>`;
 
-    html += '<div class="table-container"><table class="grid-table" style="width:100%">';
-    html += `<thead><tr>
-        <th style="text-align:left">CÓD</th>
-        <th style="text-align:left">PRODUCTO</th>
-        <th style="text-align:center">UND</th>
-        <th style="text-align:right">VARIACIÓN</th>
-    </tr></thead><tbody>`;
-
     productosAgrupados().forEach(grupo => {
-        html += `<tr><td colspan="4" style="background:rgba(8,145,178,.06);padding:8px 10px;font-weight:700;font-size:11px;text-transform:uppercase;color:#0891b2">📁 ${grupo.nombre}</td></tr>`;
+        html += `<div class="fl-card rp-lista"><div class="fl-sec">${grupo.nombre}</div>`;
         grupo.items.forEach(p => {
             const variacion = parseFloat(p.total_sobrante) - parseFloat(p.total_faltante);
-            const color = variacion > 0 ? '#059669' : (variacion < 0 ? '#d97706' : 'inherit');
-            html += `<tr>
-                <td style="padding:6px 10px;font-size:12px;font-family:var(--font-numeric)">${p.codigo}</td>
-                <td style="padding:6px 10px;font-size:13px;font-weight:500">${p.nombre}${p.descripcion ? `<span style="display:block;font-size:10px;color:var(--text-tertiary)">${p.descripcion}</span>` : ''}</td>
-                <td style="padding:6px 10px;text-align:center;font-size:12px">${p.und}</td>
-                <td style="padding:6px 10px;text-align:right;font-family:var(--font-numeric);font-weight:700;color:${color}">${formatNum(variacion)}</td>
-            </tr>`;
+            html += `
+                <div class="rp-item">
+                    <div class="rp-i1"><b>${p.nombre}</b><em class="${clsVar(variacion)}">${formatNum(variacion)}</em></div>
+                    ${p.descripcion ? `<div class="rp-i2">${p.descripcion}</div>` : ''}
+                    <div class="rp-i3"><span>${p.codigo}</span><span>${p.und}</span></div>
+                </div>`;
         });
+        html += '</div>';
     });
 
-    html += `<tr style="border-top:2px solid var(--border);background:var(--bg-secondary)">
-        <td colspan="3" style="padding:10px;font-weight:800">TOTALES</td>
-        <td style="padding:10px;text-align:right;font-family:var(--font-numeric);font-weight:800;color:${varColor}">${formatNum(varTotal)}</td>
-    </tr>`;
-    html += '</tbody></table></div>';
+    html += `<div class="fl-total"><span>Variación total</span><b class="${clsVar(varTotal)}" style="font-size:20px;font-weight:800">${formatNum(varTotal)}</b></div>`;
     document.getElementById('tfReporte').innerHTML = html;
 }
 

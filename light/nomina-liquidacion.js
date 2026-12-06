@@ -89,20 +89,20 @@ function renderTodo() {
     const esAprobada = liqActual?.estado === 'APROBADA';
 
     let html = `
-        <div style="background:linear-gradient(135deg,#2B2B2B,#171717);border-radius:16px;padding:16px;margin-bottom:14px;color:white">
-            <div style="font-size:16px;font-weight:800;margin-bottom:4px">🧮 LIQUIDACIÓN DE NÓMINA</div>
-            ${liqActual ? `<div style="font-size:12px;opacity:.7">${fmtFecha(liqActual.semana_inicio)} — ${fmtFecha(liqActual.semana_fin)}
-                <span style="background:rgba(255,255,255,.15);padding:2px 8px;border-radius:5px;font-size:10px;font-weight:800;margin-left:6px">${liqActual.estado}</span></div>` : ''}
-            <select onchange="cambiarLiq(this.value)" style="width:100%;height:42px;margin-top:10px;padding:0 10px;border-radius:10px;border:none;font-size:14px;background:rgba(255,255,255,.95)">
-                <option value="">— Seleccionar nómina —</option>
+        <div class="fl-card">
+            <div class="fl-sec">Nómina</div>
+            ${liqActual ? `<div class="hs-rango">${fmtFecha(liqActual.semana_inicio)} — ${fmtFecha(liqActual.semana_fin)}
+                <span class="hs-estado hs-${String(liqActual.estado).toLowerCase()}">${liqActual.estado}</span></div>` : ''}
+            <select class="filter-select" onchange="cambiarLiq(this.value)">
+                <option value="">Seleccionar nómina</option>
                 ${liquidaciones.map(l => `<option value="${l.id}" ${String(l.id) === String(liqSelId) ? 'selected' : ''}>${fmtFecha(l.semana_inicio)} · ${l.estado}</option>`).join('')}
             </select>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
-                <button onclick="abrirNueva()" style="background:rgba(200,138,0,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">＋ Nueva</button>
-                ${esBorrador ? `<button onclick="calcular()" style="background:rgba(200,138,0,.5);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">🧮 Calcular</button>` : ''}
-                ${esBorrador && lineas.length ? `<button onclick="abrirAprobar()" style="background:rgba(16,185,129,.5);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">✓ Aprobar</button>` : ''}
-                ${esAprobada ? `<button onclick="window.location.href='nomina-recibos.html'" style="background:rgba(82,82,91,.5);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">📄 Recibos</button>` : ''}
-                ${esBorrador ? `<button onclick="borrarLiq()" style="background:rgba(239,68,68,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">🗑</button>` : ''}
+            <div class="hs-acc">
+                <button class="hs-b" onclick="abrirNueva()">+ Nueva</button>
+                ${esBorrador ? `<button class="hs-b" onclick="calcular()">Calcular</button>` : ''}
+                ${esBorrador && lineas.length ? `<button class="hs-b hs-b-pri" onclick="abrirAprobar()">Aprobar</button>` : ''}
+                ${esAprobada ? `<button class="hs-b" onclick="window.location.href='nomina-recibos.html'">Recibos</button>` : ''}
+                ${esBorrador ? `<button class="hs-b hs-b-del" onclick="borrarLiq()">Borrar</button>` : ''}
             </div>
         </div>`;
 
@@ -111,12 +111,10 @@ function renderTodo() {
         const p2 = lineas.length > 0;
         const p3 = liqActual.estado === 'APROBADA';
         html += `
-        <div style="display:flex;align-items:center;background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:10px 16px;margin-bottom:12px;font-size:11px;font-weight:700">
-            <span style="color:#10b981">① Crear</span>
-            <span style="flex:1;height:1px;background:var(--border);margin:0 10px"></span>
-            <span style="color:${p2 ? '#10b981' : 'var(--text-tertiary)'}">② Calcular</span>
-            <span style="flex:1;height:1px;background:var(--border);margin:0 10px"></span>
-            <span style="color:${p3 ? '#10b981' : 'var(--text-tertiary)'}">③ Aprobar</span>
+        <div class="lq-pasos">
+            <span class="ok">1 Crear</span><i></i>
+            <span class="${p2 ? 'ok' : ''}">2 Calcular</span><i></i>
+            <span class="${p3 ? 'ok' : ''}">3 Aprobar</span>
         </div>`;
     }
 
@@ -124,23 +122,11 @@ function renderTodo() {
     if (liqActual && lineas.length) {
         const costoTotal = parseFloat(liqActual.total_bruto || 0) + parseFloat(liqActual.total_aportes_er || 0);
         html += `
-        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px">
-            <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:12px">
-                <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Bruto Total</div>
-                <div style="font-size:16px;font-weight:800;color:#C88A00">${fmtMoney(liqActual.total_bruto)}</div>
-            </div>
-            <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:12px">
-                <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Deducciones</div>
-                <div style="font-size:16px;font-weight:800;color:#ef4444">${fmtMoney(liqActual.total_deducciones_emp)}</div>
-            </div>
-            <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:12px">
-                <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Neto a Pagar</div>
-                <div style="font-size:16px;font-weight:800;color:#10b981">${fmtMoney(liqActual.total_neto)}</div>
-            </div>
-            <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:12px">
-                <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Costo Empresa</div>
-                <div style="font-size:16px;font-weight:800;color:#52525B">${fmtMoney(costoTotal)}</div>
-            </div>
+        <div class="rp-kpis">
+            <div class="rp-kpi"><span>Bruto total</span><b class="k-ambar">${fmtMoney(liqActual.total_bruto)}</b></div>
+            <div class="rp-kpi"><span>Deducciones</span><b class="k-rojo">${fmtMoney(liqActual.total_deducciones_emp)}</b></div>
+            <div class="rp-kpi"><span>Neto a pagar</span><b class="k-verde">${fmtMoney(liqActual.total_neto)}</b></div>
+            <div class="rp-kpi"><span>Costo empresa</span><b>${fmtMoney(costoTotal)}</b></div>
         </div>`;
 
         // Lista de líneas (cards expandibles)
@@ -148,14 +134,14 @@ function renderTodo() {
             const exp = expandido.has(l.id);
             const esW2 = l.tipo_empleado === 'W2';
             html += `
-            <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:14px;margin-bottom:10px;overflow:hidden">
+            <div class="fl-card" style="padding:0;overflow:hidden">
                 <div onclick="toggleExpand(${l.id})" style="padding:12px 14px;cursor:pointer">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
                         <div style="min-width:0">
                             <div style="font-weight:700;font-size:13px">${l.apellido}, ${l.nombre}</div>
                             ${l.empresa_contratista ? `<div style="font-size:10px;color:var(--text-tertiary)">${l.empresa_contratista}</div>` : ''}
                         </div>
-                        <span style="font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;background:${esW2 ? 'rgba(200,138,0,.15)' : 'rgba(245,158,11,.15)'};color:${esW2 ? '#8b5cf6' : '#f59e0b'}">${l.tipo_empleado}</span>
+                        <span style="font-size:9px;font-weight:800;padding:2px 6px;border-radius:99px;background:${esW2 ? 'rgba(139,92,246,.13)' : 'rgba(245,158,11,.15)'};color:${esW2 ? '#7c4ddb' : '#b87800'}">${l.tipo_empleado}</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary)">
                         <span>${fmtNum(l.horas_regulares)}h reg${parseFloat(l.horas_overtime) > 0 ? ` <b style="color:#ef4444">+${fmtNum(l.horas_overtime)}h OT</b>` : ''}</span>
@@ -165,7 +151,7 @@ function renderTodo() {
                         <span style="font-size:11px;color:var(--text-secondary)">Bruto: <b>${fmtMoney(l.total_bruto)}</b> · Ded: <b style="color:#ef4444">-${fmtMoney(l.total_deducciones)}</b></span>
                         <span style="font-weight:800;color:#10b981;font-size:15px">${fmtMoney(l.total_neto)}</span>
                     </div>
-                    <div style="text-align:center;font-size:10px;color:var(--text-tertiary);margin-top:4px">${exp ? '▲ ocultar detalle' : '▼ ver detalle'}</div>
+                    <div style="text-align:center;font-size:10px;color:var(--text-tertiary);margin-top:4px">${exp ? 'ocultar detalle' : 'ver detalle'}</div>
                 </div>`;
 
             if (exp) {
@@ -215,16 +201,14 @@ function renderTodo() {
     } else if (liqSelId) {
         html += `
         <div style="padding:40px 20px;text-align:center;color:var(--text-tertiary)">
-            <div style="font-size:36px;margin-bottom:10px">🧮</div>
             <div style="font-weight:700;color:var(--text-primary)">Nómina sin calcular</div>
             <div style="font-size:12px;margin-top:4px">Haz clic en <b>"Calcular"</b> para procesar las horas del horario y generar los valores de pago.</div>
         </div>`;
     } else {
         html += `
         <div style="padding:40px 20px;text-align:center;color:var(--text-tertiary)">
-            <div style="font-size:36px;margin-bottom:10px">💰</div>
             <div style="font-weight:700;color:var(--text-primary)">Selecciona una nómina</div>
-            <div style="font-size:12px;margin-top:4px">O crea una nueva con el botón <b>"＋ Nueva"</b></div>
+            <div style="font-size:12px;margin-top:4px">O crea una nueva con el botón <b>"+ Nueva"</b></div>
         </div>`;
     }
 

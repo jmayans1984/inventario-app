@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Gestión de Gastos</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ligero.css?v=1">
     <style>
         .autocomplete-container {
             position: relative;
@@ -50,7 +51,7 @@
         .autocomplete-item:hover,
         .autocomplete-item.selected {
             background-color: var(--accent);
-            color: white;
+            color: #141414;
         }
         .autocomplete-item:last-child {
             border-bottom: none;
@@ -70,7 +71,7 @@
     </style>
     <meta name="permiso" content="/contabilidad/procesos/gastos">
 </head>
-<body>
+<body class="mv-lig">
     <header class="header"></header>
 
     <div class="mod-hero">
@@ -80,104 +81,98 @@
     </div>
 
     <div class="page-wrapper-sm">
-        <div class="table-container">
-            <form id="formGasto" style="padding:16px">
-                <button type="button" class="btn-escanear" onclick="abrirEscaner()">📷 Registrar compra con foto o documento (IA)</button>
-                <div style="display:grid;gap:1rem;">
-                    <!-- Código (automático) -->
-                    <div class="form-group">
-                        <label class="filter-label">Código *</label>
-                        <input type="text" id="codigoGasto" class="filter-input" readonly style="background-color: var(--bg-tertiary); text-transform: uppercase;">
-                    </div>
+        <form id="formGasto">
+            <button type="button" class="btn-ligero-sec" onclick="abrirEscaner()" style="margin-bottom:12px">
+                <i data-icono="camara"></i> Registrar compra con foto o documento (IA)
+            </button>
 
-                    <!-- Fecha -->
-                    <div class="form-group">
-                        <label class="filter-label">Fecha *</label>
-                        <input type="date" id="fecha" class="filter-input" required>
+            <div class="fl-card">
+                <div class="fl-sec">Datos del gasto</div>
+                <div class="fl-campos">
+                    <div class="fl-2">
+                        <div class="form-group">
+                            <label class="filter-label">Código</label>
+                            <input type="text" id="codigoGasto" class="filter-input" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label class="filter-label">Fecha *</label>
+                            <input type="date" id="fecha" class="filter-input" required>
+                        </div>
                     </div>
-
-                    <!-- Factura -->
                     <div class="form-group">
                         <label class="filter-label">Factura</label>
                         <input type="text" id="factura" class="filter-input" placeholder="Ej: F-12345" style="text-transform: uppercase;" onchange="this.value = this.value.toUpperCase()">
                     </div>
-
-                    <!-- Proveedor -->
                     <div class="form-group">
                         <label class="filter-label">Proveedor *</label>
                         <div class="autocomplete-container">
-                            <input type="text" id="proveedorInput" class="autocomplete-input" placeholder="Escriba para buscar..." required>
+                            <input type="text" id="proveedorInput" class="autocomplete-input" placeholder="Escribe para buscar..." required>
                             <input type="hidden" id="proveedor" class="filter-select">
                             <div id="proveedorDropdown" class="autocomplete-dropdown"></div>
                         </div>
                     </div>
+                </div>
+            </div>
 
-                    <!-- Centro de Costo -->
+            <div class="fl-card">
+                <div class="fl-sec">Clasificación</div>
+                <div class="fl-campos">
                     <div class="form-group">
                         <label class="filter-label">Centro de costo *</label>
                         <div class="autocomplete-container">
-                            <input type="text" id="ccostoInput" class="autocomplete-input" placeholder="Escriba para buscar..." required>
+                            <input type="text" id="ccostoInput" class="autocomplete-input" placeholder="Escribe para buscar..." required>
                             <input type="hidden" id="ccosto" class="filter-select">
                             <div id="ccostoDropdown" class="autocomplete-dropdown"></div>
                         </div>
                     </div>
-
-                    <!-- Forma de Pago (Cuenta Bancaria) -->
                     <div class="form-group">
                         <label class="filter-label">Forma de pago *</label>
                         <div class="autocomplete-container">
-                            <input type="text" id="formaPagoInput" class="autocomplete-input" placeholder="Escriba para buscar..." required>
+                            <input type="text" id="formaPagoInput" class="autocomplete-input" placeholder="Escribe para buscar..." required>
                             <input type="hidden" id="formaPago" class="filter-select">
                             <div id="formaPagoDropdown" class="autocomplete-dropdown"></div>
                         </div>
                     </div>
-
-                    <!-- Cuenta Contable -->
                     <div class="form-group">
                         <label class="filter-label">Cuenta *</label>
                         <div class="autocomplete-container">
-                            <input type="text" id="cuentaInput" class="autocomplete-input" placeholder="Escriba para buscar..." required>
+                            <input type="text" id="cuentaInput" class="autocomplete-input" placeholder="Escribe para buscar..." required>
                             <input type="hidden" id="cuenta" class="filter-select">
                             <div id="cuentaDropdown" class="autocomplete-dropdown"></div>
                         </div>
                     </div>
-
-                    <!-- Concepto -->
                     <div class="form-group">
                         <label class="filter-label">Concepto</label>
                         <input type="text" id="concepto" class="filter-input" placeholder="Descripción del gasto" style="text-transform: uppercase;" onchange="this.value = this.value.toUpperCase()">
                     </div>
+                </div>
+            </div>
 
-                    <!-- VR. BASE (Subtotal) -->
-                    <div class="form-group">
-                        <label class="filter-label">Vr. base *</label>
-                        <input type="number" id="subtotal" class="filter-input" step="0.01" required placeholder="0.00" onblur="calcularTotal()">
+            <div class="fl-card">
+                <div class="fl-sec">Valores</div>
+                <div class="fl-campos">
+                    <div class="fl-2">
+                        <div class="form-group">
+                            <label class="filter-label">Vr. base *</label>
+                            <input type="number" id="subtotal" class="filter-input" step="0.01" required placeholder="0.00" inputmode="decimal" onblur="calcularTotal()">
+                        </div>
+                        <div class="form-group">
+                            <label class="filter-label">Impuestos</label>
+                            <input type="number" id="impuestos" class="filter-input" step="0.01" placeholder="0.00" inputmode="decimal" onblur="calcularTotal()">
+                        </div>
                     </div>
-
-                    <!-- Impuestos -->
-                    <div class="form-group">
-                        <label class="filter-label">Impuestos</label>
-                        <input type="number" id="impuestos" class="filter-input" step="0.01" placeholder="0.00" onblur="calcularTotal()">
-                    </div>
-
-                    <!-- Total (calculado) -->
-                    <div class="form-group">
-                        <label class="filter-label">Total *</label>
-                        <input type="number" id="total" class="filter-input" step="0.01" required readonly style="background-color: var(--bg-tertiary); font-weight: 600; font-size: 1.2rem;">
+                    <div class="fl-total">
+                        <span>Total *</span>
+                        <input type="number" id="total" class="filter-input" step="0.01" required readonly placeholder="0.00">
                     </div>
                 </div>
+            </div>
 
-                <!-- Botones -->
-                <div style="display:flex;gap:1rem;margin-top:1.5rem;">
-                    <button type="button" class="btn btn-secondary" onclick="window.location.href='contabilidad.html'" style="flex: 1;">
-                        ❌ Cancelar
-                    </button>
-                    <button type="submit" class="btn btn-primary" style="flex: 1;">
-                        💾 Guardar Gasto
-                    </button>
-                </div>
-            </form>
-        </div>
+            <div class="fl-acciones">
+                <button type="submit" class="btn-ligero-am">Guardar gasto</button>
+                <button type="button" class="btn-ligero-no" onclick="window.location.href='contabilidad.html'">Cancelar</button>
+            </div>
+        </form>
     </div>
 
     <div id="escOverlay" class="esc-overlay">
@@ -187,11 +182,12 @@
         </div>
     </div>
 
-    <script src="theme.js"></script>
+    <script src="iconos.js"></script>
+    <script src="theme.js?v=20261206"></script>
     <script src="campo-fecha.js"></script>
     <script src="rm-movil.js"></script>
     <script src="header.js"></script>
     <script src="permisos.js"></script>
-    <script src="contabilidad-gastos.js"></script>
+    <script src="contabilidad-gastos.js?v=20261206"></script>
 </body>
 </html>
