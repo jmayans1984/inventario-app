@@ -22,7 +22,20 @@
       <div class="vf-body">
         <!-- Panel lateral con el paso (aunque sea uno solo) -->
         <div v-if="lateral" class="vf-side">
-          <div class="vf-step vf-step-active">
+          <template v-if="pasos && pasos.length">
+            <button
+              v-for="(pa, i) in pasos" :key="i" type="button"
+              class="vf-step vf-step-btn" :class="{ 'vf-step-active': i === pasoActual }"
+              @click="$emit('update:pasoActual', i)"
+            >
+              <div class="vf-step-num">{{ i + 1 }}</div>
+              <div class="vf-step-text">
+                <div class="vf-step-title">{{ pa.titulo }}</div>
+                <div v-if="pa.sub" class="vf-step-sub">{{ pa.sub }}</div>
+              </div>
+            </button>
+          </template>
+          <div v-else class="vf-step vf-step-active">
             <div class="vf-step-num">1</div>
             <div class="vf-step-text">
               <div class="vf-step-title">{{ paso }}</div>
@@ -65,8 +78,10 @@ defineProps({
   lateral: { type: Boolean, default: true },        // panel de pasos a la izquierda (apágalo en ventanas angostas)
   cancelarTexto: { type: String, default: 'Cancelar' },
   sinCancelar: Boolean,
+  pasos: { type: Array, default: () => [] },   // [{ titulo, sub }]: varios pasos en el panel lateral
+  pasoActual: { type: Number, default: 0 },
 })
-defineEmits(['update:open', 'cerrar'])
+defineEmits(['update:open', 'cerrar', 'update:pasoActual'])
 </script>
 
 <style scoped>
@@ -104,6 +119,10 @@ defineEmits(['update:open', 'cerrar'])
   background: linear-gradient(180deg, #FFCB3D, #FFB800 65%, #F2AE00);
   box-shadow: 0 8px 16px -10px rgba(255,184,0,.9);
 }
+.vf-step-btn { width: 100%; border: 0; text-align: left; cursor: pointer; font: inherit; margin-bottom: 8px; }
+.vf-step:not(.vf-step-active) { background: transparent; box-shadow: none; }
+.vf-step:not(.vf-step-active) .vf-step-num { background: rgba(23,23,23,.1); color: #6b6b6b; }
+.vf-step:not(.vf-step-active):hover { background: rgba(255,184,0,.14); }
 .vf-step-num {
   width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;

@@ -216,13 +216,13 @@
       </div>
 
       <!-- ═══════════════════ DIALOG CREAR / EDITAR ═══════════════════ -->
-      <VentanaForm :open="dlgForm" :titulo="((editando ? 'EDITAR PRODUCTO' : 'NUEVO PRODUCTO')).toUpperCase()" :subtitulo="(editando ? 'Código: ' + form.codigo : 'Crear nuevo artículo')" paso="Datos" :lateral="false" :bloqueado="guardando" max-width="700" @update:open="v => dlgForm = v" @cerrar="cerrarDlg">
+      <VentanaForm :open="dlgForm" :titulo="((editando ? 'EDITAR PRODUCTO' : 'NUEVO PRODUCTO')).toUpperCase()" :subtitulo="(editando ? 'Código: ' + form.codigo : 'Crear nuevo artículo')" :pasos="[{ titulo: 'Información básica', sub: 'Código, nombre y unidad' }, { titulo: 'Configuración', sub: 'Bodegas, venta y despacho' }]" v-model:paso-actual="pasoForm" :bloqueado="guardando" max-width="900" @update:open="v => dlgForm = v" @cerrar="cerrarDlg">
 
 
                 <!-- CONTENT -->
-                <v-card-text class="pa-6">
+                <div>
                   <!-- SECCIÓN 1: INFORMACIÓN BÁSICA -->
-                  <v-sheet class="dlg-sheet">
+                  <v-sheet v-show="pasoForm === 0" class="dlg-sheet">
                     <div class="sheet-header">
                       <v-icon size="20" color="primary">mdi-information-outline</v-icon>
                       <span class="sheet-title">Información Básica</span>
@@ -293,7 +293,7 @@
                   </v-sheet>
 
                   <!-- SECCIÓN 2: CONFIGURACIÓN -->
-                  <v-sheet class="dlg-sheet mt-5">
+                  <v-sheet v-show="pasoForm === 1" class="dlg-sheet">
                     <div class="sheet-header">
                       <v-icon size="20" color="primary">mdi-tune-outline</v-icon>
                       <span class="sheet-title">Configuración</span>
@@ -387,7 +387,7 @@
                   <v-alert v-if="formError" type="error" variant="tonal" density="compact" class="mt-5">
                     {{ formError }}
                   </v-alert>
-                </v-card-text>
+                </div>
 
                 <!-- FOOTER -->
           
@@ -535,6 +535,7 @@ const filtroControl = ref('TODOS')
 const filtroGrupo   = ref('TODOS')
 
 // ── Dialog formulario ─────────────────────────────────────────
+const pasoForm = ref(0)
 const dlgForm   = ref(false)
 const editando  = ref(false)
 const guardando = ref(false)
@@ -629,7 +630,7 @@ async function abrirCrear() {
     const res = await productosAlmacenService.getProximoCodigo()
     form.value.codigo = res.codigo || ''
   } catch {}
-  dlgForm.value = true
+  pasoForm.value = 0; dlgForm.value = true
 }
 
 function abrirEditar(p) {
@@ -648,7 +649,7 @@ function abrirEditar(p) {
     descripcion: p.descripcion || '',
     multiplo_despacho: parseFloat(p.multiplo_despacho) || 1
   }
-  dlgForm.value = true
+  pasoForm.value = 0; dlgForm.value = true
 }
 
 function cerrarDlg() {
@@ -665,7 +666,7 @@ function validar() {
 }
 
 async function guardar() {
-  if (!validar()) return
+  if (!validar()) { pasoForm.value = 0; return }
   guardando.value = true
   formError.value = ''
   try {
