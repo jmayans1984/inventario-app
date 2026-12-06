@@ -1,0 +1,12 @@
+/* ── Ventana "Procesando / Guardado" (negro / amarillo) ── */
+#loadingOverlay { background: rgba(0,0,0,.6) !important; padding: 20px; }
+#loadingOverlay .loading-popup { background: #141414 !important; border-bottom: 3px solid #FFB800; border-radius: 16px !important; padding: 28px 24px 22px !important; width: 100%; max-width: 300px !important; box-shadow: 0 20px 40px rgba(0,0,0,.4) !important; animation: pgSube .25s ease-out; }
+#loadingOverlay .loading-text { color: #fff !important; font-size: 17px !important; font-weight: 800 !important; }
+#loadingOverlay .loading-subtext { color: rgba(255,255,255,.65) !important; font-size: 13px !important; margin-top: 6px !important; }
+#loadingOverlay .loading-spinner { border-color: rgba(255,255,255,.15) !important; border-top-color: #FFB800 !important; }
+#loadingOverlay .success-icon { background: #FFB800 !important; color: #141414; font-weight: 800; }
+#loadingOverlay .success-button { background: linear-gradient(180deg,#FFC62E,#FFB800 55%,#F2A900) !important; color: #141414 !important; font-weight: 800; border-radius: 12px !important; margin-top: 18px !important; }
+
+@keyframes pgSube { from { transform: translateY(24px) scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+#loadingOverlay .success-icon { animation: pgPop .5s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes pgPop { from { transform: scale(.3) rotate(-20deg); opacity: 0; } to { transform: none; opacity: 1; } }
