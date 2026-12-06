@@ -152,10 +152,10 @@
       </div>
 
       <!-- ===== MODAL VER DETALLE ===== -->
-      <VentanaForm :open="modalVer" :titulo="('Detalle — ' + (ocActual?.codigo)).toUpperCase()" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="640" @update:open="v => modalVer = v" @cerrar="modalVer = false">
+      <VentanaForm :open="modalVer" :titulo="('Detalle — ' + (ocActual?.codigo)).toUpperCase()" paso="Datos" cancelar-texto="Cerrar" max-width="820" @update:open="v => modalVer = v" @cerrar="modalVer = false" :pasos="[{titulo:'Datos',sub:'Información de la orden'},{titulo:'Productos',sub:'Detalle y total'},{titulo:'Soportes',sub:'Entregas'}]" v-model:paso-actual="pasoVer">
       <div class="modal-body" v-if="ocActual">
                   <!-- Info cabecera -->
-                  <div class="det-grid">
+                  <div class="det-grid" v-show="pasoVer === 0">
                     <div class="det-field">
                       <span class="det-lbl">Empresa Cliente</span>
                       <span class="det-val">{{ ocActual.empresa_nombre || ocActual.empresa }}</span>
@@ -187,7 +187,7 @@
                   </div>
 
                   <!-- Tabla de productos -->
-                  <div class="prod-section">
+                  <div class="prod-section" v-show="pasoVer === 1">
                     <div class="prod-header">Productos de la Orden</div>
                     <div v-if="loadingDetalles" class="loading-wrap-sm">
                       <v-progress-circular indeterminate color="primary" size="24" />
@@ -224,7 +224,7 @@
                   </div>
 
                   <!-- Soportes de Entrega -->
-                  <div class="prod-section">
+                  <div class="prod-section" v-show="pasoVer === 2">
                     <div class="prod-header" style="display:flex;align-items:center;gap:8px;">
                       <span>Soportes de Entrega</span>
                       <span v-if="!loadingSoportes" class="soporte-count">{{ soportesEntrega.length }}</span>
@@ -354,6 +354,7 @@ const filtroEstado   = ref('TODAS')
 
 // Detalle modal
 const modalVer        = ref(false)
+const pasoVer = ref(0)
 const ocActual        = ref(null)
 const detallesActuales  = ref([])
 const loadingDetalles   = ref(false)
@@ -474,6 +475,7 @@ function fmtFechaHora(f) {
 async function verDetalle(oc) {
   ocActual.value = oc
   soportesEntrega.value = []
+  pasoVer.value = 0
   modalVer.value = true
   cargarDetalles(oc.codigo)
   cargarSoportes(oc.codigo)
