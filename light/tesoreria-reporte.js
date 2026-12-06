@@ -12,27 +12,28 @@ function cargarReporteMovimientos() {
     const primerDia = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
     const ultimoDia = new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0);
     
-    const fechaInicialStr = primerDia.toISOString().split('T')[0];
-    const fechaFinalStr = ultimoDia.toISOString().split('T')[0];
+    const fechaInicialStr = hoyLocal(primerDia);
+    const fechaFinalStr = hoyLocal(ultimoDia);
     
     contentDiv.innerHTML = `
-        <div style="background: var(--bg-card); padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--border);">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
-                <div>
-                    <label style="display: block; margin-bottom: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Cuenta Bancaria</label>
-                    <select id="cuentaBancariaReporte" onchange="generarReporteMovimientos()">
+        <div class="fl-card">
+            <div class="fl-sec">Filtros</div>
+            <div class="fl-campos">
+                <div class="filter-group">
+                    <label class="filter-label">Cuenta bancaria</label>
+                    <select id="cuentaBancariaReporte" class="filter-select" onchange="generarReporteMovimientos()">
                         <option value="">Cargando...</option>
                     </select>
                 </div>
-                
-                <div>
-                    <label style="display: block; margin-bottom: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Fecha Inicial</label>
-                    <input type="date" id="fechaInicialReporte" value="${fechaInicialStr}" onchange="generarReporteMovimientos()">
-                </div>
-                
-                <div>
-                    <label style="display: block; margin-bottom: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Fecha Final</label>
-                    <input type="date" id="fechaFinalReporte" value="${fechaFinalStr}" onchange="generarReporteMovimientos()">
+                <div class="fl-2">
+                    <div class="filter-group">
+                        <label class="filter-label">Fecha inicial</label>
+                        <input type="date" id="fechaInicialReporte" class="filter-input" value="${fechaInicialStr}" onchange="generarReporteMovimientos()">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Fecha final</label>
+                        <input type="date" id="fechaFinalReporte" class="filter-input" value="${fechaFinalStr}" onchange="generarReporteMovimientos()">
+                    </div>
                 </div>
             </div>
         </div>
@@ -40,22 +41,6 @@ function cargarReporteMovimientos() {
         <div id="resumenReporte" style="display: none;"></div>
         <div id="tablaReporte" style="display: none;"></div>
     `;
-
-    const style = document.createElement('style');
-    style.textContent = `
-        #cuentaBancariaReporte,
-        #fechaInicialReporte,
-        #fechaFinalReporte {
-            width: 100%;
-            padding: 0.7rem;
-            background: var(--bg);
-            border: 2px solid var(--border);
-            border-radius: 6px;
-            color: var(--text);
-            font-size: 0.9rem;
-        }
-    `;
-    document.head.appendChild(style);
 
     cargarCuentasReporte();
 }
@@ -108,23 +93,11 @@ function renderReporteMovimientos(resumen) {
     const resumenDiv = document.getElementById('resumenReporte');
     resumenDiv.style.display = 'block';
     resumenDiv.innerHTML = `
-        <div style="background: var(--bg-card); border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border); margin-bottom: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
-            <div style="text-align: center;">
-                <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem;">Saldo Inicial</div>
-                <div style="font-size: 1.75rem; font-weight: 800; font-family:var(--font-numeric); color: #60a5fa;">${formatCurrency(resumen.saldo_inicial)}</div>
-            </div>
-            <div style="text-align: center;">
-                <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem;">Total Ingresos</div>
-                <div style="font-size: 1.75rem; font-weight: 800; font-family:var(--font-numeric); color: var(--success);">+${formatCurrency(resumen.total_ingresos)}</div>
-            </div>
-            <div style="text-align: center;">
-                <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem;">Total Egresos</div>
-                <div style="font-size: 1.75rem; font-weight: 800; font-family:var(--font-numeric); color: var(--danger);">-${formatCurrency(resumen.total_egresos)}</div>
-            </div>
-            <div style="text-align: center;">
-                <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 0.5rem;">Saldo Final</div>
-                <div style="font-size: 1.75rem; font-weight: 800; font-family:var(--font-numeric); color:#C88A00;">${formatCurrency(resumen.saldo_final)}</div>
-            </div>
+        <div class="rp-kpis">
+            <div class="rp-kpi"><span>Saldo inicial</span><b class="k-azul">${formatCurrency(resumen.saldo_inicial)}</b></div>
+            <div class="rp-kpi"><span>Saldo final</span><b class="k-ambar">${formatCurrency(resumen.saldo_final)}</b></div>
+            <div class="rp-kpi"><span>Ingresos</span><b class="k-verde">+${formatCurrency(resumen.total_ingresos)}</b></div>
+            <div class="rp-kpi"><span>Egresos</span><b class="k-rojo">-${formatCurrency(resumen.total_egresos)}</b></div>
         </div>
     `;
 
@@ -132,56 +105,31 @@ function renderReporteMovimientos(resumen) {
     tablaDiv.style.display = 'block';
 
     if (movimientosReporteData.length === 0) {
-        tablaDiv.innerHTML = `
-            <div style="background: var(--bg-card); border-radius: 12px; padding: 2rem; border: 1px solid var(--border); text-align: center;">
-                <p style="color: var(--text-secondary);">No hay movimientos en el período seleccionado</p>
-            </div>
-        `;
+        tablaDiv.innerHTML = '<div class="rp-vacio">No hay movimientos en el período seleccionado</div>';
         return;
     }
 
-    let htmlTabla = `
-        <div style="background: var(--bg-card); border-radius: 12px; padding: 1rem; border: 1px solid var(--border); overflow-x: auto; -webkit-overflow-scrolling: touch;">
-            <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 600px;">
-                <thead style="background: var(--bg);">
-                    <tr>
-                        <th style="padding: 0.75rem 1rem; text-align: left; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; font-size: 0.75rem; border-bottom: 2px solid var(--border);">Fecha</th>
-                        <th style="padding: 0.75rem 1rem; text-align: left; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; font-size: 0.75rem; border-bottom: 2px solid var(--border);">Beneficiario</th>
-                        <th style="padding: 0.75rem 1rem; text-align: left; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; font-size: 0.75rem; border-bottom: 2px solid var(--border);">Concepto</th>
-                        <th style="padding: 0.75rem 1rem; text-align: right; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; font-size: 0.75rem; border-bottom: 2px solid var(--border);">Ingreso</th>
-                        <th style="padding: 0.75rem 1rem; text-align: right; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; font-size: 0.75rem; border-bottom: 2px solid var(--border);">Egreso</th>
-                    </tr>
-                </thead>
-                <tbody>
-    `;
+    let html = `<div class="fl-card rp-lista"><div class="fl-sec">Movimientos (${movimientosReporteData.length})</div>`;
 
-    movimientosReporteData.forEach((mov, index) => {
-        const bgColor = index % 2 === 0 ? 'rgba(30, 58, 138, 0.08)' : 'transparent';
-        
+    movimientosReporteData.forEach(mov => {
         const fechaParts = mov.fecha.split('T')[0].split('-');
         const fecha = `${fechaParts[2]}/${fechaParts[1]}/${fechaParts[0].substring(2)}`;
-        
         const ingreso = parseFloat(mov.ingreso || 0);
         const egreso = parseFloat(mov.egreso || 0);
+        const monto = ingreso > 0
+            ? `<em class="k-verde">+${formatCurrency(ingreso)}</em>`
+            : `<em class="k-rojo">-${formatCurrency(egreso)}</em>`;
 
-        htmlTabla += `
-            <tr style="background: ${bgColor};">
-                <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border);">${fecha}</td>
-                <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border);">${mov.beneficiario || '-'}</td>
-                <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border);">${mov.concepto || '-'}</td>
-                <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); text-align: right; font-family:var(--font-numeric); font-weight: 600; color: var(--success);">${ingreso > 0 ? formatCurrency(ingreso) : ''}</td>
-                <td style="padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); text-align: right; font-family:var(--font-numeric); font-weight: 600; color: var(--danger);">${egreso > 0 ? formatCurrency(egreso) : ''}</td>
-            </tr>
-        `;
+        html += `
+            <div class="rp-item">
+                <div class="rp-i1"><b>${mov.beneficiario || '-'}</b>${monto}</div>
+                <div class="rp-i2">${mov.concepto || '-'}</div>
+                <div class="rp-i3"><span>${fecha}</span></div>
+            </div>`;
     });
 
-    htmlTabla += `
-                </tbody>
-            </table>
-        </div>
-    `;
-
-    tablaDiv.innerHTML = htmlTabla;
+    html += '</div>';
+    tablaDiv.innerHTML = html;
 }
 
 function formatCurrency(value) {

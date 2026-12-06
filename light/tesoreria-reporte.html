@@ -5,18 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Movimientos por Cuenta Bancaria - Tesorería</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ligero.css?v=4">
     <meta name="permiso" content="/tesoreria/reportes/movimiento-cuentas">
 </head>
-<body>
+<body class="mv-lig">
     <!-- HEADER UNIVERSAL -->
 
     <!-- CONTENIDO -->
     <div style="padding: 1rem;">
         <div class="mod-hero mod-hero-tesoreria"><div class="mod-hero-title">Movimientos por cuenta</div><div class="mod-hero-sub">Reporte de tesorería</div></div>
 
-        <div class="table-container">
-            <div id="reporteMovibanContent"></div>
-        </div>
+        <div id="reporteMovibanContent"></div>
     </div>
 
     <script src="theme.js?v=20261206"></script>
@@ -24,7 +23,7 @@
     <script src="rm-movil.js"></script>
     <script src="header.js"></script>
     <script src="permisos.js"></script>
-    <script src="tesoreria-reporte.js"></script>
+    <script src="tesoreria-reporte.js?v=2"></script>
     <script>
         window.addEventListener('load', () => {
             if (!window.sesion) {
