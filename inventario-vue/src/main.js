@@ -23,6 +23,7 @@ import RmMoney from './design/components/RmMoney.vue'
 import { configurarGraficos } from './design/charts'
 
 const vuetify = createVuetify({
+  defaults: { VDialog: { transition: 'vf-pro' } },   // entrada/salida enfática para todo v-dialog que no pida otra
   theme: {
     defaultTheme: 'light',
     themes: {

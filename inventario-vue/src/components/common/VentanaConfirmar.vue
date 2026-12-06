@@ -1,12 +1,12 @@
 <template>
   <v-dialog
-    transition="rm-dialog"
+    transition="vf-pro"
     :model-value="open"
     :max-width="maxWidth"
     :persistent="persistent"
     @update:model-value="$emit('update:open', $event)"
   >
-    <v-card rounded="xl" elevation="0" class="vc-card">
+    <v-card rounded="xl" elevation="0" class="vc-card vf-pro">
       <!-- Cabecera negra con barra amarilla (igual que VentanaForm) -->
       <div class="vc-header">
         <div class="vc-header-text">

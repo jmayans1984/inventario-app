@@ -1,5 +1,5 @@
 <template>
-  <v-dialog transition="rm-dialog"
+  <v-dialog transition="vf-pro"
     :model-value="open"
     max-width="1180"
     scrollable

@@ -68,7 +68,7 @@ import { ref, watch } from 'vue'
 //        …campos…  <template #acciones><v-btn color="primary">Guardar</v-btn></template>
 //      </VentanaForm>
 const props = defineProps({
-  transicion: { type: String, default: 'rm-dialog' },   // 'vf-pro' = entrada/salida enfática + pasos animados
+  transicion: { type: String, default: 'vf-pro' },   // 'vf-pro' = entrada/salida enfática + pasos animados
   open: Boolean,
   titulo: { type: String, required: true },
   subtitulo: { type: String, default: '' },

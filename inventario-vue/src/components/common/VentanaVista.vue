@@ -6,10 +6,10 @@
     :width="fullscreen ? undefined : '96vw'"
     :persistent="persistent"
     :scrim="scrim"
-    transition="rm-dialog"
+    transition="vf-pro"
     @update:model-value="v => !persistent && $emit('update:open', v)"
   >
-    <v-card class="vv-card" rounded="lg">
+    <v-card class="vv-card vf-pro" rounded="lg">
       <div class="vv-header">
         <div class="vv-titulos">
           <p class="vv-title"><slot name="icono" />{{ titulo }}</p>

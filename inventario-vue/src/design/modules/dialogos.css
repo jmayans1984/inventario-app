@@ -67,3 +67,16 @@ html.rm-premium .v-chip--variant-tonal, html.rm-premium .v-chip--variant-flat { 
 @media (prefers-reduced-motion: reduce) {
   .vf-pro-enter-active, .vf-pro-leave-active { transition-duration: 1ms !important; }
 }
+
+/* Secuencia interna para Ventana de vista y de confirmación (la de VentanaForm vive en su componente) */
+.vv-card.vf-pro .vv-header, .vc-card.vf-pro .vc-header { animation: vfx-cab .7s .2s var(--rm-ease-out, ease-out) both; }
+.vv-card.vf-pro .vv-linea span, .vc-card.vf-pro .vc-linea span { display: block; width: 100%; height: 100%; transform-origin: left; animation: vfx-linea 1s .45s cubic-bezier(.2,.8,.2,1) both; }
+.vv-card.vf-pro .vv-body, .vc-card.vf-pro .vc-body { animation: vfx-cont .7s .6s var(--rm-ease-out, ease-out) both; }
+.vv-card.vf-pro .vv-footer, .vc-card.vf-pro .vc-footer { animation: vfx-pie .7s .8s var(--rm-ease-out, ease-out) both; }
+.vc-card.vf-pro .vc-icono { animation: vfx-pop .6s .7s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes vfx-cab { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: none; } }
+@keyframes vfx-linea { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes vfx-cont { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes vfx-pie { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes vfx-pop { from { opacity: 0; transform: scale(.4) rotate(-12deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .vv-card.vf-pro *, .vc-card.vf-pro * { animation: none !important; } }
