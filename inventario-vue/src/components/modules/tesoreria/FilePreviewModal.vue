@@ -1,24 +1,6 @@
 ﻿<template>
-  <v-dialog v-model="isOpen" fullscreen>
-    <v-card class="preview-card">
-      <!-- HEADER -->
-      <div class="preview-header">
-        <div class="preview-title-section">
-          <v-icon size="24" class="preview-icon">
-            {{ getFileIcon(fileName) }}
-          </v-icon>
-          <div>
-            <h2 class="preview-title">{{ fileName }}</h2>
-            <p class="preview-subtitle">{{ formatFileSize(fileSize) }}</p>
-          </div>
-        </div>
-        <div class="preview-close">
-          <v-btn icon size="small" variant="text" color="error" @click="closeModal">
-            <v-icon>mdi-close</v-icon>
-          </v-btn>
-        </div>
-      </div>
-
+  <VentanaVista :open="isOpen" :titulo="fileName" :subtitulo="formatFileSize(fileSize)" fullscreen @cerrar="closeModal" @update:open="v => isOpen = v">
+    <template #barra>
       <!-- TOOLBAR -->
       <div class="preview-toolbar">
         <div class="toolbar-left">
@@ -96,6 +78,8 @@
         </div>
       </div>
 
+    </template>
+
       <!-- PREVIEW CONTENT -->
       <div class="preview-content">
         <!-- IMAGE PREVIEW -->
@@ -141,26 +125,15 @@
         </div>
       </div>
 
-      <!-- FOOTER -->
-      <div class="preview-footer">
-        <span class="footer-info">{{ getTypeLabel() }}</span>
-        <div class="footer-buttons">
-          <v-btn color="error" variant="elevated" @click="closeModal">Cerrar</v-btn>
-          <v-btn
-            color="primary"
-            variant="elevated"
-            @click="downloadFile"
-            class="ml-2"
-          >
-            📥 Descargar
-          </v-btn>
-        </div>
-      </div>
-    </v-card>
-  </v-dialog>
+    <template #info>{{ getTypeLabel() }}</template>
+    <template #acciones>
+      <v-btn color="primary" variant="elevated" prepend-icon="mdi-download" @click="downloadFile">Descargar</v-btn>
+    </template>
+  </VentanaVista>
 </template>
 
 <script setup>
+import VentanaVista from '../../common/VentanaVista.vue'
 import { ref, computed, watch } from 'vue'
 
 const props = defineProps({

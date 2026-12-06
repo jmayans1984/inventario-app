@@ -291,13 +291,11 @@
     </VentanaForm>
 
     <!-- ══ LIGHTBOX IMAGEN ══ -->
-    <v-dialog transition="rm-dialog" v-model="dlgImagen" max-width="800">
-      <v-card rounded="xl" style="overflow:hidden;background:#000">
-        <img :src="imagenActual" style="width:100%;max-height:80vh;object-fit:contain" />
-        <v-btn icon="mdi-close" size="small" variant="flat" color="white" style="position:absolute;top:8px;right:8px"
-          @click="dlgImagen=false" />
-      </v-card>
-    </v-dialog>
+    <VentanaVista :open="dlgImagen" titulo="SOPORTE DE ENTREGA" max-width="860" @update:open="v => dlgImagen = v" @cerrar="dlgImagen=false">
+    <div style="background:#000;display:flex;justify-content:center">
+    <img :src="imagenActual" style="width:100%;max-height:75vh;object-fit:contain" />
+    </div>
+    </VentanaVista>
 
     <!-- ══ DIALOG EDITAR ORDEN ══ -->
     <VentanaForm :open="dlgEditar" :titulo="('EDITAR ORDEN — ' + (ordenEditando?.codigo)).toUpperCase()" :subtitulo="'Solo se pueden editar órdenes en estado PENDIENTE'" paso="Datos" :lateral="false" max-width="1100" @update:open="v => dlgEditar = v" @cerrar="dlgEditar=false">
@@ -414,6 +412,7 @@
 </template>
 
 <script setup>
+import VentanaVista from '../../components/common/VentanaVista.vue'
 import VentanaForm from '../../components/common/VentanaForm.vue'
 import PageHeader from '../../components/common/PageHeader.vue'
 import { ref, computed, reactive, onMounted } from 'vue'

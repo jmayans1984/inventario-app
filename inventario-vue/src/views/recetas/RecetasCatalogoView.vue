@@ -412,39 +412,32 @@
     </VentanaForm>
 
     <!-- DIALOG RECALCULAR COSTOS -->
-    <v-dialog transition="rm-dialog" v-model="dlgRecalcular" max-width="420" persistent>
-      <v-card rounded="xl">
-        <v-card-text class="pa-6">
-          <div class="d-flex align-center mb-4" style="gap:12px">
-            <v-icon size="32" color="teal">mdi-calculator-variant-outline</v-icon>
-            <div>
-              <div class="text-subtitle-1 font-weight-bold">Recalculando Costos</div>
-              <div class="text-caption text-medium-emphasis">{{ recalcFase }}</div>
+    <VentanaVista :open="dlgRecalcular" titulo="RECALCULANDO COSTOS" :subtitulo="recalcFase" persistent :sin-cerrar="!recalcDone" :sin-pie="!recalcDone" cancelar-texto="Cerrar" max-width="460" padding @cerrar="dlgRecalcular=false">
+    <div class="pa-6">
+              <div class="d-flex align-center mb-4" style="gap:12px">
+                <v-icon size="32" color="teal">mdi-calculator-variant-outline</v-icon>
+                <div>
+                  <div class="text-subtitle-1 font-weight-bold">Recalculando Costos</div>
+                  <div class="text-caption text-medium-emphasis">{{ recalcFase }}</div>
+                </div>
+              </div>
+              <v-progress-linear
+                :model-value="recalcTotal > 0 ? (recalcHecho / recalcTotal * 100) : 0"
+                color="teal" height="8" rounded bg-color="rgba(13,148,136,.12)" class="mb-3" />
+              <div class="d-flex justify-space-between align-center mb-2">
+                <span class="text-caption text-medium-emphasis" style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+                  {{ recalcActualNombre || '...' }}
+                </span>
+                <span class="text-caption font-weight-bold" style="flex-shrink:0">
+                  {{ recalcHecho }} / {{ recalcTotal }}
+                </span>
+              </div>
+              <div v-if="recalcDone" class="d-flex align-center justify-center mt-4" style="gap:8px">
+                <v-icon color="teal">mdi-check-circle-outline</v-icon>
+                <span class="text-body-2 font-weight-medium" style="color:#C88A00">¡Costos actualizados!</span>
+              </div>
             </div>
-          </div>
-          <v-progress-linear
-            :model-value="recalcTotal > 0 ? (recalcHecho / recalcTotal * 100) : 0"
-            color="teal" height="8" rounded bg-color="rgba(13,148,136,.12)" class="mb-3" />
-          <div class="d-flex justify-space-between align-center mb-2">
-            <span class="text-caption text-medium-emphasis" style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
-              {{ recalcActualNombre || '...' }}
-            </span>
-            <span class="text-caption font-weight-bold" style="flex-shrink:0">
-              {{ recalcHecho }} / {{ recalcTotal }}
-            </span>
-          </div>
-          <div v-if="recalcDone" class="d-flex align-center justify-center mt-4" style="gap:8px">
-            <v-icon color="teal">mdi-check-circle-outline</v-icon>
-            <span class="text-body-2 font-weight-medium" style="color:#C88A00">¡Costos actualizados!</span>
-          </div>
-        </v-card-text>
-        <v-card-actions v-if="recalcDone" class="pa-4 justify-end">
-          <v-btn color="primary" variant="flat" rounded="lg" @click="dlgRecalcular=false">
-            <v-icon start>mdi-check</v-icon>Cerrar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    </VentanaVista>
 
     <!-- DIALOG ELIMINAR -->
     <VentanaForm :open="dlgEliminar" :titulo="'ELIMINAR RECETA'" paso="Confirmación" :lateral="false" max-width="400" @update:open="v => dlgEliminar = v" @cerrar="dlgEliminar=false">
@@ -469,6 +462,7 @@
 </template>
 
 <script setup>
+import VentanaVista from '../../components/common/VentanaVista.vue'
 import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted, nextTick } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'

@@ -1,15 +1,6 @@
 <template>
-  <v-dialog transition="rm-dialog" :model-value="modelValue" max-width="720" scrollable @update:model-value="$emit('update:modelValue', $event)">
-    <div class="pa-card">
-      <div class="pa-head">
-        <div>
-          <div class="pa-title">Personalizar accesos</div>
-          <div class="pa-sub">Oculta, reordena o renombra las tarjetas de este módulo. Solo cambia para tu usuario.</div>
-        </div>
-        <button class="pa-x" @click="cerrar"><v-icon size="18">mdi-close</v-icon></button>
-      </div>
-
-      <div class="pa-body">
+  <VentanaForm :open="modelValue" titulo="PERSONALIZAR ACCESOS" subtitulo="Oculta, reordena o renombra las tarjetas de este módulo. Solo cambia para tu usuario." paso="Accesos" :lateral="false" max-width="760" @update:open="v => $emit('update:modelValue', v)" @cerrar="cerrar">
+    <div class="pa-body">
         <div v-for="sec in borrador" :key="sec.label" class="pa-sec">
           <div class="pa-sec-label">{{ sec.label }}</div>
 
@@ -51,24 +42,14 @@
           </div>
         </div>
       </div>
-
-      <div class="pa-foot">
-        <button class="pa-btn pa-btn-ghost" @click="pedirRestablecer">Restablecer todo</button>
-        <div class="pa-foot-right">
-          <button class="pa-btn pa-btn-ghost" @click="cerrar">Cancelar</button>
-          <button class="pa-btn pa-btn-primary" @click="aplicar">Guardar cambios</button>
-        </div>
-      </div>
-    </div>
+    <template #acciones>
+      <v-btn variant="text" @click="pedirRestablecer">Restablecer todo</v-btn>
+      <v-btn color="primary" variant="elevated" @click="aplicar">Guardar cambios</v-btn>
+    </template>
 
     <!-- Selector de íconos -->
-    <v-dialog transition="rm-dialog" v-model="iconDialog" max-width="560" scrollable>
-      <div class="pa-card">
-        <div class="pa-head">
-          <div class="pa-title">Elegir ícono</div>
-          <button class="pa-x" @click="iconDialog = false"><v-icon size="18">mdi-close</v-icon></button>
-        </div>
-        <div class="pa-icon-search">
+    <VentanaForm :open="iconDialog" titulo="ELEGIR ÍCONO" paso="Íconos" :lateral="false" cancelar-texto="Cerrar" max-width="600" @update:open="v => iconDialog = v" @cerrar="iconDialog = false">
+      <div class="pa-icon-search">
           <v-text-field
             v-model="iconQuery"
             placeholder="Buscar ícono (ej. banco, factura, chart)"
@@ -95,12 +76,12 @@
           </button>
           <div v-if="!iconsLoading && iconosFiltrados.length === 0" class="pa-icon-empty">Sin resultados</div>
         </div>
-      </div>
-    </v-dialog>
-  </v-dialog>
+    </VentanaForm>
+  </VentanaForm>
 </template>
 
 <script setup>
+import VentanaForm from './VentanaForm.vue'
 import { ref, computed, watch } from 'vue'
 
 const props = defineProps({

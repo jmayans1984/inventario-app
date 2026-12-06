@@ -526,35 +526,15 @@
     <ActualizacionesModal v-model:mostrar="mostrarActualizacionesAuto" @update:mostrar="onCerrarActualizacionesAuto" />
 
     <!-- Confirmación al anclar / quitar un favorito -->
-    <v-dialog transition="rm-dialog" v-model="confirmFavAbierto" max-width="400">
-      <div class="cf-card">
-        <div class="cf-icon" :class="confirmFavQuitar ? 'cf-icon-quitar' : 'cf-icon-anclar'">
-          <v-icon size="24" color="white">{{ confirmFavQuitar ? 'mdi-star-off' : 'mdi-star' }}</v-icon>
-        </div>
-        <div class="cf-title">
-          {{ confirmFavQuitar ? 'Quitar de favoritos' : 'Anclar a favoritos' }}
-        </div>
-        <div class="cf-text">
-          <template v-if="confirmFavQuitar">
-            <strong>{{ confirmFavItem?.name }}</strong> dejará de aparecer en tus accesos rápidos.
-          </template>
-          <template v-else>
-            <strong>{{ confirmFavItem?.name }}</strong> se agregará a tus accesos rápidos del menú.
-          </template>
-        </div>
-        <div class="cf-actions">
-          <button class="cf-btn cf-btn-ghost" @click="cancelarToggleFavorito">Cancelar</button>
-          <button class="cf-btn" :class="confirmFavQuitar ? 'cf-btn-danger' : 'cf-btn-primary'"
-            @click="confirmarToggleFavorito">
-            {{ confirmFavQuitar ? 'Quitar' : 'Anclar' }}
-          </button>
-        </div>
-      </div>
-    </v-dialog>
+    <VentanaConfirmar :open="confirmFavAbierto" :titulo="confirmFavQuitar ? 'QUITAR DE FAVORITOS' : 'ANCLAR A FAVORITOS'" :tono="confirmFavQuitar ? 'error' : 'info'" :icono="confirmFavQuitar ? 'mdi-star-off' : 'mdi-star'" :confirmar-texto="confirmFavQuitar ? 'Quitar' : 'Anclar'" confirmar-icono="mdi-check" @update:open="v => confirmFavAbierto = v" @cerrar="cancelarToggleFavorito" @confirmar="confirmarToggleFavorito">
+    <template v-if="confirmFavQuitar"><strong>{{ confirmFavItem?.name }}</strong> dejará de aparecer en tus accesos rápidos.</template>
+    <template v-else><strong>{{ confirmFavItem?.name }}</strong> se agregará a tus accesos rápidos del menú.</template>
+    </VentanaConfirmar>
   </v-layout>
 </template>
 
 <script setup>
+import VentanaConfirmar from '../common/VentanaConfirmar.vue'
 import { ref, computed, reactive, onMounted, onBeforeUnmount, onUnmounted, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useDisplay } from 'vuetify'

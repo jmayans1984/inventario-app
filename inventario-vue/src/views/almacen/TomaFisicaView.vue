@@ -146,13 +146,12 @@
       <!-- POPUP: PROCESANDO -->
       <!-- No se puede cerrar manualmente: evita que se cierre por error mientras
            el guardado sigue en curso, sobre todo en un cierre con muchos productos. -->
-      <v-dialog transition="rm-dialog" :model-value="mostrarProcesando" persistent max-width="360" no-click-animation>
-        <v-card class="tf-popup tf-popup--procesando">
-          <v-progress-circular indeterminate color="primary" size="44" width="4" class="mb-3" />
-          <div class="tf-popup-title">{{ modoCierre ? 'Guardando cierre de periodo…' : 'Guardando ajuste…' }}</div>
-          <div class="tf-popup-sub">No cierres ni recargues la página.</div>
-        </v-card>
-      </v-dialog>
+      <VentanaVista :open="mostrarProcesando" :titulo="(modoCierre ? 'Guardando cierre de periodo' : 'Guardando ajuste').toUpperCase()" persistent sin-cerrar sin-pie padding max-width="420">
+      <div class="text-center">
+      <v-progress-circular indeterminate color="primary" size="44" width="4" class="mb-3" />
+      <div class="tf-popup-sub">No cierres ni recargues la página.</div>
+      </div>
+      </VentanaVista>
 
       <!-- POPUP: CONFIRMACIÓN -->
       <VentanaForm :open="dlgExito" :titulo="(modoCierre ? 'Cierre de periodo guardado' : 'Ajuste guardado').toUpperCase()" paso="Resultado" :lateral="false" persistent sin-cancelar max-width="460" @update:open="v => dlgExito = v" @cerrar="dlgExito = false">
@@ -346,6 +345,7 @@
 </template>
 
 <script setup>
+import VentanaVista from '../../components/common/VentanaVista.vue'
 import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed } from 'vue'
 import { useTheme } from 'vuetify'
