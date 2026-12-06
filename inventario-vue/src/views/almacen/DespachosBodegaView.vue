@@ -79,7 +79,7 @@
               <th style="width:100px;text-align:center">ACCIONES</th>
             </tr>
           </thead>
-          <tbody class="dsp-stagger">
+          <tbody class="dsp-stagger" :key="'ord' + ordenesKey">
             <tr v-if="!despachosFiltrados.length">
               <td colspan="7" class="db-empty">No hay órdenes para los filtros seleccionados</td>
             </tr>
@@ -288,7 +288,7 @@
                           <th class="pg-cant">CANTIDAD A ENVIAR</th>
                         </tr>
                       </thead>
-                      <tbody>
+                      <tbody class="dsp-stagger dsp-stagger-prod" :key="'prod' + gridKey">
                         <template v-if="productosAgrupados.length === 0">
                           <tr><td colspan="7" class="grid-empty">{{ busquedaProducto || filtroGrupo !== 'TODOS' || filtroRapido !== 'todos' ? 'Sin resultados con los filtros aplicados' : 'No hay productos con control de inventario' }}</td></tr>
                         </template>
@@ -738,6 +738,8 @@ const estadoOpts = [
 
 // Dialog formulario
 const pasoForm = ref(0)
+const ordenesKey = ref(0)   // se incrementa al terminar de cargar: reinicia la animación de filas
+const gridKey = ref(0)
 const dlgForm    = ref(false)
 const editandoId = ref(null)
 const guardando  = ref(false)
@@ -1207,6 +1209,7 @@ async function cargar() {
     console.error(e)
   } finally {
     loading.value = false
+    ordenesKey.value++
   }
 }
 
@@ -1279,6 +1282,7 @@ async function cargarGrid(ccDestino) {
     console.error('Error cargando grid:', e)
   } finally {
     loadingGrid.value = false
+    gridKey.value++
   }
 }
 
@@ -1822,11 +1826,13 @@ onMounted(async () => {
   content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; color: inherit;
   animation: rm-pulse-dot 1.8s ease-out infinite;
 }
-.dsp-stagger > tr { animation: dsp-fila .7s cubic-bezier(.2,.9,.2,1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+.dsp-stagger > tr { animation: dsp-fila .7s cubic-bezier(.2,.9,.2,1) both; animation-delay: calc(var(--i, 0) * 90ms + .25s); }
 .dsp-stagger > tr:nth-child(1) { --i: 0; } .dsp-stagger > tr:nth-child(2) { --i: 1; } .dsp-stagger > tr:nth-child(3) { --i: 2; }
 .dsp-stagger > tr:nth-child(4) { --i: 3; } .dsp-stagger > tr:nth-child(5) { --i: 4; } .dsp-stagger > tr:nth-child(6) { --i: 5; }
 .dsp-stagger > tr:nth-child(7) { --i: 6; } .dsp-stagger > tr:nth-child(8) { --i: 7; } .dsp-stagger > tr:nth-child(9) { --i: 8; }
 .dsp-stagger > tr:nth-child(10) { --i: 9; } .dsp-stagger > tr:nth-child(n+11) { --i: 10; }
+.dsp-stagger-prod > tr { animation-name: dsp-fila-prod; animation-duration: .55s; animation-delay: calc(var(--i, 0) * 60ms + .15s); }
+@keyframes dsp-fila-prod { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
 @keyframes dsp-fila { from { opacity: 0; transform: translateX(-70px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .dsp-stagger > tr { animation: none; } }
 .btn-sig:active { transform: scale(.95); }
