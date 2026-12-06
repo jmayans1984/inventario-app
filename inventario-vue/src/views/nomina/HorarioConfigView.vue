@@ -42,14 +42,14 @@
     </div>
 
     <!-- Dialog editar/crear -->
-    <VentanaForm :open="dlg" :titulo="((editForm.id ? 'Editar' : 'Nueva') + ' Plantilla').toUpperCase()" paso="Datos" :lateral="false" max-width="700" @update:open="v => dlg = v" @cerrar="dlg=false">
+    <VentanaForm :open="dlg" :titulo="((editForm.id ? 'Editar' : 'Nueva') + ' Plantilla').toUpperCase()" paso="Datos" max-width="700" @update:open="v => dlg = v" @cerrar="dlg=false" :pasos="[{titulo:'Datos',sub:'Nombre y descripción'},{titulo:'Horarios por día',sub:'Entrada, salida y total'}]" v-model:paso-actual="pasoPl">
     <div>
-              <div class="drw-grid-2 mb-4">
+              <div class="drw-grid-2 mb-4" v-show="pasoPl === 0">
                 <div class="drw-field"><label>Nombre *</label><input v-model="editForm.nombre" class="drw-input"/></div>
                 <div class="drw-field"><label>Descripción</label><input v-model="editForm.descripcion" class="drw-input"/></div>
               </div>
-              <div class="cfg-section-title mb-2">HORARIOS POR DÍA</div>
-              <div v-for="dia in DIAS" :key="dia.num" class="cfg-edit-row">
+              <div class="cfg-section-title mb-2" v-show="pasoPl === 1">HORARIOS POR DÍA</div>
+              <div v-for="dia in DIAS" :key="dia.num" v-show="pasoPl === 1" class="cfg-edit-row">
                 <div class="cfg-edit-dia">{{ dia.label }}</div>
                 <label class="cfg-edit-check">
                   <input type="checkbox" v-model="editForm.dias[dia.num].activo" />
@@ -76,7 +76,7 @@
               </div>
 
               <!-- RESUMEN TOTAL DE HORAS -->
-              <div style="margin-top:20px;padding:16px;background:color-mix(in srgb, var(--indigo) 8%, transparent);border-radius:8px;border:1px solid color-mix(in srgb, var(--indigo) 20%, transparent);text-align:center">
+              <div v-show="pasoPl === 1" style="margin-top:20px;padding:16px;background:color-mix(in srgb, var(--indigo) 8%, transparent);border-radius:8px;border:1px solid color-mix(in srgb, var(--indigo) 20%, transparent);text-align:center">
                 <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px;text-transform:uppercase">
                   TOTAL TRABAJADO
                 </div>
@@ -112,6 +112,7 @@ const DIAS = [
 const configs = ref([])
 const cargando = ref(false)
 const dlg = ref(false)
+const pasoPl = ref(0)
 const guardando = ref(false)
 
 function diasDefault() {
@@ -152,6 +153,7 @@ function abrirNuevo() {
   ;[4,5,6,7].forEach(d => {
     editForm.value.dias[d] = { activo:true, hora_inicio:'18:00', hora_fin:'00:30', cruza_medianoche:true, horas_default:6.5 }
   })
+  pasoPl.value = 0
   dlg.value = true
 }
 
@@ -162,6 +164,7 @@ function editar(c) {
       hora_fin: d.hora_fin?.slice(0,5)||'23:30', cruza_medianoche: d.cruza_medianoche, horas_default: d.horas_default }
   })
   editForm.value = { id: c.id, nombre: c.nombre, descripcion: c.descripcion||'', dias }
+  pasoPl.value = 0
   dlg.value = true
 }
 
