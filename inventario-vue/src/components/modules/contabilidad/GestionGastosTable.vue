@@ -178,85 +178,66 @@
   </div>
 
   <!-- POPUP ENTRADAS DE ALMACÉN -->
-  <v-dialog transition="rm-dialog" v-model="dlgEntradas" max-width="980" width="96vw" scrollable>
-    <v-card class="dlg-card">
-      <div class="dlg-header">
-        <div class="dlg-header-icon">
-          <v-icon size="22" color="white">mdi-package-down</v-icon>
-        </div>
-        <div class="dlg-header-text">
-          <div class="dlg-title">Entradas de Almacén</div>
-          <div class="dlg-sub">
-            Gasto {{ gastoDlg?.codigo }}
-            <span v-if="numerosEntrada"> · Entrada N.º {{ numerosEntrada }}</span>
-            <span v-if="gastoDlg?.factura"> · Fact. {{ gastoDlg.factura }}</span>
+  <VentanaForm :open="dlgEntradas" :titulo="'ENTRADAS DE ALMACÉN'" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="980" @update:open="v => dlgEntradas = v" @cerrar="dlgEntradas = false">
+  <div class="dlg-body" ref="dlgPrintRef">
+          <!-- Print header -->
+          <div class="dlg-print-head">
+            <strong>Entradas de Almacén</strong> — Gasto {{ gastoDlg?.codigo }}
+            <span v-if="gastoDlg?.factura"> · Factura {{ gastoDlg.factura }}</span>
             <span v-if="gastoDlg?.proveedor_nombre"> · {{ gastoDlg.proveedor_nombre }}</span>
           </div>
-        </div>
-        <v-spacer />
-        <v-btn icon="mdi-printer" size="small" variant="text" @click="imprimirEntradas" title="Imprimir" />
-        <v-btn icon="mdi-close" size="small" variant="text" @click="dlgEntradas = false" />
-      </div>
 
-      <v-divider />
-
-      <v-card-text class="dlg-body" ref="dlgPrintRef">
-        <!-- Print header -->
-        <div class="dlg-print-head">
-          <strong>Entradas de Almacén</strong> — Gasto {{ gastoDlg?.codigo }}
-          <span v-if="gastoDlg?.factura"> · Factura {{ gastoDlg.factura }}</span>
-          <span v-if="gastoDlg?.proveedor_nombre"> · {{ gastoDlg.proveedor_nombre }}</span>
+          <div v-if="loadingEntradas" class="dlg-loading">
+            <v-progress-circular indeterminate color="var(--indigo)" size="32" />
+            <span>Cargando...</span>
+          </div>
+          <div v-else-if="entradasDlg.length === 0" class="dlg-empty">
+            <v-icon size="36" color="rgba(0,0,0,0.2)">mdi-inbox-outline</v-icon>
+            <p>Este gasto no tiene entradas de almacén registradas</p>
+          </div>
+          <table v-else class="dlg-table">
+            <thead>
+              <tr>
+                <th>FECHA</th>
+                <th># ENTRADA</th>
+                <th>CÓDIGO</th>
+                <th>PRODUCTO</th>
+                <th>TIPO</th>
+                <th>UND</th>
+                <th>CANTIDAD</th>
+                <th>P. UNIT</th>
+                <th>SUBTOTAL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(e, i) in entradasDlg" :key="i">
+                <td class="tc">{{ formatFecha(e.fecha) }}</td>
+                <td class="tc"><span class="badge-cc-dlg">{{ e.entrada_codigo }}</span></td>
+                <td class="tc text-muted-sm">{{ e.producto_codigo }}</td>
+                <td>{{ e.producto_nombre }}</td>
+                <td class="tc">
+                  <span class="badge-tipo" :class="e.origen === 'PRODUCTO' ? 'badge-tipo-prod' : 'badge-tipo-art'">
+                    {{ e.origen === 'PRODUCTO' ? 'PRODUCTO' : 'ARTÍCULO' }}
+                  </span>
+                </td>
+                <td class="tc text-muted-sm">{{ e.und || '-' }}</td>
+                <td class="tr fw">{{ formatNum(e.cantidad) }}</td>
+                <td class="tr text-muted-sm">{{ formatMoneda(e.precio_unitario) }}</td>
+                <td class="tr fw" style="color:var(--indigo)">{{ formatMoneda(e.subtotal) }}</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="dlg-total-row">
+                <td colspan="8" class="tr">TOTAL ENTRADAS</td>
+                <td class="tr">{{ formatMoneda(totalEntradasDlg) }}</td>
+              </tr>
+            </tfoot>
+          </table>
         </div>
-
-        <div v-if="loadingEntradas" class="dlg-loading">
-          <v-progress-circular indeterminate color="var(--indigo)" size="32" />
-          <span>Cargando...</span>
-        </div>
-        <div v-else-if="entradasDlg.length === 0" class="dlg-empty">
-          <v-icon size="36" color="rgba(0,0,0,0.2)">mdi-inbox-outline</v-icon>
-          <p>Este gasto no tiene entradas de almacén registradas</p>
-        </div>
-        <table v-else class="dlg-table">
-          <thead>
-            <tr>
-              <th>FECHA</th>
-              <th># ENTRADA</th>
-              <th>CÓDIGO</th>
-              <th>PRODUCTO</th>
-              <th>TIPO</th>
-              <th>UND</th>
-              <th>CANTIDAD</th>
-              <th>P. UNIT</th>
-              <th>SUBTOTAL</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="(e, i) in entradasDlg" :key="i">
-              <td class="tc">{{ formatFecha(e.fecha) }}</td>
-              <td class="tc"><span class="badge-cc-dlg">{{ e.entrada_codigo }}</span></td>
-              <td class="tc text-muted-sm">{{ e.producto_codigo }}</td>
-              <td>{{ e.producto_nombre }}</td>
-              <td class="tc">
-                <span class="badge-tipo" :class="e.origen === 'PRODUCTO' ? 'badge-tipo-prod' : 'badge-tipo-art'">
-                  {{ e.origen === 'PRODUCTO' ? 'PRODUCTO' : 'ARTÍCULO' }}
-                </span>
-              </td>
-              <td class="tc text-muted-sm">{{ e.und || '-' }}</td>
-              <td class="tr fw">{{ formatNum(e.cantidad) }}</td>
-              <td class="tr text-muted-sm">{{ formatMoneda(e.precio_unitario) }}</td>
-              <td class="tr fw" style="color:var(--indigo)">{{ formatMoneda(e.subtotal) }}</td>
-            </tr>
-          </tbody>
-          <tfoot>
-            <tr class="dlg-total-row">
-              <td colspan="8" class="tr">TOTAL ENTRADAS</td>
-              <td class="tr">{{ formatMoneda(totalEntradasDlg) }}</td>
-            </tr>
-          </tfoot>
-        </table>
-      </v-card-text>
-    </v-card>
-  </v-dialog>
+  <template #acciones>
+  <v-btn icon="mdi-printer" size="small" variant="text" @click="imprimirEntradas" title="Imprimir" />
+  </template>
+  </VentanaForm>
 
   <!-- Antes, un error al eliminar (p.ej. una cuenta por pagar con abonos)
        solo se mandaba a console.error: el usuario apretaba el botón, no
@@ -264,6 +245,7 @@
 </template>
 
 <script setup>
+import VentanaForm from '../../common/VentanaForm.vue'
 import { toast } from '../../../design/toast'
 import { ref, computed, onMounted, watch } from 'vue'
 import { useGestionGastosStore } from '../../../stores/gestiongastos'

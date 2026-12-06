@@ -617,242 +617,225 @@
     <!-- ═══════════════════════════════════════════════════════════════════
          SUB-DIALOG: ENTRADA DE ALMACÉN — MATERIA PRIMA
     ═══════════════════════════════════════════════════════════════════ -->
-    <v-dialog transition="rm-dialog" v-model="mpDialogOpen" max-width="1100" scrollable persistent>
-      <v-card rounded="xl" class="wiz-card" @keydown.esc.stop="pedirConfirmarCierreMp">
-        <div class="wiz-header" style="background: linear-gradient(135deg,var(--gold),var(--gold-strong))">
-          <div class="wiz-header-icon">
-            <v-icon size="22" color="white">mdi-package-variant-plus</v-icon>
-          </div>
-          <div class="wiz-header-text">
-            <p class="wiz-header-title">Entrada de Almacén — Materia Prima</p>
-            <p class="wiz-header-sub">Detalla los productos comprados en esta línea de la factura</p>
-          </div>
-          <v-btn icon="mdi-close" variant="text" size="small" color="white" @click="mpDialogOpen = false" />
-        </div>
+    <VentanaForm :open="mpDialogOpen" titulo="ENTRADA DE ALMACÉN — MATERIA PRIMA" subtitulo="Detalla los productos comprados en esta línea de la factura" paso="Productos" :lateral="false" persistent max-width="1100" @update:open="v => mpDialogOpen = v" @cerrar="mpDialogOpen = false">
+    <div class="wiz-content-simple" ref="mpContentRef" @keydown.enter="onEnterMp">
 
-        <v-card-text class="wiz-content-simple" ref="mpContentRef" @keydown.enter="onEnterMp">
-
-          <!-- Opciones -->
-          <div class="mp-opts">
-            <v-checkbox
-              v-model="mpDraft.afectaInventario"
-              density="compact"
-              hide-details
-              color="var(--gold)"
-            >
-              <template #label>
-                <span class="mp-opt-lbl">
-                  <strong>Afectar inventario de la bodega maestra</strong>
-                  — registra la entrada de estas cantidades en el inventario
-                </span>
-              </template>
-            </v-checkbox>
-            <!-- El inventario de almacén solo maneja productos; los artículos de
-                 receta se compran y se costean, pero no llevan control de stock. -->
-            <div v-if="mpDraft.afectaInventario && mpArticulosSinStock.length" class="mp-aviso">
-              <v-icon size="15" color="var(--gold)">mdi-information-outline</v-icon>
-              <span>
-                <strong>{{ mpArticulosSinStock.length }}</strong>
-                {{ mpArticulosSinStock.length === 1 ? 'ítem es materia prima y no' : 'ítems son materia prima y no' }}
-                mueve{{ mpArticulosSinStock.length === 1 ? '' : 'n' }} inventario:
-                <strong>{{ mpArticulosSinStock.join(', ') }}</strong>.
-                Su compra y su costo sí quedan registrados.
-              </span>
-            </div>
-            <v-checkbox
-              v-model="mpDraft.actualizaCosto"
-              density="compact"
-              hide-details
-              color="var(--gold)"
-            >
-              <template #label>
-                <span class="mp-opt-lbl">
-                  <strong>Actualizar precio de costo</strong>
-                  — el costo unitario de esta compra reemplaza el precio de costo del producto
-                  o el valor del artículo (materia prima), afectando el costo de las recetas
-                </span>
-              </template>
-            </v-checkbox>
-          </div>
-
-          <!-- ═══ TABLA DE PRODUCTOS ═══ -->
-          <div class="mp-tabla">
-
-            <!-- Encabezado de columnas: las mismas pistas de grid que las filas,
-                 así los títulos quedan siempre sobre su dato. -->
-            <div class="mp-thead">
-              <div class="mp-th">Producto / Artículo</div>
-              <div class="mp-th mp-th-tipo"></div>
-              <div class="mp-th mp-th-num">Cantidad</div>
-              <div class="mp-th mp-th-num">Vr. Unitario</div>
-              <div class="mp-th mp-th-num">Subtotal</div>
-              <div class="mp-th"></div>
-            </div>
-
-            <div v-if="!mpDraft.items.length" class="mp-vacio">
-              <v-icon size="26">mdi-package-variant-closed</v-icon>
-              <span>Sin productos. Agrega el primero para detallar la compra.</span>
-            </div>
-
-            <div v-for="(item, i) in mpDraft.items" :key="i" class="mp-tr">
-
-              <!-- Producto + sus presentaciones de compra -->
-              <div class="mp-td mp-td-prod">
-                <v-autocomplete
-                  v-model="item.key"
-                  :items="itemsOptions"
-                  :loading="productosLoading"
-                  item-title="nombre"
-                  item-value="key"
-                  :custom-filter="filtroItemCompra"
-                  placeholder="Buscar producto o artículo..."
-                  variant="outlined"
+              <!-- Opciones -->
+              <div class="mp-opts">
+                <v-checkbox
+                  v-model="mpDraft.afectaInventario"
                   density="compact"
                   hide-details
-                  autocomplete="off"
-                  @update:model-value="onItemSeleccionado(item)"
+                  color="var(--gold)"
                 >
-                  <template #item="{ item: it, props: p }">
-                    <v-list-item v-bind="p">
-                      <template #append>
-                        <span class="mp-prod-meta">
-                          <span
-                            class="mp-origen-tag"
-                            :class="it.raw.origen === 'ARTICULO' ? 'tag-art' : 'tag-prod'"
-                          >{{ it.raw.origen === 'ARTICULO' ? 'MP' : 'PRD' }}</span>
-                          {{ it.raw.codigo }} · {{ it.raw.und }}
-                        </span>
-                      </template>
-                    </v-list-item>
+                  <template #label>
+                    <span class="mp-opt-lbl">
+                      <strong>Afectar inventario de la bodega maestra</strong>
+                      — registra la entrada de estas cantidades en el inventario
+                    </span>
                   </template>
-                  <template #no-data>
-                    <div class="prov-nodata">
-                      <span>No hay productos ni artículos con ese nombre</span>
-                      <v-btn size="small" variant="tonal" color="var(--gold)"
-                        prepend-icon="mdi-plus" @click="abrirNuevoItem(item)">
-                        Crear producto/artículo
-                      </v-btn>
-                    </div>
+                </v-checkbox>
+                <!-- El inventario de almacén solo maneja productos; los artículos de
+                     receta se compran y se costean, pero no llevan control de stock. -->
+                <div v-if="mpDraft.afectaInventario && mpArticulosSinStock.length" class="mp-aviso">
+                  <v-icon size="15" color="var(--gold)">mdi-information-outline</v-icon>
+                  <span>
+                    <strong>{{ mpArticulosSinStock.length }}</strong>
+                    {{ mpArticulosSinStock.length === 1 ? 'ítem es materia prima y no' : 'ítems son materia prima y no' }}
+                    mueve{{ mpArticulosSinStock.length === 1 ? '' : 'n' }} inventario:
+                    <strong>{{ mpArticulosSinStock.join(', ') }}</strong>.
+                    Su compra y su costo sí quedan registrados.
+                  </span>
+                </div>
+                <v-checkbox
+                  v-model="mpDraft.actualizaCosto"
+                  density="compact"
+                  hide-details
+                  color="var(--gold)"
+                >
+                  <template #label>
+                    <span class="mp-opt-lbl">
+                      <strong>Actualizar precio de costo</strong>
+                      — el costo unitario de esta compra reemplaza el precio de costo del producto
+                      o el valor del artículo (materia prima), afectando el costo de las recetas
+                    </span>
                   </template>
-                </v-autocomplete>
+                </v-checkbox>
+              </div>
 
-                <div v-if="presentacionesDe(item.key).length" class="mp-pres-row">
-                  <span class="mp-pres-lbl">Por presentación</span>
-                  <button
-                    v-for="pres in presentacionesDe(item.key)"
-                    :key="pres.id"
-                    type="button"
-                    class="mp-pres-chip"
-                    :title="`1 ${pres.nombre_presentacion} = ${formatNumPres(pres.contenido)} ${undItem(item)}`"
-                    @click="abrirPresentacion(item, pres)"
-                  >
-                    {{ pres.nombre_presentacion }}
-                    <span class="mp-pres-cont">{{ formatNumPres(pres.contenido) }}</span>
-                  </button>
+              <!-- ═══ TABLA DE PRODUCTOS ═══ -->
+              <div class="mp-tabla">
+
+                <!-- Encabezado de columnas: las mismas pistas de grid que las filas,
+                     así los títulos quedan siempre sobre su dato. -->
+                <div class="mp-thead">
+                  <div class="mp-th">Producto / Artículo</div>
+                  <div class="mp-th mp-th-tipo"></div>
+                  <div class="mp-th mp-th-num">Cantidad</div>
+                  <div class="mp-th mp-th-num">Vr. Unitario</div>
+                  <div class="mp-th mp-th-num">Subtotal</div>
+                  <div class="mp-th"></div>
+                </div>
+
+                <div v-if="!mpDraft.items.length" class="mp-vacio">
+                  <v-icon size="26">mdi-package-variant-closed</v-icon>
+                  <span>Sin productos. Agrega el primero para detallar la compra.</span>
+                </div>
+
+                <div v-for="(item, i) in mpDraft.items" :key="i" class="mp-tr">
+
+                  <!-- Producto + sus presentaciones de compra -->
+                  <div class="mp-td mp-td-prod">
+                    <v-autocomplete
+                      v-model="item.key"
+                      :items="itemsOptions"
+                      :loading="productosLoading"
+                      item-title="nombre"
+                      item-value="key"
+                      :custom-filter="filtroItemCompra"
+                      placeholder="Buscar producto o artículo..."
+                      variant="outlined"
+                      density="compact"
+                      hide-details
+                      autocomplete="off"
+                      @update:model-value="onItemSeleccionado(item)"
+                    >
+                      <template #item="{ item: it, props: p }">
+                        <v-list-item v-bind="p">
+                          <template #append>
+                            <span class="mp-prod-meta">
+                              <span
+                                class="mp-origen-tag"
+                                :class="it.raw.origen === 'ARTICULO' ? 'tag-art' : 'tag-prod'"
+                              >{{ it.raw.origen === 'ARTICULO' ? 'MP' : 'PRD' }}</span>
+                              {{ it.raw.codigo }} · {{ it.raw.und }}
+                            </span>
+                          </template>
+                        </v-list-item>
+                      </template>
+                      <template #no-data>
+                        <div class="prov-nodata">
+                          <span>No hay productos ni artículos con ese nombre</span>
+                          <v-btn size="small" variant="tonal" color="var(--gold)"
+                            prepend-icon="mdi-plus" @click="abrirNuevoItem(item)">
+                            Crear producto/artículo
+                          </v-btn>
+                        </div>
+                      </template>
+                    </v-autocomplete>
+
+                    <div v-if="presentacionesDe(item.key).length" class="mp-pres-row">
+                      <span class="mp-pres-lbl">Por presentación</span>
+                      <button
+                        v-for="pres in presentacionesDe(item.key)"
+                        :key="pres.id"
+                        type="button"
+                        class="mp-pres-chip"
+                        :title="`1 ${pres.nombre_presentacion} = ${formatNumPres(pres.contenido)} ${undItem(item)}`"
+                        @click="abrirPresentacion(item, pres)"
+                      >
+                        {{ pres.nombre_presentacion }}
+                        <span class="mp-pres-cont">{{ formatNumPres(pres.contenido) }}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Tipo: materia prima (artículo) o producto de bodega -->
+                  <div class="mp-td mp-td-tipo">
+                    <span
+                      v-if="item.origen"
+                      class="mp-origen-tag"
+                      :class="item.origen === 'ARTICULO' ? 'tag-art' : 'tag-prod'"
+                      :title="item.origen === 'ARTICULO' ? 'Materia prima (artículo de receta)' : 'Producto de bodega'"
+                    >{{ item.origen === 'ARTICULO' ? 'MP' : 'PR' }}</span>
+                  </div>
+
+                  <!-- Cantidad -->
+                  <div class="mp-td">
+                    <v-text-field
+                      v-model.number="item.cantidad"
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      autocomplete="off"
+                      variant="outlined"
+                      density="compact"
+                      hide-details
+                      class="mp-input-num"
+                      :suffix="undItem(item)"
+                    />
+                  </div>
+
+                  <!-- Costo Unitario -->
+                  <div class="mp-td">
+                    <v-text-field
+                      v-model.number="item.costoUnit"
+                      type="number"
+                      step="0.0001"
+                      min="0"
+                      autocomplete="off"
+                      variant="outlined"
+                      density="compact"
+                      hide-details
+                      class="mp-input-num"
+                      prefix="$"
+                    />
+                  </div>
+
+                  <!-- Subtotal -->
+                  <div class="mp-td mp-td-sub">
+                    <span class="mp-sub-val">
+                      {{ formatMoneda((item.cantidad || 0) * (item.costoUnit || 0)) }}
+                    </span>
+                  </div>
+
+                  <!-- Eliminar -->
+                  <div class="mp-td mp-td-acc">
+                    <v-btn
+                      icon
+                      variant="text"
+                      size="x-small"
+                      color="var(--error)"
+                      title="Quitar producto"
+                      @click="mpDraft.items.splice(i, 1)"
+                    >
+                      <v-icon size="17">mdi-delete-outline</v-icon>
+                    </v-btn>
+                  </div>
+                </div>
+
+                <!-- Total -->
+                <div class="mp-tfoot">
+                  <span class="mp-tfoot-lbl">
+                    Total productos
+                    <span v-if="mpDraft.items.length" class="mp-tfoot-count">
+                      · {{ mpDraft.items.length }} ítem{{ mpDraft.items.length !== 1 ? 's' : '' }}
+                    </span>
+                  </span>
+                  <span class="mp-tfoot-val">{{ formatMoneda(totalItemsMp(mpDraft)) }}</span>
+                  <span></span>
                 </div>
               </div>
 
-              <!-- Tipo: materia prima (artículo) o producto de bodega -->
-              <div class="mp-td mp-td-tipo">
-                <span
-                  v-if="item.origen"
-                  class="mp-origen-tag"
-                  :class="item.origen === 'ARTICULO' ? 'tag-art' : 'tag-prod'"
-                  :title="item.origen === 'ARTICULO' ? 'Materia prima (artículo de receta)' : 'Producto de bodega'"
-                >{{ item.origen === 'ARTICULO' ? 'MP' : 'PR' }}</span>
-              </div>
-
-              <!-- Cantidad -->
-              <div class="mp-td">
-                <v-text-field
-                  v-model.number="item.cantidad"
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  autocomplete="off"
-                  variant="outlined"
-                  density="compact"
-                  hide-details
-                  class="mp-input-num"
-                  :suffix="undItem(item)"
-                />
-              </div>
-
-              <!-- Costo Unitario -->
-              <div class="mp-td">
-                <v-text-field
-                  v-model.number="item.costoUnit"
-                  type="number"
-                  step="0.0001"
-                  min="0"
-                  autocomplete="off"
-                  variant="outlined"
-                  density="compact"
-                  hide-details
-                  class="mp-input-num"
-                  prefix="$"
-                />
-              </div>
-
-              <!-- Subtotal -->
-              <div class="mp-td mp-td-sub">
-                <span class="mp-sub-val">
-                  {{ formatMoneda((item.cantidad || 0) * (item.costoUnit || 0)) }}
-                </span>
-              </div>
-
-              <!-- Eliminar -->
-              <div class="mp-td mp-td-acc">
-                <v-btn
-                  icon
-                  variant="text"
-                  size="x-small"
-                  color="var(--error)"
-                  title="Quitar producto"
-                  @click="mpDraft.items.splice(i, 1)"
-                >
-                  <v-icon size="17">mdi-delete-outline</v-icon>
+              <div class="mp-acciones">
+                <v-btn variant="tonal" color="var(--gold)" size="small" prepend-icon="mdi-plus" @click="agregarItemMp">
+                  Agregar producto
                 </v-btn>
               </div>
+
+              <div
+                v-if="mpLineaRef && Math.abs(totalItemsMp(mpDraft) - (mpLineaRef.subtotal || 0)) > 0.01 && mpDraft.items.length"
+                class="mp-warn"
+              >
+                <v-icon size="15" color="var(--gold)">mdi-alert-outline</v-icon>
+                El total de productos no coincide con el subtotal de la línea ({{ formatMoneda(mpLineaRef.subtotal || 0) }})
+              </div>
+
             </div>
-
-            <!-- Total -->
-            <div class="mp-tfoot">
-              <span class="mp-tfoot-lbl">
-                Total productos
-                <span v-if="mpDraft.items.length" class="mp-tfoot-count">
-                  · {{ mpDraft.items.length }} ítem{{ mpDraft.items.length !== 1 ? 's' : '' }}
-                </span>
-              </span>
-              <span class="mp-tfoot-val">{{ formatMoneda(totalItemsMp(mpDraft)) }}</span>
-              <span></span>
-            </div>
-          </div>
-
-          <div class="mp-acciones">
-            <v-btn variant="tonal" color="var(--gold)" size="small" prepend-icon="mdi-plus" @click="agregarItemMp">
-              Agregar producto
-            </v-btn>
-          </div>
-
-          <div
-            v-if="mpLineaRef && Math.abs(totalItemsMp(mpDraft) - (mpLineaRef.subtotal || 0)) > 0.01 && mpDraft.items.length"
-            class="mp-warn"
-          >
-            <v-icon size="15" color="var(--gold)">mdi-alert-outline</v-icon>
-            El total de productos no coincide con el subtotal de la línea ({{ formatMoneda(mpLineaRef.subtotal || 0) }})
-          </div>
-
-        </v-card-text>
-
-        <div class="wiz-footer">
-          <v-btn variant="text" @click="mpDialogOpen = false">Cancelar</v-btn>
-          <v-btn color="primary" variant="elevated" prepend-icon="mdi-check" @click="confirmarMateriaPrima">
-            Aceptar
-          </v-btn>
-        </div>
-      </v-card>
-    </v-dialog>
+    <template #acciones>
+    <v-btn color="primary" variant="elevated" prepend-icon="mdi-check" @click="confirmarMateriaPrima">Aceptar</v-btn>
+    </template>
+    </VentanaForm>
 
     <!-- ═══ COMPRAR POR PRESENTACIÓN (calcula la cantidad automáticamente) ═══ -->
     <VentanaForm
