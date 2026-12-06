@@ -372,7 +372,11 @@
 
           
       <template #acciones>
-      <v-btn color="primary" variant="elevated" :loading="guardando" @click="guardar"
+      <v-btn v-if="pasoForm === 0" color="primary" variant="elevated" append-icon="mdi-arrow-right"
+                    :disabled="!form.cc_destino || !form.fecha" @click="pasoForm = 1">
+                    Siguiente: Productos
+                  </v-btn>
+      <v-btn v-else color="primary" variant="elevated" :loading="guardando" @click="guardar"
                     :disabled="productosConCantidad === 0 || !form.cc_destino">
                     {{ editandoId ? 'Guardar Cambios' : 'Crear Orden' }}
                   </v-btn>
@@ -1328,6 +1332,7 @@ async function cargarPromedioVentas(ccDestino, fecha) {
 // Recargar grid cuando cambia cc_destino
 watch(() => form.value.cc_destino, (val) => {
   cantidades.value = {}
+  if (val && dlgForm.value && pasoForm.value === 0 && form.value.fecha) pasoForm.value = 1
   cargarGrid(val)
   verificarInventario(val)
   cargarPromedioVentas(val, form.value.fecha)
