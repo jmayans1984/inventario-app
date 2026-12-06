@@ -199,220 +199,205 @@
       </template>
 
       <!-- ══ DIÁLOGO: VINCULAR MANUALMENTE ══ -->
-      <v-dialog transition="rm-dialog" v-model="dlgNuevo" max-width="560">
-        <v-card class="ap-dlg">
-          <div class="ap-dlg-head">
-            <v-icon size="19" color="#C88A00">mdi-link-variant-plus</v-icon>
-            <span>Vincular artículo con producto</span>
-          </div>
-          <div class="ap-dlg-body">
-            <v-autocomplete
-              v-model="nuevoArticulo"
-              label="Artículo (el que usan las recetas) *"
-              variant="outlined" density="comfortable" hide-details class="mb-3"
-              :items="articulosLibres"
-              item-title="label" item-value="codigo"
-              prepend-inner-icon="mdi-silverware-fork-knife"
-              no-data-text="No hay artículos sin vincular"
-              clearable
-            />
-            <v-autocomplete
-              v-model="nuevoProducto"
-              label="Producto (el que compras y controlas en bodega) *"
-              variant="outlined" density="comfortable" hide-details
-              :items="productosLibres"
-              item-title="label" item-value="codigo"
-              prepend-inner-icon="mdi-package-variant"
-              no-data-text="No hay productos sin vincular"
-              clearable
-            />
+      <VentanaForm :open="dlgNuevo" :titulo="'VINCULAR ARTÍCULO CON PRODUCTO'" paso="Datos" :lateral="false" max-width="560" @update:open="v => dlgNuevo = v" @cerrar="dlgNuevo = false">
 
-            <v-text-field
-              v-model.number="nuevoFactor"
-              label="Factor: unidades del artículo por unidad del producto"
-              type="number" min="0.0001" step="any"
-              variant="outlined" density="comfortable" class="mt-3"
-              prepend-inner-icon="mdi-scale"
-              hide-details persistent-placeholder
-            />
-            <div class="ap-dlg-nota">
-              <v-icon size="14" color="#C88A00">mdi-information-outline</v-icon>
-              <span>
-                Deja <strong>1</strong> si ambos miden igual. Si la receta gasta kilos y el
-                producto viene en bultos de 25 kilos, pon <strong>25</strong>.
-              </span>
-            </div>
+                <div class="ap-dlg-body">
+                  <v-autocomplete
+                    v-model="nuevoArticulo"
+                    label="Artículo (el que usan las recetas) *"
+                    variant="outlined" density="comfortable" hide-details class="mb-3"
+                    :items="articulosLibres"
+                    item-title="label" item-value="codigo"
+                    prepend-inner-icon="mdi-silverware-fork-knife"
+                    no-data-text="No hay artículos sin vincular"
+                    clearable
+                  />
+                  <v-autocomplete
+                    v-model="nuevoProducto"
+                    label="Producto (el que compras y controlas en bodega) *"
+                    variant="outlined" density="comfortable" hide-details
+                    :items="productosLibres"
+                    item-title="label" item-value="codigo"
+                    prepend-inner-icon="mdi-package-variant"
+                    no-data-text="No hay productos sin vincular"
+                    clearable
+                  />
 
-            <div v-if="nuevoProductoObj" class="ap-dlg-nota">
-              <v-icon size="14" color="#C88A00">mdi-function-variant</v-icon>
-              <span>
-                Al vincular, el artículo quedará en
-                <strong>{{ money(nuevoFactorOk ? nuevoProductoObj.precio_costo / nuevoFactor : 0) }}</strong>
-                ({{ money(nuevoProductoObj.precio_costo) }} ÷ {{ num(nuevoFactor) }}),
-                y las recetas que lo usen tomarán ese valor en el próximo recálculo.
-              </span>
-            </div>
+                  <v-text-field
+                    v-model.number="nuevoFactor"
+                    label="Factor: unidades del artículo por unidad del producto"
+                    type="number" min="0.0001" step="any"
+                    variant="outlined" density="comfortable" class="mt-3"
+                    prepend-inner-icon="mdi-scale"
+                    hide-details persistent-placeholder
+                  />
+                  <div class="ap-dlg-nota">
+                    <v-icon size="14" color="#C88A00">mdi-information-outline</v-icon>
+                    <span>
+                      Deja <strong>1</strong> si ambos miden igual. Si la receta gasta kilos y el
+                      producto viene en bultos de 25 kilos, pon <strong>25</strong>.
+                    </span>
+                  </div>
 
-            <v-alert v-if="errorNuevo" type="error" variant="tonal" density="compact" class="mt-3">
-              {{ errorNuevo }}
-            </v-alert>
-          </div>
-          <div class="ap-dlg-foot">
-            <v-btn variant="text" @click="dlgNuevo = false">Cancelar</v-btn>
-            <v-btn
-              color="primary" variant="flat"
-              :loading="guardandoNuevo"
-              :disabled="!nuevoArticulo || !nuevoProducto || !nuevoFactorOk"
-              @click="guardarNuevo"
-            >
-              Vincular
-            </v-btn>
-          </div>
-        </v-card>
-      </v-dialog>
+                  <div v-if="nuevoProductoObj" class="ap-dlg-nota">
+                    <v-icon size="14" color="#C88A00">mdi-function-variant</v-icon>
+                    <span>
+                      Al vincular, el artículo quedará en
+                      <strong>{{ money(nuevoFactorOk ? nuevoProductoObj.precio_costo / nuevoFactor : 0) }}</strong>
+                      ({{ money(nuevoProductoObj.precio_costo) }} ÷ {{ num(nuevoFactor) }}),
+                      y las recetas que lo usen tomarán ese valor en el próximo recálculo.
+                    </span>
+                  </div>
+
+                  <v-alert v-if="errorNuevo" type="error" variant="tonal" density="compact" class="mt-3">
+                    {{ errorNuevo }}
+                  </v-alert>
+                </div>
+          
+      <template #acciones>
+      <v-btn
+                    color="primary" variant="flat"
+                    :loading="guardandoNuevo"
+                    :disabled="!nuevoArticulo || !nuevoProducto || !nuevoFactorOk"
+                    @click="guardarNuevo"
+                  >
+                    Vincular
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- ══ DIÁLOGO: FACTOR DE CONVERSIÓN ══ -->
-      <v-dialog transition="rm-dialog" v-model="dlgFactor" max-width="520">
-        <v-card class="ap-dlg">
-          <div class="ap-dlg-head">
-            <v-icon size="19" color="#C88A00">mdi-scale-balance</v-icon>
-            <span>{{ conv.modo === 'crear' ? 'Confirmar conversión de unidades' : 'Editar factor de conversión' }}</span>
-          </div>
-          <div class="ap-dlg-body">
-            <div class="ap-conv">
-              <div class="ap-conv-lado">
-                <span class="ap-conv-rol">ARTÍCULO · RECETAS</span>
-                <span class="ap-conv-nom">{{ conv.articulo_nombre }}</span>
-                <span class="ap-cod">se consume por {{ conv.articulo_und || '—' }}</span>
-              </div>
-              <v-icon size="17" color="rgba(var(--v-theme-on-surface),0.3)">mdi-arrow-left</v-icon>
-              <div class="ap-conv-lado">
-                <span class="ap-conv-rol">PRODUCTO · BODEGA</span>
-                <span class="ap-conv-nom">{{ conv.producto_nombre }}</span>
-                <span class="ap-cod">se compra por {{ conv.producto_und || '—' }} a {{ money(conv.producto_costo) }}</span>
-              </div>
-            </div>
+      <VentanaForm :open="dlgFactor" :titulo="((conv.modo === 'crear' ? 'Confirmar conversión de unidades' : 'Editar factor de conversión')).toUpperCase()" paso="Datos" :lateral="false" max-width="520" @update:open="v => dlgFactor = v" @cerrar="dlgFactor = false">
 
-            <!-- Equivalencias ya registradas en Presentaciones de compra -->
-            <div class="ap-pres">
-              <div class="ap-pres-lbl">
-                <v-icon size="13" color="#C88A00">mdi-package-variant-closed</v-icon>
-                Presentaciones registradas para este artículo
-                <button class="ap-pres-add" @click="abrirNuevaPres">
-                  <v-icon size="12">mdi-plus</v-icon> Agregar
-                </button>
-              </div>
-              <div v-if="presConv.length" class="ap-pres-chips">
-                <button
-                  v-for="p in presConv" :key="p.id"
-                  class="ap-pres-chip"
-                  :class="{ 'ap-pres-chip--calza': mismaUnidad(p.nombre_presentacion, conv.producto_und) }"
-                  @click="conv.factor = Number(p.contenido)"
-                >
-                  {{ p.nombre_presentacion }} = {{ num(p.contenido) }} {{ conv.articulo_und }}
-                </button>
-                <span v-if="!presConv.length" class="ap-pres-empty">Ninguna — usa Agregar para crear una</span>
-              </div>
-              <div v-else class="ap-pres-empty">Ninguna — usa Agregar para crear una</div>
-
-              <!-- Formulario inline para nueva presentación -->
-              <Transition name="pres-new">
-                <div v-if="showNuevaPres" class="ap-pres-form">
-                  <v-text-field
-                    v-model="nuevaPres.nombre"
-                    :label="`Nombre (ej: ${conv.producto_und || 'UNIDAD'})`"
-                    variant="outlined" density="compact" hide-details class="ap-pres-inp"
-                    :placeholder="conv.producto_und || 'UNIDAD'"
-                    @keyup.enter="guardarNuevaPres"
-                  />
-                  <v-text-field
-                    v-model.number="nuevaPres.contenido"
-                    :label="`Contenido en ${conv.articulo_und || 'unidad'}`"
-                    type="number" min="0.0001" step="any"
-                    variant="outlined" density="compact" hide-details class="ap-pres-inp"
-                    @keyup.enter="guardarNuevaPres"
-                  />
-                  <div class="ap-pres-form-btns">
-                    <button class="ap-pres-btn-cancel" @click="showNuevaPres = false">Cancelar</button>
-                    <button
-                      class="ap-pres-btn-save"
-                      :disabled="!nuevaPresOk || guardandoPres"
-                      @click="guardarNuevaPres"
-                    >
-                      <v-icon v-if="guardandoPres" size="13">mdi-loading mdi-spin</v-icon>
-                      Guardar
-                    </button>
+                <div class="ap-dlg-body">
+                  <div class="ap-conv">
+                    <div class="ap-conv-lado">
+                      <span class="ap-conv-rol">ARTÍCULO · RECETAS</span>
+                      <span class="ap-conv-nom">{{ conv.articulo_nombre }}</span>
+                      <span class="ap-cod">se consume por {{ conv.articulo_und || '—' }}</span>
+                    </div>
+                    <v-icon size="17" color="rgba(var(--v-theme-on-surface),0.3)">mdi-arrow-left</v-icon>
+                    <div class="ap-conv-lado">
+                      <span class="ap-conv-rol">PRODUCTO · BODEGA</span>
+                      <span class="ap-conv-nom">{{ conv.producto_nombre }}</span>
+                      <span class="ap-cod">se compra por {{ conv.producto_und || '—' }} a {{ money(conv.producto_costo) }}</span>
+                    </div>
                   </div>
-                  <span v-if="errorPres" class="ap-pres-err">{{ errorPres }}</span>
+
+                  <!-- Equivalencias ya registradas en Presentaciones de compra -->
+                  <div class="ap-pres">
+                    <div class="ap-pres-lbl">
+                      <v-icon size="13" color="#C88A00">mdi-package-variant-closed</v-icon>
+                      Presentaciones registradas para este artículo
+                      <button class="ap-pres-add" @click="abrirNuevaPres">
+                        <v-icon size="12">mdi-plus</v-icon> Agregar
+                      </button>
+                    </div>
+                    <div v-if="presConv.length" class="ap-pres-chips">
+                      <button
+                        v-for="p in presConv" :key="p.id"
+                        class="ap-pres-chip"
+                        :class="{ 'ap-pres-chip--calza': mismaUnidad(p.nombre_presentacion, conv.producto_und) }"
+                        @click="conv.factor = Number(p.contenido)"
+                      >
+                        {{ p.nombre_presentacion }} = {{ num(p.contenido) }} {{ conv.articulo_und }}
+                      </button>
+                      <span v-if="!presConv.length" class="ap-pres-empty">Ninguna — usa Agregar para crear una</span>
+                    </div>
+                    <div v-else class="ap-pres-empty">Ninguna — usa Agregar para crear una</div>
+
+                    <!-- Formulario inline para nueva presentación -->
+                    <Transition name="pres-new">
+                      <div v-if="showNuevaPres" class="ap-pres-form">
+                        <v-text-field
+                          v-model="nuevaPres.nombre"
+                          :label="`Nombre (ej: ${conv.producto_und || 'UNIDAD'})`"
+                          variant="outlined" density="compact" hide-details class="ap-pres-inp"
+                          :placeholder="conv.producto_und || 'UNIDAD'"
+                          @keyup.enter="guardarNuevaPres"
+                        />
+                        <v-text-field
+                          v-model.number="nuevaPres.contenido"
+                          :label="`Contenido en ${conv.articulo_und || 'unidad'}`"
+                          type="number" min="0.0001" step="any"
+                          variant="outlined" density="compact" hide-details class="ap-pres-inp"
+                          @keyup.enter="guardarNuevaPres"
+                        />
+                        <div class="ap-pres-form-btns">
+                          <button class="ap-pres-btn-cancel" @click="showNuevaPres = false">Cancelar</button>
+                          <button
+                            class="ap-pres-btn-save"
+                            :disabled="!nuevaPresOk || guardandoPres"
+                            @click="guardarNuevaPres"
+                          >
+                            <v-icon v-if="guardandoPres" size="13">mdi-loading mdi-spin</v-icon>
+                            Guardar
+                          </button>
+                        </div>
+                        <span v-if="errorPres" class="ap-pres-err">{{ errorPres }}</span>
+                      </div>
+                    </Transition>
+                  </div>
+
+                  <v-text-field
+                    v-model.number="conv.factor"
+                    :label="`¿Cuántos ${conv.articulo_und || 'unidades del artículo'} trae un ${conv.producto_und || 'unidad del producto'}?`"
+                    type="number" min="0.0001" step="any"
+                    variant="outlined" density="comfortable" class="mt-4"
+                    prepend-inner-icon="mdi-scale"
+                    hide-details="auto"
+                    :hint="conv.factor === 1 ? 'Factor 1 = ambos miden en la misma unidad' : ' '"
+                    persistent-hint
+                  />
+
+                  <div class="ap-conv-calc" :class="{ 'ap-conv-calc--bad': !factorOk }">
+                    <template v-if="factorOk">
+                      <v-icon size="15" color="#C88A00">mdi-function-variant</v-icon>
+                      <span>
+                        {{ money(conv.producto_costo) }} ÷ {{ num(conv.factor) }} =
+                        <strong>{{ money(costoConvertido) }}</strong> por {{ conv.articulo_und || 'unidad' }}
+                        <span v-if="conv.articulo_costo_actual" class="ap-conv-antes">
+                          (hoy el artículo vale {{ money(conv.articulo_costo_actual) }})
+                        </span>
+                        <span v-if="conv.origenFactor" class="ap-conv-origen">
+                          Factor tomado de {{ conv.origenFactor }} — corrígelo si no aplica.
+                        </span>
+                      </span>
+                    </template>
+                    <template v-else>
+                      <v-icon size="15" color="#ef4444">mdi-alert-circle-outline</v-icon>
+                      <span>El factor debe ser mayor que cero.</span>
+                    </template>
+                  </div>
+
+                  <v-alert v-if="errorFactor" type="error" variant="tonal" density="compact" class="mt-3">
+                    {{ errorFactor }}
+                  </v-alert>
                 </div>
-              </Transition>
-            </div>
-
-            <v-text-field
-              v-model.number="conv.factor"
-              :label="`¿Cuántos ${conv.articulo_und || 'unidades del artículo'} trae un ${conv.producto_und || 'unidad del producto'}?`"
-              type="number" min="0.0001" step="any"
-              variant="outlined" density="comfortable" class="mt-4"
-              prepend-inner-icon="mdi-scale"
-              hide-details="auto"
-              :hint="conv.factor === 1 ? 'Factor 1 = ambos miden en la misma unidad' : ' '"
-              persistent-hint
-            />
-
-            <div class="ap-conv-calc" :class="{ 'ap-conv-calc--bad': !factorOk }">
-              <template v-if="factorOk">
-                <v-icon size="15" color="#C88A00">mdi-function-variant</v-icon>
-                <span>
-                  {{ money(conv.producto_costo) }} ÷ {{ num(conv.factor) }} =
-                  <strong>{{ money(costoConvertido) }}</strong> por {{ conv.articulo_und || 'unidad' }}
-                  <span v-if="conv.articulo_costo_actual" class="ap-conv-antes">
-                    (hoy el artículo vale {{ money(conv.articulo_costo_actual) }})
-                  </span>
-                  <span v-if="conv.origenFactor" class="ap-conv-origen">
-                    Factor tomado de {{ conv.origenFactor }} — corrígelo si no aplica.
-                  </span>
-                </span>
-              </template>
-              <template v-else>
-                <v-icon size="15" color="#ef4444">mdi-alert-circle-outline</v-icon>
-                <span>El factor debe ser mayor que cero.</span>
-              </template>
-            </div>
-
-            <v-alert v-if="errorFactor" type="error" variant="tonal" density="compact" class="mt-3">
-              {{ errorFactor }}
-            </v-alert>
-          </div>
-          <div class="ap-dlg-foot">
-            <v-btn variant="text" @click="dlgFactor = false">Cancelar</v-btn>
-            <v-btn color="primary" variant="flat" :loading="guardandoFactor" :disabled="!factorOk" @click="guardarFactor">
-              {{ conv.modo === 'crear' ? 'Vincular' : 'Guardar y recalcular' }}
-            </v-btn>
-          </div>
-        </v-card>
-      </v-dialog>
+          
+      <template #acciones>
+      <v-btn color="primary" variant="flat" :loading="guardandoFactor" :disabled="!factorOk" @click="guardarFactor">
+                    {{ conv.modo === 'crear' ? 'Vincular' : 'Guardar y recalcular' }}
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- ══ DIÁLOGO: ELIMINAR ══ -->
-      <v-dialog transition="rm-dialog" v-model="dlgEliminar" max-width="440">
-        <v-card class="ap-dlg">
-          <div class="ap-dlg-head">
-            <v-icon size="19" color="#ef4444">mdi-link-variant-off</v-icon>
-            <span>Quitar vínculo</span>
-          </div>
-          <div class="ap-dlg-body">
-            <p class="ap-dlg-texto">
-              <strong>{{ aEliminar?.articulo_nombre }}</strong> dejará de estar vinculado con
-              <strong>{{ aEliminar?.producto_nombre }}</strong>.
-              Los costos actuales no cambian, pero de aquí en adelante las compras
-              registradas como producto ya no actualizarán el artículo.
-            </p>
-          </div>
-          <div class="ap-dlg-foot">
-            <v-btn variant="text" @click="dlgEliminar = false">Cancelar</v-btn>
-            <v-btn color="error" variant="flat" :loading="eliminando" @click="eliminar">Quitar vínculo</v-btn>
-          </div>
-        </v-card>
-      </v-dialog>
+      <VentanaForm :open="dlgEliminar" :titulo="'QUITAR VÍNCULO'" paso="Datos" :lateral="false" max-width="440" @update:open="v => dlgEliminar = v" @cerrar="dlgEliminar = false">
+
+                <div class="ap-dlg-body">
+                  <p class="ap-dlg-texto">
+                    <strong>{{ aEliminar?.articulo_nombre }}</strong> dejará de estar vinculado con
+                    <strong>{{ aEliminar?.producto_nombre }}</strong>.
+                    Los costos actuales no cambian, pero de aquí en adelante las compras
+                    registradas como producto ya no actualizarán el artículo.
+                  </p>
+                </div>
+          
+      <template #acciones>
+      <v-btn color="error" variant="flat" :loading="eliminando" @click="eliminar">Quitar vínculo</v-btn>
+      </template>
+      </VentanaForm>
 
       <v-snackbar v-model="snackOpen" :color="snackColor" timeout="4000">{{ snackMsg }}</v-snackbar>
     </div>
@@ -420,6 +405,7 @@
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

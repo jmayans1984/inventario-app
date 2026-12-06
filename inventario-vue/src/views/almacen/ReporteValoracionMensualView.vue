@@ -199,216 +199,186 @@
         </div>
 
         <!-- DIALOGS DE DETALLE -->
-        <v-dialog transition="rm-dialog" v-model="showDetalleInicial" max-width="700" scrollable>
-          <v-card rounded="lg">
-            <v-card-title class="d-flex align-center ga-2 pa-4" style="background:rgba(255,184,0,0.08)">
-              <v-icon color="primary">mdi-archive-outline</v-icon>
-              Detalle — Inventario Inicial
-            </v-card-title>
-            <v-card-text class="pa-4">
-              <p class="text-body-2 mb-3" style="color:rgba(var(--v-theme-on-surface),0.6)">
-                Es el cierre del mes anterior: la <b>toma física</b> registrada entre el
-                <b>{{ fmtFecha(data?.ventanas?.inicial?.ini) }}</b> y el <b>{{ fmtFecha(data?.ventanas?.inicial?.fin) }}</b>.
-                Los centros sin toma en esa ventana van en <b>$0</b>.
-              </p>
-              <table class="vm-table" v-if="data">
-                <thead>
-                  <tr>
-                    <th class="th-expand"></th>
-                    <th>CENTRO DE COSTO</th>
-                    <th>TOMA</th>
-                    <th class="tr">VALOR INICIAL</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <template v-for="c in data.centros" :key="'di-' + c.ccosto">
-                    <tr class="vm-tr vm-tr-expandible" @click="toggleExpand('inicial', c.ccosto)">
-                      <td class="td-expand">
-                        <v-icon v-if="centroTieneDetalle('inicial', c.ccosto)" size="18">
-                          {{ expandido('inicial', c.ccosto) ? 'mdi-chevron-down' : 'mdi-chevron-right' }}
-                        </v-icon>
-                      </td>
-                      <td class="font-weight-medium">
-                        {{ c.nombre }}
-                        <span v-if="c.esBodegaMaestra" class="badge-info">BODEGA MAESTRA</span>
-                      </td>
-                      <td>
-                        <span v-if="c.tomaInicial" class="text-dim">{{ fmtFecha(c.tomaInicial) }}</span>
-                        <span v-else class="badge-missing">SIN TOMA</span>
-                      </td>
-                      <td class="tr" :class="{ 'td-missing': !c.tomaInicial }">{{ fmt(c.valorInicial) }}</td>
-                    </tr>
-                    <tr v-if="expandido('inicial', c.ccosto)" class="vm-tr-detalle">
-                      <td colspan="4">
-                        <table class="vm-table vm-table-nested">
+        <VentanaForm :open="showDetalleInicial" :titulo="'DETALLE — INVENTARIO INICIAL'" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="700" @update:open="v => showDetalleInicial = v" @cerrar="showDetalleInicial = false">
+        <div class="pa-4">
+                      <p class="text-body-2 mb-3" style="color:rgba(var(--v-theme-on-surface),0.6)">
+                        Es el cierre del mes anterior: la <b>toma física</b> registrada entre el
+                        <b>{{ fmtFecha(data?.ventanas?.inicial?.ini) }}</b> y el <b>{{ fmtFecha(data?.ventanas?.inicial?.fin) }}</b>.
+                        Los centros sin toma en esa ventana van en <b>$0</b>.
+                      </p>
+                      <table class="vm-table" v-if="data">
+                        <thead>
+                          <tr>
+                            <th class="th-expand"></th>
+                            <th>CENTRO DE COSTO</th>
+                            <th>TOMA</th>
+                            <th class="tr">VALOR INICIAL</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <template v-for="c in data.centros" :key="'di-' + c.ccosto">
+                            <tr class="vm-tr vm-tr-expandible" @click="toggleExpand('inicial', c.ccosto)">
+                              <td class="td-expand">
+                                <v-icon v-if="centroTieneDetalle('inicial', c.ccosto)" size="18">
+                                  {{ expandido('inicial', c.ccosto) ? 'mdi-chevron-down' : 'mdi-chevron-right' }}
+                                </v-icon>
+                              </td>
+                              <td class="font-weight-medium">
+                                {{ c.nombre }}
+                                <span v-if="c.esBodegaMaestra" class="badge-info">BODEGA MAESTRA</span>
+                              </td>
+                              <td>
+                                <span v-if="c.tomaInicial" class="text-dim">{{ fmtFecha(c.tomaInicial) }}</span>
+                                <span v-else class="badge-missing">SIN TOMA</span>
+                              </td>
+                              <td class="tr" :class="{ 'td-missing': !c.tomaInicial }">{{ fmt(c.valorInicial) }}</td>
+                            </tr>
+                            <tr v-if="expandido('inicial', c.ccosto)" class="vm-tr-detalle">
+                              <td colspan="4">
+                                <table class="vm-table vm-table-nested">
+                                  <thead>
+                                    <tr>
+                                      <th>PRODUCTO</th>
+                                      <th class="tr">STOCK</th>
+                                      <th class="tr">COSTO UNIT.</th>
+                                      <th class="tr">VALOR</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <tr v-for="p in productosDeCentro('inicial', c.ccosto)" :key="p.codigo" class="vm-tr">
+                                      <td>{{ p.nombre }} <span class="text-dim">({{ p.codigo }})</span></td>
+                                      <td class="tr">{{ numFmt(p.stock) }} {{ p.und }}</td>
+                                      <td class="tr">{{ fmt(p.precio_costo) }}</td>
+                                      <td class="tr font-weight-medium">{{ fmt(p.valor) }}</td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </td>
+                            </tr>
+                          </template>
+                        </tbody>
+                        <tfoot>
+                          <tr class="vm-tr-total">
+                            <td></td>
+                            <td class="font-weight-bold">TOTAL</td>
+                            <td></td>
+                            <td class="tr font-weight-bold" style="color:var(--indigo)">{{ fmt(data.kpis.valorInicial) }}</td>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </div>
+        </VentanaForm>
+
+        <VentanaForm :open="showDetalleFinal" :titulo="'DETALLE — INVENTARIO FINAL'" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="700" @update:open="v => showDetalleFinal = v" @cerrar="showDetalleFinal = false">
+        <div class="pa-4">
+                      <p class="text-body-2 mb-3" style="color:rgba(var(--v-theme-on-surface),0.6)">
+                        Es el cierre del mes: la <b>toma física</b> registrada entre el
+                        <b>{{ fmtFecha(data?.ventanas?.final?.ini) }}</b> y el <b>{{ fmtFecha(data?.ventanas?.final?.fin) }}</b>.
+                        Como el servicio es nocturno, la toma puede hacerse la mañana siguiente al cierre.
+                        Los centros sin toma en esa ventana van en <b>$0</b>.
+                      </p>
+                      <table class="vm-table" v-if="data">
+                        <thead>
+                          <tr>
+                            <th class="th-expand"></th>
+                            <th>CENTRO DE COSTO</th>
+                            <th>TOMA</th>
+                            <th class="tr">VALOR FINAL</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <template v-for="c in data.centros" :key="'df-' + c.ccosto">
+                            <tr class="vm-tr vm-tr-expandible" @click="toggleExpand('final', c.ccosto)">
+                              <td class="td-expand">
+                                <v-icon v-if="centroTieneDetalle('final', c.ccosto)" size="18">
+                                  {{ expandido('final', c.ccosto) ? 'mdi-chevron-down' : 'mdi-chevron-right' }}
+                                </v-icon>
+                              </td>
+                              <td class="font-weight-medium">
+                                {{ c.nombre }}
+                                <span v-if="c.esBodegaMaestra" class="badge-info">BODEGA MAESTRA</span>
+                              </td>
+                              <td>
+                                <span v-if="c.tomaFinal" class="text-dim">{{ fmtFecha(c.tomaFinal) }}</span>
+                                <span v-else class="badge-missing">SIN TOMA</span>
+                              </td>
+                              <td class="tr" :class="{ 'td-missing': !c.tomaFinal }">{{ fmt(c.valorFinal) }}</td>
+                            </tr>
+                            <tr v-if="expandido('final', c.ccosto)" class="vm-tr-detalle">
+                              <td colspan="4">
+                                <table class="vm-table vm-table-nested">
+                                  <thead>
+                                    <tr>
+                                      <th>PRODUCTO</th>
+                                      <th class="tr">STOCK</th>
+                                      <th class="tr">COSTO UNIT.</th>
+                                      <th class="tr">VALOR</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <tr v-for="p in productosDeCentro('final', c.ccosto)" :key="p.codigo" class="vm-tr">
+                                      <td>{{ p.nombre }} <span class="text-dim">({{ p.codigo }})</span></td>
+                                      <td class="tr">{{ numFmt(p.stock) }} {{ p.und }}</td>
+                                      <td class="tr">{{ fmt(p.precio_costo) }}</td>
+                                      <td class="tr font-weight-medium">{{ fmt(p.valor) }}</td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                              </td>
+                            </tr>
+                          </template>
+                        </tbody>
+                        <tfoot>
+                          <tr class="vm-tr-total">
+                            <td></td>
+                            <td class="font-weight-bold">TOTAL</td>
+                            <td></td>
+                            <td class="tr font-weight-bold" style="color:var(--indigo)">{{ fmt(data.kpis.valorFinal) }}</td>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </div>
+        </VentanaForm>
+
+        <VentanaForm :open="showDetalleCompras" :titulo="'DETALLE — COMPRAS DEL MES'" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="850" @update:open="v => showDetalleCompras = v" @cerrar="showDetalleCompras = false">
+        <div class="pa-4">
+                      <p class="text-body-2 mb-3" style="color:rgba(var(--v-theme-on-surface),0.6)">
+                        Suma de todos los gastos registrados en la <b>cuenta contable de materia prima</b> durante el período.
+                        Incluye {{ data?.gastosMP?.length || 0 }} gasto(s).
+                      </p>
+                      <div class="vm-table-wrap">
+                        <table class="vm-table" v-if="data?.gastosMP?.length">
                           <thead>
                             <tr>
-                              <th>PRODUCTO</th>
-                              <th class="tr">STOCK</th>
-                              <th class="tr">COSTO UNIT.</th>
-                              <th class="tr">VALOR</th>
+                              <th>FECHA</th>
+                              <th>CÓDIGO</th>
+                              <th>PROVEEDOR</th>
+                              <th>CONCEPTO</th>
+                              <th>FACTURA</th>
+                              <th class="tr">TOTAL</th>
                             </tr>
                           </thead>
                           <tbody>
-                            <tr v-for="p in productosDeCentro('inicial', c.ccosto)" :key="p.codigo" class="vm-tr">
-                              <td>{{ p.nombre }} <span class="text-dim">({{ p.codigo }})</span></td>
-                              <td class="tr">{{ numFmt(p.stock) }} {{ p.und }}</td>
-                              <td class="tr">{{ fmt(p.precio_costo) }}</td>
-                              <td class="tr font-weight-medium">{{ fmt(p.valor) }}</td>
+                            <tr v-for="g in data.gastosMP" :key="'dc-' + g.codigo" class="vm-tr">
+                              <td>{{ g.fecha?.slice(0, 10) }}</td>
+                              <td class="text-dim">{{ g.codigo }}</td>
+                              <td>{{ g.proveedor_nombre }}</td>
+                              <td class="text-dim">{{ g.concepto }}</td>
+                              <td class="text-dim">{{ g.factura || '—' }}</td>
+                              <td class="tr">{{ fmt(g.total) }}</td>
                             </tr>
                           </tbody>
-                        </table>
-                      </td>
-                    </tr>
-                  </template>
-                </tbody>
-                <tfoot>
-                  <tr class="vm-tr-total">
-                    <td></td>
-                    <td class="font-weight-bold">TOTAL</td>
-                    <td></td>
-                    <td class="tr font-weight-bold" style="color:var(--indigo)">{{ fmt(data.kpis.valorInicial) }}</td>
-                  </tr>
-                </tfoot>
-              </table>
-            </v-card-text>
-            <v-card-actions class="pa-4 pt-0">
-              <v-spacer />
-              <v-btn variant="flat" color="primary" @click="showDetalleInicial = false">Cerrar</v-btn>
-            </v-card-actions>
-          </v-card>
-        </v-dialog>
-
-        <v-dialog transition="rm-dialog" v-model="showDetalleFinal" max-width="700" scrollable>
-          <v-card rounded="lg">
-            <v-card-title class="d-flex align-center ga-2 pa-4" style="background:rgba(255,184,0,0.08)">
-              <v-icon color="primary">mdi-archive-check-outline</v-icon>
-              Detalle — Inventario Final
-            </v-card-title>
-            <v-card-text class="pa-4">
-              <p class="text-body-2 mb-3" style="color:rgba(var(--v-theme-on-surface),0.6)">
-                Es el cierre del mes: la <b>toma física</b> registrada entre el
-                <b>{{ fmtFecha(data?.ventanas?.final?.ini) }}</b> y el <b>{{ fmtFecha(data?.ventanas?.final?.fin) }}</b>.
-                Como el servicio es nocturno, la toma puede hacerse la mañana siguiente al cierre.
-                Los centros sin toma en esa ventana van en <b>$0</b>.
-              </p>
-              <table class="vm-table" v-if="data">
-                <thead>
-                  <tr>
-                    <th class="th-expand"></th>
-                    <th>CENTRO DE COSTO</th>
-                    <th>TOMA</th>
-                    <th class="tr">VALOR FINAL</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <template v-for="c in data.centros" :key="'df-' + c.ccosto">
-                    <tr class="vm-tr vm-tr-expandible" @click="toggleExpand('final', c.ccosto)">
-                      <td class="td-expand">
-                        <v-icon v-if="centroTieneDetalle('final', c.ccosto)" size="18">
-                          {{ expandido('final', c.ccosto) ? 'mdi-chevron-down' : 'mdi-chevron-right' }}
-                        </v-icon>
-                      </td>
-                      <td class="font-weight-medium">
-                        {{ c.nombre }}
-                        <span v-if="c.esBodegaMaestra" class="badge-info">BODEGA MAESTRA</span>
-                      </td>
-                      <td>
-                        <span v-if="c.tomaFinal" class="text-dim">{{ fmtFecha(c.tomaFinal) }}</span>
-                        <span v-else class="badge-missing">SIN TOMA</span>
-                      </td>
-                      <td class="tr" :class="{ 'td-missing': !c.tomaFinal }">{{ fmt(c.valorFinal) }}</td>
-                    </tr>
-                    <tr v-if="expandido('final', c.ccosto)" class="vm-tr-detalle">
-                      <td colspan="4">
-                        <table class="vm-table vm-table-nested">
-                          <thead>
-                            <tr>
-                              <th>PRODUCTO</th>
-                              <th class="tr">STOCK</th>
-                              <th class="tr">COSTO UNIT.</th>
-                              <th class="tr">VALOR</th>
+                          <tfoot>
+                            <tr class="vm-tr-total">
+                              <td colspan="5" class="font-weight-bold">TOTAL COMPRAS MP</td>
+                              <td class="tr font-weight-bold" style="color:var(--indigo)">{{ fmt(data.kpis.compras) }}</td>
                             </tr>
-                          </thead>
-                          <tbody>
-                            <tr v-for="p in productosDeCentro('final', c.ccosto)" :key="p.codigo" class="vm-tr">
-                              <td>{{ p.nombre }} <span class="text-dim">({{ p.codigo }})</span></td>
-                              <td class="tr">{{ numFmt(p.stock) }} {{ p.und }}</td>
-                              <td class="tr">{{ fmt(p.precio_costo) }}</td>
-                              <td class="tr font-weight-medium">{{ fmt(p.valor) }}</td>
-                            </tr>
-                          </tbody>
+                          </tfoot>
                         </table>
-                      </td>
-                    </tr>
-                  </template>
-                </tbody>
-                <tfoot>
-                  <tr class="vm-tr-total">
-                    <td></td>
-                    <td class="font-weight-bold">TOTAL</td>
-                    <td></td>
-                    <td class="tr font-weight-bold" style="color:var(--indigo)">{{ fmt(data.kpis.valorFinal) }}</td>
-                  </tr>
-                </tfoot>
-              </table>
-            </v-card-text>
-            <v-card-actions class="pa-4 pt-0">
-              <v-spacer />
-              <v-btn variant="flat" color="primary" @click="showDetalleFinal = false">Cerrar</v-btn>
-            </v-card-actions>
-          </v-card>
-        </v-dialog>
-
-        <v-dialog transition="rm-dialog" v-model="showDetalleCompras" max-width="850" scrollable>
-          <v-card rounded="lg">
-            <v-card-title class="d-flex align-center ga-2 pa-4" style="background:rgba(14,165,233,0.08)">
-              <v-icon color="primary">mdi-truck-fast-outline</v-icon>
-              Detalle — Compras del Mes
-            </v-card-title>
-            <v-card-text class="pa-4">
-              <p class="text-body-2 mb-3" style="color:rgba(var(--v-theme-on-surface),0.6)">
-                Suma de todos los gastos registrados en la <b>cuenta contable de materia prima</b> durante el período.
-                Incluye {{ data?.gastosMP?.length || 0 }} gasto(s).
-              </p>
-              <div class="vm-table-wrap">
-                <table class="vm-table" v-if="data?.gastosMP?.length">
-                  <thead>
-                    <tr>
-                      <th>FECHA</th>
-                      <th>CÓDIGO</th>
-                      <th>PROVEEDOR</th>
-                      <th>CONCEPTO</th>
-                      <th>FACTURA</th>
-                      <th class="tr">TOTAL</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr v-for="g in data.gastosMP" :key="'dc-' + g.codigo" class="vm-tr">
-                      <td>{{ g.fecha?.slice(0, 10) }}</td>
-                      <td class="text-dim">{{ g.codigo }}</td>
-                      <td>{{ g.proveedor_nombre }}</td>
-                      <td class="text-dim">{{ g.concepto }}</td>
-                      <td class="text-dim">{{ g.factura || '—' }}</td>
-                      <td class="tr">{{ fmt(g.total) }}</td>
-                    </tr>
-                  </tbody>
-                  <tfoot>
-                    <tr class="vm-tr-total">
-                      <td colspan="5" class="font-weight-bold">TOTAL COMPRAS MP</td>
-                      <td class="tr font-weight-bold" style="color:var(--indigo)">{{ fmt(data.kpis.compras) }}</td>
-                    </tr>
-                  </tfoot>
-                </table>
-                <p v-else class="text-body-2" style="color:rgba(var(--v-theme-on-surface),0.45)">No hay gastos registrados en esta cuenta para el período.</p>
-              </div>
-            </v-card-text>
-            <v-card-actions class="pa-4 pt-0">
-              <v-spacer />
-              <v-btn variant="flat" color="primary" @click="showDetalleCompras = false">Cerrar</v-btn>
-            </v-card-actions>
-          </v-card>
-        </v-dialog>
+                        <p v-else class="text-body-2" style="color:rgba(var(--v-theme-on-surface),0.45)">No hay gastos registrados en esta cuenta para el período.</p>
+                      </div>
+                    </div>
+        </VentanaForm>
 
         <!-- FILA 2: Asignación de consumo MP por centro de costo -->
         <div class="vm-card vm-card-full">
@@ -630,6 +600,7 @@
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import MainLayout from '../../components/layouts/MainLayout.vue'

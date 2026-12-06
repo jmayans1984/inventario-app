@@ -181,225 +181,199 @@
         </div>
 
       <!-- ═══════════ DIALOG OCR ═══════════ -->
-      <v-dialog transition="rm-dialog" v-model="dlgOcr" max-width="860" scrollable>
-        <v-card rounded="xl">
-          <!-- Header -->
-          <div class="ocr-dlg-header">
-            <div class="d-flex align-center gap-3">
-              <div class="ocr-icon-wrap"><v-icon size="20" color="white">mdi-text-recognition</v-icon></div>
-              <div>
-                <div class="ocr-dlg-title">IMPORTAR POR FOTO / OCR</div>
-                <div class="ocr-dlg-sub">Fotografía la remisión o lista de entrega</div>
-              </div>
-            </div>
-            <v-btn icon size="small" variant="text" @click="cerrarOcr"><v-icon>mdi-close</v-icon></v-btn>
-          </div>
+      <VentanaForm :open="dlgOcr" :titulo="'IMPORTAR POR FOTO / OCR'" :subtitulo="'Fotografía la remisión o lista de entrega'" paso="Datos" :lateral="false" max-width="860" @update:open="v => dlgOcr = v" @cerrar="cerrarOcr">
 
-          <!-- Stepper visual -->
-          <div class="ocr-steps">
-            <div class="ocr-step" :class="{ active: ocrPaso === 1, done: ocrPaso > 1 }">
-              <div class="ocr-step-num">{{ ocrPaso > 1 ? '✓' : '1' }}</div>
-              <span>Capturar</span>
-            </div>
-            <div class="ocr-step-line" :class="{ done: ocrPaso > 1 }" />
-            <div class="ocr-step" :class="{ active: ocrPaso === 2, done: ocrPaso > 2 }">
-              <div class="ocr-step-num">{{ ocrPaso > 2 ? '✓' : '2' }}</div>
-              <span>Procesar</span>
-            </div>
-            <div class="ocr-step-line" :class="{ done: ocrPaso > 2 }" />
-            <div class="ocr-step" :class="{ active: ocrPaso === 3 }">
-              <div class="ocr-step-num">3</div>
-              <span>Revisar</span>
-            </div>
-          </div>
 
-          <v-card-text class="pa-5">
-
-            <!-- ── PASO 1: Captura ── -->
-            <div v-if="ocrPaso === 1">
-              <div
-                class="ocr-dropzone"
-                :class="{ 'ocr-dropzone--preview': ocrPreview }"
-                @click="$refs.ocrFileInput.click()"
-                @dragover.prevent
-                @drop.prevent="onOcrDrop"
-              >
-                <img v-if="ocrPreview" :src="ocrPreview" class="ocr-img-preview" alt="preview" />
-                <div v-else class="ocr-dropzone-inner">
-                  <v-icon size="48" color="primary" class="mb-3">mdi-image-plus</v-icon>
-                  <p class="ocr-drop-txt">Haz clic o arrastra la foto aquí</p>
-                  <p class="ocr-drop-sub">JPG, PNG, WEBP · también puedes usar la cámara</p>
-                  <v-btn class="mt-4" color="primary" variant="tonal" size="small" prepend-icon="mdi-camera">
-                    Abrir cámara
-                  </v-btn>
+                <!-- Stepper visual -->
+                <div class="ocr-steps">
+                  <div class="ocr-step" :class="{ active: ocrPaso === 1, done: ocrPaso > 1 }">
+                    <div class="ocr-step-num">{{ ocrPaso > 1 ? '✓' : '1' }}</div>
+                    <span>Capturar</span>
+                  </div>
+                  <div class="ocr-step-line" :class="{ done: ocrPaso > 1 }" />
+                  <div class="ocr-step" :class="{ active: ocrPaso === 2, done: ocrPaso > 2 }">
+                    <div class="ocr-step-num">{{ ocrPaso > 2 ? '✓' : '2' }}</div>
+                    <span>Procesar</span>
+                  </div>
+                  <div class="ocr-step-line" :class="{ done: ocrPaso > 2 }" />
+                  <div class="ocr-step" :class="{ active: ocrPaso === 3 }">
+                    <div class="ocr-step-num">3</div>
+                    <span>Revisar</span>
+                  </div>
                 </div>
-              </div>
 
-              <!-- Inputs ocultos -->
-              <input ref="ocrFileInput" type="file" accept="image/*" style="display:none"
-                @change="onOcrFile" />
+                <v-card-text class="pa-5">
 
-              <div v-if="ocrPreview" class="d-flex gap-2 mt-3 justify-center">
-                <v-btn variant="tonal" color="grey" size="small" prepend-icon="mdi-refresh"
-                  @click="ocrPreview=''; ocrImagen=null">
-                  Cambiar imagen
-                </v-btn>
-                <v-btn color="primary" variant="flat" size="small" prepend-icon="mdi-text-recognition"
-                  @click="procesarOcr">
-                  Procesar OCR
-                </v-btn>
-              </div>
+                  <!-- ── PASO 1: Captura ── -->
+                  <div v-if="ocrPaso === 1">
+                    <div
+                      class="ocr-dropzone"
+                      :class="{ 'ocr-dropzone--preview': ocrPreview }"
+                      @click="$refs.ocrFileInput.click()"
+                      @dragover.prevent
+                      @drop.prevent="onOcrDrop"
+                    >
+                      <img v-if="ocrPreview" :src="ocrPreview" class="ocr-img-preview" alt="preview" />
+                      <div v-else class="ocr-dropzone-inner">
+                        <v-icon size="48" color="primary" class="mb-3">mdi-image-plus</v-icon>
+                        <p class="ocr-drop-txt">Haz clic o arrastra la foto aquí</p>
+                        <p class="ocr-drop-sub">JPG, PNG, WEBP · también puedes usar la cámara</p>
+                        <v-btn class="mt-4" color="primary" variant="tonal" size="small" prepend-icon="mdi-camera">
+                          Abrir cámara
+                        </v-btn>
+                      </div>
+                    </div>
 
-              <v-alert type="info" variant="tonal" density="compact" class="mt-4" icon="mdi-lightbulb-outline">
-                <strong>Consejo:</strong> Fotografía la remisión de frente, con buena luz y sin sombras.
-                Funciona mejor con texto impreso que con manuscrito.
-              </v-alert>
-            </div>
+                    <!-- Inputs ocultos -->
+                    <input ref="ocrFileInput" type="file" accept="image/*" style="display:none"
+                      @change="onOcrFile" />
 
-            <!-- ── PASO 2: Procesando ── -->
-            <div v-if="ocrPaso === 2" class="ocr-processing">
-              <v-icon size="56" color="primary" class="mb-4">mdi-text-recognition</v-icon>
-              <p class="ocr-proc-txt">Reconociendo texto...</p>
-              <v-progress-linear :model-value="ocrProgreso" color="primary" height="8" rounded class="mt-4" style="max-width:400px" />
-              <p class="ocr-proc-sub mt-2">{{ ocrProgreso }}% completado</p>
-            </div>
-
-            <!-- ── PASO 3: Revisión ── -->
-            <div v-if="ocrPaso === 3">
-              <div class="ocr-review-header">
-                <div class="ocr-review-stats">
-                  <v-chip color="primary" size="small" variant="tonal" prepend-icon="mdi-format-list-bulleted">
-                    {{ ocrItems.length }} líneas detectadas
-                  </v-chip>
-                  <v-chip color="success" size="small" variant="tonal" prepend-icon="mdi-check-circle">
-                    {{ ocrItems.filter(i => i.productoEdit).length }} coincidencias
-                  </v-chip>
-                  <v-chip color="warning" size="small" variant="tonal" prepend-icon="mdi-alert">
-                    {{ ocrItems.filter(i => !i.productoEdit).length }} sin coincidencia
-                  </v-chip>
-                </div>
-                <v-btn variant="text" size="small" prepend-icon="mdi-arrow-left" @click="ocrPaso=1">
-                  Nueva foto
-                </v-btn>
-              </div>
-
-              <div v-if="ocrItems.length === 0" class="ocr-empty">
-                <v-icon size="40" color="warning">mdi-text-search</v-icon>
-                <p>No se detectaron productos. Intenta con otra foto.</p>
-              </div>
-
-              <table v-else class="ocr-table">
-                <thead>
-                  <tr>
-                    <th>TEXTO OCR</th>
-                    <th>PRODUCTO DEL SISTEMA</th>
-                    <th style="width:100px">CANTIDAD</th>
-                    <th style="width:90px">CONFIANZA</th>
-                    <th style="width:44px"></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="(item, i) in ocrItems" :key="i"
-                    :class="{ 'ocr-row-ok': item.productoEdit, 'ocr-row-warn': !item.productoEdit }">
-                    <td class="ocr-td-raw">{{ item.textoOcr }}</td>
-                    <td class="ocr-td-prod">
-                      <v-autocomplete
-                        v-model="item.productoEdit"
-                        :items="productosConControl"
-                        item-title="nombre"
-                        return-object
-                        variant="outlined"
-                        density="compact"
-                        hide-details
-                        clearable
-                        placeholder="Seleccionar producto..."
-                        style="min-width:200px"
-                      />
-                    </td>
-                    <td class="ocr-td-cant">
-                      <input v-model.number="item.cantidadEdit" type="number" min="0" step="0.01"
-                        class="ocr-cant-input" />
-                    </td>
-                    <td class="ocr-td-conf">
-                      <v-chip
-                        :color="item.confianza >= 0.7 ? 'success' : item.confianza >= 0.4 ? 'warning' : 'error'"
-                        size="x-small" variant="tonal">
-                        {{ item.productoEdit ? Math.round(item.confianza * 100) + '%' : 'Manual' }}
-                      </v-chip>
-                    </td>
-                    <td>
-                      <v-btn icon size="x-small" variant="text" color="error"
-                        @click="ocrItems.splice(i, 1)">
-                        <v-icon size="14">mdi-delete-outline</v-icon>
+                    <div v-if="ocrPreview" class="d-flex gap-2 mt-3 justify-center">
+                      <v-btn variant="tonal" color="grey" size="small" prepend-icon="mdi-refresh"
+                        @click="ocrPreview=''; ocrImagen=null">
+                        Cambiar imagen
                       </v-btn>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </v-card-text>
+                      <v-btn color="primary" variant="flat" size="small" prepend-icon="mdi-text-recognition"
+                        @click="procesarOcr">
+                        Procesar OCR
+                      </v-btn>
+                    </div>
 
-          <!-- Footer del dialog -->
-          <v-divider />
-          <v-card-actions class="pa-4 d-flex gap-2">
-            <v-btn variant="text" @click="cerrarOcr">Cancelar</v-btn>
-            <v-spacer />
-            <v-btn v-if="ocrPaso === 3 && ocrItems.some(i => i.productoEdit && i.cantidadEdit > 0)"
-              color="primary" variant="flat" rounded="lg" prepend-icon="mdi-table-arrow-down"
-              @click="aplicarOcr">
-              Aplicar al Grid ({{ ocrItems.filter(i => i.productoEdit && i.cantidadEdit > 0).length }} productos)
-            </v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
+                    <v-alert type="info" variant="tonal" density="compact" class="mt-4" icon="mdi-lightbulb-outline">
+                      <strong>Consejo:</strong> Fotografía la remisión de frente, con buena luz y sin sombras.
+                      Funciona mejor con texto impreso que con manuscrito.
+                    </v-alert>
+                  </div>
+
+                  <!-- ── PASO 2: Procesando ── -->
+                  <div v-if="ocrPaso === 2" class="ocr-processing">
+                    <v-icon size="56" color="primary" class="mb-4">mdi-text-recognition</v-icon>
+                    <p class="ocr-proc-txt">Reconociendo texto...</p>
+                    <v-progress-linear :model-value="ocrProgreso" color="primary" height="8" rounded class="mt-4" style="max-width:400px" />
+                    <p class="ocr-proc-sub mt-2">{{ ocrProgreso }}% completado</p>
+                  </div>
+
+                  <!-- ── PASO 3: Revisión ── -->
+                  <div v-if="ocrPaso === 3">
+                    <div class="ocr-review-header">
+                      <div class="ocr-review-stats">
+                        <v-chip color="primary" size="small" variant="tonal" prepend-icon="mdi-format-list-bulleted">
+                          {{ ocrItems.length }} líneas detectadas
+                        </v-chip>
+                        <v-chip color="success" size="small" variant="tonal" prepend-icon="mdi-check-circle">
+                          {{ ocrItems.filter(i => i.productoEdit).length }} coincidencias
+                        </v-chip>
+                        <v-chip color="warning" size="small" variant="tonal" prepend-icon="mdi-alert">
+                          {{ ocrItems.filter(i => !i.productoEdit).length }} sin coincidencia
+                        </v-chip>
+                      </div>
+                      <v-btn variant="text" size="small" prepend-icon="mdi-arrow-left" @click="ocrPaso=1">
+                        Nueva foto
+                      </v-btn>
+                    </div>
+
+                    <div v-if="ocrItems.length === 0" class="ocr-empty">
+                      <v-icon size="40" color="warning">mdi-text-search</v-icon>
+                      <p>No se detectaron productos. Intenta con otra foto.</p>
+                    </div>
+
+                    <table v-else class="ocr-table">
+                      <thead>
+                        <tr>
+                          <th>TEXTO OCR</th>
+                          <th>PRODUCTO DEL SISTEMA</th>
+                          <th style="width:100px">CANTIDAD</th>
+                          <th style="width:90px">CONFIANZA</th>
+                          <th style="width:44px"></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr v-for="(item, i) in ocrItems" :key="i"
+                          :class="{ 'ocr-row-ok': item.productoEdit, 'ocr-row-warn': !item.productoEdit }">
+                          <td class="ocr-td-raw">{{ item.textoOcr }}</td>
+                          <td class="ocr-td-prod">
+                            <v-autocomplete
+                              v-model="item.productoEdit"
+                              :items="productosConControl"
+                              item-title="nombre"
+                              return-object
+                              variant="outlined"
+                              density="compact"
+                              hide-details
+                              clearable
+                              placeholder="Seleccionar producto..."
+                              style="min-width:200px"
+                            />
+                          </td>
+                          <td class="ocr-td-cant">
+                            <input v-model.number="item.cantidadEdit" type="number" min="0" step="0.01"
+                              class="ocr-cant-input" />
+                          </td>
+                          <td class="ocr-td-conf">
+                            <v-chip
+                              :color="item.confianza >= 0.7 ? 'success' : item.confianza >= 0.4 ? 'warning' : 'error'"
+                              size="x-small" variant="tonal">
+                              {{ item.productoEdit ? Math.round(item.confianza * 100) + '%' : 'Manual' }}
+                            </v-chip>
+                          </td>
+                          <td>
+                            <v-btn icon size="x-small" variant="text" color="error"
+                              @click="ocrItems.splice(i, 1)">
+                              <v-icon size="14">mdi-delete-outline</v-icon>
+                            </v-btn>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </v-card-text>
+
+                <!-- Footer del dialog -->
+          
+      <template #acciones>
+      <v-btn v-if="ocrPaso === 3 && ocrItems.some(i => i.productoEdit && i.cantidadEdit > 0)"
+                    color="primary" variant="flat" rounded="lg" prepend-icon="mdi-table-arrow-down"
+                    @click="aplicarOcr">
+                    Aplicar al Grid ({{ ocrItems.filter(i => i.productoEdit && i.cantidadEdit > 0).length }} productos)
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- ═══════════ DIALOG PRODUCTOS BODEGA MAESTRA ═══════════ -->
-      <v-dialog transition="rm-dialog" v-model="dlgProductosBodega" max-width="620" scrollable>
-        <v-card rounded="xl">
-          <div class="ocr-dlg-header gi-dlg-dark">
-            <div class="d-flex align-center gap-3">
-              <div class="ocr-icon-wrap"><v-icon size="20" color="white">mdi-warehouse</v-icon></div>
-              <div>
-                <div class="ocr-dlg-title">PRODUCTOS DE BODEGA MAESTRA</div>
-                <div class="ocr-dlg-sub">Toca un producto para ubicarlo en el grid</div>
-              </div>
-            </div>
-            <v-btn icon size="small" variant="text" @click="dlgProductosBodega=false"><v-icon color="white">mdi-close</v-icon></v-btn>
-          </div>
-          <v-card-text class="pa-4">
-            <v-text-field
-              v-model="buscarProductoPopup"
-              density="compact"
-              variant="outlined"
-              hide-details
-              clearable
-              autofocus
-              placeholder="Buscar producto..."
-              prepend-inner-icon="mdi-magnify"
-              class="mb-3"
-            />
-            <div v-if="productosBodegaAgrupados.length === 0" class="text-center pa-6" style="color:rgba(var(--v-theme-on-surface),.4)">
-              <v-icon size="32">mdi-package-variant-closed</v-icon>
-              <p style="margin:6px 0 0;font-size:13px">Sin resultados</p>
-            </div>
-            <div v-else style="max-height:55vh;overflow-y:auto">
-              <div v-for="grupo in productosBodegaAgrupados" :key="grupo.key" class="mb-2">
-                <div class="popup-grupo-header">{{ grupo.nombre }}</div>
-                <div
-                  v-for="p in grupo.items"
-                  :key="p.codigo"
-                  class="popup-prod-item"
-                  @click="seleccionarProductoPopup(p)"
-                >
-                  <span class="badge-cod">{{ p.codigo }}</span>
-                  <span class="popup-prod-nombre">{{ p.nombre }}</span>
-                  <span class="badge-und">{{ p.und }}</span>
+      <VentanaForm :open="dlgProductosBodega" :titulo="'PRODUCTOS DE BODEGA MAESTRA'" :subtitulo="'Toca un producto para ubicarlo en el grid'" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="620" @update:open="v => dlgProductosBodega = v" @cerrar="dlgProductosBodega=false">
+      <div class="pa-4">
+                  <v-text-field
+                    v-model="buscarProductoPopup"
+                    density="compact"
+                    variant="outlined"
+                    hide-details
+                    clearable
+                    autofocus
+                    placeholder="Buscar producto..."
+                    prepend-inner-icon="mdi-magnify"
+                    class="mb-3"
+                  />
+                  <div v-if="productosBodegaAgrupados.length === 0" class="text-center pa-6" style="color:rgba(var(--v-theme-on-surface),.4)">
+                    <v-icon size="32">mdi-package-variant-closed</v-icon>
+                    <p style="margin:6px 0 0;font-size:13px">Sin resultados</p>
+                  </div>
+                  <div v-else style="max-height:55vh;overflow-y:auto">
+                    <div v-for="grupo in productosBodegaAgrupados" :key="grupo.key" class="mb-2">
+                      <div class="popup-grupo-header">{{ grupo.nombre }}</div>
+                      <div
+                        v-for="p in grupo.items"
+                        :key="p.codigo"
+                        class="popup-prod-item"
+                        @click="seleccionarProductoPopup(p)"
+                      >
+                        <span class="badge-cod">{{ p.codigo }}</span>
+                        <span class="popup-prod-nombre">{{ p.nombre }}</span>
+                        <span class="badge-und">{{ p.und }}</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </v-card-text>
-        </v-card>
-      </v-dialog>
+      </VentanaForm>
 
         <!-- Sin CC seleccionado -->
         <div v-if="!ccOrigen" class="gi-loading">
@@ -549,174 +523,148 @@
       </v-dialog>
 
       <!-- ══════════════ DIALOG DE CONFLICTO ══════════════ -->
-      <v-dialog transition="rm-dialog" v-model="dlgConflicto" max-width="480">
-        <v-card rounded="lg">
-          <v-card-title class="dlg-title">
-            <v-icon size="22" class="mr-2" color="warning">mdi-alert-circle</v-icon>
-            Registros Existentes
-          </v-card-title>
-          <v-divider />
-          <v-card-text class="pa-5">
-            <p style="font-size:14px;margin-bottom:12px">
-              Ya existen <strong>{{ conflictCount }}</strong> registro(s) en inventario para:
-            </p>
-            <div class="conflict-info">
-              <div class="conflict-row">
-                <span class="conflict-label">Fecha</span>
-                <span class="conflict-val">{{ fmtFecha(fecha) }}</span>
-              </div>
-              <div class="conflict-row">
-                <span class="conflict-label">{{ tipoOp === 'TRASLADO' ? 'CC Origen' : 'Centro de Costo' }}</span>
-                <span class="conflict-val">{{ nombreCcOrigen }}</span>
-              </div>
-              <div v-if="tipoOp === 'TRASLADO'" class="conflict-row">
-                <span class="conflict-label">CC Destino</span>
-                <span class="conflict-val">{{ nombreCcDestino }}</span>
-              </div>
-              <div class="conflict-row">
-                <span class="conflict-label">Tipo</span>
-                <span class="conflict-val">{{ tipoLabel }}</span>
-              </div>
-            </div>
-            <p style="font-size:13px;margin-top:16px;color:rgba(var(--v-theme-on-surface),.7)">
-              ¿Qué deseas hacer?
-            </p>
-          </v-card-text>
-          <v-divider />
-          <v-card-actions class="pa-4" style="flex-direction:column;gap:8px;align-items:stretch">
-            <v-btn color="error" variant="elevated" prepend-icon="mdi-delete-sweep" :loading="guardando" @click="guardar('replace')">
-              Eliminar registros previos y reemplazar
-            </v-btn>
-            <v-btn color="primary" variant="outlined" prepend-icon="mdi-plus-circle-outline" :loading="guardando" @click="guardar('add')">
-              Adicionar a las cantidades existentes
-            </v-btn>
-            <v-btn variant="text" :disabled="guardando" @click="dlgConflicto=false">Cancelar</v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
+      <VentanaForm :open="dlgConflicto" :titulo="'REGISTROS EXISTENTES'" paso="Datos" :lateral="false" :bloqueado="guardando" max-width="480" @update:open="v => dlgConflicto = v" @cerrar="dlgConflicto=false">
+      <div class="pa-5">
+                  <p style="font-size:14px;margin-bottom:12px">
+                    Ya existen <strong>{{ conflictCount }}</strong> registro(s) en inventario para:
+                  </p>
+                  <div class="conflict-info">
+                    <div class="conflict-row">
+                      <span class="conflict-label">Fecha</span>
+                      <span class="conflict-val">{{ fmtFecha(fecha) }}</span>
+                    </div>
+                    <div class="conflict-row">
+                      <span class="conflict-label">{{ tipoOp === 'TRASLADO' ? 'CC Origen' : 'Centro de Costo' }}</span>
+                      <span class="conflict-val">{{ nombreCcOrigen }}</span>
+                    </div>
+                    <div v-if="tipoOp === 'TRASLADO'" class="conflict-row">
+                      <span class="conflict-label">CC Destino</span>
+                      <span class="conflict-val">{{ nombreCcDestino }}</span>
+                    </div>
+                    <div class="conflict-row">
+                      <span class="conflict-label">Tipo</span>
+                      <span class="conflict-val">{{ tipoLabel }}</span>
+                    </div>
+                  </div>
+                  <p style="font-size:13px;margin-top:16px;color:rgba(var(--v-theme-on-surface),.7)">
+                    ¿Qué deseas hacer?
+                  </p>
+                </div>
+      <template #acciones>
+      <v-btn color="error" variant="elevated" prepend-icon="mdi-delete-sweep" :loading="guardando" @click="guardar('replace')">
+                    Eliminar registros previos y reemplazar
+                  </v-btn>
+      <v-btn color="primary" variant="outlined" prepend-icon="mdi-plus-circle-outline" :loading="guardando" @click="guardar('add')">
+                    Adicionar a las cantidades existentes
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- ══════════════ DIALOG HISTORIAL / EDITAR ══════════════ -->
-      <v-dialog transition="rm-dialog" v-model="dlgHistorial" max-width="780" scrollable>
-        <v-card rounded="xl">
-
-          <!-- Header -->
-          <div class="gi-hist-head">
-            <div class="d-flex align-center gap-3">
-              <span class="gi-hist-icon"><v-icon size="20">mdi-clipboard-text-clock-outline</v-icon></span>
-              <div>
-                <div class="gi-hist-title">Historial de Movimientos</div>
-                <div style="color:rgba(255,255,255,.75);font-size:12px">Últimos 60 días · selecciona uno para editar</div>
-              </div>
-            </div>
-            <v-btn icon size="small" variant="text" color="white" @click="dlgHistorial=false">
-              <v-icon>mdi-close</v-icon>
-            </v-btn>
-          </div>
-
-          <!-- Filtro CC -->
-          <div style="padding:12px 16px;border-bottom:1px solid rgba(var(--v-border-color),.12)">
-            <v-select
-              v-model="historialFiltroCC"
-              :items="[{codigo:'',nombre:'Todos los centros de costo'},...ccostos]"
-              item-title="nombre"
-              item-value="codigo"
-              label="Filtrar por centro de costo"
-              variant="outlined"
-              density="compact"
-              hide-details
-              clearable
-              @update:model-value="cargarHistorial"
-            />
-          </div>
-
-          <v-card-text style="padding:0;max-height:60vh;overflow-y:auto">
-
-            <!-- Loading -->
-            <div v-if="historialLoading" class="d-flex justify-center align-center pa-8">
-              <v-progress-circular indeterminate color="primary" />
-            </div>
-
-            <!-- Vacío -->
-            <div v-else-if="!historialItems.length" class="pa-8 text-center" style="color:rgba(var(--v-theme-on-surface),.4)">
-              <v-icon size="40" class="mb-2">mdi-inbox-outline</v-icon>
-              <div style="font-size:14px">Sin movimientos registrados</div>
-            </div>
-
-            <!-- Lista -->
-            <div v-else>
-              <div
-                v-for="(mov, i) in historialItems"
-                :key="i"
-                style="border-bottom:1px solid rgba(var(--v-border-color),.1);padding:12px 16px;display:flex;align-items:center;gap:12px"
-              >
-                <!-- Badge tipo -->
-                <div style="flex-shrink:0;min-width:90px">
-                  <v-chip
-                    size="small"
-                    :color="(TIPOS.find(t => t.value === mov.tipo_fe) || {}).color"
-                    variant="flat"
-                    label
-                    style="font-size:10px;font-weight:600"
-                  >
-                    {{ mov.tipo_fe }}
-                  </v-chip>
-                  <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),.5);margin-top:4px;font-family: var(--font-numeric)">
-                    {{ fmtFecha(mov.fecha) }}
-                  </div>
+      <VentanaForm :open="dlgHistorial" :titulo="'HISTORIAL DE MOVIMIENTOS'" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="780" @update:open="v => dlgHistorial = v" @cerrar="dlgHistorial=false">
+      <div style="padding:12px 16px;border-bottom:1px solid rgba(var(--v-border-color),.12)">
+                  <v-select
+                    v-model="historialFiltroCC"
+                    :items="[{codigo:'',nombre:'Todos los centros de costo'},...ccostos]"
+                    item-title="nombre"
+                    item-value="codigo"
+                    label="Filtrar por centro de costo"
+                    variant="outlined"
+                    density="compact"
+                    hide-details
+                    clearable
+                    @update:model-value="cargarHistorial"
+                  />
                 </div>
 
-                <!-- Info -->
-                <div style="flex:1;min-width:0">
-                  <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
-                    {{ mov.ccosto_nombre || mov.ccosto }}
-                    <span v-if="mov.tipo_fe==='TRASLADO' && mov.cc_relacion" style="opacity:.7">
-                      → {{ mov.cc_relacion_nombre || mov.cc_relacion }}
-                    </span>
+                <div style="padding:0;max-height:60vh;overflow-y:auto">
+
+                  <!-- Loading -->
+                  <div v-if="historialLoading" class="d-flex justify-center align-center pa-8">
+                    <v-progress-circular indeterminate color="primary" />
                   </div>
-                  <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),.5);margin-top:2px">
-                    {{ mov.observaciones || '(sin observaciones)' }}
-                    · {{ mov.productos?.length || 0 }} producto(s)
+
+                  <!-- Vacío -->
+                  <div v-else-if="!historialItems.length" class="pa-8 text-center" style="color:rgba(var(--v-theme-on-surface),.4)">
+                    <v-icon size="40" class="mb-2">mdi-inbox-outline</v-icon>
+                    <div style="font-size:14px">Sin movimientos registrados</div>
                   </div>
-                  <!-- Productos -->
-                  <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">
-                    <v-chip
-                      v-for="p in (mov.productos || []).slice(0,4)"
-                      :key="p.codigo"
-                      size="x-small"
-                      variant="tonal"
-                      color="grey"
+
+                  <!-- Lista -->
+                  <div v-else>
+                    <div
+                      v-for="(mov, i) in historialItems"
+                      :key="i"
+                      style="border-bottom:1px solid rgba(var(--v-border-color),.1);padding:12px 16px;display:flex;align-items:center;gap:12px"
                     >
-                      {{ p.nombre }} · {{ p.cantidad }} {{ p.und }}
-                    </v-chip>
-                    <v-chip v-if="(mov.productos||[]).length > 4" size="x-small" variant="tonal" color="grey">
-                      +{{ mov.productos.length - 4 }} más
-                    </v-chip>
+                      <!-- Badge tipo -->
+                      <div style="flex-shrink:0;min-width:90px">
+                        <v-chip
+                          size="small"
+                          :color="(TIPOS.find(t => t.value === mov.tipo_fe) || {}).color"
+                          variant="flat"
+                          label
+                          style="font-size:10px;font-weight:600"
+                        >
+                          {{ mov.tipo_fe }}
+                        </v-chip>
+                        <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),.5);margin-top:4px;font-family: var(--font-numeric)">
+                          {{ fmtFecha(mov.fecha) }}
+                        </div>
+                      </div>
+
+                      <!-- Info -->
+                      <div style="flex:1;min-width:0">
+                        <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+                          {{ mov.ccosto_nombre || mov.ccosto }}
+                          <span v-if="mov.tipo_fe==='TRASLADO' && mov.cc_relacion" style="opacity:.7">
+                            → {{ mov.cc_relacion_nombre || mov.cc_relacion }}
+                          </span>
+                        </div>
+                        <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),.5);margin-top:2px">
+                          {{ mov.observaciones || '(sin observaciones)' }}
+                          · {{ mov.productos?.length || 0 }} producto(s)
+                        </div>
+                        <!-- Productos -->
+                        <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px">
+                          <v-chip
+                            v-for="p in (mov.productos || []).slice(0,4)"
+                            :key="p.codigo"
+                            size="x-small"
+                            variant="tonal"
+                            color="grey"
+                          >
+                            {{ p.nombre }} · {{ p.cantidad }} {{ p.und }}
+                          </v-chip>
+                          <v-chip v-if="(mov.productos||[]).length > 4" size="x-small" variant="tonal" color="grey">
+                            +{{ mov.productos.length - 4 }} más
+                          </v-chip>
+                        </div>
+                      </div>
+
+                      <!-- Botón editar -->
+                      <v-btn
+                        size="small"
+                        color="primary"
+                        variant="flat"
+                        prepend-icon="mdi-pencil"
+                        style="flex-shrink:0"
+                        @click="cargarParaEditar(mov)"
+                      >
+                        Editar
+                      </v-btn>
+                    </div>
                   </div>
+
                 </div>
-
-                <!-- Botón editar -->
-                <v-btn
-                  size="small"
-                  color="primary"
-                  variant="flat"
-                  prepend-icon="mdi-pencil"
-                  style="flex-shrink:0"
-                  @click="cargarParaEditar(mov)"
-                >
-                  Editar
-                </v-btn>
-              </div>
-            </div>
-
-          </v-card-text>
-        </v-card>
-      </v-dialog>
+      </VentanaForm>
 
     </div>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted, watch, nextTick } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

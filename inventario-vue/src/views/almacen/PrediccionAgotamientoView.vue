@@ -99,138 +99,113 @@
     </div>
 
     <!-- POPUP: GRÁFICOS DE CONSUMO -->
-    <v-dialog transition="rm-dialog" v-model="dlgDetalle" max-width="640" scrollable>
-      <v-card v-if="productoDetalle" class="dt-card">
-        <div class="dt-header">
-          <div class="dt-icon-wrap"><v-icon size="18" color="white">mdi-chart-bar</v-icon></div>
-          <div class="dt-title-wrap">
-            <div class="dt-title">{{ productoDetalle.nombre }}</div>
-            <div class="dt-sub">{{ productoDetalle.codigo }}</div>
-          </div>
-          <v-btn icon variant="text" size="small" @click="dlgDetalle = false">
-            <v-icon size="18" color="white">mdi-close</v-icon>
-          </v-btn>
-        </div>
+    <VentanaForm v-if="productoDetalle" :open="dlgDetalle" :titulo="((productoDetalle.nombre)).toUpperCase()" :subtitulo="(productoDetalle.codigo)" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="640" @update:open="v => dlgDetalle = v" @cerrar="dlgDetalle = false">
+    <div class="dt-body">
+              <div v-if="cargandoDetalle" class="dt-loading">
+                <v-progress-circular indeterminate color="primary" size="28"></v-progress-circular>
+                <span>Cargando detalle...</span>
+              </div>
 
-        <div class="dt-body">
-          <div v-if="cargandoDetalle" class="dt-loading">
-            <v-progress-circular indeterminate color="primary" size="28"></v-progress-circular>
-            <span>Cargando detalle...</span>
-          </div>
-
-          <template v-else>
-            <!-- ── GRÁFICO 1: consumo diario de los últimos X días ── -->
-            <div class="dt-section-header">
-              <span class="dt-section-title">CONSUMO DIARIO DE LOS ÚLTIMOS {{ ventanaDias }} DÍAS</span>
-              <v-btn size="x-small" variant="tonal" color="primary" @click="dlgGridDetalle = true">
-                <v-icon size="13" class="mr-1">mdi-table</v-icon>
-                Ver detalle
-              </v-btn>
-            </div>
-            <div class="dt-chart-wrap">
-              <div class="dt-chart-row">
-                <!-- Eje Y: escala de cantidades -->
-                <div class="dt-y-axis">
-                  <span v-for="(lbl, i) in yAxisLabels" :key="i">{{ lbl }}</span>
+              <template v-else>
+                <!-- ── GRÁFICO 1: consumo diario de los últimos X días ── -->
+                <div class="dt-section-header">
+                  <span class="dt-section-title">CONSUMO DIARIO DE LOS ÚLTIMOS {{ ventanaDias }} DÍAS</span>
+                  <v-btn size="x-small" variant="tonal" color="primary" @click="dlgGridDetalle = true">
+                    <v-icon size="13" class="mr-1">mdi-table</v-icon>
+                    Ver detalle
+                  </v-btn>
                 </div>
-                <!-- Barras -->
-                <div class="dt-chart">
-                  <div
-                    v-for="(d, i) in detalleDias"
-                    :key="i"
-                    class="dt-bar-col"
-                    :title="`${fmtFechaLarga(d.fecha)}: ${d.salida.toFixed(2)}`"
-                  >
-                    <div class="dt-bar-track">
-                      <div
-                        class="dt-bar-fill"
-                        :class="{ 'dt-bar-hoy': i === detalleDias.length - 1 }"
-                        :style="{ height: barHDetalle(d.salida) + '%' }"
-                      ></div>
+                <div class="dt-chart-wrap">
+                  <div class="dt-chart-row">
+                    <!-- Eje Y: escala de cantidades -->
+                    <div class="dt-y-axis">
+                      <span v-for="(lbl, i) in yAxisLabels" :key="i">{{ lbl }}</span>
                     </div>
-                    <span class="dt-bar-lbl">{{ numeroDia(d.fecha) }}</span>
+                    <!-- Barras -->
+                    <div class="dt-chart">
+                      <div
+                        v-for="(d, i) in detalleDias"
+                        :key="i"
+                        class="dt-bar-col"
+                        :title="`${fmtFechaLarga(d.fecha)}: ${d.salida.toFixed(2)}`"
+                      >
+                        <div class="dt-bar-track">
+                          <div
+                            class="dt-bar-fill"
+                            :class="{ 'dt-bar-hoy': i === detalleDias.length - 1 }"
+                            :style="{ height: barHDetalle(d.salida) + '%' }"
+                          ></div>
+                        </div>
+                        <span class="dt-bar-lbl">{{ numeroDia(d.fecha) }}</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
 
-            <!-- ── GRÁFICO 2: promedio de consumo por día de semana ── -->
-            <div class="dt-section-header dt-section-header-2">
-              <span class="dt-section-title">PROMEDIO DE CONSUMO POR DÍA DE SEMANA</span>
-            </div>
-            <div class="dt-chart-wrap">
-              <div class="dt-chart-row">
-                <div class="dt-y-axis">
-                  <span v-for="(lbl, i) in yAxisLabelsSemana" :key="i">{{ lbl }}</span>
+                <!-- ── GRÁFICO 2: promedio de consumo por día de semana ── -->
+                <div class="dt-section-header dt-section-header-2">
+                  <span class="dt-section-title">PROMEDIO DE CONSUMO POR DÍA DE SEMANA</span>
                 </div>
-                <div class="dt-chart dt-chart-semana">
-                  <div
-                    v-for="(val, i) in (productoDetalle.consumo_por_dia || [0,0,0,0,0,0,0])"
-                    :key="i"
-                    class="dt-bar-col"
-                    :title="`${diasSem[i]}: ${val.toFixed(2)}`"
-                  >
-                    <div class="dt-bar-track">
-                      <div
-                        class="dt-bar-fill"
-                        :class="{ 'dt-bar-finde': i === 0 || i === 6 }"
-                        :style="{ height: barHSemana(val) + '%' }"
-                      ></div>
+                <div class="dt-chart-wrap">
+                  <div class="dt-chart-row">
+                    <div class="dt-y-axis">
+                      <span v-for="(lbl, i) in yAxisLabelsSemana" :key="i">{{ lbl }}</span>
                     </div>
-                    <span class="dt-bar-lbl">{{ diasSemCorto[i] }}</span>
+                    <div class="dt-chart dt-chart-semana">
+                      <div
+                        v-for="(val, i) in (productoDetalle.consumo_por_dia || [0,0,0,0,0,0,0])"
+                        :key="i"
+                        class="dt-bar-col"
+                        :title="`${diasSem[i]}: ${val.toFixed(2)}`"
+                      >
+                        <div class="dt-bar-track">
+                          <div
+                            class="dt-bar-fill"
+                            :class="{ 'dt-bar-finde': i === 0 || i === 6 }"
+                            :style="{ height: barHSemana(val) + '%' }"
+                          ></div>
+                        </div>
+                        <span class="dt-bar-lbl">{{ diasSemCorto[i] }}</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </template>
             </div>
-          </template>
-        </div>
-      </v-card>
-    </v-dialog>
+    </VentanaForm>
 
     <!-- POPUP: GRID DE DETALLE (consumo día a día) -->
-    <v-dialog transition="rm-dialog" v-model="dlgGridDetalle" max-width="560" scrollable>
-      <v-card v-if="productoDetalle" class="dt-card">
-        <div class="dt-header">
-          <div class="dt-icon-wrap"><v-icon size="18" color="white">mdi-table</v-icon></div>
-          <div class="dt-title-wrap">
-            <div class="dt-title">{{ productoDetalle.nombre }}</div>
-            <div class="dt-sub">{{ productoDetalle.codigo }} · Salidas de los últimos {{ ventanaDias }} días</div>
-          </div>
-          <v-btn icon variant="text" size="small" @click="dlgGridDetalle = false">
-            <v-icon size="18" color="white">mdi-close</v-icon>
-          </v-btn>
-        </div>
-
-        <div class="dt-body">
-          <table class="dt-tabla">
-            <thead>
-              <tr>
-                <th>FECHA</th>
-                <th style="text-align:center">DÍA</th>
-                <th style="text-align:right">SALIDA</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="(d, i) in [...detalleDias].reverse()" :key="i" :class="{ 'dt-fila-vacia': d.salida === 0 }">
-                <td>{{ fmtFechaLarga(d.fecha) }}</td>
-                <td style="text-align:center">{{ nombreDiaSemana(d.fecha) }}</td>
-                <td style="text-align:right" class="dt-val">{{ d.salida.toFixed(2) }}</td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <td colspan="2" class="dt-total-lbl">TOTAL</td>
-                <td style="text-align:right" class="dt-total-val">{{ totalDetalle.toFixed(2) }}</td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-      </v-card>
-    </v-dialog>
+    <VentanaForm v-if="productoDetalle" :open="dlgGridDetalle" :titulo="((productoDetalle.nombre)).toUpperCase()" :subtitulo="(productoDetalle.codigo) + ' · Salidas de los últimos ' + (ventanaDias) + ' días'" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="560" @update:open="v => dlgGridDetalle = v" @cerrar="dlgGridDetalle = false">
+    <div class="dt-body">
+              <table class="dt-tabla">
+                <thead>
+                  <tr>
+                    <th>FECHA</th>
+                    <th style="text-align:center">DÍA</th>
+                    <th style="text-align:right">SALIDA</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(d, i) in [...detalleDias].reverse()" :key="i" :class="{ 'dt-fila-vacia': d.salida === 0 }">
+                    <td>{{ fmtFechaLarga(d.fecha) }}</td>
+                    <td style="text-align:center">{{ nombreDiaSemana(d.fecha) }}</td>
+                    <td style="text-align:right" class="dt-val">{{ d.salida.toFixed(2) }}</td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="2" class="dt-total-lbl">TOTAL</td>
+                    <td style="text-align:right" class="dt-total-val">{{ totalDetalle.toFixed(2) }}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+    </VentanaForm>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue';
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

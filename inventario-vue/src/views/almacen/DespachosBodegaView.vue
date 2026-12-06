@@ -131,262 +131,249 @@
       </div>
 
       <!-- ═══════════════ DIALOG CREAR / EDITAR ═══════════════ -->
-      <v-dialog transition="rm-dialog" v-model="dlgForm" max-width="1000" scrollable>
-        <v-card rounded="lg" class="dlg-card dbo-ana dbo-frm">
-          <div class="dlg-header">
-            <div class="dlg-header-left">
-              <div class="dlg-header-icon"><v-icon color="white" size="20">mdi-truck-delivery-outline</v-icon></div>
-              <div>
-                <div class="dlg-title">{{ editandoId ? 'Editar Orden #' + editandoId : 'Nueva Orden de Despacho' }}</div>
-                <div class="dlg-sub">Bodega principal → Punto de venta</div>
-              </div>
-            </div>
-            <v-btn icon variant="text" color="white" size="small" @click="dlgForm=false"><v-icon>mdi-close</v-icon></v-btn>
-          </div>
+      <VentanaForm :open="dlgForm" :titulo="((editandoId ? 'Editar Orden #' + editandoId : 'Nueva Orden de Despacho')).toUpperCase()" :subtitulo="'Bodega principal → Punto de venta'" paso="Datos" :lateral="false" :bloqueado="guardando" max-width="1000" @update:open="v => dlgForm = v" @cerrar="dlgForm=false">
 
-          <v-card-text class="pa-5" style="max-height:75vh;overflow-y:auto">
-            <!-- Cabecera de la orden -->
-            <div class="form-sheet mb-4">
-              <div class="sheet-hdr"><v-icon size="15" color="primary">mdi-information-outline</v-icon><span class="sheet-ttl">Información de la Orden</span></div>
-              <v-row dense class="mt-2">
-                <v-col cols="12" sm="3">
-                  <CampoFecha v-model="form.fecha" label="Fecha *" density="compact" variant="outlined"
-                    :error-messages="errFecha" />
-                </v-col>
-                <v-col cols="12" sm="3">
-                  <v-text-field :model-value="ccOrigenNombre" label="CC Origen (Bodega)" density="compact"
-                    variant="outlined" readonly disabled />
-                </v-col>
-                <v-col cols="12" sm="3">
-                  <v-select v-model="form.cc_destino" :items="ccostosDestino" item-title="nombre" item-value="codigo"
-                    label="CC Destino *" density="compact" variant="outlined"
-                    :error-messages="errDestino" />
-                </v-col>
-                <v-col cols="12" sm="3">
-                  <v-text-field v-model="form.observaciones" label="Observaciones" density="compact" variant="outlined" />
-                </v-col>
-              </v-row>
-            </div>
 
-            <!-- Verificación de inventario -->
-            <div v-if="verificandoInventario" class="inv-check inv-check--loading">
-              <v-progress-circular indeterminate size="14" width="2" color="#6b7280" />
-              <span>Verificando inventario del día anterior...</span>
-            </div>
-            <div v-else-if="inventarioStatus === 'ok'" class="inv-check inv-check--ok">
-              <v-icon size="16" color="success">mdi-check-circle</v-icon>
-              <span>Inventario verificado — ventas del día anterior registradas</span>
-            </div>
-            <div v-else-if="inventarioStatus === 'warning'" class="inv-check inv-check--warn">
-              <v-icon size="16" color="error">mdi-alert-circle</v-icon>
-              <span>El inventario se encuentra desactualizado — no se encontraron ventas del día anterior</span>
-            </div>
+                <v-card-text class="pa-5" style="max-height:75vh;overflow-y:auto">
+                  <!-- Cabecera de la orden -->
+                  <div class="form-sheet mb-4">
+                    <div class="sheet-hdr"><v-icon size="15" color="primary">mdi-information-outline</v-icon><span class="sheet-ttl">Información de la Orden</span></div>
+                    <v-row dense class="mt-2">
+                      <v-col cols="12" sm="3">
+                        <CampoFecha v-model="form.fecha" label="Fecha *" density="compact" variant="outlined"
+                          :error-messages="errFecha" />
+                      </v-col>
+                      <v-col cols="12" sm="3">
+                        <v-text-field :model-value="ccOrigenNombre" label="CC Origen (Bodega)" density="compact"
+                          variant="outlined" readonly disabled />
+                      </v-col>
+                      <v-col cols="12" sm="3">
+                        <v-select v-model="form.cc_destino" :items="ccostosDestino" item-title="nombre" item-value="codigo"
+                          label="CC Destino *" density="compact" variant="outlined"
+                          :error-messages="errDestino" />
+                      </v-col>
+                      <v-col cols="12" sm="3">
+                        <v-text-field v-model="form.observaciones" label="Observaciones" density="compact" variant="outlined" />
+                      </v-col>
+                    </v-row>
+                  </div>
 
-            <!-- Grid de productos -->
-            <div class="form-sheet">
-              <div class="sheet-hdr mb-3">
-                <v-icon size="15" color="primary">mdi-package-variant</v-icon>
-                <span class="sheet-ttl">Productos a Despachar</span>
-                <span class="sheet-count">{{ productosConCantidad }} con cantidad</span>
-                <span v-if="totalUnidadesForm > 0" class="sheet-count sheet-count-alt">{{ totalUnidadesForm.toFixed(0) }} und. en total</span>
-                <v-btn v-if="productosConCantidad > 0" variant="text" size="x-small" color="grey" class="ml-2"
-                  prepend-icon="mdi-eraser" @click="cantidades={}">
-                  Limpiar
-                </v-btn>
-                <v-spacer />
-                <v-text-field
-                  v-model="busquedaProducto"
-                  density="compact"
-                  variant="outlined"
-                  hide-details
-                  clearable
-                  autocomplete="off"
-                  placeholder="Buscar producto..."
-                  prepend-inner-icon="mdi-magnify"
-                  style="max-width:260px"
-                />
-              </div>
+                  <!-- Verificación de inventario -->
+                  <div v-if="verificandoInventario" class="inv-check inv-check--loading">
+                    <v-progress-circular indeterminate size="14" width="2" color="#6b7280" />
+                    <span>Verificando inventario del día anterior...</span>
+                  </div>
+                  <div v-else-if="inventarioStatus === 'ok'" class="inv-check inv-check--ok">
+                    <v-icon size="16" color="success">mdi-check-circle</v-icon>
+                    <span>Inventario verificado — ventas del día anterior registradas</span>
+                  </div>
+                  <div v-else-if="inventarioStatus === 'warning'" class="inv-check inv-check--warn">
+                    <v-icon size="16" color="error">mdi-alert-circle</v-icon>
+                    <span>El inventario se encuentra desactualizado — no se encontraron ventas del día anterior</span>
+                  </div>
 
-              <!-- Filtros y orden del grid -->
-              <div v-if="form.cc_destino && !loadingGrid" class="grid-filtros">
-                <v-select
-                  v-model="filtroGrupo"
-                  :items="gruposDisponibles"
-                  item-title="nombre"
-                  item-value="codigo"
-                  density="compact"
-                  variant="outlined"
-                  hide-details
-                  label="Categoría"
-                  prepend-inner-icon="mdi-folder-outline"
-                  style="max-width:230px"
-                />
-                <v-select
-                  v-model="modoOrden"
-                  :items="[
-                    { value: 'grupo',      title: 'Agrupar por categoría' },
-                    { value: 'alfabetico', title: 'Orden alfabético' },
-                  ]"
-                  density="compact"
-                  variant="outlined"
-                  hide-details
-                  label="Ordenar"
-                  prepend-inner-icon="mdi-sort"
-                  style="max-width:210px"
-                />
+                  <!-- Grid de productos -->
+                  <div class="form-sheet">
+                    <div class="sheet-hdr mb-3">
+                      <v-icon size="15" color="primary">mdi-package-variant</v-icon>
+                      <span class="sheet-ttl">Productos a Despachar</span>
+                      <span class="sheet-count">{{ productosConCantidad }} con cantidad</span>
+                      <span v-if="totalUnidadesForm > 0" class="sheet-count sheet-count-alt">{{ totalUnidadesForm.toFixed(0) }} und. en total</span>
+                      <v-btn v-if="productosConCantidad > 0" variant="text" size="x-small" color="grey" class="ml-2"
+                        prepend-icon="mdi-eraser" @click="cantidades={}">
+                        Limpiar
+                      </v-btn>
+                      <v-spacer />
+                      <v-text-field
+                        v-model="busquedaProducto"
+                        density="compact"
+                        variant="outlined"
+                        hide-details
+                        clearable
+                        autocomplete="off"
+                        placeholder="Buscar producto..."
+                        prepend-inner-icon="mdi-magnify"
+                        style="max-width:260px"
+                      />
+                    </div>
 
-                <div class="gf-chips">
-                  <button class="gf-chip" :class="filtroRapido==='todos' && 'gf-chip-on'" @click="filtroRapido='todos'">
-                    Todos
-                  </button>
-                  <button class="gf-chip" :class="filtroRapido==='faltante' && 'gf-chip-on'" @click="filtroRapido='faltante'">
-                    Con faltante
-                  </button>
-                  <button class="gf-chip" :class="filtroRapido==='concantidad' && 'gf-chip-on'" @click="filtroRapido='concantidad'">
-                    Ya cargados
-                  </button>
-                </div>
+                    <!-- Filtros y orden del grid -->
+                    <div v-if="form.cc_destino && !loadingGrid" class="grid-filtros">
+                      <v-select
+                        v-model="filtroGrupo"
+                        :items="gruposDisponibles"
+                        item-title="nombre"
+                        item-value="codigo"
+                        density="compact"
+                        variant="outlined"
+                        hide-details
+                        label="Categoría"
+                        prepend-inner-icon="mdi-folder-outline"
+                        style="max-width:230px"
+                      />
+                      <v-select
+                        v-model="modoOrden"
+                        :items="[
+                          { value: 'grupo',      title: 'Agrupar por categoría' },
+                          { value: 'alfabetico', title: 'Orden alfabético' },
+                        ]"
+                        density="compact"
+                        variant="outlined"
+                        hide-details
+                        label="Ordenar"
+                        prepend-inner-icon="mdi-sort"
+                        style="max-width:210px"
+                      />
 
-                <v-spacer />
+                      <div class="gf-chips">
+                        <button class="gf-chip" :class="filtroRapido==='todos' && 'gf-chip-on'" @click="filtroRapido='todos'">
+                          Todos
+                        </button>
+                        <button class="gf-chip" :class="filtroRapido==='faltante' && 'gf-chip-on'" @click="filtroRapido='faltante'">
+                          Con faltante
+                        </button>
+                        <button class="gf-chip" :class="filtroRapido==='concantidad' && 'gf-chip-on'" @click="filtroRapido='concantidad'">
+                          Ya cargados
+                        </button>
+                      </div>
 
-                <button v-if="busquedaProducto || filtroGrupo !== 'TODOS' || filtroRapido !== 'todos'"
-                  class="gf-link" @click="limpiarFiltros">
-                  <v-icon size="14">mdi-filter-remove-outline</v-icon> Quitar filtros
-                </button>
-                <v-btn size="small" variant="tonal" color="primary" prepend-icon="mdi-import"
-                  :disabled="!puedeImportar" @click="abrirImportarPedidos"
-                  title="Trae los pedidos que este centro mandó por su enlace. Se habilita cuando ya cargó la lista de productos.">
-                  Importar pedido
-                </v-btn>
-                <v-btn v-if="faltantesSinCantidad > 0" size="small" variant="tonal" color="primary"
-                  prepend-icon="mdi-auto-fix" @click="llenarFaltantes"
-                  title="Llena la cantidad sugerida (el faltante) en los productos visibles. Si supera el stock disponible en bodega, la fila queda marcada en rojo.">
-                  Llenar {{ faltantesSinCantidad }} faltante{{ faltantesSinCantidad !== 1 ? 's' : '' }}
-                </v-btn>
-              </div>
+                      <v-spacer />
 
-              <div v-if="form.cc_destino && !loadingGrid" class="grid-resumen-filtro">
-                Mostrando <strong>{{ productosFiltrados.length }}</strong> de {{ productosGrid.length }} productos
-              </div>
+                      <button v-if="busquedaProducto || filtroGrupo !== 'TODOS' || filtroRapido !== 'todos'"
+                        class="gf-link" @click="limpiarFiltros">
+                        <v-icon size="14">mdi-filter-remove-outline</v-icon> Quitar filtros
+                      </button>
+                      <v-btn size="small" variant="tonal" color="primary" prepend-icon="mdi-import"
+                        :disabled="!puedeImportar" @click="abrirImportarPedidos"
+                        title="Trae los pedidos que este centro mandó por su enlace. Se habilita cuando ya cargó la lista de productos.">
+                        Importar pedido
+                      </v-btn>
+                      <v-btn v-if="faltantesSinCantidad > 0" size="small" variant="tonal" color="primary"
+                        prepend-icon="mdi-auto-fix" @click="llenarFaltantes"
+                        title="Llena la cantidad sugerida (el faltante) en los productos visibles. Si supera el stock disponible en bodega, la fila queda marcada en rojo.">
+                        Llenar {{ faltantesSinCantidad }} faltante{{ faltantesSinCantidad !== 1 ? 's' : '' }}
+                      </v-btn>
+                    </div>
 
-              <!-- Sin CC destino -->
-              <div v-if="!form.cc_destino" class="grid-placeholder">
-                <v-icon size="32" color="rgba(var(--v-theme-on-surface),.2)">mdi-store-search-outline</v-icon>
-                <p>Selecciona el CC Destino para cargar los productos</p>
-              </div>
+                    <div v-if="form.cc_destino && !loadingGrid" class="grid-resumen-filtro">
+                      Mostrando <strong>{{ productosFiltrados.length }}</strong> de {{ productosGrid.length }} productos
+                    </div>
 
-              <!-- Cargando -->
-              <div v-else-if="loadingGrid" class="grid-placeholder">
-                <v-progress-circular indeterminate color="primary" size="28" />
-                <p>Cargando productos y stock...</p>
-              </div>
+                    <!-- Sin CC destino -->
+                    <div v-if="!form.cc_destino" class="grid-placeholder">
+                      <v-icon size="32" color="rgba(var(--v-theme-on-surface),.2)">mdi-store-search-outline</v-icon>
+                      <p>Selecciona el CC Destino para cargar los productos</p>
+                    </div>
 
-              <!-- Grid agrupado -->
-              <table v-else class="prod-grid">
-                <thead>
-                  <tr>
-                    <th class="pg-cod">CÓDIGO</th>
-                    <th class="pg-nom">PRODUCTO</th>
-                    <th class="pg-desc">DESCRIPCIÓN</th>
-                    <th class="pg-stock-bodega">STOCK BODEGA</th>
-                    <th class="pg-und">UND</th>
-                    <th class="pg-stock">STOCK DESTINO</th>
-                    <th class="pg-promedio">
-                      PROMEDIO VENTAS
-                      <span v-if="pctImprevistoActual > 0" class="pg-th-hint">(+{{ pctImprevistoActual }}% imprev.)</span>
-                    </th>
-                    <th class="pg-faltante">FALTANTE</th>
-                    <th class="pg-cant">CANTIDAD A ENVIAR</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <template v-if="productosAgrupados.length === 0">
-                    <tr><td colspan="9" class="grid-empty">{{ busquedaProducto || filtroGrupo !== 'TODOS' || filtroRapido !== 'todos' ? 'Sin resultados con los filtros aplicados' : 'No hay productos con control de inventario' }}</td></tr>
-                  </template>
-                  <template v-for="grupo in productosAgrupados" :key="grupo.key">
-                    <!-- Cabecera de grupo (se omite en orden alfabético) -->
-                    <tr v-if="!grupo.plano" class="pg-grupo-row">
-                      <td colspan="9" class="pg-grupo-cell">
-                        <v-icon size="13" class="mr-1" style="color:#C88A00">mdi-folder-outline</v-icon>
-                        <span class="pg-grupo-name">{{ grupo.nombre }}</span>
-                        <span class="pg-grupo-count">{{ grupo.items.length }} producto{{ grupo.items.length !== 1 ? 's' : '' }}</span>
-                      </td>
-                    </tr>
-                    <!-- Filas de productos -->
-                    <tr v-for="p in grupo.items" :key="p.codigo" class="pg-prod-row"
-                      :class="{
-                        'pg-highlighted': cantidades[p.codigo] > 0 && cantidades[p.codigo] <= (stockDisponiblePorCodigo[p.codigo] || 0),
-                        'pg-insufficient-stock': cantidades[p.codigo] > (stockDisponiblePorCodigo[p.codigo] || 0)
-                      }"
-                      :style="hoveredRow === p.codigo ? { background: rowHoverBg } : {}"
-                      @focusin="hoveredRow = p.codigo"
-                      @focusout="hoveredRow = null">
-                      <td><span class="badge-cod">{{ p.codigo }}</span></td>
-                      <td class="pg-td-nom">{{ p.nombre }}</td>
-                      <td class="pg-td-desc">{{ p.descripcion || '—' }}</td>
-                      <td class="pg-td-stock-bodega">
-                        <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),.5);margin-bottom:2px">Actual: <strong :class="stockPorCodigo[p.codigo] > 0 ? 'stock-pos' : 'stock-zero'">{{ parseFloat(stockPorCodigo[p.codigo] || 0).toFixed(0) }}</strong></div>
-                        <div style="font-size:10px;color:rgba(var(--v-theme-on-surface),.4)">Disponible: <strong :class="stockDisponiblePorCodigo[p.codigo] > 0 ? 'stock-pos' : 'stock-zero'">{{ parseFloat(stockDisponiblePorCodigo[p.codigo] || 0).toFixed(0) }}</strong></div>
-                      </td>
-                      <td>
-                        <span class="badge-und">{{ p.und }}</span>
-                        <div v-if="p.multiplo > 1" class="multiplo-hint" :title="`Se despacha en múltiplos de ${p.multiplo}`">x{{ p.multiplo }}</div>
-                      </td>
-                      <td class="pg-td-stock">
-                        <span :class="(stockDestinoPorCodigo[p.codigo] || 0) > 0 ? 'stock-pos' : 'stock-zero'">
-                          {{ parseFloat(stockDestinoPorCodigo[p.codigo] || 0).toFixed(0) }}
-                        </span>
-                      </td>
-                      <td class="pg-td-promedio">
-                        <template v-if="loadingPromedioVentas">
-                          <v-progress-circular indeterminate size="14" width="2" color="primary" />
+                    <!-- Cargando -->
+                    <div v-else-if="loadingGrid" class="grid-placeholder">
+                      <v-progress-circular indeterminate color="primary" size="28" />
+                      <p>Cargando productos y stock...</p>
+                    </div>
+
+                    <!-- Grid agrupado -->
+                    <table v-else class="prod-grid">
+                      <thead>
+                        <tr>
+                          <th class="pg-cod">CÓDIGO</th>
+                          <th class="pg-nom">PRODUCTO</th>
+                          <th class="pg-desc">DESCRIPCIÓN</th>
+                          <th class="pg-stock-bodega">STOCK BODEGA</th>
+                          <th class="pg-und">UND</th>
+                          <th class="pg-stock">STOCK DESTINO</th>
+                          <th class="pg-promedio">
+                            PROMEDIO VENTAS
+                            <span v-if="pctImprevistoActual > 0" class="pg-th-hint">(+{{ pctImprevistoActual }}% imprev.)</span>
+                          </th>
+                          <th class="pg-faltante">FALTANTE</th>
+                          <th class="pg-cant">CANTIDAD A ENVIAR</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <template v-if="productosAgrupados.length === 0">
+                          <tr><td colspan="9" class="grid-empty">{{ busquedaProducto || filtroGrupo !== 'TODOS' || filtroRapido !== 'todos' ? 'Sin resultados con los filtros aplicados' : 'No hay productos con control de inventario' }}</td></tr>
                         </template>
-                        <template v-else-if="promedioVentas(p.codigo) !== null">
-                          <span class="pg-promedio-val">{{ promedioVentas(p.codigo).toFixed(1) }}</span>
-                          <v-btn icon size="x-small" variant="text" color="primary"
-                            @click="abrirVentasDetalle(p)" title="Ver ventas usadas en el cálculo">
-                            <v-icon size="15">mdi-eye-outline</v-icon>
-                          </v-btn>
+                        <template v-for="grupo in productosAgrupados" :key="grupo.key">
+                          <!-- Cabecera de grupo (se omite en orden alfabético) -->
+                          <tr v-if="!grupo.plano" class="pg-grupo-row">
+                            <td colspan="9" class="pg-grupo-cell">
+                              <v-icon size="13" class="mr-1" style="color:#C88A00">mdi-folder-outline</v-icon>
+                              <span class="pg-grupo-name">{{ grupo.nombre }}</span>
+                              <span class="pg-grupo-count">{{ grupo.items.length }} producto{{ grupo.items.length !== 1 ? 's' : '' }}</span>
+                            </td>
+                          </tr>
+                          <!-- Filas de productos -->
+                          <tr v-for="p in grupo.items" :key="p.codigo" class="pg-prod-row"
+                            :class="{
+                              'pg-highlighted': cantidades[p.codigo] > 0 && cantidades[p.codigo] <= (stockDisponiblePorCodigo[p.codigo] || 0),
+                              'pg-insufficient-stock': cantidades[p.codigo] > (stockDisponiblePorCodigo[p.codigo] || 0)
+                            }"
+                            :style="hoveredRow === p.codigo ? { background: rowHoverBg } : {}"
+                            @focusin="hoveredRow = p.codigo"
+                            @focusout="hoveredRow = null">
+                            <td><span class="badge-cod">{{ p.codigo }}</span></td>
+                            <td class="pg-td-nom">{{ p.nombre }}</td>
+                            <td class="pg-td-desc">{{ p.descripcion || '—' }}</td>
+                            <td class="pg-td-stock-bodega">
+                              <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),.5);margin-bottom:2px">Actual: <strong :class="stockPorCodigo[p.codigo] > 0 ? 'stock-pos' : 'stock-zero'">{{ parseFloat(stockPorCodigo[p.codigo] || 0).toFixed(0) }}</strong></div>
+                              <div style="font-size:10px;color:rgba(var(--v-theme-on-surface),.4)">Disponible: <strong :class="stockDisponiblePorCodigo[p.codigo] > 0 ? 'stock-pos' : 'stock-zero'">{{ parseFloat(stockDisponiblePorCodigo[p.codigo] || 0).toFixed(0) }}</strong></div>
+                            </td>
+                            <td>
+                              <span class="badge-und">{{ p.und }}</span>
+                              <div v-if="p.multiplo > 1" class="multiplo-hint" :title="`Se despacha en múltiplos de ${p.multiplo}`">x{{ p.multiplo }}</div>
+                            </td>
+                            <td class="pg-td-stock">
+                              <span :class="(stockDestinoPorCodigo[p.codigo] || 0) > 0 ? 'stock-pos' : 'stock-zero'">
+                                {{ parseFloat(stockDestinoPorCodigo[p.codigo] || 0).toFixed(0) }}
+                              </span>
+                            </td>
+                            <td class="pg-td-promedio">
+                              <template v-if="loadingPromedioVentas">
+                                <v-progress-circular indeterminate size="14" width="2" color="primary" />
+                              </template>
+                              <template v-else-if="promedioVentas(p.codigo) !== null">
+                                <span class="pg-promedio-val">{{ promedioVentas(p.codigo).toFixed(1) }}</span>
+                                <v-btn icon size="x-small" variant="text" color="primary"
+                                  @click="abrirVentasDetalle(p)" title="Ver ventas usadas en el cálculo">
+                                  <v-icon size="15">mdi-eye-outline</v-icon>
+                                </v-btn>
+                              </template>
+                              <span v-else class="pg-promedio-sin-datos">—</span>
+                            </td>
+                            <td class="pg-td-faltante">
+                              <span v-if="faltante(p.codigo) === null" class="pg-promedio-sin-datos">—</span>
+                              <span v-else-if="faltante(p.codigo) > 0" class="pg-faltante-val">{{ faltante(p.codigo).toFixed(1) }}</span>
+                              <span v-else class="pg-faltante-ok">0</span>
+                            </td>
+                            <td class="pg-td-cant">
+                              <input
+                                :value="cantidades[p.codigo] || ''"
+                                type="text"
+                                inputmode="decimal"
+                                class="pg-cant-input"
+                                :class="{ 'pg-cant-active': cantidades[p.codigo] > 0 }"
+                                placeholder="0"
+                                @input="setCantidad(p.codigo, $event.target.value)"
+                                @keydown="navegarGrid($event)"
+                              />
+                            </td>
+                          </tr>
                         </template>
-                        <span v-else class="pg-promedio-sin-datos">—</span>
-                      </td>
-                      <td class="pg-td-faltante">
-                        <span v-if="faltante(p.codigo) === null" class="pg-promedio-sin-datos">—</span>
-                        <span v-else-if="faltante(p.codigo) > 0" class="pg-faltante-val">{{ faltante(p.codigo).toFixed(1) }}</span>
-                        <span v-else class="pg-faltante-ok">0</span>
-                      </td>
-                      <td class="pg-td-cant">
-                        <input
-                          :value="cantidades[p.codigo] || ''"
-                          type="text"
-                          inputmode="decimal"
-                          class="pg-cant-input"
-                          :class="{ 'pg-cant-active': cantidades[p.codigo] > 0 }"
-                          placeholder="0"
-                          @input="setCantidad(p.codigo, $event.target.value)"
-                          @keydown="navegarGrid($event)"
-                        />
-                      </td>
-                    </tr>
-                  </template>
-                </tbody>
-              </table>
-            </div>
+                      </tbody>
+                    </table>
+                  </div>
 
-            <v-alert v-if="formError" type="error" variant="tonal" density="compact" class="mt-4">{{ formError }}</v-alert>
-          </v-card-text>
+                  <v-alert v-if="formError" type="error" variant="tonal" density="compact" class="mt-4">{{ formError }}</v-alert>
+                </v-card-text>
 
-          <v-divider />
-          <v-card-actions class="pa-4">
-            <v-spacer />
-            <v-btn variant="text" @click="dlgForm=false" :disabled="guardando">Cancelar</v-btn>
-            <v-btn color="primary" variant="elevated" :loading="guardando" @click="guardar"
-              :disabled="productosConCantidad === 0 || !form.cc_destino">
-              {{ editandoId ? 'Guardar Cambios' : 'Crear Orden' }}
-            </v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
+          
+      <template #acciones>
+      <v-btn color="primary" variant="elevated" :loading="guardando" @click="guardar"
+                    :disabled="productosConCantidad === 0 || !form.cc_destino">
+                    {{ editandoId ? 'Guardar Cambios' : 'Crear Orden' }}
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- ═══════════════ DIALOG DETALLE PROMEDIO DE VENTAS ═══════════════ -->
       <v-dialog transition="rm-dialog" v-model="dlgVentasDetalle" max-width="420">
@@ -433,354 +420,290 @@
       </v-dialog>
 
       <!-- ═══════════════ DIALOG DETALLE (VER / ESTADO) ═══════════════ -->
-      <v-dialog transition="rm-dialog" v-model="dlgDetalle" max-width="680" scrollable>
-        <v-card rounded="lg" class="dlg-card" v-if="detalleActivo">
-          <div class="dlg-header" :style="`background:linear-gradient(135deg,${estadoColor(detalleActivo.estado)},${estadoColor(detalleActivo.estado)}cc)`">
-            <div class="dlg-header-left">
-              <div class="dlg-header-icon"><v-icon color="white" size="20">mdi-clipboard-text-outline</v-icon></div>
-              <div>
-                <div class="dlg-title">Orden #{{ detalleActivo.id }} — {{ estadoLabel(detalleActivo.estado) }}</div>
-                <div class="dlg-sub">{{ fmtFecha(detalleActivo.fecha) }} · {{ detalleActivo.tipo === 'VENTA' ? (detalleActivo.cliente_nombre || detalleActivo.orden_compra) : detalleActivo.cc_destino_nombre }}</div>
-              </div>
-            </div>
-            <div style="display:flex;align-items:center;gap:6px">
-              <v-btn v-if="detalleActivo.estado === 'PENDIENTE' && detalleActivo.tipo !== 'VENTA'" variant="flat"
-                style="background:rgba(255,255,255,.2);color:white" size="small"
-                prepend-icon="mdi-pencil" :loading="cargandoEditar" :disabled="cargandoEditar" @click="abrirEditar(detalleActivo)">
-                Editar
-              </v-btn>
-              <v-btn icon variant="text" color="white" size="small" :disabled="cargandoEditar" @click="cerrarDetalle"><v-icon>mdi-close</v-icon></v-btn>
-            </div>
-          </div>
-
-          <v-card-text class="pa-5" style="max-height:65vh;overflow-y:auto">
-            <!-- Info -->
-            <div class="det-info-row mb-4">
-              <div class="det-info-item">
-                <span class="det-lbl">CC Origen</span>
-                <span class="det-val">{{ detalleActivo.cc_origen_nombre }}</span>
-              </div>
-              <div class="det-info-item">
-                <span class="det-lbl">{{ detalleActivo.tipo === 'VENTA' ? 'Destino (Venta)' : 'CC Destino' }}</span>
-                <span class="det-val">
-                  <span v-if="detalleActivo.tipo === 'VENTA'" class="tipo-venta-badge" style="margin-right:6px"><v-icon size="12">mdi-cart-arrow-up</v-icon> VENTA</span>
-                  {{ detalleActivo.tipo === 'VENTA' ? (detalleActivo.cliente_nombre || detalleActivo.orden_compra) : detalleActivo.cc_destino_nombre }}
-                </span>
-              </div>
-              <div class="det-info-item">
-                <span class="det-lbl">Estado</span>
-                <span class="estado-chip" :class="`est-${detalleActivo.estado}`">{{ estadoLabel(detalleActivo.estado) }}</span>
-              </div>
-            </div>
-            <div v-if="detalleActivo.observaciones" class="det-obs mb-4">{{ detalleActivo.observaciones }}</div>
-
-            <!-- Barra de edición de cantidades. La versión light llena las
-                 cantidades escaneando; acá se escriben a mano, y este botón
-                 evita tener que teclear una por una cuando salió todo completo. -->
-            <div v-if="puedeEditarCantidades" class="cant-toolbar mb-3">
-              <v-btn size="small" variant="tonal" color="primary" prepend-icon="mdi-flash"
-                title="Pone la cantidad requerida en todas las líneas"
-                @click="autocompletarCantidades">
-                Completar todo
-              </v-btn>
-              <v-btn v-if="hayCambiosCantidades" size="small" variant="text" color="grey"
-                prepend-icon="mdi-undo" @click="resetCantidades">
-                Descartar
-              </v-btn>
-              <v-spacer />
-              <span v-if="hayCambiosCantidades" class="cant-dirty">
-                <v-icon size="13">mdi-circle-medium</v-icon>Cambios sin guardar
-              </span>
-            </div>
-
-            <!-- Tabla de detalle agrupada por grupo -->
-            <table class="detalle-table">
-              <thead>
-                <tr>
-                  <th>PRODUCTO</th>
-                  <th style="width:70px;text-align:center">REQ.</th>
-                  <th style="width:80px;text-align:center">DESPACHADO</th>
-                  <th style="width:80px;text-align:center">DIF.</th>
-                </tr>
-              </thead>
-              <tbody>
-                <template v-for="grupo in detalleAgrupado" :key="grupo.nombre">
-                  <tr class="det-grupo-row">
-                    <td colspan="4" class="det-grupo-cell">{{ grupo.nombre }}</td>
-                  </tr>
-                  <tr v-for="item in grupo.items" :key="item.id" :class="difClass(item)">
-                    <td><div class="item-nom">{{ item.producto_nombre }}</div></td>
-                    <td class="ta-c num-cell">{{ item.cant_requerida }}</td>
-                    <td class="ta-c num-cell">
-                      <input v-if="puedeEditarCantidades && cantEdit[item.producto_codigo]"
-                        v-model="cantEdit[item.producto_codigo].packing"
-                        type="number" min="0" step="any" class="cant-input"
-                        @focus="$event.target.select()" />
-                      <template v-else>{{ item.cant_packing || 0 }}</template>
-                    </td>
-                    <td class="ta-c">
-                      <span v-if="detalleActivo.estado==='COMPLETADO' || cantPack(item) > 0"
-                        :class="difValClass(item)">
-                        {{ difVal(item) }}
+      <VentanaForm v-if="detalleActivo" :open="dlgDetalle" :titulo="('Orden #' + (detalleActivo.id) + ' — ' + (estadoLabel(detalleActivo.estado))).toUpperCase()" :subtitulo="(fmtFecha(detalleActivo.fecha)) + ' · ' + (detalleActivo.tipo === 'VENTA' ? (detalleActivo.cliente_nombre || detalleActivo.orden_compra) : detalleActivo.cc_destino_nombre)" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="680" @update:open="v => dlgDetalle = v" @cerrar="cerrarDetalle">
+      <div class="pa-5" style="max-height:65vh;overflow-y:auto">
+                  <!-- Info -->
+                  <div class="det-info-row mb-4">
+                    <div class="det-info-item">
+                      <span class="det-lbl">CC Origen</span>
+                      <span class="det-val">{{ detalleActivo.cc_origen_nombre }}</span>
+                    </div>
+                    <div class="det-info-item">
+                      <span class="det-lbl">{{ detalleActivo.tipo === 'VENTA' ? 'Destino (Venta)' : 'CC Destino' }}</span>
+                      <span class="det-val">
+                        <span v-if="detalleActivo.tipo === 'VENTA'" class="tipo-venta-badge" style="margin-right:6px"><v-icon size="12">mdi-cart-arrow-up</v-icon> VENTA</span>
+                        {{ detalleActivo.tipo === 'VENTA' ? (detalleActivo.cliente_nombre || detalleActivo.orden_compra) : detalleActivo.cc_destino_nombre }}
                       </span>
-                      <span v-else class="dif-na">—</span>
-                    </td>
-                  </tr>
-                </template>
-              </tbody>
-            </table>
-          </v-card-text>
+                    </div>
+                    <div class="det-info-item">
+                      <span class="det-lbl">Estado</span>
+                      <span class="estado-chip" :class="`est-${detalleActivo.estado}`">{{ estadoLabel(detalleActivo.estado) }}</span>
+                    </div>
+                  </div>
+                  <div v-if="detalleActivo.observaciones" class="det-obs mb-4">{{ detalleActivo.observaciones }}</div>
 
-          <v-divider />
-          <v-card-actions class="pa-4">
-            <v-btn variant="tonal" color="primary" prepend-icon="mdi-printer-outline" @click="imprimirDespacho(detalleActivo)">
-              Imprimir Reporte
-            </v-btn>
-            <v-btn v-if="puedeEditarCantidades" variant="flat" color="primary" style="color:white"
-              prepend-icon="mdi-content-save-outline" :disabled="!hayCambiosCantidades"
-              :loading="guardandoCantidades" @click="guardarCantidades">
-              Guardar cantidades
-            </v-btn>
-            <v-spacer />
-            <!-- Completar despacho por VENTA: genera salida por venta y pasa la orden de compra a EN REPARTO -->
-            <v-btn v-if="detalleActivo.tipo === 'VENTA' && detalleActivo.estado !== 'COMPLETADO' && detalleActivo.estado !== 'CANCELADO'"
-              variant="flat" color="primary" style="color:white" prepend-icon="mdi-truck-check-outline"
-              :loading="completandoVenta" @click="completarDespachoVenta(detalleActivo)">
-              Despachar (Salida por Venta)
-            </v-btn>
-            <!-- Confirmar un traslado. Hasta ahora esto solo se podía hacer desde
-                 la versión light: acá no había con qué cerrar la orden, ni
-                 siquiera después de reversarla. -->
-            <v-btn v-if="puedeConfirmarDespacho"
-              variant="flat" color="primary" style="color:white" prepend-icon="mdi-truck-check-outline"
-              :disabled="hayCambiosCantidades || totalDespachado === 0"
-              :title="hayCambiosCantidades ? 'Guardá las cantidades antes de confirmar'
-                    : totalDespachado === 0 ? 'No hay cantidades despachadas para registrar'
-                    : 'Registra los movimientos de inventario y cierra la orden'"
-              @click="dlgConfirmar = true">
-              Confirmar Despacho
-            </v-btn>
-            <v-btn v-if="detalleActivo.estado === 'COMPLETADO' && detalleActivo.tipo !== 'VENTA'"
-              variant="tonal" color="warning" prepend-icon="mdi-undo-variant"
-              :loading="reversando === detalleActivo.id" @click="reversar(detalleActivo)">
-              Reversar
-            </v-btn>
-            <v-btn variant="flat" color="primary" @click="cerrarDetalle">Cerrar</v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
+                  <!-- Barra de edición de cantidades. La versión light llena las
+                       cantidades escaneando; acá se escriben a mano, y este botón
+                       evita tener que teclear una por una cuando salió todo completo. -->
+                  <div v-if="puedeEditarCantidades" class="cant-toolbar mb-3">
+                    <v-btn size="small" variant="tonal" color="primary" prepend-icon="mdi-flash"
+                      title="Pone la cantidad requerida en todas las líneas"
+                      @click="autocompletarCantidades">
+                      Completar todo
+                    </v-btn>
+                    <v-btn v-if="hayCambiosCantidades" size="small" variant="text" color="grey"
+                      prepend-icon="mdi-undo" @click="resetCantidades">
+                      Descartar
+                    </v-btn>
+                    <v-spacer />
+                    <span v-if="hayCambiosCantidades" class="cant-dirty">
+                      <v-icon size="13">mdi-circle-medium</v-icon>Cambios sin guardar
+                    </span>
+                  </div>
+
+                  <!-- Tabla de detalle agrupada por grupo -->
+                  <table class="detalle-table">
+                    <thead>
+                      <tr>
+                        <th>PRODUCTO</th>
+                        <th style="width:70px;text-align:center">REQ.</th>
+                        <th style="width:80px;text-align:center">DESPACHADO</th>
+                        <th style="width:80px;text-align:center">DIF.</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <template v-for="grupo in detalleAgrupado" :key="grupo.nombre">
+                        <tr class="det-grupo-row">
+                          <td colspan="4" class="det-grupo-cell">{{ grupo.nombre }}</td>
+                        </tr>
+                        <tr v-for="item in grupo.items" :key="item.id" :class="difClass(item)">
+                          <td><div class="item-nom">{{ item.producto_nombre }}</div></td>
+                          <td class="ta-c num-cell">{{ item.cant_requerida }}</td>
+                          <td class="ta-c num-cell">
+                            <input v-if="puedeEditarCantidades && cantEdit[item.producto_codigo]"
+                              v-model="cantEdit[item.producto_codigo].packing"
+                              type="number" min="0" step="any" class="cant-input"
+                              @focus="$event.target.select()" />
+                            <template v-else>{{ item.cant_packing || 0 }}</template>
+                          </td>
+                          <td class="ta-c">
+                            <span v-if="detalleActivo.estado==='COMPLETADO' || cantPack(item) > 0"
+                              :class="difValClass(item)">
+                              {{ difVal(item) }}
+                            </span>
+                            <span v-else class="dif-na">—</span>
+                          </td>
+                        </tr>
+                      </template>
+                    </tbody>
+                  </table>
+                </div>
+      <template #acciones>
+      <v-btn v-if="detalleActivo.estado === 'PENDIENTE' && detalleActivo.tipo !== 'VENTA'" variant="flat"
+                      style="background:rgba(255,255,255,.2);color:white" size="small"
+                      prepend-icon="mdi-pencil" :loading="cargandoEditar" :disabled="cargandoEditar" @click="abrirEditar(detalleActivo)">
+                      Editar
+                    </v-btn>
+      <v-btn variant="tonal" color="primary" prepend-icon="mdi-printer-outline" @click="imprimirDespacho(detalleActivo)">
+                    Imprimir Reporte
+                  </v-btn>
+      <v-btn v-if="puedeEditarCantidades" variant="flat" color="primary" style="color:white"
+                    prepend-icon="mdi-content-save-outline" :disabled="!hayCambiosCantidades"
+                    :loading="guardandoCantidades" @click="guardarCantidades">
+                    Guardar cantidades
+                  </v-btn>
+      <v-btn v-if="detalleActivo.tipo === 'VENTA' && detalleActivo.estado !== 'COMPLETADO' && detalleActivo.estado !== 'CANCELADO'"
+                    variant="flat" color="primary" style="color:white" prepend-icon="mdi-truck-check-outline"
+                    :loading="completandoVenta" @click="completarDespachoVenta(detalleActivo)">
+                    Despachar (Salida por Venta)
+                  </v-btn>
+      <v-btn v-if="puedeConfirmarDespacho"
+                    variant="flat" color="primary" style="color:white" prepend-icon="mdi-truck-check-outline"
+                    :disabled="hayCambiosCantidades || totalDespachado === 0"
+                    :title="hayCambiosCantidades ? 'Guardá las cantidades antes de confirmar'
+                          : totalDespachado === 0 ? 'No hay cantidades despachadas para registrar'
+                          : 'Registra los movimientos de inventario y cierra la orden'"
+                    @click="dlgConfirmar = true">
+                    Confirmar Despacho
+                  </v-btn>
+      <v-btn v-if="detalleActivo.estado === 'COMPLETADO' && detalleActivo.tipo !== 'VENTA'"
+                    variant="tonal" color="warning" prepend-icon="mdi-undo-variant"
+                    :loading="reversando === detalleActivo.id" @click="reversar(detalleActivo)">
+                    Reversar
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- ═══════════════ DIALOG CONFIRMAR DESPACHO ═══════════════ -->
       <!-- Mismo resumen previo que la light antes de registrar: faltantes,
            sobrantes y sin diferencias, con el aviso de que se registra lo
            realmente despachado y no lo requerido. -->
-      <v-dialog transition="rm-dialog" v-model="dlgConfirmar" max-width="560" scrollable>
-        <v-card rounded="lg" class="dlg-card" v-if="detalleActivo">
-          <div class="dlg-header" style="background:linear-gradient(135deg,#2a2112,#171717)">
-            <div class="dlg-header-left">
-              <div class="dlg-header-icon"><v-icon color="white" size="20">mdi-truck-check-outline</v-icon></div>
-              <div>
-                <div class="dlg-title">Confirmar Despacho #{{ detalleActivo.id }}</div>
-                <div class="dlg-sub">{{ detalleActivo.cc_origen_nombre }} → {{ detalleActivo.cc_destino_nombre }}</div>
-              </div>
-            </div>
-            <v-btn icon variant="text" color="white" size="small" :disabled="confirmandoDespacho"
-              @click="dlgConfirmar=false"><v-icon>mdi-close</v-icon></v-btn>
-          </div>
+      <VentanaForm v-if="detalleActivo" :open="dlgConfirmar" :titulo="('Confirmar Despacho #' + (detalleActivo.id)).toUpperCase()" :subtitulo="(detalleActivo.cc_origen_nombre) + ' → ' + (detalleActivo.cc_destino_nombre)" paso="Datos" :lateral="false" :bloqueado="confirmandoDespacho" max-width="560" @update:open="v => dlgConfirmar = v" @cerrar="dlgConfirmar=false">
+      <div class="pa-5" style="max-height:60vh;overflow-y:auto">
+                  <div v-if="resumenConfirmacion.faltantes.length" class="conf-sec conf-sec-falta">
+                    <div class="conf-tit" style="color:var(--error)">
+                      <v-icon size="15">mdi-alert-circle-outline</v-icon>
+                      Faltantes ({{ resumenConfirmacion.faltantes.length }})
+                    </div>
+                    <div v-for="i in resumenConfirmacion.faltantes" :key="i.producto_codigo" class="conf-item">
+                      <div>
+                        <div class="conf-nom">{{ i.producto_nombre }}</div>
+                        <div class="conf-nums">req {{ i.req }} · despachado {{ i.env }}</div>
+                      </div>
+                      <span class="dif-falta">{{ i.env - i.req }}</span>
+                    </div>
+                  </div>
 
-          <v-card-text class="pa-5" style="max-height:60vh;overflow-y:auto">
-            <div v-if="resumenConfirmacion.faltantes.length" class="conf-sec conf-sec-falta">
-              <div class="conf-tit" style="color:var(--error)">
-                <v-icon size="15">mdi-alert-circle-outline</v-icon>
-                Faltantes ({{ resumenConfirmacion.faltantes.length }})
-              </div>
-              <div v-for="i in resumenConfirmacion.faltantes" :key="i.producto_codigo" class="conf-item">
-                <div>
-                  <div class="conf-nom">{{ i.producto_nombre }}</div>
-                  <div class="conf-nums">req {{ i.req }} · despachado {{ i.env }}</div>
+                  <div v-if="resumenConfirmacion.sobrantes.length" class="conf-sec conf-sec-sobra">
+                    <div class="conf-tit" style="color:var(--warning)">
+                      <v-icon size="15">mdi-alert-outline</v-icon>
+                      Sobrantes ({{ resumenConfirmacion.sobrantes.length }})
+                    </div>
+                    <div v-for="i in resumenConfirmacion.sobrantes" :key="i.producto_codigo" class="conf-item">
+                      <div>
+                        <div class="conf-nom">{{ i.producto_nombre }}</div>
+                        <div class="conf-nums">req {{ i.req }} · despachado {{ i.env }}</div>
+                      </div>
+                      <span class="dif-sobre">+{{ i.env - i.req }}</span>
+                    </div>
+                  </div>
+
+                  <div v-if="resumenConfirmacion.ok.length" class="conf-sec conf-sec-ok">
+                    <div class="conf-tit" style="color:var(--success)">
+                      <v-icon size="15">mdi-check-circle-outline</v-icon>
+                      Sin diferencias ({{ resumenConfirmacion.ok.length }})
+                    </div>
+                    <div v-for="i in resumenConfirmacion.ok" :key="i.producto_codigo" class="conf-item">
+                      <div class="conf-nom">{{ i.producto_nombre }}</div>
+                      <span class="dif-ok">✓</span>
+                    </div>
+                  </div>
+
+                  <!-- Las líneas en cero no generan movimiento: el backend las saltea.
+                       Decirlo acá evita que alguien cierre la orden creyendo que se
+                       despachó algo que en realidad nunca salió. -->
+                  <v-alert v-if="resumenConfirmacion.enCero" type="info" variant="tonal" density="compact" class="mb-3">
+                    {{ resumenConfirmacion.enCero }} línea(s) quedan en cero y no generarán movimiento de inventario.
+                  </v-alert>
+
+                  <v-alert v-if="resumenConfirmacion.faltantes.length || resumenConfirmacion.sobrantes.length"
+                    type="warning" variant="tonal" density="compact" class="mb-0">
+                    Hay diferencias. El despacho se registrará con las cantidades despachadas, no con las requeridas.
+                  </v-alert>
                 </div>
-                <span class="dif-falta">{{ i.env - i.req }}</span>
-              </div>
-            </div>
-
-            <div v-if="resumenConfirmacion.sobrantes.length" class="conf-sec conf-sec-sobra">
-              <div class="conf-tit" style="color:var(--warning)">
-                <v-icon size="15">mdi-alert-outline</v-icon>
-                Sobrantes ({{ resumenConfirmacion.sobrantes.length }})
-              </div>
-              <div v-for="i in resumenConfirmacion.sobrantes" :key="i.producto_codigo" class="conf-item">
-                <div>
-                  <div class="conf-nom">{{ i.producto_nombre }}</div>
-                  <div class="conf-nums">req {{ i.req }} · despachado {{ i.env }}</div>
-                </div>
-                <span class="dif-sobre">+{{ i.env - i.req }}</span>
-              </div>
-            </div>
-
-            <div v-if="resumenConfirmacion.ok.length" class="conf-sec conf-sec-ok">
-              <div class="conf-tit" style="color:var(--success)">
-                <v-icon size="15">mdi-check-circle-outline</v-icon>
-                Sin diferencias ({{ resumenConfirmacion.ok.length }})
-              </div>
-              <div v-for="i in resumenConfirmacion.ok" :key="i.producto_codigo" class="conf-item">
-                <div class="conf-nom">{{ i.producto_nombre }}</div>
-                <span class="dif-ok">✓</span>
-              </div>
-            </div>
-
-            <!-- Las líneas en cero no generan movimiento: el backend las saltea.
-                 Decirlo acá evita que alguien cierre la orden creyendo que se
-                 despachó algo que en realidad nunca salió. -->
-            <v-alert v-if="resumenConfirmacion.enCero" type="info" variant="tonal" density="compact" class="mb-3">
-              {{ resumenConfirmacion.enCero }} línea(s) quedan en cero y no generarán movimiento de inventario.
-            </v-alert>
-
-            <v-alert v-if="resumenConfirmacion.faltantes.length || resumenConfirmacion.sobrantes.length"
-              type="warning" variant="tonal" density="compact" class="mb-0">
-              Hay diferencias. El despacho se registrará con las cantidades despachadas, no con las requeridas.
-            </v-alert>
-          </v-card-text>
-
-          <v-divider />
-          <v-card-actions class="pa-4">
-            <div class="conf-total">
-              Se registrarán <strong>{{ resumenConfirmacion.lineasConMovimiento }}</strong> línea(s) ·
-              salida de {{ detalleActivo.cc_origen_nombre }} y entrada a {{ detalleActivo.cc_destino_nombre }}
-            </div>
-            <v-spacer />
-            <v-btn variant="text" :disabled="confirmandoDespacho" @click="dlgConfirmar=false">Cancelar</v-btn>
-            <v-btn variant="flat" color="primary" style="color:white" prepend-icon="mdi-truck-check-outline"
-              :loading="confirmandoDespacho" @click="confirmarDespacho">
-              Confirmar y Registrar
-            </v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
+      <template #acciones>
+      <v-btn variant="flat" color="primary" style="color:white" prepend-icon="mdi-truck-check-outline"
+                    :loading="confirmandoDespacho" @click="confirmarDespacho">
+                    Confirmar y Registrar
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- ═══════════════ DIALOG ANÁLISIS DE FALTANTES ═══════════════ -->
       <!-- Importar pedidos de food trucks (enlace de pedido) -->
-      <v-dialog transition="rm-dialog" v-model="dlgImportar" max-width="720" scrollable>
-        <v-card rounded="lg">
-          <v-card-title class="pt-5 px-6">Pedidos pendientes · {{ form.cc_destino ? (ccostos.find((c) => c.codigo === form.cc_destino)?.nombre || form.cc_destino) : "" }}</v-card-title>
-          <v-card-text class="px-6">
-            <div v-if="cargandoPedidos" class="text-medium-emphasis">Cargando pedidos…</div>
-            <v-alert v-else-if="errorPedidos" type="error" variant="tonal" density="compact">{{ errorPedidos }}</v-alert>
-            <div v-else-if="!pedidosPendientes.length" class="text-medium-emphasis">No hay pedidos pendientes.</div>
-            <div v-for="ped in pedidosPendientes" :key="ped.id" class="mb-6">
-              <div class="font-weight-bold">{{ ped.centro }} · {{ fmtFecha(ped.fecha) }} <span class="text-caption text-medium-emphasis">(pedido #{{ ped.id }})</span></div>
-              <div v-if="ped.observaciones" class="text-caption mb-2">Observaciones: {{ ped.observaciones }}</div>
-              <table class="imp-tabla">
-                <thead><tr><th>Producto</th><th>Und</th><th class="text-right">Cantidad</th></tr></thead>
-                <tbody>
-                  <tr v-for="d in ped.detalle" :key="d.codigo">
-                    <td>{{ d.nombre }}</td>
-                    <td>{{ d.und }}</td>
-                    <td class="text-right"><input v-model.number="d.cantidad" type="number" min="0" step="any" class="imp-cant" @focus="$event.target.select()" @keydown.enter.prevent="siguienteCantidad($event)" /></td>
-                  </tr>
-                </tbody>
-              </table>
-              <div class="text-right mt-2">
-                <v-btn color="primary" variant="flat" @click="aceptarPedido(ped)">Aceptar</v-btn>
-              </div>
-            </div>
-          </v-card-text>
-          <v-card-actions class="px-6 pb-4">
-            <v-spacer />
-            <v-btn variant="text" @click="dlgImportar = false">Cerrar</v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
-
-      <v-dialog transition="rm-dialog" v-model="dlgAnalisis" max-width="900" scrollable>
-        <v-card rounded="lg" class="dlg-card dbo-ana">
-          <div class="dlg-header" style="background:linear-gradient(135deg,#3b82f6,#2563eb)">
-            <div class="dlg-header-left">
-              <div class="dlg-header-icon"><v-icon color="white" size="20">mdi-chart-line</v-icon></div>
-              <div>
-                <div class="dlg-title">Análisis de Faltantes</div>
-                <div class="dlg-sub">Qué falta para cumplir despachos PENDIENTE</div>
-              </div>
-            </div>
-            <div style="display:flex;gap:8px">
-              <v-btn icon variant="text" color="white" size="small" title="Imprimir reporte de faltantes" @click="imprimirFaltantes">
-                <v-icon>mdi-printer-outline</v-icon>
-              </v-btn>
-              <v-btn icon variant="text" color="white" size="small" @click="dlgAnalisis=false"><v-icon>mdi-close</v-icon></v-btn>
-            </div>
-          </div>
-
-          <v-card-text class="pa-5" style="max-height:75vh;overflow-y:auto">
-            <div v-if="cargandoAnalisis" style="text-align:center;padding:40px">
-              <v-progress-circular indeterminate color="primary" size="36" />
-              <p style="margin-top:12px;color:rgba(var(--v-theme-on-surface),.5)">Analizando despachos pendientes...</p>
-            </div>
-
-            <div v-else-if="analisisFaltantes.length === 0" style="text-align:center;padding:40px;color:rgba(var(--v-theme-on-surface),.4)">
-              <v-icon size="40" style="opacity:.3">mdi-check-circle-outline</v-icon>
-              <p style="margin-top:12px">No hay despachos pendientes</p>
-            </div>
-
-            <div v-else>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px">
-                <div class="ana-stat" style="--color:#ef4444">
-                  <div class="ana-stat-label">CON FALTANTE</div>
-                  <div class="ana-stat-val">{{ analisisFaltantes.filter(a => !a.ok).length }}</div>
+      <VentanaForm :open="dlgImportar" :titulo="('Pedidos pendientes · ' + (form.cc_destino ? (ccostos.find((c) => c.codigo === form.cc_destino)?.nombre || form.cc_destino) : '')).toUpperCase()" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="720" @update:open="v => dlgImportar = v" @cerrar="dlgImportar = false">
+      <div class="px-6">
+                  <div v-if="cargandoPedidos" class="text-medium-emphasis">Cargando pedidos…</div>
+                  <v-alert v-else-if="errorPedidos" type="error" variant="tonal" density="compact">{{ errorPedidos }}</v-alert>
+                  <div v-else-if="!pedidosPendientes.length" class="text-medium-emphasis">No hay pedidos pendientes.</div>
+                  <div v-for="ped in pedidosPendientes" :key="ped.id" class="mb-6">
+                    <div class="font-weight-bold">{{ ped.centro }} · {{ fmtFecha(ped.fecha) }} <span class="text-caption text-medium-emphasis">(pedido #{{ ped.id }})</span></div>
+                    <div v-if="ped.observaciones" class="text-caption mb-2">Observaciones: {{ ped.observaciones }}</div>
+                    <table class="imp-tabla">
+                      <thead><tr><th>Producto</th><th>Und</th><th class="text-right">Cantidad</th></tr></thead>
+                      <tbody>
+                        <tr v-for="d in ped.detalle" :key="d.codigo">
+                          <td>{{ d.nombre }}</td>
+                          <td>{{ d.und }}</td>
+                          <td class="text-right"><input v-model.number="d.cantidad" type="number" min="0" step="any" class="imp-cant" @focus="$event.target.select()" @keydown.enter.prevent="siguienteCantidad($event)" /></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <div class="text-right mt-2">
+                      <v-btn color="primary" variant="flat" @click="aceptarPedido(ped)">Aceptar</v-btn>
+                    </div>
+                  </div>
                 </div>
-                <div class="ana-stat" style="--color:#10b981">
-                  <div class="ana-stat-label">CUMPLIBLES</div>
-                  <div class="ana-stat-val">{{ analisisFaltantes.filter(a => a.ok).length }}</div>
-                </div>
-                <div class="ana-stat" style="--color:#f59e0b">
-                  <div class="ana-stat-label">UNIDADES FALTANTES</div>
-                  <div class="ana-stat-val">{{ analisisFaltantes.reduce((s,a) => s + a.faltante, 0).toFixed(0) }}</div>
-                </div>
-              </div>
+      </VentanaForm>
 
-              <table class="ana-table">
-                <thead>
-                  <tr>
-                    <th style="width:80px">CÓDIGO</th>
-                    <th>PRODUCTO</th>
-                    <th style="width:70px;text-align:center">UND</th>
-                    <th style="width:100px;text-align:center">REQUERIDO</th>
-                    <th style="width:100px;text-align:center">DISPONIBLE</th>
-                    <th style="width:90px;text-align:center">FALTANTE</th>
-                    <th style="width:50px;text-align:center">ESTADO</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="item in analisisFaltantes" :key="item.codigo" :class="item.ok ? 'ana-row-ok' : 'ana-row-falta'">
-                    <td><span class="badge-cod">{{ item.codigo }}</span></td>
-                    <td>
-                      <div style="font-weight:500;font-size:13px">{{ item.nombre }}</div>
-                      <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),.4)">{{ item.grupo_nombre }}</div>
-                    </td>
-                    <td style="text-align:center"><span class="badge-und">{{ item.und }}</span></td>
-                    <td style="text-align:center;font-weight:600">{{ item.requerido.toFixed(0) }}</td>
-                    <td style="text-align:center" :class="item.disponible > 0 ? 'stock-pos' : 'stock-zero'">
-                      {{ item.disponible.toFixed(0) }}
-                    </td>
-                    <td style="text-align:center">
-                      <span v-if="item.faltante > 0" style="font-weight:600;color:#ef4444">{{ item.faltante.toFixed(0) }}</span>
-                      <span v-else style="color:#10b981;font-weight:600">✓</span>
-                    </td>
-                    <td style="text-align:center">
-                      <span v-if="item.ok" style="font-size:11px;background:rgba(16,185,129,.15);color:#10b981;padding:2px 8px;border-radius:12px;font-weight:600">OK</span>
-                      <span v-else style="font-size:11px;background:rgba(239,68,68,.15);color:#ef4444;padding:2px 8px;border-radius:12px;font-weight:600">FALTA</span>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </v-card-text>
-        </v-card>
-      </v-dialog>
+      <VentanaForm :open="dlgAnalisis" :titulo="'ANÁLISIS DE FALTANTES'" :subtitulo="'Qué falta para cumplir despachos PENDIENTE'" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="900" @update:open="v => dlgAnalisis = v" @cerrar="dlgAnalisis=false">
+      <div class="pa-5" style="max-height:75vh;overflow-y:auto">
+                  <div v-if="cargandoAnalisis" style="text-align:center;padding:40px">
+                    <v-progress-circular indeterminate color="primary" size="36" />
+                    <p style="margin-top:12px;color:rgba(var(--v-theme-on-surface),.5)">Analizando despachos pendientes...</p>
+                  </div>
+
+                  <div v-else-if="analisisFaltantes.length === 0" style="text-align:center;padding:40px;color:rgba(var(--v-theme-on-surface),.4)">
+                    <v-icon size="40" style="opacity:.3">mdi-check-circle-outline</v-icon>
+                    <p style="margin-top:12px">No hay despachos pendientes</p>
+                  </div>
+
+                  <div v-else>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px">
+                      <div class="ana-stat" style="--color:#ef4444">
+                        <div class="ana-stat-label">CON FALTANTE</div>
+                        <div class="ana-stat-val">{{ analisisFaltantes.filter(a => !a.ok).length }}</div>
+                      </div>
+                      <div class="ana-stat" style="--color:#10b981">
+                        <div class="ana-stat-label">CUMPLIBLES</div>
+                        <div class="ana-stat-val">{{ analisisFaltantes.filter(a => a.ok).length }}</div>
+                      </div>
+                      <div class="ana-stat" style="--color:#f59e0b">
+                        <div class="ana-stat-label">UNIDADES FALTANTES</div>
+                        <div class="ana-stat-val">{{ analisisFaltantes.reduce((s,a) => s + a.faltante, 0).toFixed(0) }}</div>
+                      </div>
+                    </div>
+
+                    <table class="ana-table">
+                      <thead>
+                        <tr>
+                          <th style="width:80px">CÓDIGO</th>
+                          <th>PRODUCTO</th>
+                          <th style="width:70px;text-align:center">UND</th>
+                          <th style="width:100px;text-align:center">REQUERIDO</th>
+                          <th style="width:100px;text-align:center">DISPONIBLE</th>
+                          <th style="width:90px;text-align:center">FALTANTE</th>
+                          <th style="width:50px;text-align:center">ESTADO</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr v-for="item in analisisFaltantes" :key="item.codigo" :class="item.ok ? 'ana-row-ok' : 'ana-row-falta'">
+                          <td><span class="badge-cod">{{ item.codigo }}</span></td>
+                          <td>
+                            <div style="font-weight:500;font-size:13px">{{ item.nombre }}</div>
+                            <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),.4)">{{ item.grupo_nombre }}</div>
+                          </td>
+                          <td style="text-align:center"><span class="badge-und">{{ item.und }}</span></td>
+                          <td style="text-align:center;font-weight:600">{{ item.requerido.toFixed(0) }}</td>
+                          <td style="text-align:center" :class="item.disponible > 0 ? 'stock-pos' : 'stock-zero'">
+                            {{ item.disponible.toFixed(0) }}
+                          </td>
+                          <td style="text-align:center">
+                            <span v-if="item.faltante > 0" style="font-weight:600;color:#ef4444">{{ item.faltante.toFixed(0) }}</span>
+                            <span v-else style="color:#10b981;font-weight:600">✓</span>
+                          </td>
+                          <td style="text-align:center">
+                            <span v-if="item.ok" style="font-size:11px;background:rgba(16,185,129,.15);color:#10b981;padding:2px 8px;border-radius:12px;font-weight:600">OK</span>
+                            <span v-else style="font-size:11px;background:rgba(239,68,68,.15);color:#ef4444;padding:2px 8px;border-radius:12px;font-weight:600">FALTA</span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+      <template #acciones>
+      <v-btn icon variant="text" color="white" size="small" title="Imprimir reporte de faltantes" @click="imprimirFaltantes">
+                      <v-icon>mdi-printer-outline</v-icon>
+                    </v-btn>
+      </template>
+      </VentanaForm>
 
     </div>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted, watch } from 'vue'
 import { useTheme } from 'vuetify'
 import { useAuthStore } from '../../stores/auth'

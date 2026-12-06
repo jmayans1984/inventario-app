@@ -216,330 +216,302 @@
       </div>
 
       <!-- ═══════════════════ DIALOG CREAR / EDITAR ═══════════════════ -->
-      <v-dialog transition="rm-dialog" v-model="dlgForm" max-width="700">
-        <v-card rounded="lg" class="dlg-card">
-          <!-- HEADER -->
-          <div class="dlg-header">
-            <div class="dlg-header-left">
-              <div class="dlg-header-icon">
-                <v-icon size="28" color="white">{{ editando ? 'mdi-pencil-outline' : 'mdi-package-plus-outline' }}</v-icon>
-              </div>
-              <div>
-                <div class="dlg-header-title">{{ editando ? 'EDITAR PRODUCTO' : 'NUEVO PRODUCTO' }}</div>
-                <div class="dlg-header-sub">{{ editando ? 'Código: ' + form.codigo : 'Crear nuevo artículo' }}</div>
-              </div>
-            </div>
-            <v-btn icon="mdi-close" size="small" variant="text" @click="cerrarDlg" :disabled="guardando" />
-          </div>
+      <VentanaForm :open="dlgForm" :titulo="((editando ? 'EDITAR PRODUCTO' : 'NUEVO PRODUCTO')).toUpperCase()" :subtitulo="(editando ? 'Código: ' + form.codigo : 'Crear nuevo artículo')" paso="Datos" :lateral="false" :bloqueado="guardando" max-width="700" @update:open="v => dlgForm = v" @cerrar="cerrarDlg">
 
-          <!-- CONTENT -->
-          <v-card-text class="pa-6">
-            <!-- SECCIÓN 1: INFORMACIÓN BÁSICA -->
-            <v-sheet class="dlg-sheet">
-              <div class="sheet-header">
-                <v-icon size="20" color="primary">mdi-information-outline</v-icon>
-                <span class="sheet-title">Información Básica</span>
-              </div>
-              <v-divider class="my-3" />
 
-              <v-row dense>
-                <v-col cols="12" sm="3">
-                  <v-text-field
-                    :model-value="editando ? form.codigo : 'AUTO'"
-                    label="Código"
-                    variant="outlined"
-                    density="compact"
-                    readonly
-                    hide-details
-                  />
-                </v-col>
-                <v-col cols="12" sm="9">
-                  <v-text-field
-                    v-model="form.nombre"
-                    label="Nombre del Producto *"
-                    variant="outlined"
-                    density="compact"
-                    maxlength="60"
-                    hide-details="auto"
-                    :error-messages="errores.nombre"
-                    autofocus
-                  />
-                </v-col>
-                <v-col cols="6">
-                  <v-text-field
-                    v-model="form.und"
-                    label="Unidad de Medida *"
-                    variant="outlined"
-                    density="compact"
-                    maxlength="10"
-                    hide-details="auto"
-                    :error-messages="errores.und"
-                    placeholder="KG, UND, LT"
-                  />
-                </v-col>
-                <v-col cols="6">
-                  <v-select
-                    v-model="form.grupo"
-                    :items="grupos"
-                    item-title="nombre"
-                    item-value="codigo"
-                    label="Grupo (Opcional)"
-                    variant="outlined"
-                    density="compact"
-                    hide-details
-                    clearable
-                  />
-                </v-col>
-                <v-col cols="12">
-                  <v-text-field
-                    :model-value="form.descripcion"
-                    @update:model-value="v => form.descripcion = v ? v.toUpperCase() : ''"
-                    label="Descripción (Opcional)"
-                    variant="outlined"
-                    density="compact"
-                    hide-details
-                    placeholder="BOLSA X 3700 GRMS..."
-                    style="text-transform: uppercase;"
-                  />
-                </v-col>
-              </v-row>
-            </v-sheet>
-
-            <!-- SECCIÓN 2: CONFIGURACIÓN -->
-            <v-sheet class="dlg-sheet mt-5">
-              <div class="sheet-header">
-                <v-icon size="20" color="primary">mdi-tune-outline</v-icon>
-                <span class="sheet-title">Configuración</span>
-              </div>
-              <v-divider class="my-3" />
-
-              <v-row dense>
-                <!-- Bodega Maestra -->
-                <v-col cols="12" md="6">
-                  <div class="config-box">
-                    <div class="config-label">
-                      <v-icon size="18" color="primary">mdi-warehouse</v-icon>
-                      Bodega Maestra
+                <!-- CONTENT -->
+                <v-card-text class="pa-6">
+                  <!-- SECCIÓN 1: INFORMACIÓN BÁSICA -->
+                  <v-sheet class="dlg-sheet">
+                    <div class="sheet-header">
+                      <v-icon size="20" color="primary">mdi-information-outline</v-icon>
+                      <span class="sheet-title">Información Básica</span>
                     </div>
-                    <v-select
-                      v-model="form.control"
-                      :items="[{title: 'SI (Activo en Bodega Maestra)', value: 'SI'}, {title: 'NO (Inactivo)', value: 'NO'}]"
-                      item-title="title"
-                      item-value="value"
-                      variant="outlined"
-                      density="compact"
-                      hide-details
-                    />
-                    <div class="config-hint">Visible en Kardex y Control de Inventario de la Bodega Maestra</div>
-                  </div>
-                </v-col>
+                    <v-divider class="my-3" />
 
-                <!-- Puntos de Venta -->
-                <v-col cols="12" md="6">
-                  <div class="config-box">
-                    <div class="config-label">
-                      <v-icon size="18" color="warning">mdi-store-outline</v-icon>
-                      Punto de Venta
+                    <v-row dense>
+                      <v-col cols="12" sm="3">
+                        <v-text-field
+                          :model-value="editando ? form.codigo : 'AUTO'"
+                          label="Código"
+                          variant="outlined"
+                          density="compact"
+                          readonly
+                          hide-details
+                        />
+                      </v-col>
+                      <v-col cols="12" sm="9">
+                        <v-text-field
+                          v-model="form.nombre"
+                          label="Nombre del Producto *"
+                          variant="outlined"
+                          density="compact"
+                          maxlength="60"
+                          hide-details="auto"
+                          :error-messages="errores.nombre"
+                          autofocus
+                        />
+                      </v-col>
+                      <v-col cols="6">
+                        <v-text-field
+                          v-model="form.und"
+                          label="Unidad de Medida *"
+                          variant="outlined"
+                          density="compact"
+                          maxlength="10"
+                          hide-details="auto"
+                          :error-messages="errores.und"
+                          placeholder="KG, UND, LT"
+                        />
+                      </v-col>
+                      <v-col cols="6">
+                        <v-select
+                          v-model="form.grupo"
+                          :items="grupos"
+                          item-title="nombre"
+                          item-value="codigo"
+                          label="Grupo (Opcional)"
+                          variant="outlined"
+                          density="compact"
+                          hide-details
+                          clearable
+                        />
+                      </v-col>
+                      <v-col cols="12">
+                        <v-text-field
+                          :model-value="form.descripcion"
+                          @update:model-value="v => form.descripcion = v ? v.toUpperCase() : ''"
+                          label="Descripción (Opcional)"
+                          variant="outlined"
+                          density="compact"
+                          hide-details
+                          placeholder="BOLSA X 3700 GRMS..."
+                          style="text-transform: uppercase;"
+                        />
+                      </v-col>
+                    </v-row>
+                  </v-sheet>
+
+                  <!-- SECCIÓN 2: CONFIGURACIÓN -->
+                  <v-sheet class="dlg-sheet mt-5">
+                    <div class="sheet-header">
+                      <v-icon size="20" color="primary">mdi-tune-outline</v-icon>
+                      <span class="sheet-title">Configuración</span>
                     </div>
-                    <v-select
-                      v-model="form.visible_operacional"
-                      :items="[{title: 'SI (Visible en Punto de Venta)', value: 'SI'}, {title: 'NO (No visible)', value: 'NO'}]"
-                      item-title="title"
-                      item-value="value"
-                      variant="outlined"
-                      density="compact"
-                      hide-details
-                    />
-                    <div class="config-hint">Visible en Kardex y Toma Física de bodegas distintas a la Bodega Maestra</div>
-                  </div>
-                </v-col>
+                    <v-divider class="my-3" />
 
-                <!-- Franquicia -->
-                <v-col cols="12" md="6">
-                  <div class="config-box">
-                    <div class="config-label">
-                      <v-icon size="18" color="primary">mdi-shopping-outline</v-icon>
-                      Franquicia
-                    </div>
-                    <v-select
-                      v-model="form.para_venta"
-                      :items="[{title: 'SI (Disponible para Franquiciados)', value: 'SI'}, {title: 'NO (No disponible)', value: 'NO'}]"
-                      item-title="title"
-                      item-value="value"
-                      variant="outlined"
-                      density="compact"
-                      hide-details
-                    />
-                    <div class="config-hint">Disponible para empresas cliente franquiciadas</div>
-                  </div>
-                </v-col>
+                    <v-row dense>
+                      <!-- Bodega Maestra -->
+                      <v-col cols="12" md="6">
+                        <div class="config-box">
+                          <div class="config-label">
+                            <v-icon size="18" color="primary">mdi-warehouse</v-icon>
+                            Bodega Maestra
+                          </div>
+                          <v-select
+                            v-model="form.control"
+                            :items="[{title: 'SI (Activo en Bodega Maestra)', value: 'SI'}, {title: 'NO (Inactivo)', value: 'NO'}]"
+                            item-title="title"
+                            item-value="value"
+                            variant="outlined"
+                            density="compact"
+                            hide-details
+                          />
+                          <div class="config-hint">Visible en Kardex y Control de Inventario de la Bodega Maestra</div>
+                        </div>
+                      </v-col>
 
-                <!-- Múltiplo de Despacho -->
-                <v-col cols="12" md="6">
-                  <div class="config-box">
-                    <div class="config-label">
-                      <v-icon size="18" color="info">mdi-package-variant-closed</v-icon>
-                      Múltiplo de Despacho
-                    </div>
-                    <v-text-field
-                      v-model="form.multiplo_despacho"
-                      type="number"
-                      min="1"
-                      step="1"
-                      variant="outlined"
-                      density="compact"
-                      hide-details
-                    />
-                    <div class="config-hint">"Llenar faltantes" en Órdenes de Despacho redondea hacia arriba a este múltiplo (ej. 15, 30). Usa 1 si se despacha por unidad</div>
-                  </div>
-                </v-col>
-              </v-row>
-            </v-sheet>
+                      <!-- Puntos de Venta -->
+                      <v-col cols="12" md="6">
+                        <div class="config-box">
+                          <div class="config-label">
+                            <v-icon size="18" color="warning">mdi-store-outline</v-icon>
+                            Punto de Venta
+                          </div>
+                          <v-select
+                            v-model="form.visible_operacional"
+                            :items="[{title: 'SI (Visible en Punto de Venta)', value: 'SI'}, {title: 'NO (No visible)', value: 'NO'}]"
+                            item-title="title"
+                            item-value="value"
+                            variant="outlined"
+                            density="compact"
+                            hide-details
+                          />
+                          <div class="config-hint">Visible en Kardex y Toma Física de bodegas distintas a la Bodega Maestra</div>
+                        </div>
+                      </v-col>
 
-            <!-- ERRORES -->
-            <v-alert v-if="formError" type="error" variant="tonal" density="compact" class="mt-5">
-              {{ formError }}
-            </v-alert>
-          </v-card-text>
+                      <!-- Franquicia -->
+                      <v-col cols="12" md="6">
+                        <div class="config-box">
+                          <div class="config-label">
+                            <v-icon size="18" color="primary">mdi-shopping-outline</v-icon>
+                            Franquicia
+                          </div>
+                          <v-select
+                            v-model="form.para_venta"
+                            :items="[{title: 'SI (Disponible para Franquiciados)', value: 'SI'}, {title: 'NO (No disponible)', value: 'NO'}]"
+                            item-title="title"
+                            item-value="value"
+                            variant="outlined"
+                            density="compact"
+                            hide-details
+                          />
+                          <div class="config-hint">Disponible para empresas cliente franquiciadas</div>
+                        </div>
+                      </v-col>
 
-          <!-- FOOTER -->
-          <v-divider />
-          <v-card-actions class="pa-4">
-            <v-spacer />
-            <v-btn variant="text" @click="cerrarDlg" :disabled="guardando">Cancelar</v-btn>
-            <v-btn color="primary" variant="elevated" size="large" :loading="guardando" @click="guardar">
-              {{ editando ? 'Guardar Cambios' : 'Crear Producto' }}
-            </v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
+                      <!-- Múltiplo de Despacho -->
+                      <v-col cols="12" md="6">
+                        <div class="config-box">
+                          <div class="config-label">
+                            <v-icon size="18" color="info">mdi-package-variant-closed</v-icon>
+                            Múltiplo de Despacho
+                          </div>
+                          <v-text-field
+                            v-model="form.multiplo_despacho"
+                            type="number"
+                            min="1"
+                            step="1"
+                            variant="outlined"
+                            density="compact"
+                            hide-details
+                          />
+                          <div class="config-hint">"Llenar faltantes" en Órdenes de Despacho redondea hacia arriba a este múltiplo (ej. 15, 30). Usa 1 si se despacha por unidad</div>
+                        </div>
+                      </v-col>
+                    </v-row>
+                  </v-sheet>
+
+                  <!-- ERRORES -->
+                  <v-alert v-if="formError" type="error" variant="tonal" density="compact" class="mt-5">
+                    {{ formError }}
+                  </v-alert>
+                </v-card-text>
+
+                <!-- FOOTER -->
+          
+      <template #acciones>
+      <v-btn color="primary" variant="elevated" size="large" :loading="guardando" @click="guardar">
+                    {{ editando ? 'Guardar Cambios' : 'Crear Producto' }}
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- ═══════════════════ DIALOG CÓDIGOS DE BARRA ═══════════════════ -->
-      <v-dialog transition="rm-dialog" v-model="dlgBarcodes" max-width="560">
-        <v-card rounded="lg" class="dlg-card">
-          <div class="dlg-header" style="background: linear-gradient(135deg,#C88A00,#C88A00)">
-            <div class="dlg-header-left">
-              <div class="dlg-header-icon"><v-icon color="white" size="22">mdi-barcode-scan</v-icon></div>
-              <div>
-                <div class="dlg-header-title">Códigos de Barra</div>
-                <div class="dlg-header-sub">{{ bcProducto?.nombre }}</div>
-              </div>
-            </div>
-            <v-btn icon variant="text" color="white" size="small" @click="dlgBarcodes=false"><v-icon>mdi-close</v-icon></v-btn>
-          </div>
+      <VentanaForm :open="dlgBarcodes" :titulo="'CÓDIGOS DE BARRA'" :subtitulo="(bcProducto?.nombre)" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="560" @update:open="v => dlgBarcodes = v" @cerrar="dlgBarcodes=false">
 
-          <v-card-text class="pa-5">
-            <!-- Lista de barcodes existentes -->
-            <div class="bc-list" v-if="barcodes.length">
-              <div v-for="bc in barcodes" :key="bc.id" class="bc-item">
-                <div class="bc-item-left">
-                  <v-icon size="16" :color="bc.es_principal ? '#C88A00' : 'rgba(var(--v-theme-on-surface),0.3)'">
-                    {{ bc.es_principal ? 'mdi-star' : 'mdi-star-outline' }}
-                  </v-icon>
-                  <div>
-                    <div class="bc-code">
-                      {{ bc.barcode }}
-                      <span v-if="bc.factor && parseFloat(bc.factor) !== 1" class="bc-factor">×{{ bc.factor }}</span>
+
+                <v-card-text class="pa-5">
+                  <!-- Lista de barcodes existentes -->
+                  <div class="bc-list" v-if="barcodes.length">
+                    <div v-for="bc in barcodes" :key="bc.id" class="bc-item">
+                      <div class="bc-item-left">
+                        <v-icon size="16" :color="bc.es_principal ? '#C88A00' : 'rgba(var(--v-theme-on-surface),0.3)'">
+                          {{ bc.es_principal ? 'mdi-star' : 'mdi-star-outline' }}
+                        </v-icon>
+                        <div>
+                          <div class="bc-code">
+                            {{ bc.barcode }}
+                            <span v-if="bc.factor && parseFloat(bc.factor) !== 1" class="bc-factor">×{{ bc.factor }}</span>
+                          </div>
+                          <div class="bc-desc" v-if="bc.descripcion">{{ bc.descripcion }}</div>
+                        </div>
+                      </div>
+                      <div class="bc-item-right">
+                        <v-btn icon size="x-small" variant="text"
+                          :color="bc.es_principal ? '#C88A00' : '#9ca3af'"
+                          :title="bc.es_principal ? 'Es el principal' : 'Marcar como principal'"
+                          :loading="bcToggling === bc.id"
+                          @click="marcarPrincipal(bc)"
+                        ><v-icon size="16">mdi-star</v-icon></v-btn>
+                        <v-btn icon size="x-small" variant="text" color="error" title="Eliminar"
+                          :loading="bcDeleting === bc.id"
+                          @click="eliminarBarcode(bc)"
+                        ><v-icon size="16">mdi-delete</v-icon></v-btn>
+                      </div>
                     </div>
-                    <div class="bc-desc" v-if="bc.descripcion">{{ bc.descripcion }}</div>
                   </div>
-                </div>
-                <div class="bc-item-right">
-                  <v-btn icon size="x-small" variant="text"
-                    :color="bc.es_principal ? '#C88A00' : '#9ca3af'"
-                    :title="bc.es_principal ? 'Es el principal' : 'Marcar como principal'"
-                    :loading="bcToggling === bc.id"
-                    @click="marcarPrincipal(bc)"
-                  ><v-icon size="16">mdi-star</v-icon></v-btn>
-                  <v-btn icon size="x-small" variant="text" color="error" title="Eliminar"
-                    :loading="bcDeleting === bc.id"
-                    @click="eliminarBarcode(bc)"
-                  ><v-icon size="16">mdi-delete</v-icon></v-btn>
-                </div>
-              </div>
-            </div>
-            <div v-else-if="!bcLoading" class="bc-empty">
-              <v-icon size="36" color="rgba(var(--v-theme-on-surface),0.2)">mdi-barcode-off</v-icon>
-              <p>Sin códigos de barra registrados</p>
-            </div>
-            <div v-if="bcLoading" class="bc-empty">
-              <v-progress-circular indeterminate color="primary" size="28" />
-            </div>
+                  <div v-else-if="!bcLoading" class="bc-empty">
+                    <v-icon size="36" color="rgba(var(--v-theme-on-surface),0.2)">mdi-barcode-off</v-icon>
+                    <p>Sin códigos de barra registrados</p>
+                  </div>
+                  <div v-if="bcLoading" class="bc-empty">
+                    <v-progress-circular indeterminate color="primary" size="28" />
+                  </div>
 
-            <v-divider class="my-4" />
+                  <v-divider class="my-4" />
 
-            <!-- Formulario agregar -->
-            <div class="bc-form">
-              <div class="sheet-header mb-3">
-                <v-icon size="16" color="primary">mdi-plus-circle</v-icon>
-                <span class="sheet-title">Agregar Código</span>
-              </div>
-              <v-row dense>
-                <v-col cols="12" sm="8">
-                  <v-text-field
-                    v-model="bcNuevo.barcode"
-                    label="Código de Barra *"
-                    density="compact"
-                    variant="outlined"
-                    hint="Puedes escribirlo o escanearlo directamente aquí"
-                    persistent-hint
-                    @keydown.enter.prevent="agregarBarcode"
-                  />
-                </v-col>
-                <v-col cols="12" sm="4">
-                  <v-text-field
-                    v-model.number="bcNuevo.factor"
-                    label="Factor (unidades)"
-                    density="compact"
-                    variant="outlined"
-                    type="number"
-                    min="1"
-                    step="1"
-                    hint="Ej: 120 para caja"
-                    persistent-hint
-                  />
-                </v-col>
-                <v-col cols="12">
-                  <v-text-field
-                    v-model="bcNuevo.descripcion"
-                    label="Descripción (opcional)"
-                    density="compact"
-                    variant="outlined"
-                    placeholder="Ej: Caja × 120 unidades"
-                    @keydown.enter.prevent="agregarBarcode"
-                  />
-                </v-col>
-                <v-col cols="12">
-                  <v-checkbox
-                    v-model="bcNuevo.es_principal"
-                    label="Marcar como código principal"
-                    density="compact"
-                    color="primary"
-                    hide-details
-                  />
-                </v-col>
-              </v-row>
-              <v-alert v-if="bcError" type="error" variant="tonal" density="compact" class="mt-3 mb-0">{{ bcError }}</v-alert>
-            </div>
-          </v-card-text>
+                  <!-- Formulario agregar -->
+                  <div class="bc-form">
+                    <div class="sheet-header mb-3">
+                      <v-icon size="16" color="primary">mdi-plus-circle</v-icon>
+                      <span class="sheet-title">Agregar Código</span>
+                    </div>
+                    <v-row dense>
+                      <v-col cols="12" sm="8">
+                        <v-text-field
+                          v-model="bcNuevo.barcode"
+                          label="Código de Barra *"
+                          density="compact"
+                          variant="outlined"
+                          hint="Puedes escribirlo o escanearlo directamente aquí"
+                          persistent-hint
+                          @keydown.enter.prevent="agregarBarcode"
+                        />
+                      </v-col>
+                      <v-col cols="12" sm="4">
+                        <v-text-field
+                          v-model.number="bcNuevo.factor"
+                          label="Factor (unidades)"
+                          density="compact"
+                          variant="outlined"
+                          type="number"
+                          min="1"
+                          step="1"
+                          hint="Ej: 120 para caja"
+                          persistent-hint
+                        />
+                      </v-col>
+                      <v-col cols="12">
+                        <v-text-field
+                          v-model="bcNuevo.descripcion"
+                          label="Descripción (opcional)"
+                          density="compact"
+                          variant="outlined"
+                          placeholder="Ej: Caja × 120 unidades"
+                          @keydown.enter.prevent="agregarBarcode"
+                        />
+                      </v-col>
+                      <v-col cols="12">
+                        <v-checkbox
+                          v-model="bcNuevo.es_principal"
+                          label="Marcar como código principal"
+                          density="compact"
+                          color="primary"
+                          hide-details
+                        />
+                      </v-col>
+                    </v-row>
+                    <v-alert v-if="bcError" type="error" variant="tonal" density="compact" class="mt-3 mb-0">{{ bcError }}</v-alert>
+                  </div>
+                </v-card-text>
 
-          <v-divider />
-          <v-card-actions class="pa-4">
-            <v-spacer />
-            <v-btn variant="text" @click="dlgBarcodes=false">Cerrar</v-btn>
-            <v-btn color="primary" variant="elevated" :loading="bcGuardando" @click="agregarBarcode"
-              :disabled="!bcNuevo.barcode.trim()">
-              Agregar Código
-            </v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
+          
+      <template #acciones>
+      <v-btn color="primary" variant="elevated" :loading="bcGuardando" @click="agregarBarcode"
+                    :disabled="!bcNuevo.barcode.trim()">
+                    Agregar Código
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
     </div>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import MainLayout from '../../components/layouts/MainLayout.vue'

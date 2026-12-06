@@ -72,81 +72,73 @@
       </div>
 
       <!-- ══════════ DIALOG NUEVO/EDITAR MAPEO ══════════ -->
-      <v-dialog transition="rm-dialog" v-model="dlg" max-width="560" persistent>
-        <v-card class="modal-card">
-          <div class="modal-header">
-            <v-icon color="primary" class="mr-2">mdi-link-variant</v-icon>
-            <span>{{ editando ? 'Editar Mapeo' : 'Nuevo Mapeo' }}</span>
-            <v-spacer />
-            <v-btn icon="mdi-close" size="small" variant="text" @click="dlg = false" />
-          </div>
-          <div class="modal-body">
-            <div class="field-group" style="margin-bottom:16px">
-              <label class="field-label">Subproducto (receta) *</label>
-              <v-autocomplete
-                v-model="form.codigo_receta"
-                :items="subproductos"
-                item-title="nombre"
-                item-value="codigo"
-                variant="outlined"
-                density="compact"
-                :disabled="editando"
-                placeholder="Buscar subproducto..."
-                hide-details
-              >
-                <template #item="{ item, props }">
-                  <v-list-item v-bind="props" :title="item.raw.nombre">
-                    <template #append>
-                      <span style="font-size:10px;color:rgba(var(--v-theme-on-surface),0.4)">{{ item.raw.codigo }} · {{ item.raw.und }}</span>
-                    </template>
-                  </v-list-item>
-                </template>
-              </v-autocomplete>
-            </div>
+      <VentanaForm :open="dlg" :titulo="((editando ? 'Editar Mapeo' : 'Nuevo Mapeo')).toUpperCase()" paso="Datos" :lateral="false" persistent max-width="560" @update:open="v => dlg = v" @cerrar="dlg = false">
+      <div class="modal-body">
+                  <div class="field-group" style="margin-bottom:16px">
+                    <label class="field-label">Subproducto (receta) *</label>
+                    <v-autocomplete
+                      v-model="form.codigo_receta"
+                      :items="subproductos"
+                      item-title="nombre"
+                      item-value="codigo"
+                      variant="outlined"
+                      density="compact"
+                      :disabled="editando"
+                      placeholder="Buscar subproducto..."
+                      hide-details
+                    >
+                      <template #item="{ item, props }">
+                        <v-list-item v-bind="props" :title="item.raw.nombre">
+                          <template #append>
+                            <span style="font-size:10px;color:rgba(var(--v-theme-on-surface),0.4)">{{ item.raw.codigo }} · {{ item.raw.und }}</span>
+                          </template>
+                        </v-list-item>
+                      </template>
+                    </v-autocomplete>
+                  </div>
 
-            <div class="field-group">
-              <label class="field-label">Producto controlado (inventario) *</label>
-              <v-autocomplete
-                v-model="form.codigo_producto"
-                :items="productos"
-                item-title="nombre"
-                item-value="codigo"
-                variant="outlined"
-                density="compact"
-                placeholder="Buscar producto..."
-                hide-details
-                @update:search="val => fetchProductos(val)"
-              >
-                <template #item="{ item, props }">
-                  <v-list-item v-bind="props" :title="item.raw.nombre">
-                    <template #append>
-                      <span style="font-size:10px;color:rgba(var(--v-theme-on-surface),0.4)">{{ item.raw.codigo }} · {{ item.raw.und }}</span>
-                    </template>
-                  </v-list-item>
-                </template>
-              </v-autocomplete>
-            </div>
+                  <div class="field-group">
+                    <label class="field-label">Producto controlado (inventario) *</label>
+                    <v-autocomplete
+                      v-model="form.codigo_producto"
+                      :items="productos"
+                      item-title="nombre"
+                      item-value="codigo"
+                      variant="outlined"
+                      density="compact"
+                      placeholder="Buscar producto..."
+                      hide-details
+                      @update:search="val => fetchProductos(val)"
+                    >
+                      <template #item="{ item, props }">
+                        <v-list-item v-bind="props" :title="item.raw.nombre">
+                          <template #append>
+                            <span style="font-size:10px;color:rgba(var(--v-theme-on-surface),0.4)">{{ item.raw.codigo }} · {{ item.raw.und }}</span>
+                          </template>
+                        </v-list-item>
+                      </template>
+                    </v-autocomplete>
+                  </div>
 
-            <div v-if="saveError" class="save-error">
-              <v-icon size="15" color="error">mdi-alert-circle-outline</v-icon>
-              <span>{{ saveError }}</span>
-            </div>
-          </div>
-          <div class="modal-footer">
-            <v-btn variant="text" @click="dlg = false">Cancelar</v-btn>
-            <v-btn color="primary" variant="flat" prepend-icon="mdi-content-save-outline"
-              :disabled="!form.codigo_receta || !form.codigo_producto" :loading="guardando" @click="guardar">
-              Guardar
-            </v-btn>
-          </div>
-        </v-card>
-      </v-dialog>
+                  <div v-if="saveError" class="save-error">
+                    <v-icon size="15" color="error">mdi-alert-circle-outline</v-icon>
+                    <span>{{ saveError }}</span>
+                  </div>
+                </div>
+      <template #acciones>
+      <v-btn color="primary" variant="flat" prepend-icon="mdi-content-save-outline"
+                    :disabled="!form.codigo_receta || !form.codigo_producto" :loading="guardando" @click="guardar">
+                    Guardar
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
     </div>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

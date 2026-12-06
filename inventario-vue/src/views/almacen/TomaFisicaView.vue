@@ -323,58 +323,43 @@
       </div>
 
       <!-- DIALOG: MÉTODO DE ORDENACIÓN (solo bodega maestra) -->
-      <v-dialog transition="rm-dialog" v-model="dlgOrden" max-width="440" persistent>
-        <v-card>
-          <v-card-title class="d-flex align-center gap-2 pa-4">
-            <v-icon color="primary">mdi-sort</v-icon>
-            ¿Cómo quieres ordenar el conteo?
-          </v-card-title>
-          <v-card-text class="pa-4 pt-0">
-            Esta es la bodega maestra: puedes contar recorriendo los pasillos físicos
-            o revisando por tipo de producto.
-          </v-card-text>
-          <v-divider />
-          <v-card-actions class="pa-4" style="flex-direction:column;gap:8px;align-items:stretch">
-            <v-btn color="primary" variant="elevated" prepend-icon="mdi-map-marker-outline" @click="elegirOrden('ubicacion')">
-              Por Ubicación en Almacén
-            </v-btn>
-            <v-btn color="primary" variant="outlined" prepend-icon="mdi-shape-outline" @click="elegirOrden('grupo')">
-              Por Grupo de Productos
-            </v-btn>
-            <v-btn variant="text" @click="dlgOrden = false">Cancelar</v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
+      <VentanaForm :open="dlgOrden" :titulo="'¿CÓMO QUIERES ORDENAR EL CONTEO?'" paso="Datos" :lateral="false" persistent max-width="440" @update:open="v => dlgOrden = v" @cerrar="dlgOrden = false">
+      <div class="pa-4 pt-0">
+                  Esta es la bodega maestra: puedes contar recorriendo los pasillos físicos
+                  o revisando por tipo de producto.
+                </div>
+      <template #acciones>
+      <v-btn color="primary" variant="elevated" prepend-icon="mdi-map-marker-outline" @click="elegirOrden('ubicacion')">
+                    Por Ubicación en Almacén
+                  </v-btn>
+      <v-btn color="primary" variant="outlined" prepend-icon="mdi-shape-outline" @click="elegirOrden('grupo')">
+                    Por Grupo de Productos
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- DIALOG CONFLICTO -->
-      <v-dialog transition="rm-dialog" v-model="dlgConflicto" max-width="460">
-        <v-card>
-          <v-card-title class="d-flex align-center gap-2 pa-4">
-            <v-icon color="warning">mdi-alert-circle-outline</v-icon>
-            Ajuste ya existe
-          </v-card-title>
-          <v-card-text class="pa-4 pt-0">
-            Ya existe un ajuste de inventario para <strong>{{ fmtFecha(fecha) }}</strong> en el CC <strong>{{ ccosto }}</strong>
-            con <strong>{{ conflictCount }}</strong> registro(s). ¿Qué deseas hacer?
-          </v-card-text>
-          <v-divider />
-          <v-card-actions class="pa-4" style="flex-direction:column;gap:8px;align-items:stretch">
-            <v-btn color="error" variant="elevated" prepend-icon="mdi-delete-sweep" :loading="guardando" @click="guardar('replace')">
-              Eliminar ajuste previo y reemplazar
-            </v-btn>
-            <v-btn color="primary" variant="outlined" prepend-icon="mdi-plus-circle-outline" :loading="guardando" @click="guardar('add')">
-              Adicionar al ajuste existente
-            </v-btn>
-            <v-btn variant="text" :disabled="guardando" @click="dlgConflicto=false">Cancelar</v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-dialog>
+      <VentanaForm :open="dlgConflicto" :titulo="'AJUSTE YA EXISTE'" paso="Datos" :lateral="false" :bloqueado="guardando" max-width="460" @update:open="v => dlgConflicto = v" @cerrar="dlgConflicto=false">
+      <div class="pa-4 pt-0">
+                  Ya existe un ajuste de inventario para <strong>{{ fmtFecha(fecha) }}</strong> en el CC <strong>{{ ccosto }}</strong>
+                  con <strong>{{ conflictCount }}</strong> registro(s). ¿Qué deseas hacer?
+                </div>
+      <template #acciones>
+      <v-btn color="error" variant="elevated" prepend-icon="mdi-delete-sweep" :loading="guardando" @click="guardar('replace')">
+                    Eliminar ajuste previo y reemplazar
+                  </v-btn>
+      <v-btn color="primary" variant="outlined" prepend-icon="mdi-plus-circle-outline" :loading="guardando" @click="guardar('add')">
+                    Adicionar al ajuste existente
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
     </div>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed } from 'vue'
 import { useTheme } from 'vuetify'
 import MainLayout from '../../components/layouts/MainLayout.vue'

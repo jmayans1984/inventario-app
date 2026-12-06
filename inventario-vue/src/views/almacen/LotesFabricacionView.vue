@@ -66,85 +66,77 @@
       </div>
 
       <!-- MODAL -->
-      <v-dialog transition="rm-dialog" v-model="modal" max-width="560">
-        <v-card class="modal-card">
-          <div class="modal-header">
-            <v-icon color="primary" class="mr-2">mdi-factory</v-icon>
-            <span>{{ editando ? 'Editar Lote' : 'Nuevo Lote de Fabricación' }}</span>
-            <v-spacer />
-            <v-btn icon="mdi-close" size="small" variant="text" @click="modal = false" />
-          </div>
-          <div class="modal-body">
+      <VentanaForm :open="modal" :titulo="((editando ? 'Editar Lote' : 'Nuevo Lote de Fabricación')).toUpperCase()" paso="Datos" :lateral="false" max-width="560" @update:open="v => modal = v" @cerrar="modal = false">
+      <div class="modal-body">
 
-            <!-- CÓDIGO (auto-generado, editable) -->
-            <div class="field-group">
-              <label class="field-label">Código de Lote</label>
-              <div class="cod-wrap">
-                <input v-model="form.codigo" :disabled="editando" type="text" maxlength="20"
-                  class="field-input cod-input" :class="{ 'field-error': err.codigo }" />
-                <span class="cod-hint">Formato: MMDDAAXXX (ej. {{ ejemploCodigo }})</span>
-              </div>
-              <span v-if="err.codigo" class="error-txt">{{ err.codigo }}</span>
-            </div>
+                  <!-- CÓDIGO (auto-generado, editable) -->
+                  <div class="field-group">
+                    <label class="field-label">Código de Lote</label>
+                    <div class="cod-wrap">
+                      <input v-model="form.codigo" :disabled="editando" type="text" maxlength="20"
+                        class="field-input cod-input" :class="{ 'field-error': err.codigo }" />
+                      <span class="cod-hint">Formato: MMDDAAXXX (ej. {{ ejemploCodigo }})</span>
+                    </div>
+                    <span v-if="err.codigo" class="error-txt">{{ err.codigo }}</span>
+                  </div>
 
-            <!-- ETIQUETA (select de etiquetas_producto) -->
-            <div class="field-group">
-              <label class="field-label">Producto *</label>
-              <select v-model="form.etiqueta" class="field-input field-select" :class="{ 'field-error': err.etiqueta }">
-                <option value="">— Seleccionar —</option>
-                <option v-for="e in etiquetas" :key="e.codigo" :value="e.codigo">
-                  {{ e.codigo }} — {{ e.producto }}
-                </option>
-              </select>
-              <span v-if="err.etiqueta" class="error-txt">{{ err.etiqueta }}</span>
-            </div>
+                  <!-- ETIQUETA (select de etiquetas_producto) -->
+                  <div class="field-group">
+                    <label class="field-label">Producto *</label>
+                    <select v-model="form.etiqueta" class="field-input field-select" :class="{ 'field-error': err.etiqueta }">
+                      <option value="">— Seleccionar —</option>
+                      <option v-for="e in etiquetas" :key="e.codigo" :value="e.codigo">
+                        {{ e.codigo }} — {{ e.producto }}
+                      </option>
+                    </select>
+                    <span v-if="err.etiqueta" class="error-txt">{{ err.etiqueta }}</span>
+                  </div>
 
-            <div class="form-row-2">
-              <div class="field-group">
-                <label class="field-label">Fecha de Fabricación *</label>
-                <CampoFecha v-model="form.fecha_fab" class="field-input" :class="{ 'field-error': err.fecha_fab }" />
-                <span v-if="err.fecha_fab" class="error-txt">{{ err.fecha_fab }}</span>
-              </div>
-              <div class="field-group">
-                <label class="field-label">Fecha de Vencimiento</label>
-                <CampoFecha v-model="form.fecha_vence" class="field-input" />
-                <span class="hint-txt" v-if="diasVencimiento">
-                  Sugerido: {{ fmtFecha(diasVencimientoStr) }} ({{ diasVencimiento }} días)
-                </span>
-              </div>
-            </div>
+                  <div class="form-row-2">
+                    <div class="field-group">
+                      <label class="field-label">Fecha de Fabricación *</label>
+                      <CampoFecha v-model="form.fecha_fab" class="field-input" :class="{ 'field-error': err.fecha_fab }" />
+                      <span v-if="err.fecha_fab" class="error-txt">{{ err.fecha_fab }}</span>
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label">Fecha de Vencimiento</label>
+                      <CampoFecha v-model="form.fecha_vence" class="field-input" />
+                      <span class="hint-txt" v-if="diasVencimiento">
+                        Sugerido: {{ fmtFecha(diasVencimientoStr) }} ({{ diasVencimiento }} días)
+                      </span>
+                    </div>
+                  </div>
 
-            <div class="field-group">
-              <label class="field-label">Responsable</label>
-              <select v-model="form.responsable" class="field-input field-select">
-                <option value="">— Seleccionar —</option>
-                <option v-for="emp in empleados" :key="emp.id" :value="`${emp.nombre} ${emp.apellido}`">
-                  {{ emp.nombre }} {{ emp.apellido }}
-                </option>
-              </select>
-            </div>
+                  <div class="field-group">
+                    <label class="field-label">Responsable</label>
+                    <select v-model="form.responsable" class="field-input field-select">
+                      <option value="">— Seleccionar —</option>
+                      <option v-for="emp in empleados" :key="emp.id" :value="`${emp.nombre} ${emp.apellido}`">
+                        {{ emp.nombre }} {{ emp.apellido }}
+                      </option>
+                    </select>
+                  </div>
 
-            <div class="field-group">
-              <label class="field-label">Observaciones</label>
-              <textarea v-model="form.observaciones" rows="2" class="field-input field-textarea" />
-            </div>
+                  <div class="field-group">
+                    <label class="field-label">Observaciones</label>
+                    <textarea v-model="form.observaciones" rows="2" class="field-input field-textarea" />
+                  </div>
 
-            <div v-if="msgError" class="api-error">{{ msgError }}</div>
-          </div>
-          <div class="modal-footer">
-            <v-btn variant="text" @click="modal = false">Cancelar</v-btn>
-            <v-btn color="primary" variant="flat" :loading="guardando" @click="guardar">
-              {{ editando ? 'Guardar Cambios' : 'Crear Lote' }}
-            </v-btn>
-          </div>
-        </v-card>
-      </v-dialog>
+                  <div v-if="msgError" class="api-error">{{ msgError }}</div>
+                </div>
+      <template #acciones>
+      <v-btn color="primary" variant="flat" :loading="guardando" @click="guardar">
+                    {{ editando ? 'Guardar Cambios' : 'Crear Lote' }}
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
     </div>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, watch, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

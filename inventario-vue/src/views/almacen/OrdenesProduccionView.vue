@@ -64,196 +64,182 @@
       </div>
 
       <!-- ══════════ DIALOG NUEVA ORDEN ══════════ -->
-      <v-dialog transition="rm-dialog" v-model="dlgNueva" max-width="980" persistent>
-        <v-card class="modal-card">
-          <div class="modal-header">
-            <v-icon color="primary" class="mr-2">mdi-factory</v-icon>
-            <span>Nueva Orden de Producción</span>
-            <v-spacer />
-            <v-btn icon="mdi-close" size="small" variant="text" @click="dlgNueva = false" />
-          </div>
-          <div class="modal-body">
+      <VentanaForm :open="dlgNueva" :titulo="'NUEVA ORDEN DE PRODUCCIÓN'" paso="Datos" :lateral="false" persistent max-width="980" @update:open="v => dlgNueva = v" @cerrar="dlgNueva = false">
+      <div class="modal-body">
 
-            <!-- Paso 1: receta + ventana -->
-            <div class="form-row">
-              <div class="field-group field-grow">
-                <label class="field-label">Subproducto a producir *</label>
-                <select v-model="form.receta" class="field-input field-select" @change="calcularSugerencia">
-                  <option value="">— Seleccionar subproducto —</option>
-                  <option v-for="r in subproductos" :key="r.codigo" :value="r.codigo">
-                    {{ r.nombre }} ({{ r.und }})
-                  </option>
-                </select>
-              </div>
-              <div class="field-group">
-                <label class="field-label">Ventana de consumo</label>
-                <div class="ventana-toggle">
-                  <button v-for="d in [8, 15, 30]" :key="d"
-                    :class="['ventana-btn', { active: form.dias === d }]"
-                    @click="form.dias = d; calcularSugerencia()">
-                    {{ d }} días
-                  </button>
-                </div>
-              </div>
-            </div>
+                  <!-- Paso 1: receta + ventana -->
+                  <div class="form-row">
+                    <div class="field-group field-grow">
+                      <label class="field-label">Subproducto a producir *</label>
+                      <select v-model="form.receta" class="field-input field-select" @change="calcularSugerencia">
+                        <option value="">— Seleccionar subproducto —</option>
+                        <option v-for="r in subproductos" :key="r.codigo" :value="r.codigo">
+                          {{ r.nombre }} ({{ r.und }})
+                        </option>
+                      </select>
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label">Ventana de consumo</label>
+                      <div class="ventana-toggle">
+                        <button v-for="d in [8, 15, 30]" :key="d"
+                          :class="['ventana-btn', { active: form.dias === d }]"
+                          @click="form.dias = d; calcularSugerencia()">
+                          {{ d }} días
+                        </button>
+                      </div>
+                    </div>
+                  </div>
 
-            <!-- Loading sugerencia -->
-            <div v-if="calculando" class="sug-loading">
-              <v-progress-circular indeterminate color="primary" size="28" />
-              <span>Calculando consumo de los últimos {{ form.dias }} días...</span>
-            </div>
+                  <!-- Loading sugerencia -->
+                  <div v-if="calculando" class="sug-loading">
+                    <v-progress-circular indeterminate color="primary" size="28" />
+                    <span>Calculando consumo de los últimos {{ form.dias }} días...</span>
+                  </div>
 
-            <template v-else-if="sugerencia">
-              <!-- Paso 2: consumo calculado -->
-              <div class="sug-cards">
-                <div class="sug-card">
-                  <div class="sug-lbl">Vendido Directo</div>
-                  <div class="sug-val">{{ fmtNum(sugerencia.consumo.directo) }} {{ sugerencia.receta.und }}</div>
-                </div>
-                <div class="sug-card">
-                  <div class="sug-lbl">Usado en Platos</div>
-                  <div class="sug-val">{{ fmtNum(sugerencia.consumo.como_ingrediente) }} {{ sugerencia.receta.und }}</div>
-                </div>
-                <div class="sug-card sug-card--main">
-                  <div class="sug-lbl">Consumo Total ({{ sugerencia.dias }} días)</div>
-                  <div class="sug-val">{{ fmtNum(sugerencia.consumo.total) }} {{ sugerencia.receta.und }}</div>
-                </div>
-                <div class="sug-card">
-                  <div class="sug-lbl">Promedio Diario</div>
-                  <div class="sug-val">{{ fmtNum(sugerencia.consumo.promedio_diario) }} {{ sugerencia.receta.und }}/día</div>
-                </div>
-              </div>
+                  <template v-else-if="sugerencia">
+                    <!-- Paso 2: consumo calculado -->
+                    <div class="sug-cards">
+                      <div class="sug-card">
+                        <div class="sug-lbl">Vendido Directo</div>
+                        <div class="sug-val">{{ fmtNum(sugerencia.consumo.directo) }} {{ sugerencia.receta.und }}</div>
+                      </div>
+                      <div class="sug-card">
+                        <div class="sug-lbl">Usado en Platos</div>
+                        <div class="sug-val">{{ fmtNum(sugerencia.consumo.como_ingrediente) }} {{ sugerencia.receta.und }}</div>
+                      </div>
+                      <div class="sug-card sug-card--main">
+                        <div class="sug-lbl">Consumo Total ({{ sugerencia.dias }} días)</div>
+                        <div class="sug-val">{{ fmtNum(sugerencia.consumo.total) }} {{ sugerencia.receta.und }}</div>
+                      </div>
+                      <div class="sug-card">
+                        <div class="sug-lbl">Promedio Diario</div>
+                        <div class="sug-val">{{ fmtNum(sugerencia.consumo.promedio_diario) }} {{ sugerencia.receta.und }}/día</div>
+                      </div>
+                    </div>
 
-              <!-- Paso 3: cantidad a producir -->
-              <div class="form-row">
-                <div class="field-group">
-                  <label class="field-label">Cantidad a producir * ({{ sugerencia.receta.und }})</label>
-                  <input v-model.number="form.cantidad" type="number" min="0" step="any"
-                    class="field-input cant-input" />
-                </div>
-                <div class="field-group field-grow">
-                  <label class="field-label">Notas</label>
-                  <input v-model="form.notas" type="text" class="field-input" placeholder="Opcional..." />
-                </div>
-              </div>
+                    <!-- Paso 3: cantidad a producir -->
+                    <div class="form-row">
+                      <div class="field-group">
+                        <label class="field-label">Cantidad a producir * ({{ sugerencia.receta.und }})</label>
+                        <input v-model.number="form.cantidad" type="number" min="0" step="any"
+                          class="field-input cant-input" />
+                      </div>
+                      <div class="field-group field-grow">
+                        <label class="field-label">Notas</label>
+                        <input v-model="form.notas" type="text" class="field-input" placeholder="Opcional..." />
+                      </div>
+                    </div>
 
-              <!-- Paso 4: materia prima necesaria -->
-              <div class="mp-section">
-                <div class="mp-title">
-                  <v-icon size="16" color="primary">mdi-basket-outline</v-icon>
-                  Materia prima necesaria para producir {{ fmtNum(form.cantidad) }} {{ sugerencia.receta.und }}
-                </div>
-                <div v-if="!sugerencia.ingredientes.length" class="mp-empty">
-                  Esta receta no tiene ingredientes registrados en detalle de recetas.
-                </div>
-                <table v-else class="op-table mp-table">
-                  <thead>
-                    <tr>
-                      <th>CÓDIGO</th>
-                      <th>INGREDIENTE</th>
-                      <th>UND</th>
-                      <th class="tr">CANT × UND</th>
-                      <th class="tr">CANT TOTAL A COMPRAR</th>
-                      <th class="tr">COSTO UNIT</th>
-                      <th class="tr">COSTO TOTAL</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr v-for="ing in ingredientesCalculados" :key="ing.articulo">
-                      <td><span class="cod-badge">{{ ing.articulo }}</span></td>
-                      <td class="fw500">
-                        {{ ing.nombre }}
-                        <span v-if="ing.es_subreceta" class="chip-sub">SUBRECETA</span>
-                      </td>
-                      <td>{{ ing.und }}</td>
-                      <td class="tr text-dim">{{ fmtNum(ing.cant_unitaria) }}</td>
-                      <td class="tr fw600">{{ fmtNum(ing.cant_total) }}</td>
-                      <td class="tr text-dim">{{ fmt(ing.costo_unit) }}</td>
-                      <td class="tr">{{ fmt(ing.costo_total) }}</td>
-                    </tr>
-                  </tbody>
-                  <tfoot>
-                    <tr>
-                      <td colspan="6" class="tr fw600">COSTO TOTAL MATERIA PRIMA:</td>
-                      <td class="tr total-cell">{{ fmt(costoTotalMP) }}</td>
-                    </tr>
-                  </tfoot>
-                </table>
-              </div>
-            </template>
+                    <!-- Paso 4: materia prima necesaria -->
+                    <div class="mp-section">
+                      <div class="mp-title">
+                        <v-icon size="16" color="primary">mdi-basket-outline</v-icon>
+                        Materia prima necesaria para producir {{ fmtNum(form.cantidad) }} {{ sugerencia.receta.und }}
+                      </div>
+                      <div v-if="!sugerencia.ingredientes.length" class="mp-empty">
+                        Esta receta no tiene ingredientes registrados en detalle de recetas.
+                      </div>
+                      <table v-else class="op-table mp-table">
+                        <thead>
+                          <tr>
+                            <th>CÓDIGO</th>
+                            <th>INGREDIENTE</th>
+                            <th>UND</th>
+                            <th class="tr">CANT × UND</th>
+                            <th class="tr">CANT TOTAL A COMPRAR</th>
+                            <th class="tr">COSTO UNIT</th>
+                            <th class="tr">COSTO TOTAL</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr v-for="ing in ingredientesCalculados" :key="ing.articulo">
+                            <td><span class="cod-badge">{{ ing.articulo }}</span></td>
+                            <td class="fw500">
+                              {{ ing.nombre }}
+                              <span v-if="ing.es_subreceta" class="chip-sub">SUBRECETA</span>
+                            </td>
+                            <td>{{ ing.und }}</td>
+                            <td class="tr text-dim">{{ fmtNum(ing.cant_unitaria) }}</td>
+                            <td class="tr fw600">{{ fmtNum(ing.cant_total) }}</td>
+                            <td class="tr text-dim">{{ fmt(ing.costo_unit) }}</td>
+                            <td class="tr">{{ fmt(ing.costo_total) }}</td>
+                          </tr>
+                        </tbody>
+                        <tfoot>
+                          <tr>
+                            <td colspan="6" class="tr fw600">COSTO TOTAL MATERIA PRIMA:</td>
+                            <td class="tr total-cell">{{ fmt(costoTotalMP) }}</td>
+                          </tr>
+                        </tfoot>
+                      </table>
+                    </div>
+                  </template>
 
-          </div>
-          <div class="modal-footer">
-            <v-btn variant="text" @click="dlgNueva = false">Cancelar</v-btn>
-            <v-btn color="primary" variant="flat" prepend-icon="mdi-content-save-outline"
-              :disabled="!puedeGuardar" :loading="guardando" @click="guardarOrden">
-              Guardar Orden
-            </v-btn>
-          </div>
-        </v-card>
-      </v-dialog>
+                </div>
+      <template #acciones>
+      <v-btn color="primary" variant="flat" prepend-icon="mdi-content-save-outline"
+                    :disabled="!puedeGuardar" :loading="guardando" @click="guardarOrden">
+                    Guardar Orden
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- ══════════ DIALOG VER ORDEN ══════════ -->
-      <v-dialog transition="rm-dialog" v-model="dlgVer" max-width="900">
-        <v-card class="modal-card">
-          <div class="modal-header">
-            <v-icon color="var(--indigo)" class="mr-2">mdi-clipboard-text-outline</v-icon>
-            <span>Orden de Producción #{{ ordenVer?.orden?.id }}</span>
-            <v-spacer />
-            <v-btn icon="mdi-printer-outline" size="small" variant="text" color="primary" @click="imprimirOrden" />
-            <v-btn icon="mdi-close" size="small" variant="text" @click="dlgVer = false" />
-          </div>
-          <div class="modal-body" v-if="ordenVer">
-            <div class="ver-info">
-              <div><span class="ver-lbl">Fecha:</span> {{ fmtFecha(ordenVer.orden.fecha) }}</div>
-              <div><span class="ver-lbl">Subproducto:</span> <strong>{{ ordenVer.orden.receta_nombre }}</strong></div>
-              <div><span class="ver-lbl">Cantidad:</span> {{ fmtNum(ordenVer.orden.cantidad) }} {{ ordenVer.orden.und }}</div>
-              <div><span class="ver-lbl">Consumo base:</span> {{ fmtNum(ordenVer.orden.consumo_periodo) }} en {{ ordenVer.orden.dias_ventana }} días</div>
-              <div><span class="ver-lbl">Estado:</span>
-                <span :class="ordenVer.orden.estado === 'COMPLETADA' ? 'chip-ok' : 'chip-pend'">{{ ordenVer.orden.estado }}</span>
-              </div>
-              <div v-if="ordenVer.orden.notas"><span class="ver-lbl">Notas:</span> {{ ordenVer.orden.notas }}</div>
-            </div>
-            <table class="op-table mp-table">
-              <thead>
-                <tr>
-                  <th>CÓDIGO</th>
-                  <th>INGREDIENTE</th>
-                  <th>UND</th>
-                  <th class="tr">CANT TOTAL</th>
-                  <th class="tr">COSTO UNIT</th>
-                  <th class="tr">COSTO TOTAL</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="d in ordenVer.detalles" :key="d.id">
-                  <td><span class="cod-badge">{{ d.articulo }}</span></td>
-                  <td class="fw500">
-                    {{ d.nombre }}
-                    <span v-if="d.es_subreceta" class="chip-sub">SUBRECETA</span>
-                  </td>
-                  <td>{{ d.und }}</td>
-                  <td class="tr fw600">{{ fmtNum(d.cant_total) }}</td>
-                  <td class="tr text-dim">{{ fmt(d.costo_unit) }}</td>
-                  <td class="tr">{{ fmt(d.costo_total) }}</td>
-                </tr>
-              </tbody>
-              <tfoot>
-                <tr>
-                  <td colspan="5" class="tr fw600">COSTO TOTAL:</td>
-                  <td class="tr total-cell">{{ fmt(ordenVer.orden.costo_total) }}</td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
-        </v-card>
-      </v-dialog>
+      <VentanaForm :open="dlgVer" :titulo="('Orden de Producción #' + (ordenVer?.orden?.id)).toUpperCase()" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="900" @update:open="v => dlgVer = v" @cerrar="dlgVer = false">
+      <div class="modal-body" v-if="ordenVer">
+                  <div class="ver-info">
+                    <div><span class="ver-lbl">Fecha:</span> {{ fmtFecha(ordenVer.orden.fecha) }}</div>
+                    <div><span class="ver-lbl">Subproducto:</span> <strong>{{ ordenVer.orden.receta_nombre }}</strong></div>
+                    <div><span class="ver-lbl">Cantidad:</span> {{ fmtNum(ordenVer.orden.cantidad) }} {{ ordenVer.orden.und }}</div>
+                    <div><span class="ver-lbl">Consumo base:</span> {{ fmtNum(ordenVer.orden.consumo_periodo) }} en {{ ordenVer.orden.dias_ventana }} días</div>
+                    <div><span class="ver-lbl">Estado:</span>
+                      <span :class="ordenVer.orden.estado === 'COMPLETADA' ? 'chip-ok' : 'chip-pend'">{{ ordenVer.orden.estado }}</span>
+                    </div>
+                    <div v-if="ordenVer.orden.notas"><span class="ver-lbl">Notas:</span> {{ ordenVer.orden.notas }}</div>
+                  </div>
+                  <table class="op-table mp-table">
+                    <thead>
+                      <tr>
+                        <th>CÓDIGO</th>
+                        <th>INGREDIENTE</th>
+                        <th>UND</th>
+                        <th class="tr">CANT TOTAL</th>
+                        <th class="tr">COSTO UNIT</th>
+                        <th class="tr">COSTO TOTAL</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="d in ordenVer.detalles" :key="d.id">
+                        <td><span class="cod-badge">{{ d.articulo }}</span></td>
+                        <td class="fw500">
+                          {{ d.nombre }}
+                          <span v-if="d.es_subreceta" class="chip-sub">SUBRECETA</span>
+                        </td>
+                        <td>{{ d.und }}</td>
+                        <td class="tr fw600">{{ fmtNum(d.cant_total) }}</td>
+                        <td class="tr text-dim">{{ fmt(d.costo_unit) }}</td>
+                        <td class="tr">{{ fmt(d.costo_total) }}</td>
+                      </tr>
+                    </tbody>
+                    <tfoot>
+                      <tr>
+                        <td colspan="5" class="tr fw600">COSTO TOTAL:</td>
+                        <td class="tr total-cell">{{ fmt(ordenVer.orden.costo_total) }}</td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+      <template #acciones>
+      <v-btn icon="mdi-printer-outline" size="small" variant="text" color="primary" @click="imprimirOrden" />
+      </template>
+      </VentanaForm>
 
     </div>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

@@ -64,98 +64,90 @@
       </div>
 
       <!-- MODAL CREAR / EDITAR -->
-      <v-dialog transition="rm-dialog" v-model="modal" max-width="460">
-        <v-card class="modal-card">
-          <div class="modal-header">
-            <v-icon color="primary" class="mr-2">mdi-package-variant-closed</v-icon>
-            <span>{{ editando ? 'Editar Presentación' : 'Nueva Presentación' }}</span>
-            <v-spacer />
-            <v-btn icon="mdi-close" size="small" variant="text" @click="modal = false" />
-          </div>
-          <div class="modal-body">
-            <!-- PRODUCTO / ARTÍCULO -->
-            <div class="field-group">
-              <label class="field-label">Producto / Artículo *</label>
-              <v-autocomplete
-                v-model="form.key"
-                :items="itemsOptions"
-                :loading="itemsLoading"
-                item-title="nombre"
-                item-value="key"
-                :custom-filter="filtroItem"
-                variant="outlined"
-                density="comfortable"
-                hide-details
-                autocomplete="off"
-                :disabled="editando"
-                placeholder="Escribe para buscar..."
-                no-data-text="Sin productos ni artículos"
-              >
-                <template #item="{ item: it, props: p }">
-                  <v-list-item v-bind="p">
-                    <template #append>
-                      <span class="item-meta">
-                        <span class="origen-tag" :class="it.raw.origen === 'ARTICULO' ? 'tag-art' : 'tag-prod'">
-                          {{ it.raw.origen === 'ARTICULO' ? 'ARTÍCULO' : 'PRODUCTO' }}
-                        </span>
-                        {{ it.raw.codigo }} · {{ it.raw.und }}
-                      </span>
-                    </template>
-                  </v-list-item>
-                </template>
-              </v-autocomplete>
-              <span v-if="errores.key" class="error-txt">{{ errores.key }}</span>
-              <span v-if="editando" class="hint-txt">
-                {{ itemSeleccionadoInfo }}
-              </span>
-            </div>
-            <!-- NOMBRE PRESENTACIÓN -->
-            <div class="field-group">
-              <label class="field-label">Nombre de la presentación *</label>
-              <input
-                v-model="form.nombre_presentacion"
-                type="text"
-                maxlength="60"
-                placeholder="Ej: Paquete, Frasco, Bulto..."
-                class="field-input"
-                :class="{ 'field-error': errores.nombre_presentacion }"
-                @input="form.nombre_presentacion = form.nombre_presentacion.toUpperCase()"
-              />
-              <span v-if="errores.nombre_presentacion" class="error-txt">{{ errores.nombre_presentacion }}</span>
-            </div>
-            <!-- CONTENIDO -->
-            <div class="field-group">
-              <label class="field-label">Contenido ({{ unidadDelItemSeleccionado || 'unidad del ítem' }}) *</label>
-              <input
-                v-model="form.contenido"
-                type="number"
-                min="0"
-                step="0.0001"
-                placeholder="Ej: 3.2"
-                class="field-input"
-                :class="{ 'field-error': errores.contenido }"
-              />
-              <span v-if="errores.contenido" class="error-txt">{{ errores.contenido }}</span>
-              <span v-else class="hint-txt">
-                Cuánto trae UNA de estas presentaciones, en la unidad con la que se maneja el ítem en el sistema.
-              </span>
-            </div>
-            <div v-if="msgError" class="api-error">{{ msgError }}</div>
-          </div>
-          <div class="modal-footer">
-            <v-btn variant="text" @click="modal = false">Cancelar</v-btn>
-            <v-btn color="primary" variant="flat" :loading="guardando" @click="guardar">
-              {{ editando ? 'Guardar Cambios' : 'Crear Presentación' }}
-            </v-btn>
-          </div>
-        </v-card>
-      </v-dialog>
+      <VentanaForm :open="modal" :titulo="((editando ? 'Editar Presentación' : 'Nueva Presentación')).toUpperCase()" paso="Datos" :lateral="false" max-width="460" @update:open="v => modal = v" @cerrar="modal = false">
+      <div class="modal-body">
+                  <!-- PRODUCTO / ARTÍCULO -->
+                  <div class="field-group">
+                    <label class="field-label">Producto / Artículo *</label>
+                    <v-autocomplete
+                      v-model="form.key"
+                      :items="itemsOptions"
+                      :loading="itemsLoading"
+                      item-title="nombre"
+                      item-value="key"
+                      :custom-filter="filtroItem"
+                      variant="outlined"
+                      density="comfortable"
+                      hide-details
+                      autocomplete="off"
+                      :disabled="editando"
+                      placeholder="Escribe para buscar..."
+                      no-data-text="Sin productos ni artículos"
+                    >
+                      <template #item="{ item: it, props: p }">
+                        <v-list-item v-bind="p">
+                          <template #append>
+                            <span class="item-meta">
+                              <span class="origen-tag" :class="it.raw.origen === 'ARTICULO' ? 'tag-art' : 'tag-prod'">
+                                {{ it.raw.origen === 'ARTICULO' ? 'ARTÍCULO' : 'PRODUCTO' }}
+                              </span>
+                              {{ it.raw.codigo }} · {{ it.raw.und }}
+                            </span>
+                          </template>
+                        </v-list-item>
+                      </template>
+                    </v-autocomplete>
+                    <span v-if="errores.key" class="error-txt">{{ errores.key }}</span>
+                    <span v-if="editando" class="hint-txt">
+                      {{ itemSeleccionadoInfo }}
+                    </span>
+                  </div>
+                  <!-- NOMBRE PRESENTACIÓN -->
+                  <div class="field-group">
+                    <label class="field-label">Nombre de la presentación *</label>
+                    <input
+                      v-model="form.nombre_presentacion"
+                      type="text"
+                      maxlength="60"
+                      placeholder="Ej: Paquete, Frasco, Bulto..."
+                      class="field-input"
+                      :class="{ 'field-error': errores.nombre_presentacion }"
+                      @input="form.nombre_presentacion = form.nombre_presentacion.toUpperCase()"
+                    />
+                    <span v-if="errores.nombre_presentacion" class="error-txt">{{ errores.nombre_presentacion }}</span>
+                  </div>
+                  <!-- CONTENIDO -->
+                  <div class="field-group">
+                    <label class="field-label">Contenido ({{ unidadDelItemSeleccionado || 'unidad del ítem' }}) *</label>
+                    <input
+                      v-model="form.contenido"
+                      type="number"
+                      min="0"
+                      step="0.0001"
+                      placeholder="Ej: 3.2"
+                      class="field-input"
+                      :class="{ 'field-error': errores.contenido }"
+                    />
+                    <span v-if="errores.contenido" class="error-txt">{{ errores.contenido }}</span>
+                    <span v-else class="hint-txt">
+                      Cuánto trae UNA de estas presentaciones, en la unidad con la que se maneja el ítem en el sistema.
+                    </span>
+                  </div>
+                  <div v-if="msgError" class="api-error">{{ msgError }}</div>
+                </div>
+      <template #acciones>
+      <v-btn color="primary" variant="flat" :loading="guardando" @click="guardar">
+                    {{ editando ? 'Guardar Cambios' : 'Crear Presentación' }}
+                  </v-btn>
+      </template>
+      </VentanaForm>
 
     </div>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'
