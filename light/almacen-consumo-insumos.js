@@ -34,25 +34,28 @@ function fmtFecha(str) {
 
 function renderFormulario() {
     const hoy = hoyLocal();
-    const primerDiaMes = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().slice(0, 10);
+    const primerDiaMes = hoyLocal(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
 
     document.getElementById('insumosContent').innerHTML = `
-        <div class="filters-container">
-            <div class="filter-group">
-                <label class="filter-label">Fecha Desde *</label>
-                <input type="date" id="ciFechaIni" class="filter-input" value="${primerDiaMes}">
-            </div>
-            <div class="filter-group">
-                <label class="filter-label">Fecha Hasta *</label>
-                <input type="date" id="ciFechaFin" class="filter-input" value="${hoy}">
-            </div>
-            <div class="filter-group" style="display:flex;gap:8px">
-                <button class="btn btn-primary" style="flex:1" onclick="generarInsumos()">🔍 Generar</button>
-                <button class="btn btn-secondary" id="ciBtnPdf" style="flex:1;display:none" onclick="exportarPDF()">📄 PDF</button>
+        <div class="fl-card">
+            <div class="fl-sec">Período</div>
+            <div class="fl-2">
+                <div class="filter-group">
+                    <label class="filter-label">Fecha desde *</label>
+                    <input type="date" id="ciFechaIni" class="filter-input" value="${primerDiaMes}">
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Fecha hasta *</label>
+                    <input type="date" id="ciFechaFin" class="filter-input" value="${hoy}">
+                </div>
             </div>
         </div>
-        <div id="ciError" style="display:none;margin-top:12px;padding:12px;background:rgba(239,68,68,.1);color:#ef4444;border-radius:10px;font-size:13px"></div>
-        <div id="ciReporte" style="margin-top:16px"></div>
+        <div class="fl-acciones">
+            <button class="btn-ligero-am" onclick="generarInsumos()">Generar</button>
+            <button class="btn-ligero-no" id="ciBtnPdf" style="display:none" onclick="exportarPDF()">Exportar PDF</button>
+        </div>
+        <div id="ciError" class="rc-error" style="display:none"></div>
+        <div id="ciReporte"></div>
     `;
 }
 
@@ -64,13 +67,13 @@ async function generarInsumos() {
     errEl.style.display = 'none';
 
     if (!fechaIni || !fechaFin) {
-        errEl.textContent = '❌ Las fechas son requeridas';
+        errEl.textContent = 'Las fechas son requeridas';
         errEl.style.display = 'block';
         return;
     }
 
     document.getElementById('ciReporte').innerHTML =
-        '<div style="padding:20px;text-align:center;color:var(--text-secondary)">⏳ Generando reporte...</div>';
+        '<div class="rp-vacio">Generando reporte...</div>';
     filas = [];
 
     try {
@@ -87,7 +90,7 @@ async function generarInsumos() {
         renderReporte(fechaIni, fechaFin);
     } catch (e) {
         console.error('Error consumo insumos:', e);
-        errEl.textContent = '❌ ' + (e.message || 'Error al generar el reporte');
+        errEl.textContent = (e.message || 'Error al generar el reporte');
         errEl.style.display = 'block';
         document.getElementById('ciReporte').innerHTML = '';
     }
@@ -109,57 +112,37 @@ function totalMovimientos() { return filas.reduce((s, p) => s + parseInt(p.num_m
 
 // ── Render ────────────────────────────────────────────────────────
 function renderReporte(fechaIni, fechaFin) {
-    document.getElementById('ciBtnPdf').style.display = filas.length ? 'block' : 'none';
+    document.getElementById('ciBtnPdf').style.display = filas.length ? 'flex' : 'none';
 
     if (filas.length === 0) {
         document.getElementById('ciReporte').innerHTML =
-            '<div style="padding:40px 20px;text-align:center;color:var(--text-tertiary)">📦 No hay traslados desde la Bodega Maestra para este período</div>';
+            '<div class="rp-vacio">No hay traslados desde la Bodega Maestra para este período</div>';
         return;
     }
 
     let html = `
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
-            <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center">
-                <div style="font-size:18px;font-weight:800">${filas.length}</div>
-                <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Insumos</div>
-            </div>
-            <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center">
-                <div style="font-size:18px;font-weight:800;color:#0891b2">${totalMovimientos()}</div>
-                <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Movim.</div>
-            </div>
-            <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center">
-                <div style="font-size:18px;font-weight:800;color:#ca8a04">${formatNum(totalConsumido())}</div>
-                <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Trasladado</div>
-            </div>
+        <div class="rp-kpis rp-kpis3">
+            <div class="rp-kpi"><span>Insumos</span><b>${filas.length}</b></div>
+            <div class="rp-kpi"><span>Movim.</span><b class="k-azul">${totalMovimientos()}</b></div>
+            <div class="rp-kpi"><span>Trasladado</span><b class="k-ambar">${formatNum(totalConsumido())}</b></div>
         </div>
-        <div style="font-size:11px;color:var(--text-tertiary);margin-bottom:12px;text-align:center">
+        <div class="rp-info" style="text-align:center;margin-bottom:12px">
             ${fmtFecha(fechaIni)} → ${fmtFecha(fechaFin)} · Bodega Maestra: ${bodegaMaestra}
         </div>`;
 
-    html += '<div class="table-container"><table class="grid-table" style="width:100%">';
-    html += `<thead><tr>
-        <th style="text-align:left">INSUMO / PRODUCTO</th>
-        <th style="text-align:right">TRASLADADO</th>
-        <th style="text-align:right">MOV.</th>
-    </tr></thead><tbody>`;
-
     productosAgrupados().forEach(grupo => {
-        html += `<tr><td colspan="3" style="background:rgba(245,158,11,.06);padding:8px 10px;font-weight:700;font-size:11px;text-transform:uppercase;color:#92400e">📁 ${grupo.nombre}</td></tr>`;
+        html += `<div class="fl-card rp-lista"><div class="fl-sec">${grupo.nombre}</div>`;
         grupo.items.forEach(p => {
-            html += `<tr>
-                <td style="padding:6px 10px;font-size:13px;font-weight:500">${p.nombre}<span style="display:block;font-size:10px;color:var(--text-tertiary)">${p.codigo} · ${p.und}</span></td>
-                <td style="padding:6px 10px;text-align:right;font-family:var(--font-numeric);font-weight:700;color:#92400e">${formatNum(p.total_consumido)}</td>
-                <td style="padding:6px 10px;text-align:right"><span style="background:var(--bg-tertiary);padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600">${p.num_movimientos}</span></td>
-            </tr>`;
+            html += `
+                <div class="rp-item">
+                    <div class="rp-i1"><b>${p.nombre}</b><em class="k-ambar">${formatNum(p.total_consumido)}</em></div>
+                    <div class="rp-i3"><span>${p.codigo}</span><span>${p.und}</span><span>${p.num_movimientos} mov.</span></div>
+                </div>`;
         });
+        html += '</div>';
     });
 
-    html += `<tr style="border-top:2px solid var(--border);background:var(--bg-secondary)">
-        <td style="padding:10px;font-weight:800">TOTALES</td>
-        <td style="padding:10px;text-align:right;font-family:var(--font-numeric);font-weight:800;color:#92400e">${formatNum(totalConsumido())}</td>
-        <td style="padding:10px;text-align:right;font-weight:800">${totalMovimientos()}</td>
-    </tr>`;
-    html += '</tbody></table></div>';
+    html += `<div class="fl-total"><span>Total trasladado</span><b class="k-ambar" style="font-size:20px;font-weight:800">${formatNum(totalConsumido())}</b></div>`;
     document.getElementById('ciReporte').innerHTML = html;
 }
 
