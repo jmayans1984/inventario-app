@@ -181,26 +181,8 @@
         </div>
 
       <!-- ═══════════ DIALOG OCR ═══════════ -->
-      <VentanaForm :open="dlgOcr" :titulo="'IMPORTAR POR FOTO / OCR'" :subtitulo="'Fotografía la remisión o lista de entrega'" paso="Datos" :lateral="false" max-width="860" @update:open="v => dlgOcr = v" @cerrar="cerrarOcr">
+      <VentanaForm :open="dlgOcr" :titulo="'IMPORTAR POR FOTO / OCR'" :subtitulo="'Fotografía la remisión o lista de entrega'" paso="Importar" max-width="860" @update:open="v => dlgOcr = v" @cerrar="cerrarOcr" :pasos="[{titulo:'Capturar',sub:'Foto de la remisión'},{titulo:'Procesar',sub:'Reconocer texto'},{titulo:'Revisar',sub:'Confirmar productos'}]" :paso-actual="ocrPaso - 1" @update:paso-actual="v => { if (v === 0) ocrPaso = 1 }">
 
-
-                <!-- Stepper visual -->
-                <div class="ocr-steps">
-                  <div class="ocr-step" :class="{ active: ocrPaso === 1, done: ocrPaso > 1 }">
-                    <div class="ocr-step-num">{{ ocrPaso > 1 ? '✓' : '1' }}</div>
-                    <span>Capturar</span>
-                  </div>
-                  <div class="ocr-step-line" :class="{ done: ocrPaso > 1 }" />
-                  <div class="ocr-step" :class="{ active: ocrPaso === 2, done: ocrPaso > 2 }">
-                    <div class="ocr-step-num">{{ ocrPaso > 2 ? '✓' : '2' }}</div>
-                    <span>Procesar</span>
-                  </div>
-                  <div class="ocr-step-line" :class="{ done: ocrPaso > 2 }" />
-                  <div class="ocr-step" :class="{ active: ocrPaso === 3 }">
-                    <div class="ocr-step-num">3</div>
-                    <span>Revisar</span>
-                  </div>
-                </div>
 
                 <v-card-text class="pa-5">
 

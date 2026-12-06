@@ -617,11 +617,11 @@
     <!-- ═══════════════════════════════════════════════════════════════════
          SUB-DIALOG: ENTRADA DE ALMACÉN — MATERIA PRIMA
     ═══════════════════════════════════════════════════════════════════ -->
-    <VentanaForm :open="mpDialogOpen" titulo="ENTRADA DE ALMACÉN — MATERIA PRIMA" subtitulo="Detalla los productos comprados en esta línea de la factura" paso="Productos" :lateral="false" persistent max-width="1100" @update:open="v => mpDialogOpen = v" @cerrar="mpDialogOpen = false">
+    <VentanaForm :open="mpDialogOpen" titulo="ENTRADA DE ALMACÉN — MATERIA PRIMA" subtitulo="Detalla los productos comprados en esta línea de la factura" paso="Productos" :pasos="[{titulo:'Productos',sub:'Qué se compró'},{titulo:'Opciones',sub:'Inventario y costo'}]" v-model:paso-actual="pasoMp" persistent max-width="1100" @update:open="v => mpDialogOpen = v" @cerrar="mpDialogOpen = false">
     <div class="wiz-content-simple" ref="mpContentRef" @keydown.enter="onEnterMp">
 
               <!-- Opciones -->
-              <div class="mp-opts">
+              <div class="mp-opts" v-show="pasoMp === 1">
                 <v-checkbox
                   v-model="mpDraft.afectaInventario"
                   density="compact"
@@ -663,6 +663,7 @@
                 </v-checkbox>
               </div>
 
+              <div v-show="pasoMp === 0">
               <!-- ═══ TABLA DE PRODUCTOS ═══ -->
               <div class="mp-tabla">
 
@@ -829,6 +830,7 @@
               >
                 <v-icon size="15" color="var(--gold)">mdi-alert-outline</v-icon>
                 El total de productos no coincide con el subtotal de la línea ({{ formatMoneda(mpLineaRef.subtotal || 0) }})
+              </div>
               </div>
 
             </div>
@@ -1485,6 +1487,7 @@ function esMateriaPrima(ln) {
 
 // ─── Sub-dialog materia prima ────────────────────────
 const mpDialogOpen = ref(false)
+const pasoMp = ref(0)
 const mpLineaIdx = ref(-1)
 const mpDraft = ref({ afectaInventario: false, actualizaCosto: false, items: [] })
 const mpLineaRef = computed(() => form.value.lineas[mpLineaIdx.value] || null)
@@ -1618,6 +1621,7 @@ function abrirMateriaPrima(idx) {
         items: [itemVacio()],
       }
   if (!mpDraft.value.items.length) mpDraft.value.items.push(itemVacio())
+  pasoMp.value = 0
   mpDialogOpen.value = true
   cargarItemsCompra()
   cargarPresentaciones()
