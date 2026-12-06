@@ -42,7 +42,7 @@
     </div>
 
     <!-- Dialog editar/crear -->
-    <VentanaForm :open="dlg" :titulo="((editForm.id ? 'Editar' : 'Nueva') + ' Plantilla').toUpperCase()" paso="Datos" max-width="700" @update:open="v => dlg = v" @cerrar="dlg=false" :pasos="[{titulo:'Datos',sub:'Nombre y descripción'},{titulo:'Horarios por día',sub:'Entrada, salida y total'}]" v-model:paso-actual="pasoPl">
+    <VentanaForm :open="dlg" :titulo="((editForm.id ? 'Editar' : 'Nueva') + ' Plantilla').toUpperCase()" paso="Datos" max-width="1000" @update:open="v => dlg = v" @cerrar="dlg=false" :pasos="[{titulo:'Datos',sub:'Nombre y descripción'},{titulo:'Horarios por día',sub:'Entrada, salida y total'}]" v-model:paso-actual="pasoPl">
     <div>
               <div class="drw-grid-2 mb-4" v-show="pasoPl === 0">
                 <div class="drw-field"><label>Nombre *</label><input v-model="editForm.nombre" class="drw-input"/></div>
@@ -69,18 +69,18 @@
                     <span style="opacity:0.6">Pasa medianoche</span>
                   </label>
                   <div class="cfg-edit-time">
-                    <label>Horas (automático)</label>
+                    <label>Horas</label>
                     <input :value="editForm.dias[dia.num].horas_default" type="number" class="drw-input" readonly style="width:70px;opacity:0.6;background:rgba(var(--v-theme-on-surface),0.05)"/>
                   </div>
                 </template>
               </div>
 
               <!-- RESUMEN TOTAL DE HORAS -->
-              <div v-show="pasoPl === 1" style="margin-top:20px;padding:16px;background:color-mix(in srgb, var(--indigo) 8%, transparent);border-radius:8px;border:1px solid color-mix(in srgb, var(--indigo) 20%, transparent);text-align:center">
+              <div v-show="pasoPl === 1" style="margin-top:12px;padding:8px;background:color-mix(in srgb, var(--indigo) 8%, transparent);border-radius:8px;border:1px solid color-mix(in srgb, var(--indigo) 20%, transparent);text-align:center">
                 <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px;text-transform:uppercase">
                   TOTAL TRABAJADO
                 </div>
-                <div style="font-size:32px;font-weight:600;color:var(--indigo);line-height:1.2">
+                <div style="font-size:24px;font-weight:600;color:var(--indigo);line-height:1.1">
                   {{ totalHorasSemana.toFixed(2) }}
                 </div>
                 <div style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.5);font-weight:600;margin-top:6px;text-transform:uppercase">
@@ -232,8 +232,12 @@ onMounted(cargar)
 .drw-field label { font-size: 10px; font-weight: 600; color: rgba(var(--v-theme-on-surface),0.5); text-transform: uppercase; }
 .drw-input { height: 34px; padding: 0 8px; border-radius: 7px; border: 1px solid rgba(var(--v-theme-on-surface),0.15); background: rgba(var(--v-theme-on-surface),0.03); color: rgb(var(--v-theme-on-surface)); font-size: 12px; outline: none; }
 .drw-input:focus { border-color: var(--indigo); }
-.cfg-edit-row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.06); flex-wrap: wrap; }
-.cfg-edit-dia { width: 80px; font-size: 12px; font-weight: 600; flex-shrink: 0; }
+.cfg-edit-row { display: flex; align-items: center; gap: 14px; padding: 4px 0; border-bottom: 1px solid rgba(var(--v-theme-on-surface),0.06); flex-wrap: nowrap; }
+.cfg-edit-row .drw-input { padding-top: 3px; padding-bottom: 3px; }
+.cfg-edit-row .cfg-edit-check { white-space: nowrap; }
+.cfg-edit-row .cfg-edit-time { flex-direction: row; align-items: center; gap: 6px; white-space: nowrap; }
+.cfg-edit-row .cfg-edit-time label { font-size: 11px; }
+.cfg-edit-dia { width: 90px; font-size: 12px; font-weight: 600; flex-shrink: 0; }
 .cfg-edit-check { display: flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; }
 .cfg-edit-time { display: flex; flex-direction: column; gap: 2px; }
 .cfg-edit-time label { font-size: 9px; color: rgba(var(--v-theme-on-surface),0.4); }
