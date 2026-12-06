@@ -69,9 +69,10 @@
       </div>
 
       <!-- MODAL -->
-      <VentanaForm :open="modal" :titulo="((editando ? 'Editar Etiqueta' : 'Nueva Etiqueta')).toUpperCase()" paso="Datos" :lateral="false" max-width="700" @update:open="v => modal = v" @cerrar="modal = false">
+      <VentanaForm :open="modal" :titulo="((editando ? 'Editar Etiqueta' : 'Nueva Etiqueta')).toUpperCase()" max-width="900" :pasos="[{ titulo: 'Datos básicos', sub: 'Código, producto y pesos' }, { titulo: 'Detalle', sub: 'Ingredientes, alérgenos y estado' }]" v-model:paso-actual="pasoForm" @update:open="v => modal = v" @cerrar="modal = false">
       <div class="modal-body">
-                  <div class="form-row-2">
+                  <div v-show="pasoForm === 0">
+<div class="form-row-2">
                     <div class="field-group">
                       <label class="field-label">Código *</label>
                       <input v-model="form.codigo" :disabled="editando" type="text" maxlength="50"
@@ -120,7 +121,9 @@
                       placeholder="Ej. 0068778788407" />
                   </div>
 
-                  <div class="field-group">
+                  </div>
+<div v-show="pasoForm === 1">
+<div class="field-group">
                     <label class="field-label">Ingredientes</label>
                     <textarea v-model="form.ingredientes" rows="3" class="field-input field-textarea"
                       placeholder="Lista de ingredientes..." />
@@ -146,7 +149,8 @@
                     </div>
                   </div>
 
-                  <div v-if="msgError" class="api-error">{{ msgError }}</div>
+                  </div>
+<div v-if="msgError" class="api-error">{{ msgError }}</div>
                 </div>
       <template #acciones>
       <v-btn color="primary" variant="flat" :loading="guardando" @click="guardar">
@@ -175,6 +179,7 @@ const busqueda   = ref('')
 const loading    = ref(false)
 const guardando  = ref(false)
 const eliminando = ref(null)
+const pasoForm = ref(0)
 const modal      = ref(false)
 const editando   = ref(false)
 const msgError   = ref('')
@@ -211,7 +216,7 @@ function abrirModal(e = null) {
     ? { ...e, peso_neto_oz: e.peso_neto_oz ?? '', peso_neto_g: e.peso_neto_g ?? '',
         porciones: e.porciones ?? '', dias_vencimiento: e.dias_vencimiento ?? '' }
     : formVacio()
-  modal.value = true
+  pasoForm.value = 0; modal.value = true
 }
 
 function validar() {
@@ -223,7 +228,7 @@ function validar() {
 }
 
 async function guardar() {
-  if (!validar()) return
+  if (!validar()) { pasoForm.value = 0; return }
   guardando.value = true
   msgError.value = ''
   try {
