@@ -26,6 +26,23 @@
         return '<img src="../assets/insignia.png" alt="RestManager Pro" style="height:' + (size || 40) + 'px;width:auto;display:block">';
     };
 
+
+    // Brillo periódico de la insignia (igual que la web: cada 12 s, ~2 s). Respeta "reducir movimiento".
+    (function () {
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var n = 0;
+        function brillar() {
+            n++;
+            var imgs = document.querySelectorAll('img[src$="insignia.png"]');
+            imgs.forEach(function (im) { im.src = '../assets/insignia-animada.webp?r=' + n; });
+            setTimeout(function () {
+                imgs.forEach(function (im) { im.src = '../assets/insignia.png'; });
+            }, 2200);
+        }
+        setTimeout(brillar, 1500);
+        setInterval(brillar, 12000);
+    })();
+
     // Sustituye el logo antiguo de las pantallas que lo traen como <img>
     function sustituirLogos() {
         document.querySelectorAll('img.home-hero-logo, img.login-logo-img').forEach(function (img) {
