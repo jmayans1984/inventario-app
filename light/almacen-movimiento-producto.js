@@ -46,37 +46,40 @@ async function initMovProducto() {
 
 function renderFormulario() {
     const hoy = hoyLocal();
-    const primerDiaMes = new Date(new Date().getFullYear(), new Date().getMonth(), 1).toISOString().slice(0, 10);
+    const primerDiaMes = hoyLocal(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
 
     document.getElementById('movProductoContent').innerHTML = `
-        <div class="filters-container">
-            <div class="filter-group">
-                <label class="filter-label">Fecha inicio *</label>
-                <input type="date" id="mpFechaIni" class="filter-input" value="${primerDiaMes}">
-            </div>
-            <div class="filter-group">
-                <label class="filter-label">Fecha fin *</label>
-                <input type="date" id="mpFechaFin" class="filter-input" value="${hoy}">
-            </div>
-            <div class="filter-group">
-                <label class="filter-label">Centro de Costo *</label>
-                <select id="mpCcosto" class="filter-select">
-                    <option value="">— Selecciona —</option>
-                    ${centrosCosto.map(cc => `<option value="${cc.codigo}">${cc.nombre}</option>`).join('')}
-                </select>
-            </div>
-            <div class="filter-group" id="mpFiltroProdWrap" style="display:none">
-                <label class="filter-label">Producto (opcional)</label>
-                <select id="mpFiltroProd" class="filter-select" onchange="filtroProducto=this.value;renderReporte()">
-                    <option value="">Todos los productos</option>
-                </select>
-            </div>
-            <div class="filter-group">
-                <button class="btn btn-primary" style="width:100%" onclick="generarMovProducto()">🔍 Generar</button>
+        <div class="fl-card">
+            <div class="fl-sec">Filtros</div>
+            <div class="fl-campos">
+                <div class="fl-2">
+                    <div class="filter-group">
+                        <label class="filter-label">Fecha inicio *</label>
+                        <input type="date" id="mpFechaIni" class="filter-input" value="${primerDiaMes}">
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Fecha fin *</label>
+                        <input type="date" id="mpFechaFin" class="filter-input" value="${hoy}">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label class="filter-label">Centro de costo *</label>
+                    <select id="mpCcosto" class="filter-select">
+                        <option value="">Selecciona</option>
+                        ${centrosCosto.map(cc => `<option value="${cc.codigo}">${cc.nombre}</option>`).join('')}
+                    </select>
+                </div>
+                <div class="filter-group" id="mpFiltroProdWrap" style="display:none">
+                    <label class="filter-label">Producto (opcional)</label>
+                    <select id="mpFiltroProd" class="filter-select" onchange="filtroProducto=this.value;renderReporte()">
+                        <option value="">Todos los productos</option>
+                    </select>
+                </div>
+                <button class="btn-ligero-am" onclick="generarMovProducto()">Generar</button>
             </div>
         </div>
-        <div id="mpError" style="display:none;margin-top:12px;padding:12px;background:rgba(239,68,68,.1);color:#ef4444;border-radius:10px;font-size:13px"></div>
-        <div id="mpReporte" style="margin-top:16px"></div>
+        <div id="mpError" class="rc-error" style="display:none"></div>
+        <div id="mpReporte"></div>
     `;
 }
 
@@ -89,13 +92,13 @@ async function generarMovProducto() {
     errEl.style.display = 'none';
 
     if (!fechaIni || !fechaFin || !ccosto) {
-        errEl.textContent = '❌ Fechas y Centro de Costo son requeridos';
+        errEl.textContent = 'Fechas y Centro de Costo son requeridos';
         errEl.style.display = 'block';
         return;
     }
 
     document.getElementById('mpReporte').innerHTML =
-        '<div style="padding:20px;text-align:center;color:var(--text-secondary)">⏳ Generando reporte...</div>';
+        '<div class="rp-vacio">Generando reporte...</div>';
     rawRows = [];
     stockInicialMap = {};
     filtroProducto = '';
@@ -125,7 +128,7 @@ async function generarMovProducto() {
         renderReporte();
     } catch (e) {
         console.error('Error mov producto:', e);
-        errEl.textContent = '❌ ' + (e.message || 'Error al generar el reporte');
+        errEl.textContent = (e.message || 'Error al generar el reporte');
         errEl.style.display = 'block';
         document.getElementById('mpReporte').innerHTML = '';
     }
@@ -202,7 +205,7 @@ function renderReporte() {
 
     if (grupos.length === 0) {
         document.getElementById('mpReporte').innerHTML =
-            '<div style="padding:40px 20px;text-align:center;color:var(--text-tertiary)">📦 No hay movimientos para el período y Centro de Costo seleccionados</div>';
+            '<div class="rp-vacio">No hay movimientos para el período y Centro de Costo seleccionados</div>';
         return;
     }
 
@@ -213,76 +216,54 @@ function renderReporte() {
     const totalVentas    = grupos.reduce((s, g) => s + g.productos.reduce((ss, p) => ss + p.totalVentas, 0), 0);
 
     let html = `
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px">
-            <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center">
-                <div style="font-size:16px;font-weight:800">${totalProductos}</div>
-                <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Prods.</div>
-            </div>
-            <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center">
-                <div style="font-size:16px;font-weight:800;color:#10b981">${fmtNum(totalEntradas)}</div>
-                <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Entradas</div>
-            </div>
-            <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center">
-                <div style="font-size:16px;font-weight:800;color:#f59e0b">${fmtNum(totalSalidas)}</div>
-                <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Salidas</div>
-            </div>
-            <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center">
-                <div style="font-size:16px;font-weight:800;color:#ef4444">${fmtNum(totalVentas)}</div>
-                <div style="font-size:9px;font-weight:700;text-transform:uppercase;color:var(--text-tertiary)">Ventas</div>
-            </div>
+        <div class="rp-kpis rp-kpis4">
+            <div class="rp-kpi"><span>Prods.</span><b>${totalProductos}</b></div>
+            <div class="rp-kpi"><span>Entradas</span><b class="k-verde">${fmtNum(totalEntradas)}</b></div>
+            <div class="rp-kpi"><span>Salidas</span><b class="k-ambar">${fmtNum(totalSalidas)}</b></div>
+            <div class="rp-kpi"><span>Ventas</span><b class="k-rojo">${fmtNum(totalVentas)}</b></div>
         </div>`;
 
     grupos.forEach(grupo => {
-        html += `<div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-secondary);padding:10px 4px 6px">📁 ${grupo.nombre}</div>`;
+        html += `<div class="fl-sec mp-grupo">${grupo.nombre}</div>`;
 
         grupo.productos.forEach(prod => {
             html += `
-            <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:12px">
-                <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <div class="fl-card mp-prod">
+                <div class="mp-cab">
                     <div style="min-width:0">
-                        <div style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${prod.nombre}</div>
-                        <div style="font-size:11px;color:var(--text-tertiary)">${prod.codigo} · ${prod.und} · ${prod.dias.length} movimiento(s)</div>
+                        <div class="mp-nom">${prod.nombre}</div>
+                        <div class="mp-sub">${prod.codigo} · ${prod.und} · ${prod.dias.length} movimiento(s)</div>
                     </div>
-                    <div style="text-align:right;flex-shrink:0">
-                        <div style="font-size:10px;color:var(--text-tertiary)">INICIAL</div>
-                        <div style="font-family:var(--font-numeric);font-weight:700;font-size:13px">${fmtNum(prod.stockInicial)}</div>
-                    </div>
-                </div>
-                <div style="overflow-x:auto">
-                    <table style="width:100%;border-collapse:collapse;font-size:11px;min-width:480px">
-                        <thead><tr style="background:var(--bg-secondary)">
-                            <th style="padding:6px 8px;text-align:left;font-size:10px;color:var(--text-tertiary)">FECHA</th>
-                            <th style="padding:6px 8px;text-align:left;font-size:10px;color:var(--text-tertiary)">TIPO</th>
-                            <th style="padding:6px 8px;text-align:right;font-size:10px;color:var(--text-tertiary)">ANT.</th>
-                            <th style="padding:6px 8px;text-align:right;font-size:10px;color:#10b981">ENT.</th>
-                            <th style="padding:6px 8px;text-align:right;font-size:10px;color:#f59e0b">SAL.</th>
-                            <th style="padding:6px 8px;text-align:right;font-size:10px;color:#ef4444">VEN.</th>
-                            <th style="padding:6px 8px;text-align:right;font-size:10px;color:#0891b2">SALDO</th>
-                        </tr></thead>
-                        <tbody>`;
+                    <div class="mp-ini"><span>Inicial</span><b>${fmtNum(prod.stockInicial)}</b></div>
+                </div>`;
 
             prod.dias.forEach(dia => {
-                html += `<tr style="border-bottom:1px solid var(--border)">
-                    <td style="padding:5px 8px;white-space:nowrap">${fmtFecha(dia.fecha)}</td>
-                    <td style="padding:5px 8px"><span style="font-size:9px;font-weight:700;padding:1px 6px;border-radius:4px;background:${tipoBadgeColor(dia.tipo)}1a;color:${tipoBadgeColor(dia.tipo)}">${dia.tipo}</span></td>
-                    <td style="padding:5px 8px;text-align:right;font-family:var(--font-numeric);color:var(--text-tertiary)">${fmtNum(dia.saldoAnterior)}</td>
-                    <td style="padding:5px 8px;text-align:right;font-family:var(--font-numeric);color:${dia.entradas > 0 ? '#10b981;font-weight:600' : 'var(--text-tertiary)'}">${dia.entradas > 0 ? '+' + fmtNum(dia.entradas) : '—'}</td>
-                    <td style="padding:5px 8px;text-align:right;font-family:var(--font-numeric);color:${dia.salidas > 0 ? '#f59e0b;font-weight:600' : 'var(--text-tertiary)'}">${dia.salidas > 0 ? fmtNum(dia.salidas) : '—'}</td>
-                    <td style="padding:5px 8px;text-align:right;font-family:var(--font-numeric);color:${dia.ventas > 0 ? '#ef4444;font-weight:600' : 'var(--text-tertiary)'}">${dia.ventas > 0 ? fmtNum(dia.ventas) : '—'}</td>
-                    <td style="padding:5px 8px;text-align:right;font-family:var(--font-numeric);font-weight:700;color:${dia.saldoFinal < 0 ? '#ef4444' : '#0891b2'}">${fmtNum(dia.saldoFinal)}</td>
-                </tr>`;
+                const col = tipoBadgeColor(dia.tipo);
+                let mov = '';
+                if (dia.entradas > 0) mov += `<em class="k-verde">+${fmtNum(dia.entradas)}</em>`;
+                if (dia.salidas > 0)  mov += `<em class="k-ambar">-${fmtNum(dia.salidas)}</em>`;
+                if (dia.ventas > 0)   mov += `<em class="k-rojo">-${fmtNum(dia.ventas)}</em>`;
+                if (!mov) mov = '<em>—</em>';
+                html += `
+                <div class="mp-dia">
+                    <div class="mp-d1">
+                        <span class="mp-fecha">${fmtFecha(dia.fecha)}</span>
+                        <span class="mp-tipo" style="background:${col}1a;color:${col}">${dia.tipo}</span>
+                    </div>
+                    <div class="mp-d2">
+                        <span class="mp-ant">${fmtNum(dia.saldoAnterior)} →</span>
+                        <span class="mp-mov">${mov}</span>
+                        <b class="mp-saldo ${dia.saldoFinal < 0 ? 'k-rojo' : ''}">${fmtNum(dia.saldoFinal)}</b>
+                    </div>
+                </div>`;
             });
 
-            html += `<tr style="background:var(--bg-secondary)">
-                    <td colspan="2" style="padding:7px 8px;font-weight:700;font-size:10px;text-transform:uppercase">TOTAL</td>
-                    <td style="padding:7px 8px;text-align:right;font-family:var(--font-numeric);color:var(--text-tertiary)">${fmtNum(prod.stockInicial)}</td>
-                    <td style="padding:7px 8px;text-align:right;font-family:var(--font-numeric);font-weight:700;color:#10b981">${fmtNum(prod.totalEntradas)}</td>
-                    <td style="padding:7px 8px;text-align:right;font-family:var(--font-numeric);font-weight:700;color:#f59e0b">${fmtNum(prod.totalSalidas)}</td>
-                    <td style="padding:7px 8px;text-align:right;font-family:var(--font-numeric);font-weight:700;color:#ef4444">${fmtNum(prod.totalVentas)}</td>
-                    <td style="padding:7px 8px;text-align:right;font-family:var(--font-numeric);font-weight:800;color:${prod.stockFinal < 0 ? '#ef4444' : '#0891b2'}">${fmtNum(prod.stockFinal)}</td>
-                </tr>
-                        </tbody>
-                    </table>
+            html += `
+                <div class="mp-tot">
+                    <span>Entradas <b class="k-verde">${fmtNum(prod.totalEntradas)}</b></span>
+                    <span>Salidas <b class="k-ambar">${fmtNum(prod.totalSalidas)}</b></span>
+                    <span>Ventas <b class="k-rojo">${fmtNum(prod.totalVentas)}</b></span>
+                    <span>Final <b class="${prod.stockFinal < 0 ? 'k-rojo' : 'k-azul'}">${fmtNum(prod.stockFinal)}</b></span>
                 </div>
             </div>`;
         });

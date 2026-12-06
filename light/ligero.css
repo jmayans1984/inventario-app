@@ -72,3 +72,28 @@ body.mv-lig .rc-op input { width: 18px; height: 18px; accent-color: #FFB800; fle
 body.mv-lig .rc-op-todos { font-weight: 700; border-bottom: 1px solid var(--border, rgba(20,20,20,.1)); border-radius: 0; margin-bottom: 4px; }
 body.mv-lig .rc-error { margin-bottom: 12px; padding: 12px; border-radius: 12px; background: rgba(239,68,68,.1); color: #d23a3a; font-size: 13px; }
 body.mv-lig .rp-lista .fl-sec { margin-bottom: 4px; }
+
+/* ---- Movimiento por producto ---- */
+body.mv-lig .rp-kpis4 { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+body.mv-lig .rp-kpis4 .rp-kpi { padding: 10px 6px; text-align: center; }
+body.mv-lig .rp-kpis4 .rp-kpi span { font-size: 9.5px; letter-spacing: .03em; }
+body.mv-lig .rp-kpis4 .rp-kpi b { font-size: 14px; }
+body.mv-lig .mp-grupo { margin: 14px 4px 8px; }
+body.mv-lig .mp-prod { padding: 0; overflow: hidden; }
+body.mv-lig .mp-cab { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; background: var(--bg-tertiary, #f6f6f6); }
+body.mv-lig .mp-nom { font-weight: 700; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.mv-lig .mp-sub { font-size: 11px; color: var(--text-secondary, #6b6b6b); margin-top: 1px; }
+body.mv-lig .mp-ini { text-align: right; flex: none; }
+body.mv-lig .mp-ini span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-secondary, #6b6b6b); }
+body.mv-lig .mp-ini b { font-size: 15px; font-weight: 800; }
+body.mv-lig .mp-dia { padding: 9px 14px; border-top: 1px solid var(--border, rgba(20,20,20,.07)); }
+body.mv-lig .mp-d1, body.mv-lig .mp-d2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+body.mv-lig .mp-fecha { font-size: 13px; font-weight: 600; }
+body.mv-lig .mp-tipo { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+body.mv-lig .mp-d2 { margin-top: 4px; font-size: 13px; }
+body.mv-lig .mp-ant { color: var(--text-tertiary, #8a8a8a); }
+body.mv-lig .mp-mov { flex: 1; display: flex; gap: 8px; }
+body.mv-lig .mp-mov em { font-style: normal; font-weight: 700; }
+body.mv-lig .mp-saldo { font-weight: 800; font-size: 14px; }
+body.mv-lig .mp-tot { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 10px 14px; background: #fff6dc; border-top: 1px solid rgba(255,184,0,.4); font-size: 11px; color: #8a5d00; }
+body.mv-lig .mp-tot b { font-size: 13px; margin-left: 2px; }
