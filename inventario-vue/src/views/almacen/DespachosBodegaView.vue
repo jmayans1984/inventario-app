@@ -376,48 +376,37 @@
       </VentanaForm>
 
       <!-- ═══════════════ DIALOG DETALLE PROMEDIO DE VENTAS ═══════════════ -->
-      <v-dialog transition="rm-dialog" v-model="dlgVentasDetalle" max-width="420">
-        <v-card rounded="lg">
-          <div class="ventas-dlg-header">
-            <v-icon color="white" size="18" class="mr-2">mdi-chart-line</v-icon>
-            <div>
-              <div style="font-size:14px;font-weight:600;color:white">{{ ventasDetalleActivo?.nombre }}</div>
-              <div style="font-size:11px;color:rgba(255,255,255,.8)">{{ ventasDetalleActivo?.codigo }}</div>
-            </div>
-            <v-spacer />
-            <v-btn icon variant="text" color="white" size="small" @click="dlgVentasDetalle=false"><v-icon>mdi-close</v-icon></v-btn>
-          </div>
-          <v-card-text class="pa-4">
-            <template v-if="ventasDetalleActivo && promedioVentasPorCodigo[ventasDetalleActivo.codigo]">
-              <div class="ventas-dlg-sub">Ventas de los últimos {{ diasVentasUsados.length }} días con el mismo día de la semana</div>
-              <table class="ventas-dlg-table">
-                <thead>
-                  <tr><th>FECHA</th><th class="col-r">CANTIDAD</th></tr>
-                </thead>
-                <tbody>
-                  <tr v-for="d in promedioVentasPorCodigo[ventasDetalleActivo.codigo].detalle" :key="d.fecha">
-                    <td>{{ new Date(d.fecha).toLocaleDateString('es', { weekday: 'short', day: '2-digit', month: 'short', timeZone: 'UTC' }) }}</td>
-                    <td class="col-r mono">{{ parseFloat(d.cantidad).toFixed(1) }}</td>
-                  </tr>
-                  <tr v-if="!promedioVentasPorCodigo[ventasDetalleActivo.codigo].detalle.length">
-                    <td colspan="2" style="text-align:center;padding:16px;color:rgba(var(--v-theme-on-surface),.4)">Sin ventas en esos días</td>
-                  </tr>
-                </tbody>
-              </table>
-              <div class="ventas-dlg-resumen">
-                <div class="ventas-dlg-resumen-row">
-                  <span>Promedio base</span>
-                  <strong>{{ promedioVentasPorCodigo[ventasDetalleActivo.codigo].promedio_base.toFixed(2) }}</strong>
+      <VentanaForm :open="dlgVentasDetalle" :titulo="(ventasDetalleActivo?.nombre || 'Ventas').toUpperCase()" :subtitulo="ventasDetalleActivo?.codigo" paso="Ventas" :lateral="false" cancelar-texto="Cerrar" max-width="460" @update:open="v => dlgVentasDetalle = v" @cerrar="dlgVentasDetalle = false">
+      <div class="pa-4">
+                  <template v-if="ventasDetalleActivo && promedioVentasPorCodigo[ventasDetalleActivo.codigo]">
+                    <div class="ventas-dlg-sub">Ventas de los últimos {{ diasVentasUsados.length }} días con el mismo día de la semana</div>
+                    <table class="ventas-dlg-table">
+                      <thead>
+                        <tr><th>FECHA</th><th class="col-r">CANTIDAD</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr v-for="d in promedioVentasPorCodigo[ventasDetalleActivo.codigo].detalle" :key="d.fecha">
+                          <td>{{ new Date(d.fecha).toLocaleDateString('es', { weekday: 'short', day: '2-digit', month: 'short', timeZone: 'UTC' }) }}</td>
+                          <td class="col-r mono">{{ parseFloat(d.cantidad).toFixed(1) }}</td>
+                        </tr>
+                        <tr v-if="!promedioVentasPorCodigo[ventasDetalleActivo.codigo].detalle.length">
+                          <td colspan="2" style="text-align:center;padding:16px;color:rgba(var(--v-theme-on-surface),.4)">Sin ventas en esos días</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <div class="ventas-dlg-resumen">
+                      <div class="ventas-dlg-resumen-row">
+                        <span>Promedio base</span>
+                        <strong>{{ promedioVentasPorCodigo[ventasDetalleActivo.codigo].promedio_base.toFixed(2) }}</strong>
+                      </div>
+                      <div class="ventas-dlg-resumen-row" v-if="pctImprevistoActual > 0">
+                        <span>+ {{ pctImprevistoActual }}% imprevisto</span>
+                        <strong>{{ promedioVentasPorCodigo[ventasDetalleActivo.codigo].promedio.toFixed(2) }}</strong>
+                      </div>
+                    </div>
+                  </template>
                 </div>
-                <div class="ventas-dlg-resumen-row" v-if="pctImprevistoActual > 0">
-                  <span>+ {{ pctImprevistoActual }}% imprevisto</span>
-                  <strong>{{ promedioVentasPorCodigo[ventasDetalleActivo.codigo].promedio.toFixed(2) }}</strong>
-                </div>
-              </div>
-            </template>
-          </v-card-text>
-        </v-card>
-      </v-dialog>
+      </VentanaForm>
 
       <!-- ═══════════════ DIALOG DETALLE (VER / ESTADO) ═══════════════ -->
       <VentanaForm v-if="detalleActivo" :open="dlgDetalle" :titulo="('Orden #' + (detalleActivo.id) + ' — ' + (estadoLabel(detalleActivo.estado))).toUpperCase()" :subtitulo="(fmtFecha(detalleActivo.fecha)) + ' · ' + (detalleActivo.tipo === 'VENTA' ? (detalleActivo.cliente_nombre || detalleActivo.orden_compra) : detalleActivo.cc_destino_nombre)" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="680" @update:open="v => dlgDetalle = v" @cerrar="cerrarDetalle">
