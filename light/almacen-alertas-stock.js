@@ -45,7 +45,7 @@
         } catch (err) {
             contenido.innerHTML = `
                 <div class="as-empty">
-                    <div class="as-empty-icon">❌</div>
+                    
                     <div class="as-empty-title">Error al cargar</div>
                     <div class="as-empty-sub">${err.message}</div>
                 </div>`;
@@ -60,14 +60,14 @@
 
         // Advertencia
         if (advertencia) {
-            html += `<div class="as-advertencia">⚠️ ${advertencia}</div>`;
+            html += `<div class="as-advertencia">${advertencia}</div>`;
         }
 
         // Sin datos
         if (filas.length === 0) {
             html += `
                 <div class="as-ok">
-                    <div class="as-ok-icon">✅</div>
+                    
                     <div class="as-ok-title">¡Todo en orden!</div>
                     <div class="as-ok-sub">No hay productos por debajo del stock mínimo en la Bodega Maestra${bodega ? ' (' + bodega + ')' : ''}.</div>
                 </div>`;
@@ -79,9 +79,9 @@
         const totalCero = filas.filter(f => parseFloat(f.stock_actual) <= 0).length;
         html += `
             <div class="as-resumen">
-                <span class="as-chip as-chip-total">⚠️ ${filas.length} producto${filas.length !== 1 ? 's' : ''} en alerta</span>
-                <span class="as-chip as-chip-cero">🔴 ${totalCero} con stock cero</span>
-                ${bodega ? `<span class="as-chip as-chip-bodega">🏭 ${bodega}</span>` : ''}
+                <span class="as-chip as-chip-total">${filas.length} producto${filas.length !== 1 ? 's' : ''} en alerta</span>
+                <span class="as-chip as-chip-cero">${totalCero} con stock cero</span>
+                ${bodega ? `<span class="as-chip as-chip-bodega">Bodega ${bodega}</span>` : ''}
             </div>`;
 
         // Agrupar por grupo_nombre (ya vienen ordenados por grupo_codigo desde el API)
@@ -100,7 +100,6 @@
             html += `
                 <div class="as-grupo">
                     <div class="as-grupo-header">
-                        <span style="font-size:11px;opacity:.5">▸</span>
                         <span class="as-grupo-nombre">${grupo.nombre}</span>
                         <span class="as-grupo-cnt">${grupo.items.length}</span>
                     </div>`;

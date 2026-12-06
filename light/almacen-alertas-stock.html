@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Alertas de Stock - Almacén</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ligero.css?v=9">
     <style>
         .as-page { padding: 16px; }
 
@@ -240,24 +241,41 @@
         }
         .as-btn-generar:active { background: #4338ca; }
         .as-btn-generar:disabled { opacity: .5; cursor: not-allowed; }
+
+        /* ---- Ajuste estilo ligero ---- */
+        .as-btn-generar { width: 100%; margin-bottom: 14px; }
+        .as-grupo { border-radius: 14px; background: var(--surface, #fff); border-color: var(--border, rgba(20,20,20,.1)); }
+        .as-grupo-header { background: transparent; border-bottom: 1px solid var(--border, rgba(20,20,20,.08)); padding: 12px 14px; }
+        .as-grupo-header::before { content: ""; width: 3px; height: 13px; border-radius: 2px; background: #FFB800; }
+        .as-grupo-nombre { color: var(--text-secondary, #6b6b6b); }
+        .as-grupo-cnt { background: var(--bg-tertiary, #f3f3f3); border: 0; font-weight: 700; }
+        .as-fila { padding: 12px 14px; gap: 6px; border-bottom-color: var(--border, rgba(20,20,20,.07)); }
+        .as-cod { background: #fff3cf; color: #8a5d00; }
+        .as-und { background: var(--bg-tertiary, #f3f3f3); color: var(--text-secondary, #6b6b6b); }
+        .as-stock-val.val-bajo, .as-stock-val.val-falt { color: #b87800; }
+        .as-barra-bg { height: 8px; background: var(--bg-tertiary, #eee); }
+        .as-barra-fill { border-radius: 4px; }
+        .as-chip { padding: 5px 12px; }
+        .as-chip-bodega { background: var(--bg-tertiary, #f3f3f3); border: 0; }
+        .as-advertencia { border-radius: 12px; }
     </style>
     <meta name="permiso" content="/almacen/reportes/alertas-stock">
 </head>
-<body>
+<body class="mv-lig">
     <div class="mod-hero mod-hero-almacen"><div class="mod-hero-title">Alertas de Stock</div><div class="mod-hero-sub">Productos bajo el mínimo</div></div>
     <div class="as-page" id="asPage">
         <!-- header injected by header.js -->
 
-        <button class="as-btn-generar" id="btnGenerar" onclick="generarReporte()">
+        <button class="btn-ligero-am as-btn-generar" id="btnGenerar" onclick="generarReporte()">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
             </svg>
-            Generar Reporte
+            Generar reporte
         </button>
 
         <div id="asContent">
             <div class="as-empty">
-                <div class="as-empty-icon">⚠️</div>
+                
                 <div class="as-empty-title">Alertas de Stock</div>
                 <div class="as-empty-sub">Presiona <strong>Generar Reporte</strong> para consultar los productos bajo stock mínimo en la Bodega Maestra</div>
             </div>
@@ -269,6 +287,6 @@
     <script src="rm-movil.js"></script>
     <script src="header.js"></script>
     <script src="permisos.js"></script>
-    <script src="almacen-alertas-stock.js"></script>
+    <script src="almacen-alertas-stock.js?v=2"></script>
 </body>
 </html>
