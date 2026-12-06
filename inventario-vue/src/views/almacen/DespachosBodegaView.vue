@@ -131,12 +131,13 @@
       </div>
 
       <!-- ═══════════════ DIALOG CREAR / EDITAR ═══════════════ -->
-      <VentanaForm :open="dlgForm" :titulo="((editandoId ? 'Editar Orden #' + editandoId : 'Nueva Orden de Despacho')).toUpperCase()" :subtitulo="'Bodega principal → Punto de venta'" paso="Datos" :lateral="false" :bloqueado="guardando" max-width="1000" @update:open="v => dlgForm = v" @cerrar="dlgForm=false">
+      <VentanaForm :open="dlgForm" :pasos="[{ titulo: 'Información', sub: 'Fecha, destino y notas' }, { titulo: 'Productos', sub: 'Cantidades a despachar' }]" v-model:paso-actual="pasoForm" :titulo="((editandoId ? 'Editar Orden #' + editandoId : 'Nueva Orden de Despacho')).toUpperCase()" :subtitulo="'Bodega principal → Punto de venta'" :bloqueado="guardando" max-width="1100" @update:open="v => dlgForm = v" @cerrar="dlgForm=false">
 
 
                 <v-card-text class="pa-5" style="max-height:75vh;overflow-y:auto">
                   <!-- Cabecera de la orden -->
-                  <div class="form-sheet mb-4">
+                  <div v-show="pasoForm === 0">
+<div class="form-sheet mb-4">
                     <div class="sheet-hdr"><v-icon size="15" color="primary">mdi-information-outline</v-icon><span class="sheet-ttl">Información de la Orden</span></div>
                     <v-row dense class="mt-2">
                       <v-col cols="12" sm="3">
@@ -173,7 +174,9 @@
                   </div>
 
                   <!-- Grid de productos -->
-                  <div class="form-sheet">
+                  </div>
+<div v-show="pasoForm === 1">
+<div class="form-sheet">
                     <div class="sheet-hdr mb-3">
                       <v-icon size="15" color="primary">mdi-package-variant</v-icon>
                       <span class="sheet-ttl">Productos a Despachar</span>
@@ -363,7 +366,8 @@
                     </table>
                   </div>
 
-                  <v-alert v-if="formError" type="error" variant="tonal" density="compact" class="mt-4">{{ formError }}</v-alert>
+                  </div>
+<v-alert v-if="formError" type="error" variant="tonal" density="compact" class="mt-4">{{ formError }}</v-alert>
                 </v-card-text>
 
           
@@ -735,6 +739,7 @@ const estadoOpts = [
 ]
 
 // Dialog formulario
+const pasoForm = ref(0)
 const dlgForm    = ref(false)
 const editandoId = ref(null)
 const guardando  = ref(false)
@@ -1358,7 +1363,7 @@ function abrirNuevo() {
     cc_destino: '',
     observaciones: '',
   }
-  dlgForm.value = true
+  pasoForm.value = 0; dlgForm.value = true
 }
 
 async function abrirEditar(d) {
@@ -1397,7 +1402,7 @@ async function abrirEditar(d) {
     cantidades.value = prevCant
     cargarPromedioVentas(orden.cc_destino, form.value.fecha)
     dlgDetalle.value = false
-    dlgForm.value = true
+    pasoForm.value = 0; dlgForm.value = true
   } catch (e) {
     console.error(e)
   } finally {
@@ -1412,7 +1417,7 @@ function validar() {
 }
 
 async function guardar() {
-  if (!validar()) return
+  if (!validar()) { if (!form.value.cc_destino || !form.value.fecha) pasoForm.value = 0; return }
   guardando.value = true
   formError.value = ''
   try {
