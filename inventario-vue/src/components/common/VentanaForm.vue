@@ -1,12 +1,12 @@
 <template>
   <v-dialog
-    transition="rm-dialog"
+    :transition="transicion"
     :model-value="open"
     :max-width="maxWidth"
     :persistent="persistent"
     @update:model-value="$emit('update:open', $event)"
   >
-    <v-card rounded="xl" elevation="0" class="vf-card">
+    <v-card rounded="xl" elevation="0" class="vf-card" :class="{ 'vf-pro': transicion === 'vf-pro' }">
       <!-- Cabecera negra con barra amarilla -->
       <div class="vf-header">
         <div class="vf-header-text">
@@ -44,7 +44,7 @@
           </div>
         </div>
 
-        <div class="vf-content">
+        <div ref="contenidoRef" class="vf-content">
           <slot />
         </div>
       </div>
@@ -61,12 +61,14 @@
 </template>
 
 <script setup>
+import { ref, watch } from 'vue'
 // Ventana estándar del sistema: cabecera negra con barra amarilla, panel lateral de pasos
 // (aquí con un solo paso), contenido y pie con «Cancelar» en rojo + botón principal.
 // Uso: <VentanaForm :open="open" titulo="NUEVO X" subtitulo="…" paso="Datos básicos" @cerrar="cerrar">
 //        …campos…  <template #acciones><v-btn color="primary">Guardar</v-btn></template>
 //      </VentanaForm>
-defineProps({
+const props = defineProps({
+  transicion: { type: String, default: 'rm-dialog' },   // 'vf-pro' = entrada/salida enfática + pasos animados
   open: Boolean,
   titulo: { type: String, required: true },
   subtitulo: { type: String, default: '' },
@@ -82,6 +84,17 @@ defineProps({
   pasoActual: { type: Number, default: 0 },
 })
 defineEmits(['update:open', 'cerrar', 'update:pasoActual'])
+
+// Al cambiar de paso, el contenido entra deslizando (derecha al avanzar, izquierda al volver).
+const contenidoRef = ref(null)
+watch(() => props.pasoActual, (nuevo, viejo) => {
+  if (props.transicion !== 'vf-pro') return
+  const el = contenidoRef.value
+  if (!el) return
+  el.classList.remove('vf-paso-der', 'vf-paso-izq')
+  void el.offsetWidth
+  el.classList.add(nuevo >= viejo ? 'vf-paso-der' : 'vf-paso-izq')
+})
 </script>
 
 <style scoped>
@@ -130,6 +143,29 @@ defineEmits(['update:open', 'cerrar', 'update:pasoActual'])
 }
 .vf-step-title { color: #171717; font-size: 13px; font-weight: 700; line-height: 1.2; }
 .vf-step-sub { color: rgba(23,23,23,.65); font-size: 11px; margin-top: 1px; }
+
+/* ── Entrada enfática (transicion="vf-pro") ── */
+.vf-pro .vf-header { animation: vf-cab .5s var(--rm-ease-out, ease-out) both; }
+.vf-pro .vf-linea span { transform-origin: left; animation: vf-linea .7s .15s var(--rm-ease-out, ease-out) both; }
+.vf-pro .vf-step { animation: vf-lado .5s var(--rm-ease-out, ease-out) both; }
+.vf-pro .vf-step:nth-child(2) { animation-delay: .08s; }
+.vf-pro .vf-step:nth-child(3) { animation-delay: .16s; }
+.vf-pro .vf-content { animation: vf-cont .5s .12s var(--rm-ease-out, ease-out) both; }
+.vf-pro .vf-footer { animation: vf-pie .5s .2s var(--rm-ease-out, ease-out) both; }
+.vf-pro .vf-content.vf-paso-der { animation: vf-der .38s var(--rm-ease-out, ease-out) both; }
+.vf-pro .vf-content.vf-paso-izq { animation: vf-izq .38s var(--rm-ease-out, ease-out) both; }
+.vf-pro .vf-step-num { transition: transform .3s var(--rm-spring-soft, ease-out); }
+.vf-pro .vf-step-active .vf-step-num { transform: scale(1.12); }
+@keyframes vf-cab { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+@keyframes vf-linea { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes vf-lado { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+@keyframes vf-cont { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes vf-pie { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes vf-der { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes vf-izq { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .vf-pro *, .vf-pro { animation: none !important; transition: none !important; }
+}
 
 .vf-content { flex: 1; min-width: 0; padding: 22px 24px; overflow-y: auto; }
 

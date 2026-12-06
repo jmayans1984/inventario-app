@@ -79,7 +79,7 @@
               <th style="width:100px;text-align:center">ACCIONES</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody class="rm-stagger">
             <tr v-if="!despachosFiltrados.length">
               <td colspan="7" class="db-empty">No hay órdenes para los filtros seleccionados</td>
             </tr>
@@ -131,7 +131,7 @@
       </div>
 
       <!-- ═══════════════ DIALOG CREAR / EDITAR ═══════════════ -->
-      <VentanaForm :open="dlgForm" :pasos="[{ titulo: 'Información', sub: 'Fecha, destino y notas' }, { titulo: 'Productos', sub: 'Cantidades a despachar' }]" v-model:paso-actual="pasoForm" :titulo="((editandoId ? 'Editar Orden #' + editandoId : 'Nueva Orden de Despacho')).toUpperCase()" :subtitulo="'Bodega principal → Punto de venta'" :bloqueado="guardando" max-width="1100" @update:open="v => dlgForm = v" @cerrar="dlgForm=false">
+      <VentanaForm transicion="vf-pro" :open="dlgForm" :pasos="[{ titulo: 'Información', sub: 'Fecha, destino y notas' }, { titulo: 'Productos', sub: 'Cantidades a despachar' }]" v-model:paso-actual="pasoForm" :titulo="((editandoId ? 'Editar Orden #' + editandoId : 'Nueva Orden de Despacho')).toUpperCase()" :subtitulo="'Bodega principal → Punto de venta'" :bloqueado="guardando" max-width="1100" @update:open="v => dlgForm = v" @cerrar="dlgForm=false">
 
 
                 <v-card-text class="pa-5" style="max-height:75vh;overflow-y:auto">
@@ -366,7 +366,7 @@
 
           
       <template #acciones>
-      <v-btn v-if="pasoForm === 0" color="primary" variant="elevated" append-icon="mdi-arrow-right"
+      <v-btn v-if="pasoForm === 0" class="btn-sig" color="primary" variant="elevated" append-icon="mdi-arrow-right"
                     :disabled="!form.cc_destino || !form.fecha" @click="pasoForm = 1">
                     Siguiente: Productos
                   </v-btn>
@@ -1816,7 +1816,15 @@ onMounted(async () => {
 .est-PENDIENTE  { background: rgba(245,158,11,.12); color: var(--gold); }
 .est-EN_PICKING { background: rgba(59,130,246,.12); color: var(--indigo); }
 .est-EN_PACKING { background: rgba(255,184,0,.12); color: var(--indigo); }
-.est-COMPLETADO { background: rgba(16,185,129,.12); color: var(--success); }
+.est-COMPLETADO { background: rgba(16,185,129,.12); color: var(--success); animation: rm-pop .45s var(--rm-spring-soft, ease-out) both; }
+.est-EN_PICKING, .est-EN_PACKING, .est-PENDIENTE { display: inline-flex !important; align-items: center; gap: 6px; }
+.est-EN_PICKING::before, .est-EN_PACKING::before, .est-PENDIENTE::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; color: inherit;
+  animation: rm-pulse-dot 1.8s ease-out infinite;
+}
+.btn-sig:active { transform: scale(.95); }
+.btn-sig :deep(.v-btn__append .v-icon) { animation: sig-flecha 1.1s ease-in-out infinite; }
+@keyframes sig-flecha { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
 .est-CANCELADO  { background: rgba(107,114,128,.12); color: #6b7280; }
 
 /* Dialog */
