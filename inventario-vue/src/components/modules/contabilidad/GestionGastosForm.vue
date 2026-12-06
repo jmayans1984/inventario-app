@@ -591,39 +591,28 @@
     <!-- ═══════════════════════════════════════════════════════════════════
          SUB-DIALOG: FACTURA DUPLICADA
     ═══════════════════════════════════════════════════════════════════ -->
-    <v-dialog transition="rm-dialog" v-model="dlgFacturaDuplicada" max-width="480" persistent>
-      <v-card rounded="lg">
-        <div class="dlg-dup-header">
-          <v-icon size="22" color="var(--gold)" class="mr-2">mdi-alert-circle-outline</v-icon>
-          Posible Factura Duplicada
+    <VentanaConfirmar
+      :open="dlgFacturaDuplicada" titulo="POSIBLE FACTURA DUPLICADA" tono="warning" persistent :max-width="520"
+      confirmar-texto="Guardar igualmente" confirmar-icono="mdi-content-save-outline" :cargando="guardando" :bloqueado="guardando"
+      @update:open="dlgFacturaDuplicada = $event" @cerrar="dlgFacturaDuplicada = false" @confirmar="continuarGuardarDeTodosModos"
+    >
+      <p style="font-size:14px;margin:0 0 12px">
+        Ya existe{{ facturasDuplicadas.length > 1 ? 'n' : '' }} <strong>{{ facturasDuplicadas.length }}</strong>
+        gasto{{ facturasDuplicadas.length > 1 ? 's' : '' }} registrado{{ facturasDuplicadas.length > 1 ? 's' : '' }}
+        para el proveedor <strong>{{ nombreProveedor }}</strong> con la factura
+        <strong>{{ form.factura }}</strong>:
+      </p>
+      <div class="dup-list">
+        <div v-for="d in facturasDuplicadas" :key="d.codigo" class="dup-item">
+          <span class="dup-cod">{{ d.codigo }}</span>
+          <span class="dup-fecha">{{ (d.fecha || '').split('T')[0] }}</span>
+          <span class="dup-total">{{ formatMoneda(d.total) }}</span>
         </div>
-        <v-card-text class="pa-5">
-          <p style="font-size:14px;margin-bottom:12px">
-            Ya existe{{ facturasDuplicadas.length > 1 ? 'n' : '' }} <strong>{{ facturasDuplicadas.length }}</strong>
-            gasto{{ facturasDuplicadas.length > 1 ? 's' : '' }} registrado{{ facturasDuplicadas.length > 1 ? 's' : '' }}
-            para el proveedor <strong>{{ nombreProveedor }}</strong> con la factura
-            <strong>{{ form.factura }}</strong>:
-          </p>
-          <div class="dup-list">
-            <div v-for="d in facturasDuplicadas" :key="d.codigo" class="dup-item">
-              <span class="dup-cod">{{ d.codigo }}</span>
-              <span class="dup-fecha">{{ (d.fecha || '').split('T')[0] }}</span>
-              <span class="dup-total">{{ formatMoneda(d.total) }}</span>
-            </div>
-          </div>
-          <p style="font-size:13px;margin-top:14px;color:rgba(var(--v-theme-on-surface),.7)">
-            ¿Deseas continuar de todos modos y guardar este gasto?
-          </p>
-        </v-card-text>
-        <v-divider />
-        <v-card-actions class="pa-4" style="flex-direction:column;gap:8px;align-items:stretch">
-          <v-btn color="primary" variant="elevated" prepend-icon="mdi-content-save-outline" :loading="guardando" @click="continuarGuardarDeTodosModos">
-            Guardar Igualmente
-          </v-btn>
-          <v-btn variant="text" :disabled="guardando" @click="dlgFacturaDuplicada = false">Cancelar</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+      </div>
+      <p style="font-size:13px;margin:14px 0 0;color:rgba(var(--v-theme-on-surface),.7)">
+        ¿Deseas continuar de todos modos y guardar este gasto?
+      </p>
+    </VentanaConfirmar>
 
     <!-- ═══════════════════════════════════════════════════════════════════
          SUB-DIALOG: ENTRADA DE ALMACÉN — MATERIA PRIMA
@@ -866,251 +855,162 @@
     </v-dialog>
 
     <!-- ═══ COMPRAR POR PRESENTACIÓN (calcula la cantidad automáticamente) ═══ -->
-    <v-dialog transition="rm-dialog" v-model="dlgPresentacion" max-width="360" persistent>
-      <v-card rounded="lg">
-        <v-card-title class="d-flex align-center pa-4 pb-2">
-          <v-icon color="var(--gold)" class="mr-2">mdi-package-variant-closed</v-icon>
-          {{ presDialogPres?.nombre_presentacion }}
-        </v-card-title>
-        <v-card-text class="pt-0">
-          <p class="pres-dlg-sub">
-            Cada {{ presDialogPres ? formatNumPres(presDialogPres.contenido) : '' }}
-            {{ presDialogItem ? undItem(presDialogItem) : '' }}. ¿Cuántas compraste?
-          </p>
-          <v-text-field
-            v-model.number="presDialogCantidad"
-            label="Cantidad comprada"
-            type="number"
-            min="0"
-            step="1"
-            variant="outlined"
-            density="comfortable"
-            autofocus
-            hide-details
-            @keydown.enter.prevent="confirmarPresentacion"
-          />
-          <div v-if="presDialogPres" class="pres-dlg-preview">
-            = {{ formatNumPres((parseFloat(presDialogCantidad) || 0) * parseFloat(presDialogPres.contenido)) }}
-            {{ presDialogItem ? undItem(presDialogItem) : '' }}
-          </div>
-        </v-card-text>
-        <v-card-actions class="pa-4 pt-0">
-          <v-spacer />
-          <v-btn variant="text" @click="dlgPresentacion = false">Cancelar</v-btn>
-          <v-btn color="primary" variant="elevated" @click="confirmarPresentacion">Aplicar</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaForm
+      :open="dlgPresentacion" titulo="COMPRAR POR PRESENTACIÓN" :subtitulo="presDialogPres?.nombre_presentacion || ''"
+      :lateral="false" persistent :max-width="440"
+      @update:open="dlgPresentacion = $event" @cerrar="dlgPresentacion = false"
+    >
+      <p class="pres-dlg-sub">
+        Cada {{ presDialogPres ? formatNumPres(presDialogPres.contenido) : '' }}
+        {{ presDialogItem ? undItem(presDialogItem) : '' }}. ¿Cuántas compraste?
+      </p>
+      <v-text-field
+        v-model.number="presDialogCantidad"
+        label="Cantidad comprada"
+        type="number" min="0" step="1"
+        variant="outlined" density="comfortable" autofocus hide-details
+        @keydown.enter.prevent="confirmarPresentacion"
+      />
+      <div v-if="presDialogPres" class="pres-dlg-preview">
+        = {{ formatNumPres((parseFloat(presDialogCantidad) || 0) * parseFloat(presDialogPres.contenido)) }}
+        {{ presDialogItem ? undItem(presDialogItem) : '' }}
+      </div>
+      <template #acciones>
+        <v-btn color="primary" variant="elevated" prepend-icon="mdi-check" @click="confirmarPresentacion">Aplicar</v-btn>
+      </template>
+    </VentanaForm>
 
     <!-- ═══ NUEVO PROVEEDOR (sin salir del gasto) ═══ -->
-    <v-dialog transition="rm-dialog" v-model="provDialogOpen" max-width="480" persistent>
-      <v-card rounded="lg">
-        <v-card-title class="prov-dlg-header">
-          <v-icon size="18" class="mr-2">mdi-account-plus-outline</v-icon>
-          Nuevo proveedor
-        </v-card-title>
-        <v-card-text class="pt-4">
-          <p class="prov-dlg-sub">
-            Queda seleccionado en el gasto al crearlo. Puedes completar el resto de
-            los datos después en Contabilidad → Proveedores.
-          </p>
-          <v-text-field
-            v-model="provDraft.nombre"
-            label="Nombre *"
-            variant="outlined"
-            density="comfortable"
-            autofocus
-            @keydown.enter.prevent="guardarNuevoProveedor"
-            @input="provDraft.nombre = provDraft.nombre.toUpperCase(); provError = ''"
-          />
-          <v-text-field
-            v-model="provDraft.codigo"
-            label="Código *"
-            variant="outlined"
-            density="comfortable"
-            maxlength="10"
-            counter="10"
-            hint="Sugerido automáticamente — puedes reemplazarlo por el NIT o identificación real"
-            persistent-hint
-            class="mb-2"
-            @keydown.enter.prevent="guardarNuevoProveedor"
-            @input="provError = ''"
-          />
-          <v-alert v-if="provError" type="error" variant="tonal" density="compact" class="mb-3">
-            {{ provError }}
-          </v-alert>
-          <div class="d-flex" style="gap:12px">
-            <v-text-field
-              v-model="provDraft.telefono1"
-              label="Teléfono"
-              variant="outlined"
-              density="comfortable"
-              hide-details
-            />
-            <v-text-field
-              v-model="provDraft.direccion"
-              label="Dirección"
-              variant="outlined"
-              density="comfortable"
-              hide-details
-              @input="provDraft.direccion = provDraft.direccion.toUpperCase()"
-            />
-          </div>
-        </v-card-text>
-        <v-card-actions class="pa-4 pt-0">
-          <v-spacer />
-          <v-btn variant="text" :disabled="provGuardando" @click="provDialogOpen = false">Cancelar</v-btn>
-          <v-btn color="primary" variant="elevated" prepend-icon="mdi-content-save"
-            :loading="provGuardando" @click="guardarNuevoProveedor">
-            Crear y seleccionar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaForm
+      :open="provDialogOpen" titulo="NUEVO PROVEEDOR" subtitulo="Queda seleccionado en el gasto al crearlo"
+      :lateral="false" persistent :max-width="560" :bloqueado="provGuardando"
+      @update:open="provDialogOpen = $event" @cerrar="provDialogOpen = false"
+    >
+      <p class="prov-dlg-sub">
+        Puedes completar el resto de los datos después en Contabilidad → Proveedores.
+      </p>
+      <v-text-field
+        v-model="provDraft.nombre"
+        label="Nombre *"
+        variant="outlined" density="comfortable" autofocus
+        @keydown.enter.prevent="guardarNuevoProveedor"
+        @input="provDraft.nombre = provDraft.nombre.toUpperCase(); provError = ''"
+      />
+      <v-text-field
+        v-model="provDraft.codigo"
+        label="Código *"
+        variant="outlined" density="comfortable"
+        maxlength="10" counter="10"
+        hint="Sugerido automáticamente — puedes reemplazarlo por el NIT o identificación real"
+        persistent-hint class="mb-2"
+        @keydown.enter.prevent="guardarNuevoProveedor"
+        @input="provError = ''"
+      />
+      <v-alert v-if="provError" type="error" variant="tonal" density="compact" class="mb-3">
+        {{ provError }}
+      </v-alert>
+      <div class="d-flex" style="gap:12px">
+        <v-text-field v-model="provDraft.telefono1" label="Teléfono" variant="outlined" density="comfortable" hide-details />
+        <v-text-field
+          v-model="provDraft.direccion" label="Dirección" variant="outlined" density="comfortable" hide-details
+          @input="provDraft.direccion = provDraft.direccion.toUpperCase()"
+        />
+      </div>
+      <template #acciones>
+        <v-btn color="primary" variant="elevated" prepend-icon="mdi-check" :loading="provGuardando" @click="guardarNuevoProveedor">
+          Crear y seleccionar
+        </v-btn>
+      </template>
+    </VentanaForm>
 
     <!-- ═══ NUEVO PRODUCTO / ARTÍCULO (sin salir de la entrada de almacén) ═══ -->
-    <v-dialog transition="rm-dialog" v-model="dlgNuevoItemOpen" max-width="480" persistent>
-      <v-card rounded="lg">
-        <v-card-title class="d-flex align-center pa-4 pb-2">
-          <v-icon size="18" class="mr-2" color="var(--gold)">mdi-plus-box-outline</v-icon>
-          Nuevo Producto / Artículo
-        </v-card-title>
-        <v-card-text class="pt-2">
-          <p class="prov-dlg-sub">
-            Queda seleccionado en esta línea al crearlo. El resto de sus datos (grupo,
-            precios de venta, etc.) se completan luego en Almacén o Recetas si hace falta.
-          </p>
+    <VentanaForm
+      :open="dlgNuevoItemOpen" titulo="NUEVO PRODUCTO / ARTÍCULO" subtitulo="Queda seleccionado en esta línea al crearlo"
+      :lateral="false" persistent :max-width="600" :bloqueado="nuevoItemGuardando"
+      @update:open="dlgNuevoItemOpen = $event" @cerrar="dlgNuevoItemOpen = false"
+    >
+      <p class="prov-dlg-sub">
+        El resto de sus datos (grupo, precios de venta, etc.) se completan luego en Almacén o Recetas si hace falta.
+      </p>
 
-          <!-- TIPO -->
-          <div class="ni-origen-toggle">
-            <button
-              type="button" class="ni-origen-btn" :class="{ active: nuevoItemDraft.origen === 'ARTICULO' }"
-              @click="cambiarOrigenNuevoItem('ARTICULO')"
-            >
-              <v-icon size="14">mdi-food-drumstick-outline</v-icon> Artículo (materia prima)
-            </button>
-            <button
-              type="button" class="ni-origen-btn" :class="{ active: nuevoItemDraft.origen === 'PRODUCTO' }"
-              @click="cambiarOrigenNuevoItem('PRODUCTO')"
-            >
-              <v-icon size="14">mdi-package-variant</v-icon> Producto (con stock)
-            </button>
-          </div>
+      <div class="ni-origen-toggle">
+        <button
+          type="button" class="ni-origen-btn" :class="{ active: nuevoItemDraft.origen === 'ARTICULO' }"
+          @click="cambiarOrigenNuevoItem('ARTICULO')"
+        >
+          <v-icon size="14">mdi-food-drumstick-outline</v-icon> Artículo (materia prima)
+        </button>
+        <button
+          type="button" class="ni-origen-btn" :class="{ active: nuevoItemDraft.origen === 'PRODUCTO' }"
+          @click="cambiarOrigenNuevoItem('PRODUCTO')"
+        >
+          <v-icon size="14">mdi-package-variant</v-icon> Producto (con stock)
+        </button>
+      </div>
 
-          <v-text-field
-            v-model="nuevoItemDraft.nombre"
-            label="Nombre *"
-            variant="outlined"
-            density="comfortable"
-            class="mb-3"
-            autofocus
-            @keydown.enter.prevent="guardarNuevoItem"
-            @input="nuevoItemDraft.nombre = nuevoItemDraft.nombre.toUpperCase(); nuevoItemError = ''"
-          />
+      <v-text-field
+        v-model="nuevoItemDraft.nombre"
+        label="Nombre *" variant="outlined" density="comfortable" class="mb-3" autofocus
+        @keydown.enter.prevent="guardarNuevoItem"
+        @input="nuevoItemDraft.nombre = nuevoItemDraft.nombre.toUpperCase(); nuevoItemError = ''"
+      />
 
-          <div class="d-flex" style="gap:12px">
-            <v-text-field
-              v-model="nuevoItemDraft.codigo"
-              :label="nuevoItemDraft.origen === 'PRODUCTO' ? 'Código *' : 'Código (opcional)'"
-              variant="outlined"
-              density="comfortable"
-              hide-details
-              maxlength="20"
-            />
-            <v-text-field
-              v-model="nuevoItemDraft.und"
-              label="Unidad"
-              variant="outlined"
-              density="comfortable"
-              hide-details
-              @input="nuevoItemDraft.und = nuevoItemDraft.und.toUpperCase()"
-            />
-          </div>
+      <div class="d-flex" style="gap:12px">
+        <v-text-field
+          v-model="nuevoItemDraft.codigo"
+          :label="nuevoItemDraft.origen === 'PRODUCTO' ? 'Código *' : 'Código (opcional)'"
+          variant="outlined" density="comfortable" hide-details maxlength="20"
+        />
+        <v-text-field
+          v-model="nuevoItemDraft.und" label="Unidad" variant="outlined" density="comfortable" hide-details
+          @input="nuevoItemDraft.und = nuevoItemDraft.und.toUpperCase()"
+        />
+      </div>
 
-          <v-select
-            v-model="nuevoItemDraft.grupo"
-            :items="gruposNuevoItemOptions"
-            item-title="nombre"
-            item-value="codigo"
-            label="Grupo"
-            variant="outlined"
-            density="comfortable"
-            clearable
-            class="mt-3"
-            hide-details
-          />
+      <v-select
+        v-model="nuevoItemDraft.grupo" :items="gruposNuevoItemOptions"
+        item-title="nombre" item-value="codigo" label="Grupo"
+        variant="outlined" density="comfortable" clearable class="mt-3" hide-details
+      />
 
-          <v-text-field
-            v-model="nuevoItemDraft.precio"
-            label="Costo unitario"
-            type="number"
-            min="0"
-            step="0.0001"
-            variant="outlined"
-            density="comfortable"
-            prefix="$"
-            class="mt-3"
-            hide-details
-          />
+      <v-text-field
+        v-model="nuevoItemDraft.precio" label="Costo unitario" type="number" min="0" step="0.0001"
+        variant="outlined" density="comfortable" prefix="$" class="mt-3" hide-details
+      />
 
-          <v-alert v-if="nuevoItemError" type="error" variant="tonal" density="compact" class="mt-3">
-            {{ nuevoItemError }}
-          </v-alert>
-        </v-card-text>
-        <v-card-actions class="pa-4 pt-0">
-          <v-spacer />
-          <v-btn variant="text" :disabled="nuevoItemGuardando" @click="dlgNuevoItemOpen = false">Cancelar</v-btn>
-          <v-btn color="primary" variant="elevated" prepend-icon="mdi-content-save"
-            :loading="nuevoItemGuardando" @click="guardarNuevoItem">
-            Crear y seleccionar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+      <v-alert v-if="nuevoItemError" type="error" variant="tonal" density="compact" class="mt-3">
+        {{ nuevoItemError }}
+      </v-alert>
+      <template #acciones>
+        <v-btn color="primary" variant="elevated" prepend-icon="mdi-check" :loading="nuevoItemGuardando" @click="guardarNuevoItem">
+          Crear y seleccionar
+        </v-btn>
+      </template>
+    </VentanaForm>
 
     <!-- ═══ CONFIRMAR CIERRE (ESC en el gasto) — persistent: ESC no la cierra ═══ -->
-    <v-dialog transition="rm-dialog" v-model="dlgConfirmCerrar" max-width="420" persistent>
-      <v-card rounded="lg">
-        <v-card-title class="d-flex align-center pa-4 pb-2">
-          <v-icon color="warning" class="mr-2">mdi-alert-circle-outline</v-icon>
-          ¿Cerrar sin guardar?
-        </v-card-title>
-        <v-card-text class="pt-0">
-          Vas a perder los datos capturados en este gasto.
-        </v-card-text>
-        <v-card-actions class="pa-4 pt-0">
-          <v-spacer />
-          <v-btn variant="text" @click="dlgConfirmCerrar = false">Seguir editando</v-btn>
-          <v-btn color="error" variant="flat" @click="dlgConfirmCerrar = false; cerrar()">
-            Cerrar sin guardar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaConfirmar
+      :open="dlgConfirmCerrar" titulo="¿CERRAR SIN GUARDAR?" tono="warning" persistent
+      mensaje="Vas a perder los datos capturados en este gasto."
+      cancelar-texto="Seguir editando" confirmar-texto="Cerrar sin guardar" confirmar-icono="mdi-close"
+      @update:open="dlgConfirmCerrar = $event" @cerrar="dlgConfirmCerrar = false"
+      @confirmar="dlgConfirmCerrar = false; cerrar()"
+    />
 
     <!-- ═══ CONFIRMAR CIERRE (ESC en Entrada de Almacén) ═══ -->
-    <v-dialog transition="rm-dialog" v-model="dlgConfirmCerrarMp" max-width="420" persistent>
-      <v-card rounded="lg">
-        <v-card-title class="d-flex align-center pa-4 pb-2">
-          <v-icon color="warning" class="mr-2">mdi-alert-circle-outline</v-icon>
-          ¿Cerrar sin guardar?
-        </v-card-title>
-        <v-card-text class="pt-0">
-          Vas a perder los productos capturados en esta entrada de almacén.
-        </v-card-text>
-        <v-card-actions class="pa-4 pt-0">
-          <v-spacer />
-          <v-btn variant="text" @click="dlgConfirmCerrarMp = false">Seguir editando</v-btn>
-          <v-btn color="error" variant="flat" @click="dlgConfirmCerrarMp = false; mpDialogOpen = false">
-            Cerrar sin guardar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaConfirmar
+      :open="dlgConfirmCerrarMp" titulo="¿CERRAR SIN GUARDAR?" tono="warning" persistent
+      mensaje="Vas a perder los productos capturados en esta entrada de almacén."
+      cancelar-texto="Seguir editando" confirmar-texto="Cerrar sin guardar" confirmar-icono="mdi-close"
+      @update:open="dlgConfirmCerrarMp = $event" @cerrar="dlgConfirmCerrarMp = false"
+      @confirmar="dlgConfirmCerrarMp = false; mpDialogOpen = false"
+    />
   </v-dialog>
 </template>
 
 <script setup>
+import VentanaConfirmar from '../../common/VentanaConfirmar.vue'
+import VentanaForm from '../../common/VentanaForm.vue'
 import { ref, watch, computed, onMounted, nextTick } from 'vue'
 import { useGestionGastosStore } from '../../../stores/gestiongastos'
 import { gestionGastosService } from '../../../services/gestiongastos.service'

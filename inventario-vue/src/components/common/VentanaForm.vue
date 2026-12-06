@@ -21,7 +21,7 @@
 
       <div class="vf-body">
         <!-- Panel lateral con el paso (aunque sea uno solo) -->
-        <div class="vf-side">
+        <div v-if="lateral" class="vf-side">
           <div class="vf-step vf-step-active">
             <div class="vf-step-num">1</div>
             <div class="vf-step-text">
@@ -37,8 +37,8 @@
       </div>
 
       <div class="vf-footer">
-        <v-btn variant="text" color="error" prepend-icon="mdi-close" :disabled="bloqueado" @click="$emit('cerrar')">
-          Cancelar
+        <v-btn v-if="!sinCancelar" variant="text" color="error" prepend-icon="mdi-close" :disabled="bloqueado" @click="$emit('cerrar')">
+          {{ cancelarTexto }}
         </v-btn>
         <v-spacer />
         <slot name="acciones" />
@@ -62,6 +62,9 @@ defineProps({
   maxWidth: { type: [Number, String], default: 760 },
   persistent: Boolean,
   bloqueado: Boolean,
+  lateral: { type: Boolean, default: true },        // panel de pasos a la izquierda (apágalo en ventanas angostas)
+  cancelarTexto: { type: String, default: 'Cancelar' },
+  sinCancelar: Boolean,
 })
 defineEmits(['update:open', 'cerrar'])
 </script>
@@ -90,7 +93,7 @@ defineEmits(['update:open', 'cerrar'])
 .vf-linea { height: 3px; background: var(--rm-surface-sunken, #F6F7F9); }
 .vf-linea span { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, #FFCB3D, #FFB800 60%, #C88A00); box-shadow: 0 0 10px rgba(255,184,0,.6); }
 
-.vf-body { display: flex; min-height: 260px; flex: 1; background: rgb(var(--v-theme-surface)); }
+.vf-body { display: flex; min-height: 120px; flex: 1; background: rgb(var(--v-theme-surface)); }
 .vf-side {
   width: 200px; flex-shrink: 0; padding: 18px 12px;
   background: color-mix(in srgb, #FFB800 5%, var(--rm-surface-sunken, #F6F7F9));

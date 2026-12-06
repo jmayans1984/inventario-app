@@ -148,44 +148,27 @@
     </div>
 
     <!-- DIALOG: ELIMINAR UNO -->
-    <v-dialog transition="rm-dialog" v-model="dialogConfirmacion" max-width="400">
-      <v-card>
-        <v-card-text class="pa-6">
-          <div class="confirm-icon"><v-icon size="48" color="error">mdi-alert-circle-outline</v-icon></div>
-          <p class="confirm-title">¿Eliminar centro de costos?</p>
-          <p class="confirm-message">Se eliminará permanentemente <strong>{{ nombreAEliminar }}</strong></p>
-        </v-card-text>
-        <v-card-actions>
-          <v-spacer />
-          <v-btn variant="text" @click="dialogConfirmacion = false">Cancelar</v-btn>
-          <v-btn color="error" variant="elevated" :loading="store.loading" @click="handleEliminar">
-            Eliminar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaConfirmar
+      :open="dialogConfirmacion" titulo="ELIMINAR CENTRO DE COSTOS" tono="error"
+      mensaje="¿Eliminar este centro de costos? Se eliminará de forma permanente."
+      confirmar-texto="Eliminar" confirmar-icono="mdi-delete-outline" :cargando="store.loading"
+      @update:open="dialogConfirmacion = $event" @cerrar="dialogConfirmacion = false" @confirmar="handleEliminar"
+    >
+      <p class="mt-2 mb-0"><strong>{{ nombreAEliminar }}</strong></p>
+    </VentanaConfirmar>
 
     <!-- DIALOG: ELIMINAR MÚLTIPLES -->
-    <v-dialog transition="rm-dialog" v-model="dialogBatch" max-width="400">
-      <v-card>
-        <v-card-text class="pa-6">
-          <div class="confirm-icon"><v-icon size="48" color="error">mdi-alert-circle-outline</v-icon></div>
-          <p class="confirm-title">¿Eliminar {{ selectedIds.length }} centro(s) de costos?</p>
-          <p class="confirm-message">Esta acción no se puede deshacer.</p>
-        </v-card-text>
-        <v-card-actions>
-          <v-spacer />
-          <v-btn variant="text" @click="dialogBatch = false">Cancelar</v-btn>
-          <v-btn color="error" variant="elevated" :loading="store.loading" @click="handleEliminarMultiples">
-            Eliminar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaConfirmar
+      :open="dialogBatch" :titulo="`ELIMINAR ${selectedIds.length} CENTRO(S) DE COSTOS`" tono="error"
+      mensaje="Esta acción no se puede deshacer."
+      confirmar-texto="Eliminar" confirmar-icono="mdi-delete-outline" :cargando="store.loading"
+      @update:open="dialogBatch = $event" @cerrar="dialogBatch = false" @confirmar="handleEliminarMultiples"
+    />
   </div>
 </template>
 
 <script setup>
+import VentanaConfirmar from '../../common/VentanaConfirmar.vue'
 import { toast } from '../../../design/toast'
 import { ref, computed } from 'vue'
 import { useCentroCostosStore } from '../../../stores/centrocostos'
