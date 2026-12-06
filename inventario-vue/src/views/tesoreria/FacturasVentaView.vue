@@ -179,9 +179,9 @@
     </div>
 
     <!-- ══════════════════════ MODAL DETALLE FACTURA ══════════════════════ -->
-    <VentanaForm :open="dialogOpen" titulo="DETALLE DE FACTURA" subtitulo="Información y soportes de pago" paso="Detalle" :lateral="false" cancelar-texto="Cerrar" max-width="760" @update:open="v => dialogOpen = v" @cerrar="cerrarDetalle">
+    <VentanaForm :open="dialogOpen" titulo="DETALLE DE FACTURA" subtitulo="Información y soportes de pago" paso="Detalle" cancelar-texto="Cerrar" max-width="760" @update:open="v => dialogOpen = v" @cerrar="cerrarDetalle" :pasos="[{titulo:'Información',sub:'Datos de la factura'},{titulo:'Soportes de pago',sub:'Comprobantes del cliente'}]" v-model:paso-actual="pasoDet">
             <div class="form-body">
-              <div v-if="facturaActual" class="detalle-section">
+              <div v-if="facturaActual" v-show="pasoDet === 0" class="detalle-section">
                 <div class="section-title">INFORMACIÓN FACTURA</div>
                 <div class="info-grid">
                   <div class="info-item">
@@ -232,7 +232,7 @@
               </div>
 
               <!-- Soportes de Pago -->
-              <div class="detalle-section mt-4">
+              <div v-show="pasoDet === 1" class="detalle-section">
                 <div class="section-title">SOPORTES DE PAGO DEL CLIENTE</div>
 
                 <div v-if="store.soportesPagoActual.length > 0" class="soportes-list">
@@ -447,6 +447,7 @@ const cuentasStore = useCuentasBancariasStore()
 
 // ── Estado modales ────────────────────────────────────────────────────────
 const dialogOpen     = ref(false)
+const pasoDet = ref(0)
 const aprobacionOpen = ref(false)
 const pasoPago = ref(0)
 const facturaActual  = ref(null)
@@ -664,6 +665,7 @@ async function imprimirFactura(codigo) {
 async function abrirDetalle(factura) {
   facturaActual.value = factura
   await store.fetchSoportesPago(factura.codigo)
+  pasoDet.value = 0
   dialogOpen.value = true
 }
 

@@ -371,9 +371,9 @@
       </VentanaForm>
 
       <!-- ══ DIÁLOGO: PAGO MÚLTIPLE ══ -->
-      <VentanaForm :open="dlgPagoMultiple" :titulo="'PAGO MÚLTIPLE · ' + pagoMultipleLineas.length + ' FACTURA' + (pagoMultipleLineas.length !== 1 ? 'S' : '')" subtitulo="Un solo movimiento bancario para varias facturas" paso="Facturas a pagar" :lateral="false" persistent :bloqueado="guardandoPago" max-width="680" @update:open="v => dlgPagoMultiple = v" @cerrar="dlgPagoMultiple = false">
+      <VentanaForm :open="dlgPagoMultiple" :titulo="'PAGO MÚLTIPLE · ' + pagoMultipleLineas.length + ' FACTURA' + (pagoMultipleLineas.length !== 1 ? 'S' : '')" subtitulo="Un solo movimiento bancario para varias facturas" paso="Facturas a pagar" persistent :bloqueado="guardandoPago" max-width="680" @update:open="v => dlgPagoMultiple = v" @cerrar="dlgPagoMultiple = false" :pasos="[{titulo:'Facturas',sub:'Qué se paga'},{titulo:'Datos del pago',sub:'Fecha y cuenta'}]" v-model:paso-actual="pasoMulti">
                 <div class="cp-dlg-body">
-                  <table class="cp-subtable cp-multi-tabla">
+                  <table class="cp-subtable cp-multi-tabla" v-show="pasoMulti === 0">
                     <thead>
                       <tr>
                         <th class="th-nom">PROVEEDOR</th>
@@ -411,9 +411,11 @@
                     </tfoot>
                   </table>
 
+                  <div v-show="pasoMulti === 1">
+                  <div class="cp-dlg-nota mb-3">Total del pago: <strong>{{ money(totalPagoMultiple) }}</strong> en {{ pagoMultipleLineas.length }} factura{{ pagoMultipleLineas.length !== 1 ? 's' : '' }}.</div>
                   <CampoFecha
                     v-model="pagoMultipleForm.fecha" label="Fecha del pago *" autocomplete="off"
-                    variant="outlined" density="comfortable" hide-details class="mt-4 mb-3"
+                    variant="outlined" density="comfortable" hide-details class="mb-3"
                   />
 
                   <v-autocomplete
@@ -443,6 +445,7 @@
                     variant="outlined" density="comfortable" hide-details
                     maxlength="200" placeholder="Opcional"
                   />
+                  </div>
 
                   <v-alert v-if="pagoMultipleError" type="error" variant="tonal" density="compact" class="mt-3">
                     {{ pagoMultipleError }}
@@ -719,6 +722,7 @@ function limpiarSeleccion() {
 
 // ─── Pago múltiple ──────────────────────────────────────────────────
 const dlgPagoMultiple    = ref(false)
+const pasoMulti = ref(0)
 const pagoMultipleLineas = ref([])   // [{ grupo, factura, proveedor_nombre, saldo, valor }]
 const pagoMultipleForm   = ref({ fecha: '', banco: '', cheque: '', observaciones: '' })
 const pagoMultipleError  = ref('')
@@ -749,6 +753,7 @@ function abrirPagoMultiple() {
     fecha: new Date().toISOString().slice(0, 10),
     banco: '', cheque: '', observaciones: '',
   }
+  pasoMulti.value = 0
   dlgPagoMultiple.value = true
 }
 
