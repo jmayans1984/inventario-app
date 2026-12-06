@@ -737,90 +737,79 @@
     <!-- ═══════════════════════════════════════════════
          DIALOG: CONFIRMAR REGISTRO EN CONTABILIDAD
     ═══════════════════════════════════════════════ -->
-    <v-dialog transition="rm-dialog" v-model="showSaveResumenDlg" max-width="680" scrollable>
-      <v-card class="rcpopup">
+    <VentanaForm :open="showSaveResumenDlg" :titulo="'REGISTRAR EN CONTABILIDAD'" :subtitulo="'Fecha: ' + (configFecha) + ' · ' + (ccostos.find(c => c.codigo === configCcosto)?.nombre || configCcosto) + ' · ' + (authStore.empresaNombre || empresaCodigo)" paso="Datos" :lateral="false" max-width="680"  @update:open="v => showSaveResumenDlg = v" @cerrar="conflictInfo ? conflictInfo = null : showSaveResumenDlg = false">
 
-        <!-- Header -->
-        <div class="rcpopup-header" style="background: linear-gradient(135deg,#C88A00,#C88A00)">
-          <div class="rcpopup-icon">
-            <v-icon size="18" color="white">mdi-database-import-outline</v-icon>
-          </div>
-          <div class="rcpopup-title-wrap">
-            <div class="rcpopup-title">REGISTRAR EN CONTABILIDAD</div>
-            <div class="rcpopup-sub">
-              Fecha: {{ configFecha }} · {{ ccostos.find(c => c.codigo === configCcosto)?.nombre || configCcosto }} · {{ authStore.empresaNombre || empresaCodigo }}
-            </div>
-          </div>
-          <v-btn icon variant="text" size="small" title="Configurar cuentas contables" @click="abrirCfgEditor">
-            <v-icon size="18" color="rgba(255,255,255,0.7)">mdi-cog-outline</v-icon>
-          </v-btn>
-          <v-btn icon variant="text" size="small" @click="showSaveResumenDlg = false">
-            <v-icon size="18" color="white">mdi-close</v-icon>
-          </v-btn>
-        </div>
 
-        <!-- Advertencia: ubicación del CSV vs centro de costo seleccionado -->
-        <div v-if="ubicacionMismatch" class="rs-loc-warn">
-          <v-icon size="15" color="warning">mdi-alert-outline</v-icon>
-          <div>
-            <strong>Verificar centro de costo:</strong>
-            el archivo dice <em>"{{ resumen?.ubicacion }}"</em>
-            pero el CCosto seleccionado es <em>"{{ ccostos.find(c => c.codigo === configCcosto)?.nombre }}"</em>.
-          </div>
-        </div>
-
-        <!-- Error de configuración o de API -->
-        <div v-if="saveResumenError" class="iv-error" style="margin:16px 16px 0; border-radius:8px">
-          <v-icon size="16" color="error">mdi-alert-circle-outline</v-icon>
-          <span>{{ saveResumenError }}</span>
-        </div>
-
-        <!-- Preview / Conflicto / Cargando -->
-        <template v-if="!saveResumenError && configGeneral">
-
-          <!-- ⚠️ AVISO DE DUPLICADOS — reemplaza la tabla cuando hay conflicto -->
-          <div v-if="conflictInfo" class="rcpopup-body">
-            <div class="rs-conflict-banner">
-              <div class="rs-conflict-banner-top">
-                <v-icon size="28" color="warning">mdi-alert-circle</v-icon>
-                <span class="rs-conflict-banner-title">¡Ya existen registros para esta importación!</span>
-              </div>
-              <div class="rs-conflict-banner-msg">
-                Se encontraron registros existentes para la misma <strong>fecha</strong>,
-                <strong>centro de costo</strong> y <strong>empresa</strong>:
-                <template v-if="conflictInfo.count > 0"><strong>{{ conflictInfo.count }}</strong> en GASTOS — </template>
-                <template v-if="conflictInfo.countVentas > 0"><strong>{{ conflictInfo.countVentas }}</strong> en VENTAS — </template>
-                <template v-if="conflictInfo.countDetalle > 0"><strong>{{ conflictInfo.countDetalle }}</strong> en DETALLE_VENTAS — </template>
-                <template v-if="conflictInfo.countInventario > 0"><strong>{{ conflictInfo.countInventario }}</strong> en DETALLE_INVENTARIO — </template>
-                <template v-if="conflictInfo.countMoviban > 0"><strong>{{ conflictInfo.countMoviban }}</strong> en MOVIBAN</template>
-                <br><br>
-                <template v-if="conflictInfo.sampleRow">
-                  <span style="font-size:11px;color:#94a3b8;">
-                    🔍 Diagnóstico — fila real en BD:
-                    fecha=<strong>{{ conflictInfo.sampleRow.fecha }}</strong>
-                    ccosto=<strong>{{ conflictInfo.sampleRow.ccosto }}</strong>
-                    empresa=<strong>{{ conflictInfo.sampleRow.empresa }}</strong>
-                  </span>
-                  <br><br>
-                </template>
-                Si confirmas, todos esos registros serán <strong style="color:#ef4444">eliminados</strong>
-                y se insertarán los nuevos datos.
+            <!-- Advertencia: ubicación del CSV vs centro de costo seleccionado -->
+            <div v-if="ubicacionMismatch" class="rs-loc-warn">
+              <v-icon size="15" color="warning">mdi-alert-outline</v-icon>
+              <div>
+                <strong>Verificar centro de costo:</strong>
+                el archivo dice <em>"{{ resumen?.ubicacion }}"</em>
+                pero el CCosto seleccionado es <em>"{{ ccostos.find(c => c.codigo === configCcosto)?.nombre }}"</em>.
               </div>
             </div>
-          </div>
 
-          <!-- Sin conflictos: solo mensaje simple -->
-          <div v-else class="rcpopup-body" style="padding:24px 20px; text-align:center; color:rgba(var(--v-theme-on-surface),0.6); font-size:14px">
-            <v-icon size="20" color="primary" class="mr-1">mdi-information-outline</v-icon>
-            Se guardarán <strong>{{ previewResumen.filter(r => r.cuenta).length }}</strong> movimientos contables para el período seleccionado.
-          </div>
+            <!-- Error de configuración o de API -->
+            <div v-if="saveResumenError" class="iv-error" style="margin:16px 16px 0; border-radius:8px">
+              <v-icon size="16" color="error">mdi-alert-circle-outline</v-icon>
+              <span>{{ saveResumenError }}</span>
+            </div>
 
-          <!-- Botones — cambian según si hay conflicto o no -->
-          <div class="rs-dlg-actions">
-            <v-btn variant="flat" color="error" @click="conflictInfo ? conflictInfo = null : showSaveResumenDlg = false">
-              Cancelar
-            </v-btn>
-            <!-- Botón conflicto -->
+            <!-- Preview / Conflicto / Cargando -->
+            <template v-if="!saveResumenError && configGeneral">
+
+              <!-- ⚠️ AVISO DE DUPLICADOS — reemplaza la tabla cuando hay conflicto -->
+              <div v-if="conflictInfo" class="rcpopup-body">
+                <div class="rs-conflict-banner">
+                  <div class="rs-conflict-banner-top">
+                    <v-icon size="28" color="warning">mdi-alert-circle</v-icon>
+                    <span class="rs-conflict-banner-title">¡Ya existen registros para esta importación!</span>
+                  </div>
+                  <div class="rs-conflict-banner-msg">
+                    Se encontraron registros existentes para la misma <strong>fecha</strong>,
+                    <strong>centro de costo</strong> y <strong>empresa</strong>:
+                    <template v-if="conflictInfo.count > 0"><strong>{{ conflictInfo.count }}</strong> en GASTOS — </template>
+                    <template v-if="conflictInfo.countVentas > 0"><strong>{{ conflictInfo.countVentas }}</strong> en VENTAS — </template>
+                    <template v-if="conflictInfo.countDetalle > 0"><strong>{{ conflictInfo.countDetalle }}</strong> en DETALLE_VENTAS — </template>
+                    <template v-if="conflictInfo.countInventario > 0"><strong>{{ conflictInfo.countInventario }}</strong> en DETALLE_INVENTARIO — </template>
+                    <template v-if="conflictInfo.countMoviban > 0"><strong>{{ conflictInfo.countMoviban }}</strong> en MOVIBAN</template>
+                    <br><br>
+                    <template v-if="conflictInfo.sampleRow">
+                      <span style="font-size:11px;color:#94a3b8;">
+                        🔍 Diagnóstico — fila real en BD:
+                        fecha=<strong>{{ conflictInfo.sampleRow.fecha }}</strong>
+                        ccosto=<strong>{{ conflictInfo.sampleRow.ccosto }}</strong>
+                        empresa=<strong>{{ conflictInfo.sampleRow.empresa }}</strong>
+                      </span>
+                      <br><br>
+                    </template>
+                    Si confirmas, todos esos registros serán <strong style="color:#ef4444">eliminados</strong>
+                    y se insertarán los nuevos datos.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sin conflictos: solo mensaje simple -->
+              <div v-else class="rcpopup-body" style="padding:24px 20px; text-align:center; color:rgba(var(--v-theme-on-surface),0.6); font-size:14px">
+                <v-icon size="20" color="primary" class="mr-1">mdi-information-outline</v-icon>
+                Se guardarán <strong>{{ previewResumen.filter(r => r.cuenta).length }}</strong> movimientos contables para el período seleccionado.
+              </div>
+
+              <!-- Botones — cambian según si hay conflicto o no -->
+          
+            </template>
+
+            <!-- Cargando config -->
+            <div v-if="!saveResumenError && !configGeneral" class="rs-dlg-loading">
+              <v-progress-circular indeterminate color="primary" size="32" />
+              <span>Cargando configuración...</span>
+            </div>
+
+      
+    <template #acciones>
+<template v-if="!saveResumenError && configGeneral">
+<!-- Botón conflicto -->
             <v-btn
               v-if="conflictInfo"
               color="warning"
@@ -843,89 +832,70 @@
               <v-icon size="16" class="mr-1">mdi-content-save-outline</v-icon>
               Confirmar y Guardar
             </v-btn>
-          </div>
-        </template>
-
-        <!-- Cargando config -->
-        <div v-if="!saveResumenError && !configGeneral" class="rs-dlg-loading">
-          <v-progress-circular indeterminate color="primary" size="32" />
-          <span>Cargando configuración...</span>
-        </div>
-
-      </v-card>
-    </v-dialog>
+          
+</template>
+</template>
+</VentanaForm>
 
     <!-- ═══════════════════════════════════════════════
          DIALOG: CONFIGURAR CUENTAS CONFIG_GENERAL
     ═══════════════════════════════════════════════ -->
-    <v-dialog transition="rm-dialog" v-model="showCfgEditor" max-width="560" scrollable>
-      <v-card class="rcpopup">
+    <VentanaForm :open="showCfgEditor" :titulo="'CONFIGURAR CUENTAS CONTABLES'" :subtitulo="'Asigna una cuenta a cada concepto de importación Square'" paso="Datos" :lateral="false" max-width="560"  @update:open="v => showCfgEditor = v" @cerrar="showCfgEditor = false">
 
-        <!-- Header -->
-        <div class="rcpopup-header" style="background: linear-gradient(135deg,#475569,#334155)">
-          <div class="rcpopup-icon">
-            <v-icon size="18" color="white">mdi-cog-outline</v-icon>
-          </div>
-          <div class="rcpopup-title-wrap">
-            <div class="rcpopup-title">CONFIGURAR CUENTAS CONTABLES</div>
-            <div class="rcpopup-sub">Asigna una cuenta a cada concepto de importación Square</div>
-          </div>
-          <v-btn icon variant="text" size="small" @click="showCfgEditor = false">
-            <v-icon size="18" color="white">mdi-close</v-icon>
-          </v-btn>
-        </div>
 
-        <!-- Campos -->
-        <div class="rcpopup-body" style="padding:16px">
-          <div v-if="cuentasLoading2" class="rs-dlg-loading">
-            <v-progress-circular indeterminate color="#475569" size="28" />
-            <span>Cargando cuentas...</span>
-          </div>
-          <template v-else>
-            <div
-              v-for="f in CFG_FIELDS"
-              :key="f.key"
-              class="cfg-editor-row"
-            >
-              <div class="cfg-editor-lbl">{{ f.label }}</div>
-              <v-autocomplete
-                v-model="editCfg[f.key]"
-                :items="cuentasContables"
-                item-title="cuenta"
-                item-value="codigo"
-                density="compact"
-                variant="outlined"
-                hide-details
-                clearable
-                placeholder="Sin asignar"
-                class="cfg-editor-select"
-                bg-color="rgb(var(--v-theme-surface))"
-              >
-                <template #prepend-inner>
-                  <span v-if="editCfg[f.key]" class="rs-dlg-cta-badge">{{ editCfg[f.key] }}</span>
-                </template>
-                <template #item="{ item, props }">
-                  <v-list-item v-bind="props">
-                    <template #prepend>
-                      <span style="font-family: var(--font-numeric);font-size:11px;font-weight:600;color:#C88A00;margin-right:8px">{{ item.raw.codigo }}</span>
+            <!-- Campos -->
+            <div class="rcpopup-body" style="padding:16px">
+              <div v-if="cuentasLoading2" class="rs-dlg-loading">
+                <v-progress-circular indeterminate color="#475569" size="28" />
+                <span>Cargando cuentas...</span>
+              </div>
+              <template v-else>
+                <div
+                  v-for="f in CFG_FIELDS"
+                  :key="f.key"
+                  class="cfg-editor-row"
+                >
+                  <div class="cfg-editor-lbl">{{ f.label }}</div>
+                  <v-autocomplete
+                    v-model="editCfg[f.key]"
+                    :items="cuentasContables"
+                    item-title="cuenta"
+                    item-value="codigo"
+                    density="compact"
+                    variant="outlined"
+                    hide-details
+                    clearable
+                    placeholder="Sin asignar"
+                    class="cfg-editor-select"
+                    bg-color="rgb(var(--v-theme-surface))"
+                  >
+                    <template #prepend-inner>
+                      <span v-if="editCfg[f.key]" class="rs-dlg-cta-badge">{{ editCfg[f.key] }}</span>
                     </template>
-                  </v-list-item>
-                </template>
-              </v-autocomplete>
+                    <template #item="{ item, props }">
+                      <v-list-item v-bind="props">
+                        <template #prepend>
+                          <span style="font-family: var(--font-numeric);font-size:11px;font-weight:600;color:#C88A00;margin-right:8px">{{ item.raw.codigo }}</span>
+                        </template>
+                      </v-list-item>
+                    </template>
+                  </v-autocomplete>
+                </div>
+
+                <!-- Error -->
+                <div v-if="saveCfgError" class="iv-error" style="margin-top:10px;border-radius:8px">
+                  <v-icon size="15" color="error">mdi-alert-circle-outline</v-icon>
+                  <span>{{ saveCfgError }}</span>
+                </div>
+              </template>
             </div>
 
-            <!-- Error -->
-            <div v-if="saveCfgError" class="iv-error" style="margin-top:10px;border-radius:8px">
-              <v-icon size="15" color="error">mdi-alert-circle-outline</v-icon>
-              <span>{{ saveCfgError }}</span>
-            </div>
-          </template>
-        </div>
+            <!-- Acciones -->
+        
 
-        <!-- Acciones -->
-        <div class="rs-dlg-actions">
-          <v-btn variant="text" @click="showCfgEditor = false">Cancelar</v-btn>
-          <v-btn
+      
+    <template #acciones>
+<v-btn
             color="#475569"
             variant="flat"
             :loading="savingCfg"
@@ -935,232 +905,178 @@
             <v-icon size="15" class="mr-1">mdi-content-save-outline</v-icon>
             Guardar Configuración
           </v-btn>
-        </div>
-
-      </v-card>
-    </v-dialog>
+        
+</template>
+</VentanaForm>
 
     <!-- ═══════════════════════════════════════════════
          POPUP: RECETAS QUE USAN EL PRODUCTO
     ═══════════════════════════════════════════════ -->
-    <v-dialog transition="rm-dialog" v-model="showRecetasDialog" max-width="620" scrollable>
-      <v-card v-if="recetasDialogItem" class="rcpopup">
-        <!-- Header -->
-        <div class="rcpopup-header">
-          <div class="rcpopup-icon">
-            <v-icon size="18" color="white">mdi-package-variant-closed</v-icon>
-          </div>
-          <div class="rcpopup-title-wrap">
-            <div class="rcpopup-title">{{ recetasDialogItem.nombre }}</div>
-            <div class="rcpopup-sub">Código: {{ recetasDialogItem.codigo }} · {{ recetasDialogItem.und || '—' }}</div>
-          </div>
-          <v-btn icon variant="text" size="small" @click="showRecetasDialog = false">
-            <v-icon size="18">mdi-close</v-icon>
-          </v-btn>
-        </div>
+    <VentanaForm v-if="recetasDialogItem" :open="showRecetasDialog" :titulo="(recetasDialogItem.nombre)" :subtitulo="'Código: ' + (recetasDialogItem.codigo) + ' · ' + (recetasDialogItem.und || '—')" paso="Datos" :lateral="false" max-width="620" cancelar-texto="Cerrar" @update:open="v => showRecetasDialog = v" @cerrar="showRecetasDialog = false">
 
-        <!-- Total -->
-        <div class="rcpopup-total-row">
-          <span class="rcpopup-total-lbl">CONSUMO TOTAL DEL PERÍODO</span>
-          <span class="rcpopup-total-val">{{ fmtDec(recetasDialogItem.totalConsumo) }} {{ recetasDialogItem.und }}</span>
-        </div>
 
-        <!-- Tabla de recetas -->
-        <div class="rcpopup-body">
-          <table class="art-tabla">
-            <thead>
-              <tr>
-                <th>RECETA</th>
-                <th class="col-right" style="width:100px">CANT/UNIDAD</th>
-                <th class="col-right" style="width:80px">VENDIDOS</th>
-                <th class="col-right" style="width:110px">CONSUMO</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="r in recetasDialogItem.recetas" :key="r.sku" class="tr-item">
-                <td>
-                  <div class="rcpopup-receta-nombre">{{ r.nombreReceta || r.sku }}</div>
-                  <div class="rcpopup-receta-sku">{{ r.sku }}</div>
-                </td>
-                <td class="col-right td-monto txt-dim">{{ fmtNum(r.cantPorUnidad) }}</td>
-                <td class="col-right td-num">{{ r.vendidos }}</td>
-                <td class="col-right">
-                  <span class="consumo-total-val" style="font-size:13px">{{ fmtDec(r.subtotal) }}</span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </v-card>
-    </v-dialog>
+            <!-- Total -->
+            <div class="rcpopup-total-row">
+              <span class="rcpopup-total-lbl">CONSUMO TOTAL DEL PERÍODO</span>
+              <span class="rcpopup-total-val">{{ fmtDec(recetasDialogItem.totalConsumo) }} {{ recetasDialogItem.und }}</span>
+            </div>
+
+            <!-- Tabla de recetas -->
+            <div class="rcpopup-body">
+              <table class="art-tabla">
+                <thead>
+                  <tr>
+                    <th>RECETA</th>
+                    <th class="col-right" style="width:100px">CANT/UNIDAD</th>
+                    <th class="col-right" style="width:80px">VENDIDOS</th>
+                    <th class="col-right" style="width:110px">CONSUMO</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="r in recetasDialogItem.recetas" :key="r.sku" class="tr-item">
+                    <td>
+                      <div class="rcpopup-receta-nombre">{{ r.nombreReceta || r.sku }}</div>
+                      <div class="rcpopup-receta-sku">{{ r.sku }}</div>
+                    </td>
+                    <td class="col-right td-monto txt-dim">{{ fmtNum(r.cantPorUnidad) }}</td>
+                    <td class="col-right td-num">{{ r.vendidos }}</td>
+                    <td class="col-right">
+                      <span class="consumo-total-val" style="font-size:13px">{{ fmtDec(r.subtotal) }}</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+      
+    </VentanaForm>
 
     <!-- ═══════════════════════════════════════════════
          POPUP: CONFIGURAR MODIFICADOR → INVENTARIO
     ═══════════════════════════════════════════════ -->
-    <v-dialog transition="rm-dialog" v-model="showConfigDialog" max-width="660" scrollable>
-      <v-card v-if="configDialogMod" class="rcpopup">
+    <VentanaForm v-if="configDialogMod" :open="showConfigDialog" :titulo="(configDialogMod.modificador)" :subtitulo="'Grupo: ' + (configDialogMod.grupo) + ' · Configura qué ingredientes impacta este modificador'" paso="Datos" :lateral="false" max-width="660" cancelar-texto="Cerrar" @update:open="v => showConfigDialog = v" @cerrar="showConfigDialog = false">
 
-        <!-- Header -->
-        <div class="rcpopup-header" style="background: linear-gradient(135deg,#f59e0b,#d97706)">
-          <div class="rcpopup-icon">
-            <v-icon size="18" color="white">mdi-cog-outline</v-icon>
-          </div>
-          <div class="rcpopup-title-wrap">
-            <div class="rcpopup-title">{{ configDialogMod.modificador }}</div>
-            <div class="rcpopup-sub">Grupo: {{ configDialogMod.grupo }} · Configura qué ingredientes impacta este modificador</div>
-          </div>
-          <v-btn icon variant="text" size="small" @click="showConfigDialog = false">
-            <v-icon size="18" color="white">mdi-close</v-icon>
-          </v-btn>
-        </div>
 
-        <!-- Filas existentes -->
-        <div class="rcpopup-body">
-          <div v-if="configLines.length === 0" class="config-empty">
-            <v-icon size="28" color="rgba(var(--v-theme-on-surface),0.2)">mdi-package-variant-closed-remove</v-icon>
-            <span>Sin configuración — agrega un ingrediente abajo</span>
-          </div>
+            <!-- Filas existentes -->
+            <div class="rcpopup-body">
+              <div v-if="configLines.length === 0" class="config-empty">
+                <v-icon size="28" color="rgba(var(--v-theme-on-surface),0.2)">mdi-package-variant-closed-remove</v-icon>
+                <span>Sin configuración — agrega un ingrediente abajo</span>
+              </div>
 
-          <table v-else class="art-tabla">
-            <thead>
-              <tr>
-                <th>INGREDIENTE</th>
-                <th class="col-right" style="width:90px">CANT/UNIDAD</th>
-                <th class="col-center" style="width:80px">TIPO</th>
-                <th style="width:44px"></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="ln in configLines" :key="ln.id" class="tr-item">
-                <td>
-                  <div class="td-nombre">{{ ln.articulo_nombre }}</div>
-                  <div class="td-sku">{{ ln.articulo }} · {{ ln.und }}</div>
-                </td>
-                <td class="col-right td-monto">{{ fmtNum(ln.cant) }}</td>
-                <td class="col-center">
-                  <span class="tipo-badge" :class="ln.tipo === '+' ? 'tipo-suma' : 'tipo-resta'">
-                    {{ ln.tipo === '+' ? '+ SUMA' : '− RESTA' }}
-                  </span>
-                </td>
-                <td class="col-center">
-                  <v-btn
-                    icon size="x-small" variant="text" color="error"
-                    :loading="deletingId === ln.id"
-                    @click="deleteLine(ln.id)"
-                  >
-                    <v-icon size="15">mdi-delete-outline</v-icon>
-                  </v-btn>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+              <table v-else class="art-tabla">
+                <thead>
+                  <tr>
+                    <th>INGREDIENTE</th>
+                    <th class="col-right" style="width:90px">CANT/UNIDAD</th>
+                    <th class="col-center" style="width:80px">TIPO</th>
+                    <th style="width:44px"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="ln in configLines" :key="ln.id" class="tr-item">
+                    <td>
+                      <div class="td-nombre">{{ ln.articulo_nombre }}</div>
+                      <div class="td-sku">{{ ln.articulo }} · {{ ln.und }}</div>
+                    </td>
+                    <td class="col-right td-monto">{{ fmtNum(ln.cant) }}</td>
+                    <td class="col-center">
+                      <span class="tipo-badge" :class="ln.tipo === '+' ? 'tipo-suma' : 'tipo-resta'">
+                        {{ ln.tipo === '+' ? '+ SUMA' : '− RESTA' }}
+                      </span>
+                    </td>
+                    <td class="col-center">
+                      <v-btn
+                        icon size="x-small" variant="text" color="error"
+                        :loading="deletingId === ln.id"
+                        @click="deleteLine(ln.id)"
+                      >
+                        <v-icon size="15">mdi-delete-outline</v-icon>
+                      </v-btn>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
-        <!-- Error al guardar -->
-        <div v-if="saveLineError" class="iv-error" style="margin:8px 16px 0; border-radius:8px">
-          <v-icon size="16" color="error">mdi-alert-circle-outline</v-icon>
-          <span>{{ saveLineError }}</span>
-        </div>
+            <!-- Error al guardar -->
+            <div v-if="saveLineError" class="iv-error" style="margin:8px 16px 0; border-radius:8px">
+              <v-icon size="16" color="error">mdi-alert-circle-outline</v-icon>
+              <span>{{ saveLineError }}</span>
+            </div>
 
-        <!-- Formulario nueva línea -->
-        <div class="config-new-row">
-          <div class="config-new-title">
-            <v-icon size="13" color="warning" class="mr-1">mdi-plus-circle-outline</v-icon>
-            AGREGAR INGREDIENTE
-          </div>
-          <div class="config-new-fields">
-            <v-autocomplete
-              v-model="newLine.articulo"
-              :items="productosControlados"
-              item-title="nombre"
-              item-value="codigo"
-              return-object
-              label="Producto (ingrediente)"
-              density="compact"
-              variant="outlined"
-              hide-details
-              class="config-field-art"
-              @update:search="val => fetchProductosControlados(val)"
-            >
-              <template #item="{ item, props }">
-                <v-list-item v-bind="props">
-                  <template #append>
-                    <span style="font-size:10px;color:rgba(var(--v-theme-on-surface),0.4)">{{ item.raw.codigo }} · {{ item.raw.und }}</span>
+            <!-- Formulario nueva línea -->
+            <div class="config-new-row">
+              <div class="config-new-title">
+                <v-icon size="13" color="warning" class="mr-1">mdi-plus-circle-outline</v-icon>
+                AGREGAR INGREDIENTE
+              </div>
+              <div class="config-new-fields">
+                <v-autocomplete
+                  v-model="newLine.articulo"
+                  :items="productosControlados"
+                  item-title="nombre"
+                  item-value="codigo"
+                  return-object
+                  label="Producto (ingrediente)"
+                  density="compact"
+                  variant="outlined"
+                  hide-details
+                  class="config-field-art"
+                  @update:search="val => fetchProductosControlados(val)"
+                >
+                  <template #item="{ item, props }">
+                    <v-list-item v-bind="props">
+                      <template #append>
+                        <span style="font-size:10px;color:rgba(var(--v-theme-on-surface),0.4)">{{ item.raw.codigo }} · {{ item.raw.und }}</span>
+                      </template>
+                    </v-list-item>
                   </template>
-                </v-list-item>
-              </template>
-            </v-autocomplete>
+                </v-autocomplete>
 
-            <v-text-field
-              v-model="newLine.cant"
-              label="Cant/Unidad"
-              density="compact"
-              variant="outlined"
-              hide-details
-              type="number"
-              min="0"
-              step="0.0001"
-              class="config-field-cant"
-            />
+                <v-text-field
+                  v-model="newLine.cant"
+                  label="Cant/Unidad"
+                  density="compact"
+                  variant="outlined"
+                  hide-details
+                  type="number"
+                  min="0"
+                  step="0.0001"
+                  class="config-field-cant"
+                />
 
-            <v-btn-toggle v-model="newLine.tipo" mandatory density="compact" class="config-tipo-toggle">
-              <v-btn value="+" color="success" size="small">+ SUMA</v-btn>
-              <v-btn value="-" color="error" size="small">− RESTA</v-btn>
-            </v-btn-toggle>
+                <v-btn-toggle v-model="newLine.tipo" mandatory density="compact" class="config-tipo-toggle">
+                  <v-btn value="+" color="success" size="small">+ SUMA</v-btn>
+                  <v-btn value="-" color="error" size="small">− RESTA</v-btn>
+                </v-btn-toggle>
 
-            <v-btn
-              color="warning"
-              :loading="savingLine"
-              :disabled="!newLine.articulo || !newLine.cant"
-              @click="saveNewLine"
-              size="small"
-            >
-              <v-icon size="16" class="mr-1">mdi-content-save-outline</v-icon>
-              Guardar
-            </v-btn>
-          </div>
-        </div>
+                <v-btn
+                  color="warning"
+                  :loading="savingLine"
+                  :disabled="!newLine.articulo || !newLine.cant"
+                  @click="saveNewLine"
+                  size="small"
+                >
+                  <v-icon size="16" class="mr-1">mdi-content-save-outline</v-icon>
+                  Guardar
+                </v-btn>
+              </div>
+            </div>
 
-      </v-card>
-    </v-dialog>
+      
+    </VentanaForm>
 
     <!-- ⚠️ POPUP: Ubicaciones distintas entre archivos -->
-    <v-dialog transition="rm-dialog" v-model="dlgUbicDiferente" max-width="420">
-      <v-card rounded="lg">
-        <v-card-text class="pa-6">
-          <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px">
-            <div style="width:44px;height:44px;border-radius:12px;background:rgba(245,158,11,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0">
-              <v-icon size="24" color="warning">mdi-alert-outline</v-icon>
-            </div>
-            <div>
-              <div style="font-size:15px;font-weight:600;color:rgb(var(--v-theme-on-surface))">Centros de costo distintos</div>
-              <div style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.5);margin-top:2px">Los dos archivos tienen ubicaciones diferentes</div>
-            </div>
-          </div>
-          <div style="background:rgba(var(--v-theme-on-surface),0.04);border-radius:10px;padding:12px 14px;font-size:13px;display:flex;flex-direction:column;gap:8px">
-            <div style="display:flex;align-items:center;gap:8px">
-              <v-icon size="13" color="primary">mdi-file-chart-outline</v-icon>
-              <span style="color:rgba(var(--v-theme-on-surface),0.55);min-width:80px">Resumen:</span>
-              <strong>{{ resumen?.ubicacion }}</strong>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px">
-              <v-icon size="13" color="primary">mdi-package-variant-closed</v-icon>
-              <span style="color:rgba(var(--v-theme-on-surface),0.55);min-width:80px">Artículos:</span>
-              <strong>{{ articulos?.ubicacion }}</strong>
-            </div>
-          </div>
-          <p style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.5);margin-top:14px;margin-bottom:0">
-            Verifica que estés cargando los archivos correctos para el mismo local antes de continuar.
-          </p>
-        </v-card-text>
-        <v-divider />
-        <v-card-actions class="pa-4">
-          <v-spacer />
-          <v-btn color="warning" variant="flat" @click="dlgUbicDiferente = false">Entendido</v-btn>
-          <v-spacer />
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaForm :open="dlgUbicDiferente" titulo="CENTROS DE COSTO DISTINTOS" subtitulo="Los dos archivos tienen ubicaciones diferentes" paso="Aviso" :lateral="false" sin-cancelar max-width="460" @update:open="v => dlgUbicDiferente = v" @cerrar="dlgUbicDiferente = false">
+    <div class="pa-5">
+    <div style="background:rgba(var(--v-theme-on-surface),0.04);border-radius:10px;padding:12px 14px;font-size:13px;display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;align-items:center;gap:8px"><v-icon size="13" color="primary">mdi-file-chart-outline</v-icon><span style="color:rgba(var(--v-theme-on-surface),0.55);min-width:80px">Resumen:</span><strong>{{ resumen?.ubicacion }}</strong></div>
+    <div style="display:flex;align-items:center;gap:8px"><v-icon size="13" color="primary">mdi-package-variant-closed</v-icon><span style="color:rgba(var(--v-theme-on-surface),0.55);min-width:80px">Artículos:</span><strong>{{ articulos?.ubicacion }}</strong></div>
+    </div>
+    <p style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.5);margin-top:14px;margin-bottom:0">Verifica que estés cargando los archivos correctos para el mismo local antes de continuar.</p>
+    </div>
+    <template #acciones><v-btn color="primary" variant="elevated" @click="dlgUbicDiferente = false">Entendido</v-btn></template>
+    </VentanaForm>
 
     <!-- Snackbar de confirmación -->
     <v-snackbar
@@ -1178,6 +1094,7 @@
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

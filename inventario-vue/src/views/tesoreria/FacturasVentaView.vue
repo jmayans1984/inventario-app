@@ -179,273 +179,237 @@
     </div>
 
     <!-- ══════════════════════ MODAL DETALLE FACTURA ══════════════════════ -->
-    <v-dialog transition="rm-dialog" v-model="dialogOpen" max-width="720">
-      <v-card class="form-card">
-        <div class="form-header">
-          <div class="form-header-left">
-            <div class="form-header-icon">
-              <v-icon size="18" color="white">mdi-receipt-outline</v-icon>
-            </div>
-            <span class="form-title">DETALLE DE FACTURA</span>
-          </div>
-          <v-btn icon size="small" variant="text" color="white" @click="cerrarDetalle">
-            <v-icon>mdi-close</v-icon>
-          </v-btn>
-        </div>
-
-        <div class="form-body">
-          <div v-if="facturaActual" class="detalle-section">
-            <div class="section-title">INFORMACIÓN FACTURA</div>
-            <div class="info-grid">
-              <div class="info-item">
-                <span class="info-label">CÓDIGO</span>
-                <span class="info-value">{{ facturaActual.codigo }}</span>
-              </div>
-              <div class="info-item">
-                <span class="info-label">CLIENTE</span>
-                <span class="info-value">{{ facturaActual.cliente_nombre || facturaActual.cliente }}</span>
-              </div>
-              <div class="info-item">
-                <span class="info-label">FECHA</span>
-                <span class="info-value">{{ formatFecha(facturaActual.fecha) }}</span>
-              </div>
-              <div class="info-item">
-                <span class="info-label">VENCIMIENTO</span>
-                <span class="info-value">{{ formatFecha(facturaActual.fecha_vencimiento) }}</span>
-              </div>
-              <div class="info-item">
-                <span class="info-label">ESTADO</span>
-                <v-chip :color="getEstadoColor(facturaActual.estado)" variant="flat" size="small">
-                  {{ facturaActual.estado }}
-                </v-chip>
-              </div>
-            </div>
-
-            <div class="info-grid mt-4">
-              <div class="info-item">
-                <span class="info-label">MONTO TOTAL</span>
-                <span class="info-value monto">{{ formatMoneda(facturaActual.total) }}</span>
-              </div>
-              <div class="info-item">
-                <span class="info-label">PAGADO</span>
-                <span class="info-value pagado">{{ formatMoneda(facturaActual.valor_pagado) }}</span>
-              </div>
-              <div class="info-item">
-                <span class="info-label">PENDIENTE</span>
-                <span class="info-value pendiente">
-                  {{ formatMoneda(parseFloat(facturaActual.total) - parseFloat(facturaActual.valor_pagado || 0)) }}
-                </span>
-              </div>
-            </div>
-
-            <div v-if="facturaActual.observaciones" class="observaciones mt-4">
-              <span class="info-label">OBSERVACIONES</span>
-              <p class="obs-text">{{ facturaActual.observaciones }}</p>
-            </div>
-          </div>
-
-          <!-- Soportes de Pago -->
-          <div class="detalle-section mt-4">
-            <div class="section-title">SOPORTES DE PAGO DEL CLIENTE</div>
-
-            <div v-if="store.soportesPagoActual.length > 0" class="soportes-list">
-              <div class="soportes-title">
-                Comprobantes cargados ({{ store.soportesPagoActual.length }})
-              </div>
-              <div
-                v-for="soporte in store.soportesPagoActual"
-                :key="soporte.id"
-                class="soporte-item"
-              >
-                <div class="soporte-info">
-                  <v-icon size="16" color="primary">mdi-file-document-outline</v-icon>
-                  <div class="soporte-details">
-                    <div class="soporte-nombre">{{ soporte.nombre_archivo }}</div>
-                    <div class="soporte-fecha">{{ formatFecha(soporte.fecha_subida) }}</div>
+    <VentanaForm :open="dialogOpen" titulo="DETALLE DE FACTURA" subtitulo="Información y soportes de pago" paso="Detalle" :lateral="false" cancelar-texto="Cerrar" max-width="760" @update:open="v => dialogOpen = v" @cerrar="cerrarDetalle">
+            <div class="form-body">
+              <div v-if="facturaActual" class="detalle-section">
+                <div class="section-title">INFORMACIÓN FACTURA</div>
+                <div class="info-grid">
+                  <div class="info-item">
+                    <span class="info-label">CÓDIGO</span>
+                    <span class="info-value">{{ facturaActual.codigo }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">CLIENTE</span>
+                    <span class="info-value">{{ facturaActual.cliente_nombre || facturaActual.cliente }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">FECHA</span>
+                    <span class="info-value">{{ formatFecha(facturaActual.fecha) }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">VENCIMIENTO</span>
+                    <span class="info-value">{{ formatFecha(facturaActual.fecha_vencimiento) }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">ESTADO</span>
+                    <v-chip :color="getEstadoColor(facturaActual.estado)" variant="flat" size="small">
+                      {{ facturaActual.estado }}
+                    </v-chip>
                   </div>
                 </div>
-                <div class="soporte-actions">
-                  <button class="btn-previsualizar" @click="previsualizarSoporte(soporte.id)" title="Previsualizar">
-                    <v-icon size="16">mdi-eye-outline</v-icon>
-                  </button>
-                  <button class="btn-descargar" @click="store.descargarSoporte(soporte.id)" title="Descargar">
-                    <v-icon size="16">mdi-download</v-icon>
-                  </button>
+
+                <div class="info-grid mt-4">
+                  <div class="info-item">
+                    <span class="info-label">MONTO TOTAL</span>
+                    <span class="info-value monto">{{ formatMoneda(facturaActual.total) }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">PAGADO</span>
+                    <span class="info-value pagado">{{ formatMoneda(facturaActual.valor_pagado) }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">PENDIENTE</span>
+                    <span class="info-value pendiente">
+                      {{ formatMoneda(parseFloat(facturaActual.total) - parseFloat(facturaActual.valor_pagado || 0)) }}
+                    </span>
+                  </div>
+                </div>
+
+                <div v-if="facturaActual.observaciones" class="observaciones mt-4">
+                  <span class="info-label">OBSERVACIONES</span>
+                  <p class="obs-text">{{ facturaActual.observaciones }}</p>
+                </div>
+              </div>
+
+              <!-- Soportes de Pago -->
+              <div class="detalle-section mt-4">
+                <div class="section-title">SOPORTES DE PAGO DEL CLIENTE</div>
+
+                <div v-if="store.soportesPagoActual.length > 0" class="soportes-list">
+                  <div class="soportes-title">
+                    Comprobantes cargados ({{ store.soportesPagoActual.length }})
+                  </div>
+                  <div
+                    v-for="soporte in store.soportesPagoActual"
+                    :key="soporte.id"
+                    class="soporte-item"
+                  >
+                    <div class="soporte-info">
+                      <v-icon size="16" color="primary">mdi-file-document-outline</v-icon>
+                      <div class="soporte-details">
+                        <div class="soporte-nombre">{{ soporte.nombre_archivo }}</div>
+                        <div class="soporte-fecha">{{ formatFecha(soporte.fecha_subida) }}</div>
+                      </div>
+                    </div>
+                    <div class="soporte-actions">
+                      <button class="btn-previsualizar" @click="previsualizarSoporte(soporte.id)" title="Previsualizar">
+                        <v-icon size="16">mdi-eye-outline</v-icon>
+                      </button>
+                      <button class="btn-descargar" @click="store.descargarSoporte(soporte.id)" title="Descargar">
+                        <v-icon size="16">mdi-download</v-icon>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div v-else class="no-soportes">
+                  <v-icon size="32">mdi-file-upload-outline</v-icon>
+                  <p>El cliente aún no ha cargado soportes de pago</p>
                 </div>
               </div>
             </div>
 
-            <div v-else class="no-soportes">
-              <v-icon size="32">mdi-file-upload-outline</v-icon>
-              <p>El cliente aún no ha cargado soportes de pago</p>
-            </div>
-          </div>
-        </div>
+        
+    <template #acciones>
 
-        <div class="form-footer">
-          <v-btn variant="text" @click="cerrarDetalle">Cerrar</v-btn>
-        </div>
-      </v-card>
-    </v-dialog>
+    </template>
+    </VentanaForm>
 
     <!-- ══════════════════════ MODAL APROBAR PAGO ══════════════════════ -->
-    <v-dialog transition="rm-dialog" v-model="aprobacionOpen" max-width="520">
-      <v-card class="form-card">
-        <div class="form-header form-header-green">
-          <div class="form-header-left">
-            <div class="form-header-icon">
-              <v-icon size="18" color="white">mdi-check-circle-outline</v-icon>
-            </div>
-            <span class="form-title">APROBAR PAGO — {{ facturaActual?.codigo }}</span>
-          </div>
-          <v-btn icon size="small" variant="text" color="white" @click="cerrarAprobacion">
-            <v-icon>mdi-close</v-icon>
-          </v-btn>
-        </div>
+    <VentanaForm :open="aprobacionOpen" :titulo="'APROBAR PAGO — ' + (facturaActual?.codigo ?? '')" subtitulo="Confirma el pago recibido del cliente" paso="Pago" :lateral="false" :bloqueado="store.loading" max-width="560" @update:open="v => aprobacionOpen = v" @cerrar="cerrarAprobacion">
+            <div class="form-body">
+              <!-- Saldo a favor del cliente - SIEMPRE VISIBLE -->
+              <div class="saldo-favor-box">
+                <div class="saldo-favor-row">
+                  <span class="saldo-favor-label">
+                    <v-icon size="16">mdi-wallet-outline</v-icon>
+                    Saldo a favor del cliente:
+                  </span>
+                  <span class="saldo-favor-valor" :class="store.saldoFavorActual > 0 ? 'has-saldo' : 'no-saldo'">
+                    {{ formatMoneda(store.saldoFavorActual) }}
+                  </span>
+                </div>
+                <div v-if="store.saldoFavorActual > 0" class="saldo-favor-check">
+                  <input type="checkbox" id="usar-saldo" v-model="formPago.usar_saldo_favor" />
+                  <label for="usar-saldo">Aplicar saldo a favor a este pago</label>
+                </div>
+              </div>
 
-        <div class="form-body">
-          <!-- Saldo a favor del cliente - SIEMPRE VISIBLE -->
-          <div class="saldo-favor-box">
-            <div class="saldo-favor-row">
-              <span class="saldo-favor-label">
-                <v-icon size="16">mdi-wallet-outline</v-icon>
-                Saldo a favor del cliente:
-              </span>
-              <span class="saldo-favor-valor" :class="store.saldoFavorActual > 0 ? 'has-saldo' : 'no-saldo'">
-                {{ formatMoneda(store.saldoFavorActual) }}
-              </span>
-            </div>
-            <div v-if="store.saldoFavorActual > 0" class="saldo-favor-check">
-              <input type="checkbox" id="usar-saldo" v-model="formPago.usar_saldo_favor" />
-              <label for="usar-saldo">Aplicar saldo a favor a este pago</label>
-            </div>
-          </div>
+              <!-- Resumen factura -->
+              <div class="resumen-factura">
+                <div class="resumen-row">
+                  <span class="resumen-label">Cliente</span>
+                  <span class="resumen-valor">{{ facturaActual?.cliente_nombre || facturaActual?.cliente }}</span>
+                </div>
+                <div class="resumen-row">
+                  <span class="resumen-label">Monto factura</span>
+                  <span class="resumen-valor monto">{{ formatMoneda(facturaActual?.total) }}</span>
+                </div>
+                <div class="resumen-row">
+                  <span class="resumen-label">Ya pagado</span>
+                  <span class="resumen-valor pagado">{{ formatMoneda(facturaActual?.valor_pagado) }}</span>
+                </div>
+                <div class="resumen-row">
+                  <span class="resumen-label">Saldo pendiente</span>
+                  <span class="resumen-valor pendiente">
+                    {{ formatMoneda(parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0)) }}
+                  </span>
+                </div>
+              </div>
 
-          <!-- Resumen factura -->
-          <div class="resumen-factura">
-            <div class="resumen-row">
-              <span class="resumen-label">Cliente</span>
-              <span class="resumen-valor">{{ facturaActual?.cliente_nombre || facturaActual?.cliente }}</span>
-            </div>
-            <div class="resumen-row">
-              <span class="resumen-label">Monto factura</span>
-              <span class="resumen-valor monto">{{ formatMoneda(facturaActual?.total) }}</span>
-            </div>
-            <div class="resumen-row">
-              <span class="resumen-label">Ya pagado</span>
-              <span class="resumen-valor pagado">{{ formatMoneda(facturaActual?.valor_pagado) }}</span>
-            </div>
-            <div class="resumen-row">
-              <span class="resumen-label">Saldo pendiente</span>
-              <span class="resumen-valor pendiente">
-                {{ formatMoneda(parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0)) }}
-              </span>
-            </div>
-          </div>
+              <v-divider class="my-4" />
 
-          <v-divider class="my-4" />
+              <!-- Campos del formulario -->
+              <div class="form-fields">
+                <div class="field-group">
+                  <label class="field-label">Fecha de pago <span class="req">*</span></label>
+                  <CampoFecha v-model="formPago.fecha" class="field-input" :max="hoy" />
+                </div>
 
-          <!-- Campos del formulario -->
-          <div class="form-fields">
-            <div class="field-group">
-              <label class="field-label">Fecha de pago <span class="req">*</span></label>
-              <CampoFecha v-model="formPago.fecha" class="field-input" :max="hoy" />
-            </div>
+                <div class="field-group">
+                  <label class="field-label">Cuenta bancaria donde se recibió <span class="req">*</span></label>
+                  <select v-model="formPago.banco" class="field-select">
+                    <option value="">-- Seleccionar cuenta --</option>
+                    <option
+                      v-for="cuenta in cuentasActivas"
+                      :key="cuenta.codigo"
+                      :value="cuenta.codigo"
+                    >
+                      {{ cuenta.nombre_cta }}
+                    </option>
+                  </select>
+                </div>
 
-            <div class="field-group">
-              <label class="field-label">Cuenta bancaria donde se recibió <span class="req">*</span></label>
-              <select v-model="formPago.banco" class="field-select">
-                <option value="">-- Seleccionar cuenta --</option>
-                <option
-                  v-for="cuenta in cuentasActivas"
-                  :key="cuenta.codigo"
-                  :value="cuenta.codigo"
+                <div class="field-group">
+                  <label class="field-label">Valor del pago recibido <span class="req">*</span></label>
+                  <input
+                    v-model.number="formPago.valor_pagado"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    class="field-input"
+                    placeholder="0.00"
+                  />
+                </div>
+              </div>
+
+              <!-- Preview resultado -->
+              <div v-if="formPago.valor_pagado > 0 || (formPago.usar_saldo_favor && store.saldoFavorActual > 0)" class="preview-resultado">
+                <div class="preview-title">💡 Resultado del pago</div>
+
+                <!-- Saldo pendiente de la factura -->
+                <div class="preview-info-pendiente">
+                  <span>Saldo pendiente:</span>
+                  <span class="monto">{{ formatMoneda(parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0)) }}</span>
+                </div>
+
+                <!-- Si usa saldo a favor -->
+                <div v-if="formPago.usar_saldo_favor && store.saldoFavorActual > 0" class="preview-desglose">
+                  <div class="desglose-row">
+                    <span>Pago por banco:</span>
+                    <span class="monto">{{ formatMoneda(formPago.valor_pagado || 0) }}</span>
+                  </div>
+                  <div class="desglose-row">
+                    <span>+ Saldo a favor:</span>
+                    <span class="monto">{{ formatMoneda(Math.min(store.saldoFavorActual, Math.max(0, parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0) - (formPago.valor_pagado || 0)))) }}</span>
+                  </div>
+                  <div class="desglose-row desglose-total">
+                    <span>= Total pago:</span>
+                    <span class="monto">{{ formatMoneda((formPago.valor_pagado || 0) + Math.min(store.saldoFavorActual, Math.max(0, parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0) - (formPago.valor_pagado || 0)))) }}</span>
+                  </div>
+                </div>
+
+                <!-- Casos de pago (comparar contra SALDO PENDIENTE, no total) -->
+                <div
+                  v-if="Math.abs(((formPago.valor_pagado || 0) + (formPago.usar_saldo_favor ? Math.min(store.saldoFavorActual, Math.max(0, parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0) - (formPago.valor_pagado || 0))) : 0)) - (parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0))) < 0.01"
+                  class="preview-caso pagada"
                 >
-                  {{ cuenta.nombre_cta }}
-                </option>
-              </select>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label">Valor del pago recibido <span class="req">*</span></label>
-              <input
-                v-model.number="formPago.valor_pagado"
-                type="number"
-                min="0.01"
-                step="0.01"
-                class="field-input"
-                placeholder="0.00"
-              />
-            </div>
-          </div>
-
-          <!-- Preview resultado -->
-          <div v-if="formPago.valor_pagado > 0 || (formPago.usar_saldo_favor && store.saldoFavorActual > 0)" class="preview-resultado">
-            <div class="preview-title">💡 Resultado del pago</div>
-
-            <!-- Saldo pendiente de la factura -->
-            <div class="preview-info-pendiente">
-              <span>Saldo pendiente:</span>
-              <span class="monto">{{ formatMoneda(parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0)) }}</span>
-            </div>
-
-            <!-- Si usa saldo a favor -->
-            <div v-if="formPago.usar_saldo_favor && store.saldoFavorActual > 0" class="preview-desglose">
-              <div class="desglose-row">
-                <span>Pago por banco:</span>
-                <span class="monto">{{ formatMoneda(formPago.valor_pagado || 0) }}</span>
-              </div>
-              <div class="desglose-row">
-                <span>+ Saldo a favor:</span>
-                <span class="monto">{{ formatMoneda(Math.min(store.saldoFavorActual, Math.max(0, parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0) - (formPago.valor_pagado || 0)))) }}</span>
-              </div>
-              <div class="desglose-row desglose-total">
-                <span>= Total pago:</span>
-                <span class="monto">{{ formatMoneda((formPago.valor_pagado || 0) + Math.min(store.saldoFavorActual, Math.max(0, parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0) - (formPago.valor_pagado || 0)))) }}</span>
+                  <v-icon size="16" color="success">mdi-check-circle</v-icon>
+                  Pago completo → Factura marcada como <strong>PAGADA</strong>
+                  <span v-if="formPago.usar_saldo_favor && store.saldoFavorActual > 0" class="caso-sub">(saldo a favor consumido según sea necesario)</span>
+                </div>
+                <div
+                  v-else-if="((formPago.valor_pagado || 0) + (formPago.usar_saldo_favor ? Math.min(store.saldoFavorActual, Math.max(0, parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0) - (formPago.valor_pagado || 0))) : 0)) < (parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0))"
+                  class="preview-caso parcial"
+                >
+                  <v-icon size="16" color="warning">mdi-alert-circle</v-icon>
+                  Pago parcial → Factura queda en <strong>PENDIENTE</strong>
+                  <span v-if="formPago.usar_saldo_favor && store.saldoFavorActual > 0" class="caso-sub">(saldo a favor se consume completamente)</span>
+                  <span v-else class="caso-sub">(abono de {{ formatMoneda(formPago.valor_pagado) }})</span>
+                </div>
+                <div v-else class="preview-caso sobrepago">
+                  <v-icon size="16" color="info">mdi-information</v-icon>
+                  Sobrepago → Factura <strong>PAGADA</strong> +
+                  nuevo saldo a favor de <strong>{{ formatMoneda(((formPago.valor_pagado || 0) + (formPago.usar_saldo_favor ? Math.min(store.saldoFavorActual, Math.max(0, parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0) - (formPago.valor_pagado || 0))) : 0)) - (parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0))) }}</strong>
+                </div>
               </div>
             </div>
 
-            <!-- Casos de pago (comparar contra SALDO PENDIENTE, no total) -->
-            <div
-              v-if="Math.abs(((formPago.valor_pagado || 0) + (formPago.usar_saldo_favor ? Math.min(store.saldoFavorActual, Math.max(0, parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0) - (formPago.valor_pagado || 0))) : 0)) - (parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0))) < 0.01"
-              class="preview-caso pagada"
-            >
-              <v-icon size="16" color="success">mdi-check-circle</v-icon>
-              Pago completo → Factura marcada como <strong>PAGADA</strong>
-              <span v-if="formPago.usar_saldo_favor && store.saldoFavorActual > 0" class="caso-sub">(saldo a favor consumido según sea necesario)</span>
-            </div>
-            <div
-              v-else-if="((formPago.valor_pagado || 0) + (formPago.usar_saldo_favor ? Math.min(store.saldoFavorActual, Math.max(0, parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0) - (formPago.valor_pagado || 0))) : 0)) < (parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0))"
-              class="preview-caso parcial"
-            >
-              <v-icon size="16" color="warning">mdi-alert-circle</v-icon>
-              Pago parcial → Factura queda en <strong>PENDIENTE</strong>
-              <span v-if="formPago.usar_saldo_favor && store.saldoFavorActual > 0" class="caso-sub">(saldo a favor se consume completamente)</span>
-              <span v-else class="caso-sub">(abono de {{ formatMoneda(formPago.valor_pagado) }})</span>
-            </div>
-            <div v-else class="preview-caso sobrepago">
-              <v-icon size="16" color="info">mdi-information</v-icon>
-              Sobrepago → Factura <strong>PAGADA</strong> +
-              nuevo saldo a favor de <strong>{{ formatMoneda(((formPago.valor_pagado || 0) + (formPago.usar_saldo_favor ? Math.min(store.saldoFavorActual, Math.max(0, parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0) - (formPago.valor_pagado || 0))) : 0)) - (parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0))) }}</strong>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-footer">
-          <v-btn variant="text" @click="cerrarAprobacion" :disabled="store.loading">Cancelar</v-btn>
-          <v-btn
-            color="success"
-            variant="elevated"
-            prepend-icon="mdi-check-circle-outline"
-            @click="confirmarPago"
-            :loading="store.loading"
-            :disabled="!formPagoValido"
-          >
-            Confirmar Pago
-          </v-btn>
-        </div>
-      </v-card>
-    </v-dialog>
+        
+    <template #acciones>
+    <v-btn color="success" variant="elevated" prepend-icon="mdi-check-circle-outline" @click="confirmarPago" :loading="store.loading" :disabled="!formPagoValido">Confirmar Pago</v-btn>
+    </template>
+    </VentanaForm>
 
     <!-- FILE PREVIEW MODAL -->
     <FilePreviewModal
@@ -460,6 +424,7 @@
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

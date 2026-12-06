@@ -291,224 +291,194 @@
       </template>
 
       <!-- ══ DIÁLOGO: REGISTRAR ABONO ══ -->
-      <v-dialog transition="rm-dialog" v-model="dlgPago" max-width="520" persistent>
-        <v-card class="cp-dlg">
-          <div class="cp-dlg-head">
-            <v-icon size="19" color="#0369a1">mdi-cash-plus</v-icon>
-            <span>Registrar abono</span>
-          </div>
+      <VentanaForm :open="dlgPago" titulo="REGISTRAR ABONO" subtitulo="Pago a una cuenta por pagar" paso="Datos del abono" :lateral="false" persistent :bloqueado="guardandoPago" max-width="520" @update:open="v => dlgPago = v" @cerrar="dlgPago = false">
+                <div v-if="pagoCuenta" class="cp-dlg-body">
+                  <div class="cp-dlg-resumen">
+                    <div class="cp-dlg-row">
+                      <span>Proveedor</span>
+                      <strong>{{ pagoCuenta.proveedor_nombre }}</strong>
+                    </div>
+                    <div class="cp-dlg-row">
+                      <span>Factura</span>
+                      <strong>{{ pagoCuenta.factura || '—' }}</strong>
+                    </div>
+                    <div class="cp-dlg-row">
+                      <span>Saldo pendiente</span>
+                      <strong style="color:#ef4444">{{ money(pagoCuenta.saldo) }}</strong>
+                    </div>
+                  </div>
 
-          <div v-if="pagoCuenta" class="cp-dlg-body">
-            <div class="cp-dlg-resumen">
-              <div class="cp-dlg-row">
-                <span>Proveedor</span>
-                <strong>{{ pagoCuenta.proveedor_nombre }}</strong>
-              </div>
-              <div class="cp-dlg-row">
-                <span>Factura</span>
-                <strong>{{ pagoCuenta.factura || '—' }}</strong>
-              </div>
-              <div class="cp-dlg-row">
-                <span>Saldo pendiente</span>
-                <strong style="color:#ef4444">{{ money(pagoCuenta.saldo) }}</strong>
-              </div>
-            </div>
+                  <CampoFecha
+                    v-model="pagoForm.fecha" label="Fecha del pago *" autocomplete="off"
+                    variant="outlined" density="comfortable" hide-details class="mb-3"
+                  />
 
-            <CampoFecha
-              v-model="pagoForm.fecha" label="Fecha del pago *" autocomplete="off"
-              variant="outlined" density="comfortable" hide-details class="mb-3"
-            />
+                  <v-autocomplete
+                    v-model="pagoForm.banco"
+                    label="Cuenta bancaria *" autocomplete="off"
+                    variant="outlined" density="comfortable" hide-details class="mb-3"
+                    :items="cuentasBancarias"
+                    item-title="nombre_cta" item-value="codigo"
+                    prepend-inner-icon="mdi-bank-outline"
+                    no-data-text="No hay cuentas bancarias"
+                    clearable
+                  />
 
-            <v-autocomplete
-              v-model="pagoForm.banco"
-              label="Cuenta bancaria *" autocomplete="off"
-              variant="outlined" density="comfortable" hide-details class="mb-3"
-              :items="cuentasBancarias"
-              item-title="nombre_cta" item-value="codigo"
-              prepend-inner-icon="mdi-bank-outline"
-              no-data-text="No hay cuentas bancarias"
-              clearable
-            />
+                  <div class="cp-dlg-monto">
+                    <v-text-field
+                      v-model="pagoForm.valor"
+                      label="Valor del abono *" prefix="$" autocomplete="off"
+                      variant="outlined" density="comfortable" hide-details
+                      type="text" inputmode="decimal"
+                    />
+                    <v-btn variant="tonal" color="primary" size="small" @click="pagoForm.valor = pagoCuenta.saldo">
+                      Todo el saldo
+                    </v-btn>
+                  </div>
 
-            <div class="cp-dlg-monto">
-              <v-text-field
-                v-model="pagoForm.valor"
-                label="Valor del abono *" prefix="$" autocomplete="off"
-                variant="outlined" density="comfortable" hide-details
-                type="text" inputmode="decimal"
-              />
-              <v-btn variant="tonal" color="primary" size="small" @click="pagoForm.valor = pagoCuenta.saldo">
-                Todo el saldo
-              </v-btn>
-            </div>
+                  <v-text-field
+                    v-if="muestraCheque"
+                    v-model="pagoForm.cheque"
+                    label="N° Cheque (sugerido, editable)" autocomplete="off"
+                    variant="outlined" density="comfortable" hide-details class="mt-3"
+                    type="text" inputmode="numeric"
+                    prepend-inner-icon="mdi-checkbook"
+                    @input="pagoForm.cheque = pagoForm.cheque.replace(/[^0-9]/g, '')"
+                  />
 
-            <v-text-field
-              v-if="muestraCheque"
-              v-model="pagoForm.cheque"
-              label="N° Cheque (sugerido, editable)" autocomplete="off"
-              variant="outlined" density="comfortable" hide-details class="mt-3"
-              type="text" inputmode="numeric"
-              prepend-inner-icon="mdi-checkbook"
-              @input="pagoForm.cheque = pagoForm.cheque.replace(/[^0-9]/g, '')"
-            />
+                  <v-text-field
+                    v-model="pagoForm.observaciones"
+                    label="Observaciones" autocomplete="off"
+                    variant="outlined" density="comfortable" hide-details class="mt-3"
+                    maxlength="200" placeholder="Opcional"
+                  />
 
-            <v-text-field
-              v-model="pagoForm.observaciones"
-              label="Observaciones" autocomplete="off"
-              variant="outlined" density="comfortable" hide-details class="mt-3"
-              maxlength="200" placeholder="Opcional"
-            />
+                  <v-alert v-if="pagoError" type="error" variant="tonal" density="compact" class="mt-3">
+                    {{ pagoError }}
+                  </v-alert>
 
-            <v-alert v-if="pagoError" type="error" variant="tonal" density="compact" class="mt-3">
-              {{ pagoError }}
-            </v-alert>
+                  <div class="cp-dlg-nota">
+                    <v-icon size="13" color="#0369a1">mdi-information-outline</v-icon>
+                    Se creará un movimiento bancario de egreso por {{ money(toNum(pagoForm.valor)) }}
+                    en la cuenta seleccionada.
+                  </div>
+                </div>
 
-            <div class="cp-dlg-nota">
-              <v-icon size="13" color="#0369a1">mdi-information-outline</v-icon>
-              Se creará un movimiento bancario de egreso por {{ money(toNum(pagoForm.valor)) }}
-              en la cuenta seleccionada.
-            </div>
-          </div>
-
-          <div class="cp-dlg-foot">
-            <v-btn variant="text" @click="dlgPago = false">Cancelar</v-btn>
-            <v-btn color="primary" variant="flat" :loading="guardandoPago" @click="guardarPago">
-              Registrar abono
-            </v-btn>
-          </div>
-        </v-card>
-      </v-dialog>
+          
+      <template #acciones>
+      <v-btn color="primary" variant="elevated" :loading="guardandoPago" @click="guardarPago">Registrar abono</v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- ══ DIÁLOGO: PAGO MÚLTIPLE ══ -->
-      <v-dialog transition="rm-dialog" v-model="dlgPagoMultiple" max-width="640" persistent scrollable>
-        <v-card class="cp-dlg">
-          <div class="cp-dlg-head">
-            <v-icon size="19" color="#0369a1">mdi-cash-multiple</v-icon>
-            <span>Pago múltiple · {{ pagoMultipleLineas.length }} factura{{ pagoMultipleLineas.length !== 1 ? 's' : '' }}</span>
-          </div>
+      <VentanaForm :open="dlgPagoMultiple" :titulo="'PAGO MÚLTIPLE · ' + pagoMultipleLineas.length + ' FACTURA' + (pagoMultipleLineas.length !== 1 ? 'S' : '')" subtitulo="Un solo movimiento bancario para varias facturas" paso="Facturas a pagar" :lateral="false" persistent :bloqueado="guardandoPago" max-width="680" @update:open="v => dlgPagoMultiple = v" @cerrar="dlgPagoMultiple = false">
+                <div class="cp-dlg-body">
+                  <table class="cp-subtable cp-multi-tabla">
+                    <thead>
+                      <tr>
+                        <th class="th-nom">PROVEEDOR</th>
+                        <th class="th-nom">FACTURA</th>
+                        <th class="th-num">SALDO</th>
+                        <th class="th-num">A PAGAR</th>
+                        <th class="th-mini"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="(l, i) in pagoMultipleLineas" :key="l.grupo">
+                        <td class="td-nom">{{ l.proveedor_nombre }}</td>
+                        <td class="td-dim">{{ l.factura || '—' }}</td>
+                        <td class="td-num td-dim">{{ money(l.saldo) }}</td>
+                        <td class="td-num">
+                          <input
+                            v-model="l.valor" type="text" inputmode="decimal"
+                            class="cp-multi-input" autocomplete="off"
+                          />
+                        </td>
+                        <td class="td-mini">
+                          <v-btn icon variant="text" size="x-small" color="error" title="Quitar de la selección"
+                            @click="quitarDePagoMultiple(i)">
+                            <v-icon size="15">mdi-close</v-icon>
+                          </v-btn>
+                        </td>
+                      </tr>
+                    </tbody>
+                    <tfoot>
+                      <tr>
+                        <td colspan="3" style="font-weight:600">TOTAL DEL PAGO</td>
+                        <td class="td-num" style="font-weight:600">{{ money(totalPagoMultiple) }}</td>
+                        <td></td>
+                      </tr>
+                    </tfoot>
+                  </table>
 
-          <v-card-text class="cp-dlg-body">
-            <table class="cp-subtable cp-multi-tabla">
-              <thead>
-                <tr>
-                  <th class="th-nom">PROVEEDOR</th>
-                  <th class="th-nom">FACTURA</th>
-                  <th class="th-num">SALDO</th>
-                  <th class="th-num">A PAGAR</th>
-                  <th class="th-mini"></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="(l, i) in pagoMultipleLineas" :key="l.grupo">
-                  <td class="td-nom">{{ l.proveedor_nombre }}</td>
-                  <td class="td-dim">{{ l.factura || '—' }}</td>
-                  <td class="td-num td-dim">{{ money(l.saldo) }}</td>
-                  <td class="td-num">
-                    <input
-                      v-model="l.valor" type="text" inputmode="decimal"
-                      class="cp-multi-input" autocomplete="off"
-                    />
-                  </td>
-                  <td class="td-mini">
-                    <v-btn icon variant="text" size="x-small" color="error" title="Quitar de la selección"
-                      @click="quitarDePagoMultiple(i)">
-                      <v-icon size="15">mdi-close</v-icon>
-                    </v-btn>
-                  </td>
-                </tr>
-              </tbody>
-              <tfoot>
-                <tr>
-                  <td colspan="3" style="font-weight:600">TOTAL DEL PAGO</td>
-                  <td class="td-num" style="font-weight:600">{{ money(totalPagoMultiple) }}</td>
-                  <td></td>
-                </tr>
-              </tfoot>
-            </table>
+                  <CampoFecha
+                    v-model="pagoMultipleForm.fecha" label="Fecha del pago *" autocomplete="off"
+                    variant="outlined" density="comfortable" hide-details class="mt-4 mb-3"
+                  />
 
-            <CampoFecha
-              v-model="pagoMultipleForm.fecha" label="Fecha del pago *" autocomplete="off"
-              variant="outlined" density="comfortable" hide-details class="mt-4 mb-3"
-            />
+                  <v-autocomplete
+                    v-model="pagoMultipleForm.banco"
+                    label="Cuenta bancaria *" autocomplete="off"
+                    variant="outlined" density="comfortable" hide-details class="mb-3"
+                    :items="cuentasBancarias"
+                    item-title="nombre_cta" item-value="codigo"
+                    prepend-inner-icon="mdi-bank-outline"
+                    no-data-text="No hay cuentas bancarias"
+                    clearable
+                  />
 
-            <v-autocomplete
-              v-model="pagoMultipleForm.banco"
-              label="Cuenta bancaria *" autocomplete="off"
-              variant="outlined" density="comfortable" hide-details class="mb-3"
-              :items="cuentasBancarias"
-              item-title="nombre_cta" item-value="codigo"
-              prepend-inner-icon="mdi-bank-outline"
-              no-data-text="No hay cuentas bancarias"
-              clearable
-            />
+                  <v-text-field
+                    v-if="muestraChequeMultiple"
+                    v-model="pagoMultipleForm.cheque"
+                    label="N° Cheque (sugerido, editable)" autocomplete="off"
+                    variant="outlined" density="comfortable" hide-details class="mb-3"
+                    type="text" inputmode="numeric"
+                    prepend-inner-icon="mdi-checkbook"
+                    @input="pagoMultipleForm.cheque = pagoMultipleForm.cheque.replace(/[^0-9]/g, '')"
+                  />
 
-            <v-text-field
-              v-if="muestraChequeMultiple"
-              v-model="pagoMultipleForm.cheque"
-              label="N° Cheque (sugerido, editable)" autocomplete="off"
-              variant="outlined" density="comfortable" hide-details class="mb-3"
-              type="text" inputmode="numeric"
-              prepend-inner-icon="mdi-checkbook"
-              @input="pagoMultipleForm.cheque = pagoMultipleForm.cheque.replace(/[^0-9]/g, '')"
-            />
+                  <v-text-field
+                    v-model="pagoMultipleForm.observaciones"
+                    label="Observaciones" autocomplete="off"
+                    variant="outlined" density="comfortable" hide-details
+                    maxlength="200" placeholder="Opcional"
+                  />
 
-            <v-text-field
-              v-model="pagoMultipleForm.observaciones"
-              label="Observaciones" autocomplete="off"
-              variant="outlined" density="comfortable" hide-details
-              maxlength="200" placeholder="Opcional"
-            />
+                  <v-alert v-if="pagoMultipleError" type="error" variant="tonal" density="compact" class="mt-3">
+                    {{ pagoMultipleError }}
+                  </v-alert>
 
-            <v-alert v-if="pagoMultipleError" type="error" variant="tonal" density="compact" class="mt-3">
-              {{ pagoMultipleError }}
-            </v-alert>
+                  <div class="cp-dlg-nota">
+                    <v-icon size="13" color="#0369a1">mdi-information-outline</v-icon>
+                    Se creará un único movimiento bancario de egreso por {{ money(totalPagoMultiple) }},
+                    repartido entre las {{ pagoMultipleLineas.length }} factura{{ pagoMultipleLineas.length !== 1 ? 's' : '' }} de arriba.
+                  </div>
+                </div>
 
-            <div class="cp-dlg-nota">
-              <v-icon size="13" color="#0369a1">mdi-information-outline</v-icon>
-              Se creará un único movimiento bancario de egreso por {{ money(totalPagoMultiple) }},
-              repartido entre las {{ pagoMultipleLineas.length }} factura{{ pagoMultipleLineas.length !== 1 ? 's' : '' }} de arriba.
-            </div>
-          </v-card-text>
-
-          <div class="cp-dlg-foot">
-            <v-btn variant="text" @click="dlgPagoMultiple = false">Cancelar</v-btn>
-            <v-btn
-              color="primary" variant="flat" :loading="guardandoPago"
-              :disabled="!pagoMultipleLineas.length"
-              @click="guardarPagoMultiple"
-            >
-              Registrar pago
-            </v-btn>
-          </div>
-        </v-card>
-      </v-dialog>
+          
+      <template #acciones>
+      <v-btn color="primary" variant="elevated" :loading="guardandoPago" :disabled="!pagoMultipleLineas.length" @click="guardarPagoMultiple">Registrar pago</v-btn>
+      </template>
+      </VentanaForm>
 
       <!-- ══ DIÁLOGO: CONFIRMAR REVERSO ══ -->
-      <v-dialog transition="rm-dialog" v-model="dlgReverso" max-width="440">
-        <v-card class="cp-dlg">
-          <div class="cp-dlg-head">
-            <v-icon size="19" color="#ef4444">mdi-undo-variant</v-icon>
-            <span>Reversar abono</span>
-          </div>
-          <div class="cp-dlg-body">
-            <p class="cp-dlg-texto">
-              Se eliminará el movimiento bancario
-              <strong>{{ pagoAReversar?.moviban || '—' }}</strong>
-              por <strong>{{ money(pagoAReversar?.valor) }}</strong>
-              y la cuenta volverá a quedar con saldo pendiente.
-            </p>
-            <v-alert v-if="pagoError" type="error" variant="tonal" density="compact" class="mt-3">
-              {{ pagoError }}
-            </v-alert>
-          </div>
-          <div class="cp-dlg-foot">
-            <v-btn variant="text" @click="dlgReverso = false">Cancelar</v-btn>
-            <v-btn color="error" variant="flat" :loading="guardandoPago" @click="reversarPago">
-              Reversar
-            </v-btn>
-          </div>
-        </v-card>
-      </v-dialog>
+      <VentanaForm :open="dlgReverso" titulo="REVERSAR ABONO" subtitulo="Esta acción no se puede deshacer" paso="Confirmación" :lateral="false" :bloqueado="guardandoPago" max-width="480" @update:open="v => dlgReverso = v" @cerrar="dlgReverso = false">
+                <div class="cp-dlg-body">
+                  <p class="cp-dlg-texto">
+                    Se eliminará el movimiento bancario
+                    <strong>{{ pagoAReversar?.moviban || '—' }}</strong>
+                    por <strong>{{ money(pagoAReversar?.valor) }}</strong>
+                    y la cuenta volverá a quedar con saldo pendiente.
+                  </p>
+                  <v-alert v-if="pagoError" type="error" variant="tonal" density="compact" class="mt-3">
+                    {{ pagoError }}
+                  </v-alert>
+                </div>
+          
+      <template #acciones>
+      <v-btn color="error" variant="elevated" :loading="guardandoPago" @click="reversarPago">Reversar</v-btn>
+      </template>
+      </VentanaForm>
 
       <v-snackbar v-model="snackOpen" :color="snackColor" timeout="3500">{{ snackMsg }}</v-snackbar>
     </div>
@@ -516,6 +486,7 @@
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted, watch } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

@@ -235,342 +235,269 @@
     </div>
 
     <!-- MODAL NUEVO MOVIMIENTO -->
-    <v-dialog transition="rm-dialog" v-model="dialogOpen" max-width="580">
-      <v-card class="form-card">
-        <div class="form-header">
-          <div class="form-header-left">
-            <div class="form-header-icon">
-              <v-icon size="18" color="white">mdi-bank-plus</v-icon>
-            </div>
-            <span class="form-title">NUEVO MOVIMIENTO</span>
-          </div>
-          <v-btn icon size="small" variant="text" @click="cerrarFormulario">
-            <v-icon>mdi-close</v-icon>
-          </v-btn>
-        </div>
-
-        <div class="form-body">
-          <!-- Número (Auto) + Fecha -->
-          <div class="form-row">
-            <div class="form-field">
-              <label class="field-label">NÚMERO</label>
-              <div class="numero-auto">
-                <v-icon size="14">mdi-auto-fix</v-icon>
-                <span>Auto generado</span>
+    <VentanaForm :open="dialogOpen" titulo="NUEVO MOVIMIENTO" subtitulo="Registrar un movimiento bancario" paso="Datos del movimiento" :lateral="false" :bloqueado="guardando" max-width="580" @update:open="v => dialogOpen = v" @cerrar="cerrarFormulario">
+            <div class="form-body">
+              <!-- Número (Auto) + Fecha -->
+              <div class="form-row">
+                <div class="form-field">
+                  <label class="field-label">NÚMERO</label>
+                  <div class="numero-auto">
+                    <v-icon size="14">mdi-auto-fix</v-icon>
+                    <span>Auto generado</span>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label class="field-label">FECHA <span class="req">*</span></label>
+                  <CampoFecha
+                    v-model="form.fecha"
+                    class="field-input"
+                    :class="{ error: formErrors.fecha }"
+                  />
+                  <span v-if="formErrors.fecha" class="field-error">{{ formErrors.fecha }}</span>
+                </div>
               </div>
-            </div>
-            <div class="form-field">
-              <label class="field-label">FECHA <span class="req">*</span></label>
-              <CampoFecha
-                v-model="form.fecha"
-                class="field-input"
-                :class="{ error: formErrors.fecha }"
-              />
-              <span v-if="formErrors.fecha" class="field-error">{{ formErrors.fecha }}</span>
-            </div>
-          </div>
 
-          <!-- Tipo de movimiento -->
-          <div class="form-row">
-            <div class="form-field full-width">
-              <label class="field-label">TIPO DE MOVIMIENTO <span class="req">*</span></label>
-              <div class="tipo-selector">
-                <button
-                  v-for="t in tiposMovimiento"
-                  :key="t.value"
-                  class="tipo-btn"
-                  :class="{ active: form.tipo === t.value, [t.css]: true }"
-                  @click="form.tipo = t.value"
-                  type="button"
-                >
-                  <v-icon size="16">{{ t.icon }}</v-icon>
-                  {{ t.label }}
-                </button>
+              <!-- Tipo de movimiento -->
+              <div class="form-row">
+                <div class="form-field full-width">
+                  <label class="field-label">TIPO DE MOVIMIENTO <span class="req">*</span></label>
+                  <div class="tipo-selector">
+                    <button
+                      v-for="t in tiposMovimiento"
+                      :key="t.value"
+                      class="tipo-btn"
+                      :class="{ active: form.tipo === t.value, [t.css]: true }"
+                      @click="form.tipo = t.value"
+                      type="button"
+                    >
+                      <v-icon size="16">{{ t.icon }}</v-icon>
+                      {{ t.label }}
+                    </button>
+                  </div>
+                  <span v-if="formErrors.tipo" class="field-error">{{ formErrors.tipo }}</span>
+                </div>
               </div>
-              <span v-if="formErrors.tipo" class="field-error">{{ formErrors.tipo }}</span>
-            </div>
-          </div>
 
-          <!-- Concepto -->
-          <div class="form-row">
-            <div class="form-field full-width">
-              <label class="field-label">CONCEPTO</label>
-              <input
-                v-model="form.concepto"
-                type="text"
-                class="field-input"
-                :class="{ error: formErrors.concepto }"
-                placeholder="Descripción del movimiento (opcional)"
-                @input="toUpperCaseField('concepto')"
-              />
-              <span v-if="formErrors.concepto" class="field-error">{{ formErrors.concepto }}</span>
-            </div>
-          </div>
+              <!-- Concepto -->
+              <div class="form-row">
+                <div class="form-field full-width">
+                  <label class="field-label">CONCEPTO</label>
+                  <input
+                    v-model="form.concepto"
+                    type="text"
+                    class="field-input"
+                    :class="{ error: formErrors.concepto }"
+                    placeholder="Descripción del movimiento (opcional)"
+                    @input="toUpperCaseField('concepto')"
+                  />
+                  <span v-if="formErrors.concepto" class="field-error">{{ formErrors.concepto }}</span>
+                </div>
+              </div>
 
-          <!-- Cheque / Ref + Monto -->
-          <div class="form-row">
-            <div class="form-field">
-              <label class="field-label">CHEQUE / REFERENCIA</label>
-              <input
-                v-model="form.cheque"
-                type="text"
-                class="field-input"
-                placeholder="Nro. cheque o referencia"
-                @input="toUpperCaseField('cheque')"
-              />
-            </div>
-            <div class="form-field">
-              <label class="field-label">MONTO <span class="req">*</span></label>
-              <input
-                v-model="form.monto"
-                type="number"
-                min="0"
-                step="0.01"
-                class="field-input"
-                :class="{ error: formErrors.monto }"
-                placeholder="0.00"
-              />
-              <span v-if="formErrors.monto" class="field-error">{{ formErrors.monto }}</span>
-            </div>
-          </div>
+              <!-- Cheque / Ref + Monto -->
+              <div class="form-row">
+                <div class="form-field">
+                  <label class="field-label">CHEQUE / REFERENCIA</label>
+                  <input
+                    v-model="form.cheque"
+                    type="text"
+                    class="field-input"
+                    placeholder="Nro. cheque o referencia"
+                    @input="toUpperCaseField('cheque')"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="field-label">MONTO <span class="req">*</span></label>
+                  <input
+                    v-model="form.monto"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    class="field-input"
+                    :class="{ error: formErrors.monto }"
+                    placeholder="0.00"
+                  />
+                  <span v-if="formErrors.monto" class="field-error">{{ formErrors.monto }}</span>
+                </div>
+              </div>
 
-          <!-- Cuenta Destino (solo si TRANSFERENCIA) -->
-          <div v-if="form.tipo === 'TRA'" class="form-row">
-            <div class="form-field full-width">
-              <label class="field-label">CUENTA DESTINO <span class="req">*</span></label>
-              <v-select
-                v-model="form.banco_destino"
-                :items="store.cuentasBancarias"
-                item-title="nombre_cta"
-                item-value="codigo"
-                placeholder="Selecciona la cuenta destino..."
-                hide-details
-                density="compact"
-                variant="outlined"
-                :rules="form.tipo === 'TRA' ? [v => v || 'Requerido para transferencia'] : []"
-              />
-              <span v-if="formErrors.banco_destino" class="field-error">{{ formErrors.banco_destino }}</span>
+              <!-- Cuenta Destino (solo si TRANSFERENCIA) -->
+              <div v-if="form.tipo === 'TRA'" class="form-row">
+                <div class="form-field full-width">
+                  <label class="field-label">CUENTA DESTINO <span class="req">*</span></label>
+                  <v-select
+                    v-model="form.banco_destino"
+                    :items="store.cuentasBancarias"
+                    item-title="nombre_cta"
+                    item-value="codigo"
+                    placeholder="Selecciona la cuenta destino..."
+                    hide-details
+                    density="compact"
+                    variant="outlined"
+                    :rules="form.tipo === 'TRA' ? [v => v || 'Requerido para transferencia'] : []"
+                  />
+                  <span v-if="formErrors.banco_destino" class="field-error">{{ formErrors.banco_destino }}</span>
+                </div>
+              </div>
+
+              <!-- Info tipo -->
+              <div v-if="form.tipo" class="tipo-info">
+                <v-icon size="14" :color="getTipoColor(form.tipo)">mdi-information-outline</v-icon>
+                <span>
+                  {{ form.tipo === 'ING' ? 'El monto se registrará como INGRESO (+)' :
+                     form.tipo === 'EGR' ? 'El monto se registrará como EGRESO (-)' :
+                     form.tipo === 'TRA' ? 'Se creará un egreso en esta cuenta y un ingreso en la cuenta destino' : '' }}
+                </span>
+              </div>
+        
             </div>
-          </div>
-
-          <!-- Info tipo -->
-          <div v-if="form.tipo" class="tipo-info">
-            <v-icon size="14" :color="getTipoColor(form.tipo)">mdi-information-outline</v-icon>
-            <span>
-              {{ form.tipo === 'ING' ? 'El monto se registrará como INGRESO (+)' :
-                 form.tipo === 'EGR' ? 'El monto se registrará como EGRESO (-)' :
-                 form.tipo === 'TRA' ? 'Se creará un egreso en esta cuenta y un ingreso en la cuenta destino' : '' }}
-            </span>
-          </div>
-        </div>
-
-        <div class="form-footer">
-          <v-btn variant="text" @click="cerrarFormulario" :disabled="guardando">
-            Cancelar
-          </v-btn>
-          <v-btn
-            color="primary"
-            @click="guardarMovimiento"
-            :loading="guardando"
-            prepend-icon="mdi-content-save"
-          >
-            Guardar
-          </v-btn>
-        </div>
-      </v-card>
-    </v-dialog>
+            <template #acciones>
+              <v-btn color="primary" variant="elevated" @click="guardarMovimiento" :loading="guardando" prepend-icon="mdi-content-save">Guardar</v-btn>
+            </template>
+          </VentanaForm>
 
     <!-- MODAL EDITAR MOVIMIENTO -->
-    <v-dialog transition="rm-dialog" v-model="dialogEditOpen" max-width="580">
-      <v-card class="form-card">
-        <div class="form-header">
-          <div class="form-header-left">
-            <div class="form-header-icon">
-              <v-icon size="18" color="white">mdi-pencil-outline</v-icon>
-            </div>
-            <span class="form-title">EDITAR MOVIMIENTO — {{ getTipoLabel(editForm.tipo) }}</span>
-          </div>
-          <v-btn icon size="small" variant="text" @click="cerrarEdicion">
-            <v-icon>mdi-close</v-icon>
-          </v-btn>
-        </div>
-
-        <div class="form-body">
-          <div class="form-row">
-            <div class="form-field">
-              <label class="field-label">NÚMERO</label>
-              <div class="numero-auto">
-                <v-icon size="14">mdi-pound</v-icon>
-                <span>{{ editForm.numero }}</span>
+    <VentanaForm :open="dialogEditOpen" :titulo="'EDITAR MOVIMIENTO — ' + getTipoLabel(editForm.tipo)" subtitulo="Modificar el movimiento seleccionado" paso="Datos del movimiento" :lateral="false" :bloqueado="guardandoEdicion" max-width="580" @update:open="v => dialogEditOpen = v" @cerrar="cerrarEdicion">
+            <div class="form-body">
+              <div class="form-row">
+                <div class="form-field">
+                  <label class="field-label">NÚMERO</label>
+                  <div class="numero-auto">
+                    <v-icon size="14">mdi-pound</v-icon>
+                    <span>{{ editForm.numero }}</span>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label class="field-label">FECHA <span class="req">*</span></label>
+                  <CampoFecha
+                    v-model="editForm.fecha"
+                    class="field-input"
+                    :class="{ error: editFormErrors.fecha }"
+                  />
+                  <span v-if="editFormErrors.fecha" class="field-error">{{ editFormErrors.fecha }}</span>
+                </div>
               </div>
-            </div>
-            <div class="form-field">
-              <label class="field-label">FECHA <span class="req">*</span></label>
-              <CampoFecha
-                v-model="editForm.fecha"
-                class="field-input"
-                :class="{ error: editFormErrors.fecha }"
-              />
-              <span v-if="editFormErrors.fecha" class="field-error">{{ editFormErrors.fecha }}</span>
-            </div>
-          </div>
 
-          <div class="form-row">
-            <div class="form-field full-width">
-              <label class="field-label">CONCEPTO <span class="req">*</span></label>
-              <input
-                v-model="editForm.concepto"
-                type="text"
-                class="field-input"
-                :class="{ error: editFormErrors.concepto }"
-                placeholder="Descripción del movimiento"
-                @input="editForm.concepto = editForm.concepto.toUpperCase()"
-              />
-              <span v-if="editFormErrors.concepto" class="field-error">{{ editFormErrors.concepto }}</span>
-            </div>
-          </div>
+              <div class="form-row">
+                <div class="form-field full-width">
+                  <label class="field-label">CONCEPTO <span class="req">*</span></label>
+                  <input
+                    v-model="editForm.concepto"
+                    type="text"
+                    class="field-input"
+                    :class="{ error: editFormErrors.concepto }"
+                    placeholder="Descripción del movimiento"
+                    @input="editForm.concepto = editForm.concepto.toUpperCase()"
+                  />
+                  <span v-if="editFormErrors.concepto" class="field-error">{{ editFormErrors.concepto }}</span>
+                </div>
+              </div>
 
-          <div class="form-row">
-            <div class="form-field full-width">
-              <label class="field-label">BENEFICIARIO</label>
-              <input
-                v-model="editForm.beneficia"
-                type="text"
-                class="field-input"
-                placeholder="Beneficiario"
-                @input="editForm.beneficia = editForm.beneficia.toUpperCase()"
-              />
-            </div>
-          </div>
+              <div class="form-row">
+                <div class="form-field full-width">
+                  <label class="field-label">BENEFICIARIO</label>
+                  <input
+                    v-model="editForm.beneficia"
+                    type="text"
+                    class="field-input"
+                    placeholder="Beneficiario"
+                    @input="editForm.beneficia = editForm.beneficia.toUpperCase()"
+                  />
+                </div>
+              </div>
 
-          <div class="form-row">
-            <div class="form-field">
-              <label class="field-label">CHEQUE / REFERENCIA</label>
-              <input
-                v-model="editForm.cheque"
-                type="text"
-                class="field-input"
-                placeholder="Nro. cheque o referencia"
-                @input="editForm.cheque = editForm.cheque.toUpperCase()"
-              />
-            </div>
-            <div class="form-field">
-              <label class="field-label">MONTO <span class="req">*</span></label>
-              <input
-                v-model="editForm.monto"
-                type="number"
-                min="0"
-                step="0.01"
-                class="field-input"
-                :class="{ error: editFormErrors.monto }"
-                placeholder="0.00"
-              />
-              <span v-if="editFormErrors.monto" class="field-error">{{ editFormErrors.monto }}</span>
-            </div>
-          </div>
+              <div class="form-row">
+                <div class="form-field">
+                  <label class="field-label">CHEQUE / REFERENCIA</label>
+                  <input
+                    v-model="editForm.cheque"
+                    type="text"
+                    class="field-input"
+                    placeholder="Nro. cheque o referencia"
+                    @input="editForm.cheque = editForm.cheque.toUpperCase()"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="field-label">MONTO <span class="req">*</span></label>
+                  <input
+                    v-model="editForm.monto"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    class="field-input"
+                    :class="{ error: editFormErrors.monto }"
+                    placeholder="0.00"
+                  />
+                  <span v-if="editFormErrors.monto" class="field-error">{{ editFormErrors.monto }}</span>
+                </div>
+              </div>
 
-          <div class="tipo-info">
-            <v-icon size="14" :color="getTipoColor(editForm.tipo)">mdi-information-outline</v-icon>
-            <span>
-              {{ editForm.tipo === 'ING' ? 'El monto se registrará como INGRESO (+)' : 'El monto se registrará como EGRESO (-)' }}
-            </span>
-          </div>
-        </div>
-
-        <div class="form-footer">
-          <v-btn variant="text" @click="cerrarEdicion" :disabled="guardandoEdicion">
-            Cancelar
-          </v-btn>
-          <v-btn
-            color="primary"
-            @click="guardarEdicion"
-            :loading="guardandoEdicion"
-            prepend-icon="mdi-content-save"
-          >
-            Guardar Cambios
-          </v-btn>
-        </div>
-      </v-card>
-    </v-dialog>
+              <div class="tipo-info">
+                <v-icon size="14" :color="getTipoColor(editForm.tipo)">mdi-information-outline</v-icon>
+                <span>
+                  {{ editForm.tipo === 'ING' ? 'El monto se registrará como INGRESO (+)' : 'El monto se registrará como EGRESO (-)' }}
+                </span>
+              </div>
+        
+            </div>
+            <template #acciones>
+              <v-btn color="primary" variant="elevated" @click="guardarEdicion" :loading="guardandoEdicion" prepend-icon="mdi-content-save">Guardar Cambios</v-btn>
+            </template>
+          </VentanaForm>
 
     <!-- MODAL CONFIRMAR ELIMINACIÓN -->
-    <v-dialog transition="rm-dialog" v-model="dialogEliminarOpen" max-width="460">
-      <v-card class="form-card">
-        <div class="form-header form-header-danger">
-          <div class="form-header-left">
-            <div class="form-header-icon">
-              <v-icon size="18" color="white">mdi-delete-outline</v-icon>
+    <VentanaForm :open="dialogEliminarOpen" :titulo="eliminarConGasto ? 'ELIMINAR MOVIMIENTO Y GASTO' : 'ELIMINAR MOVIMIENTO'" subtitulo="Esta acción no se puede deshacer" paso="Confirmación" :lateral="false" :bloqueado="eliminando" max-width="480" @update:open="v => dialogEliminarOpen = v" @cerrar="cerrarEliminar">
+            <div class="form-body" v-if="movAEliminar">
+              <p class="confirm-texto">
+                Vas a eliminar el movimiento
+                <strong class="numero-badge">{{ movAEliminar.numero }}</strong>
+                del {{ formatFecha(movAEliminar.fecha) }}
+                por <strong>{{ formatMoneda(parseFloat(movAEliminar.ingreso) > 0 ? movAEliminar.ingreso : movAEliminar.egreso) }}</strong>.
+              </p>
+
+              <!-- Una transferencia son dos asientos, uno en cada cuenta. Se
+                   borran juntos, asi que conviene decirlo antes y no despues. -->
+              <div v-if="movAEliminar.tipo === 'TRA'" class="confirm-info">
+                <v-icon size="16" color="var(--indigo)">mdi-swap-horizontal</v-icon>
+                <span>
+                  Es una transferencia: se eliminarán <strong>los dos asientos</strong>,
+                  el de la cuenta de origen y el de la de destino. Si solo se borrara uno,
+                  el saldo de la otra cuenta quedaría descuadrado.
+                </span>
+              </div>
+
+              <div v-if="eliminarConGasto" class="confirm-warning">
+                <v-icon size="16" color="var(--error)">mdi-alert-outline</v-icon>
+                <span>
+                  También se eliminará el gasto asociado en Contabilidad
+                  (todas las líneas de la misma factura, si venía repartida).
+                  Esta acción no se puede deshacer.
+                </span>
+              </div>
+              <div v-else-if="movAEliminar.gasto" class="confirm-info">
+                <v-icon size="16" color="var(--indigo)">mdi-information-outline</v-icon>
+                <span>El gasto asociado en Contabilidad no se toca — solo desaparece este movimiento bancario.</span>
+              </div>
+
+              <div v-if="movAEliminar.conciliado === 'SI'" class="confirm-warning">
+                <v-icon size="16" color="var(--error)">mdi-alert-outline</v-icon>
+                <span>Este movimiento ya está conciliado. Eliminarlo puede descuadrar la conciliación bancaria.</span>
+              </div>
+
+              <v-alert v-if="errorEliminar" type="error" density="compact" class="mt-3">
+                {{ errorEliminar }}
+              </v-alert>
+        
             </div>
-            <span class="form-title">
-              {{ eliminarConGasto ? 'ELIMINAR MOVIMIENTO Y GASTO' : 'ELIMINAR MOVIMIENTO' }}
-            </span>
-          </div>
-          <v-btn icon size="small" variant="text" @click="cerrarEliminar">
-            <v-icon>mdi-close</v-icon>
-          </v-btn>
-        </div>
-
-        <div class="form-body" v-if="movAEliminar">
-          <p class="confirm-texto">
-            Vas a eliminar el movimiento
-            <strong class="numero-badge">{{ movAEliminar.numero }}</strong>
-            del {{ formatFecha(movAEliminar.fecha) }}
-            por <strong>{{ formatMoneda(parseFloat(movAEliminar.ingreso) > 0 ? movAEliminar.ingreso : movAEliminar.egreso) }}</strong>.
-          </p>
-
-          <!-- Una transferencia son dos asientos, uno en cada cuenta. Se
-               borran juntos, asi que conviene decirlo antes y no despues. -->
-          <div v-if="movAEliminar.tipo === 'TRA'" class="confirm-info">
-            <v-icon size="16" color="var(--indigo)">mdi-swap-horizontal</v-icon>
-            <span>
-              Es una transferencia: se eliminarán <strong>los dos asientos</strong>,
-              el de la cuenta de origen y el de la de destino. Si solo se borrara uno,
-              el saldo de la otra cuenta quedaría descuadrado.
-            </span>
-          </div>
-
-          <div v-if="eliminarConGasto" class="confirm-warning">
-            <v-icon size="16" color="var(--error)">mdi-alert-outline</v-icon>
-            <span>
-              También se eliminará el gasto asociado en Contabilidad
-              (todas las líneas de la misma factura, si venía repartida).
-              Esta acción no se puede deshacer.
-            </span>
-          </div>
-          <div v-else-if="movAEliminar.gasto" class="confirm-info">
-            <v-icon size="16" color="var(--indigo)">mdi-information-outline</v-icon>
-            <span>El gasto asociado en Contabilidad no se toca — solo desaparece este movimiento bancario.</span>
-          </div>
-
-          <div v-if="movAEliminar.conciliado === 'SI'" class="confirm-warning">
-            <v-icon size="16" color="var(--error)">mdi-alert-outline</v-icon>
-            <span>Este movimiento ya está conciliado. Eliminarlo puede descuadrar la conciliación bancaria.</span>
-          </div>
-
-          <v-alert v-if="errorEliminar" type="error" density="compact" class="mt-3">
-            {{ errorEliminar }}
-          </v-alert>
-        </div>
-
-        <div class="form-footer">
-          <v-btn variant="text" @click="cerrarEliminar" :disabled="eliminando">
-            Cancelar
-          </v-btn>
-          <v-btn
-            color="error"
-            @click="ejecutarEliminar"
-            :loading="eliminando"
-            prepend-icon="mdi-delete-outline"
-          >
-            {{ eliminarConGasto ? 'Eliminar todo' : 'Eliminar movimiento' }}
-          </v-btn>
-        </div>
-      </v-card>
-    </v-dialog>
+            <template #acciones>
+              <v-btn color="error" variant="elevated" @click="ejecutarEliminar" :loading="eliminando" prepend-icon="mdi-delete-outline">{{ eliminarConGasto ? 'Eliminar todo' : 'Eliminar movimiento' }}</v-btn>
+            </template>
+          </VentanaForm>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

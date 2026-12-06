@@ -193,153 +193,138 @@
     </div>
 
     <!-- MODAL DETALLE FACTURA -->
-    <v-dialog transition="rm-dialog" v-model="dialogOpen" max-width="700">
-      <v-card class="form-card">
-        <div class="form-header">
-          <div class="form-header-left">
-            <div class="form-header-icon">
-              <v-icon size="18" color="white">mdi-file-invoice-outline</v-icon>
-            </div>
-            <span class="form-title">DETALLE DE FACTURA</span>
-          </div>
-          <v-btn icon size="small" variant="text" @click="cerrarDetalle">
-            <v-icon>mdi-close</v-icon>
-          </v-btn>
-        </div>
-
-        <div class="form-body">
-          <!-- Info Factura -->
-          <div v-if="facturaActual" class="detalle-section">
-            <div class="section-title">INFORMACIÓN FACTURA</div>
-            <div class="info-grid">
-              <div class="info-item">
-                <span class="info-label">CÓDIGO</span>
-                <span class="info-value">{{ facturaActual.codigo }}</span>
-              </div>
-              <div class="info-item">
-                <span class="info-label">FECHA</span>
-                <span class="info-value">{{ formatFecha(facturaActual.fecha) }}</span>
-              </div>
-              <div class="info-item">
-                <span class="info-label">VENCIMIENTO</span>
-                <span class="info-value">{{ formatFecha(facturaActual.fecha_vencimiento) }}</span>
-              </div>
-              <div class="info-item">
-                <span class="info-label">ESTADO</span>
-                <v-chip :color="getEstadoColor(facturaActual.estado)" variant="flat" size="small">
-                  {{ facturaActual.estado }}
-                </v-chip>
-              </div>
-            </div>
-
-            <div class="info-grid mt-4">
-              <div class="info-item">
-                <span class="info-label">MONTO TOTAL</span>
-                <span class="info-value monto">{{ formatMoneda(facturaActual.total) }}</span>
-              </div>
-              <div class="info-item">
-                <span class="info-label">PAGADO</span>
-                <span class="info-value pagado">{{ formatMoneda(facturaActual.valor_pagado) }}</span>
-              </div>
-              <div class="info-item">
-                <span class="info-label">PENDIENTE</span>
-                <span class="info-value pendiente">
-                  {{ formatMoneda(parseFloat(facturaActual.total) - parseFloat(facturaActual.valor_pagado)) }}
-                </span>
-              </div>
-            </div>
-
-            <div v-if="facturaActual.observaciones" class="observaciones">
-              <span class="info-label">OBSERVACIONES</span>
-              <p class="obs-text">{{ facturaActual.observaciones }}</p>
-            </div>
-          </div>
-
-          <!-- Soportes de Pago -->
-          <div class="detalle-section mt-4">
-            <div class="section-title">SOPORTES DE PAGO</div>
-
-            <!-- Subir Soporte (solo si PENDIENTE) -->
-            <div v-if="facturaActual?.estado === 'PENDIENTE'" class="subir-soporte-wrap">
-              <div class="file-input-area">
-                <input
-                  ref="fileInput"
-                  type="file"
-                  accept=".pdf,.jpg,.jpeg,.png,.gif"
-                  style="display: none"
-                  @change="onArchivoSeleccionado"
-                />
-                <button
-                  class="btn-subir"
-                  @click="$refs.fileInput.click()"
-                  :disabled="cargandoArchivo"
-                >
-                  <v-icon size="20">mdi-cloud-upload-outline</v-icon>
-                  <span>Seleccionar archivo</span>
-                </button>
-                <p class="file-help">PDF, JPG, PNG o GIF (máx 10MB)</p>
-              </div>
-
-              <div v-if="archivoSeleccionado" class="archivo-preview">
-                <v-icon size="16">mdi-check-circle</v-icon>
-                <span>{{ archivoSeleccionado.name }}</span>
-                <button class="btn-limpiar" @click="archivoSeleccionado = null">
-                  <v-icon size="14">mdi-close</v-icon>
-                </button>
-              </div>
-
-              <button
-                v-if="archivoSeleccionado"
-                class="btn-guardar-soporte"
-                @click="guardarSoportePago"
-                :disabled="cargandoArchivo"
-              >
-                <v-progress-circular
-                  v-if="cargandoArchivo"
-                  indeterminate
-                  size="16"
-                  class="mr-2"
-                />
-                {{ cargandoArchivo ? 'Subiendo...' : 'Guardar Soporte' }}
-              </button>
-            </div>
-
-            <!-- Listado Soportes -->
-            <div v-if="store.soportesPagoActual.length > 0" class="soportes-list">
-              <div class="soportes-title">Soportes cargados ({{ store.soportesPagoActual.length }})</div>
-              <div v-for="soporte in store.soportesPagoActual" :key="soporte.id" class="soporte-item">
-                <div class="soporte-info">
-                  <v-icon size="16">mdi-file-document-outline</v-icon>
-                  <div class="soporte-details">
-                    <div class="soporte-nombre">{{ soporte.nombre_archivo }}</div>
-                    <div class="soporte-fecha">{{ formatFecha(soporte.fecha_subida) }}</div>
+    <VentanaForm :open="dialogOpen" titulo="DETALLE DE FACTURA" subtitulo="Información y soportes de pago" paso="Detalle" :lateral="false" cancelar-texto="Cerrar" :bloqueado="cargandoArchivo" max-width="740" @update:open="v => dialogOpen = v" @cerrar="cerrarDetalle">
+            <div class="form-body">
+              <!-- Info Factura -->
+              <div v-if="facturaActual" class="detalle-section">
+                <div class="section-title">INFORMACIÓN FACTURA</div>
+                <div class="info-grid">
+                  <div class="info-item">
+                    <span class="info-label">CÓDIGO</span>
+                    <span class="info-value">{{ facturaActual.codigo }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">FECHA</span>
+                    <span class="info-value">{{ formatFecha(facturaActual.fecha) }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">VENCIMIENTO</span>
+                    <span class="info-value">{{ formatFecha(facturaActual.fecha_vencimiento) }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">ESTADO</span>
+                    <v-chip :color="getEstadoColor(facturaActual.estado)" variant="flat" size="small">
+                      {{ facturaActual.estado }}
+                    </v-chip>
                   </div>
                 </div>
-                <div class="soporte-actions">
-                  <button class="btn-previsualizar" @click="previsualizarSoporte(soporte.id)" title="Previsualizar">
-                    <v-icon size="16">mdi-eye-outline</v-icon>
+
+                <div class="info-grid mt-4">
+                  <div class="info-item">
+                    <span class="info-label">MONTO TOTAL</span>
+                    <span class="info-value monto">{{ formatMoneda(facturaActual.total) }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">PAGADO</span>
+                    <span class="info-value pagado">{{ formatMoneda(facturaActual.valor_pagado) }}</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">PENDIENTE</span>
+                    <span class="info-value pendiente">
+                      {{ formatMoneda(parseFloat(facturaActual.total) - parseFloat(facturaActual.valor_pagado)) }}
+                    </span>
+                  </div>
+                </div>
+
+                <div v-if="facturaActual.observaciones" class="observaciones">
+                  <span class="info-label">OBSERVACIONES</span>
+                  <p class="obs-text">{{ facturaActual.observaciones }}</p>
+                </div>
+              </div>
+
+              <!-- Soportes de Pago -->
+              <div class="detalle-section mt-4">
+                <div class="section-title">SOPORTES DE PAGO</div>
+
+                <!-- Subir Soporte (solo si PENDIENTE) -->
+                <div v-if="facturaActual?.estado === 'PENDIENTE'" class="subir-soporte-wrap">
+                  <div class="file-input-area">
+                    <input
+                      ref="fileInput"
+                      type="file"
+                      accept=".pdf,.jpg,.jpeg,.png,.gif"
+                      style="display: none"
+                      @change="onArchivoSeleccionado"
+                    />
+                    <button
+                      class="btn-subir"
+                      @click="$refs.fileInput.click()"
+                      :disabled="cargandoArchivo"
+                    >
+                      <v-icon size="20">mdi-cloud-upload-outline</v-icon>
+                      <span>Seleccionar archivo</span>
+                    </button>
+                    <p class="file-help">PDF, JPG, PNG o GIF (máx 10MB)</p>
+                  </div>
+
+                  <div v-if="archivoSeleccionado" class="archivo-preview">
+                    <v-icon size="16">mdi-check-circle</v-icon>
+                    <span>{{ archivoSeleccionado.name }}</span>
+                    <button class="btn-limpiar" @click="archivoSeleccionado = null">
+                      <v-icon size="14">mdi-close</v-icon>
+                    </button>
+                  </div>
+
+                  <button
+                    v-if="archivoSeleccionado"
+                    class="btn-guardar-soporte"
+                    @click="guardarSoportePago"
+                    :disabled="cargandoArchivo"
+                  >
+                    <v-progress-circular
+                      v-if="cargandoArchivo"
+                      indeterminate
+                      size="16"
+                      class="mr-2"
+                    />
+                    {{ cargandoArchivo ? 'Subiendo...' : 'Guardar Soporte' }}
                   </button>
-                  <button class="btn-descargar" @click="descargarSoporte(soporte.id)" title="Descargar">
-                    <v-icon size="16">mdi-download</v-icon>
-                  </button>
+                </div>
+
+                <!-- Listado Soportes -->
+                <div v-if="store.soportesPagoActual.length > 0" class="soportes-list">
+                  <div class="soportes-title">Soportes cargados ({{ store.soportesPagoActual.length }})</div>
+                  <div v-for="soporte in store.soportesPagoActual" :key="soporte.id" class="soporte-item">
+                    <div class="soporte-info">
+                      <v-icon size="16">mdi-file-document-outline</v-icon>
+                      <div class="soporte-details">
+                        <div class="soporte-nombre">{{ soporte.nombre_archivo }}</div>
+                        <div class="soporte-fecha">{{ formatFecha(soporte.fecha_subida) }}</div>
+                      </div>
+                    </div>
+                    <div class="soporte-actions">
+                      <button class="btn-previsualizar" @click="previsualizarSoporte(soporte.id)" title="Previsualizar">
+                        <v-icon size="16">mdi-eye-outline</v-icon>
+                      </button>
+                      <button class="btn-descargar" @click="descargarSoporte(soporte.id)" title="Descargar">
+                        <v-icon size="16">mdi-download</v-icon>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div v-else class="no-soportes">
+                  <v-icon size="32">mdi-file-upload-outline</v-icon>
+                  <p>No hay soportes cargados</p>
                 </div>
               </div>
             </div>
 
-            <div v-else class="no-soportes">
-              <v-icon size="32">mdi-file-upload-outline</v-icon>
-              <p>No hay soportes cargados</p>
-            </div>
-          </div>
-        </div>
+        
+    <template #acciones>
 
-        <div class="form-footer">
-          <v-btn variant="text" @click="cerrarDetalle" :disabled="cargandoArchivo">
-            Cerrar
-          </v-btn>
-        </div>
-      </v-card>
-    </v-dialog>
+    </template>
+    </VentanaForm>
 
     <!-- FILE PREVIEW MODAL -->
     <FilePreviewModal
@@ -354,6 +339,7 @@
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'
