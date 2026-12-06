@@ -77,57 +77,45 @@
     </div>
 
     <!-- DIALOG NUEVO / EDITAR -->
-    <v-dialog transition="rm-dialog" v-model="dlg" max-width="420">
-      <v-card rounded="xl">
-        <v-card-title class="d-flex align-center gap-3 pa-5 pb-3">
-          <div class="dlg-icon-wrap"><v-icon size="18" color="white">mdi-tag-multiple-outline</v-icon></div>
-          {{ editando ? 'Editar Grupo' : 'Nuevo Grupo' }}
-        </v-card-title>
-        <v-divider />
-        <v-card-text class="pa-5">
-          <v-row dense>
-            <v-col cols="4">
-              <v-text-field v-model="form.codigo" label="Código *" variant="outlined"
-                density="compact" hide-details :disabled="editando"
-                :error-messages="errCodigo"
-                @input="form.codigo = form.codigo.toUpperCase()" />
-            </v-col>
-            <v-col cols="8">
-              <v-text-field v-model="form.nombre" label="Nombre *" variant="outlined"
-                density="compact" hide-details :error-messages="errNombre"
-                autofocus @keyup.enter="guardar" />
-            </v-col>
-          </v-row>
-        </v-card-text>
-        <v-divider />
-        <v-card-actions class="pa-4 justify-end gap-2">
-          <v-btn variant="text" @click="dlg = false">Cancelar</v-btn>
-          <v-btn color="primary" variant="flat" rounded="lg" :loading="guardando" @click="guardar">
-            <v-icon start>mdi-content-save-outline</v-icon>
-            {{ editando ? 'Guardar' : 'Crear' }}
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaForm :open="dlg" :titulo="((editando ? 'Editar Grupo' : 'Nuevo Grupo')).toUpperCase()" paso="Datos" :lateral="false" max-width="420" @update:open="v => dlg = v" @cerrar="dlg = false">
+    <div class="pa-5">
+              <v-row dense>
+                <v-col cols="4">
+                  <v-text-field v-model="form.codigo" label="Código *" variant="outlined"
+                    density="compact" hide-details :disabled="editando"
+                    :error-messages="errCodigo"
+                    @input="form.codigo = form.codigo.toUpperCase()" />
+                </v-col>
+                <v-col cols="8">
+                  <v-text-field v-model="form.nombre" label="Nombre *" variant="outlined"
+                    density="compact" hide-details :error-messages="errNombre"
+                    autofocus @keyup.enter="guardar" />
+                </v-col>
+              </v-row>
+            </div>
+    <template #acciones>
+    <v-btn color="primary" variant="flat" rounded="lg" :loading="guardando" @click="guardar">
+                <v-icon start>mdi-content-save-outline</v-icon>
+                {{ editando ? 'Guardar' : 'Crear' }}
+              </v-btn>
+    </template>
+    </VentanaForm>
 
     <!-- DIALOG ELIMINAR -->
-    <v-dialog transition="rm-dialog" v-model="dlgEliminar" max-width="380">
-      <v-card rounded="xl">
-        <v-card-text class="pa-6 text-center">
-          <v-icon size="48" color="error" class="mb-3">mdi-alert-circle-outline</v-icon>
-          <p class="text-subtitle-1 font-weight-bold mb-1">¿Eliminar grupo?</p>
-          <p class="text-caption text-medium-emphasis">
-            <strong>{{ grupoAEliminar?.nombre }}</strong> ({{ grupoAEliminar?.codigo }}) será eliminado.
-          </p>
-        </v-card-text>
-        <v-card-actions class="pa-4 justify-end gap-2">
-          <v-btn variant="text" @click="dlgEliminar = false">Cancelar</v-btn>
-          <v-btn color="error" variant="flat" rounded="lg" :loading="eliminando" @click="eliminar">
-            <v-icon start>mdi-trash-can-outline</v-icon>Eliminar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaForm :open="dlgEliminar" :titulo="'ELIMINAR GRUPO'" paso="Confirmación" :lateral="false" max-width="380" @update:open="v => dlgEliminar = v" @cerrar="dlgEliminar = false">
+    <div class="pa-5">
+          
+          
+              <p class="text-caption text-medium-emphasis">
+                <strong>{{ grupoAEliminar?.nombre }}</strong> ({{ grupoAEliminar?.codigo }}) será eliminado.
+              </p>
+            </div>
+    <template #acciones>
+    <v-btn color="error" variant="flat" rounded="lg" :loading="eliminando" @click="eliminar">
+                <v-icon start>mdi-trash-can-outline</v-icon>Eliminar
+              </v-btn>
+    </template>
+    </VentanaForm>
 
     <v-snackbar v-model="snack.show" :color="snack.color" timeout="3000" location="bottom right">
       {{ snack.msg }}
@@ -136,6 +124,7 @@
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

@@ -225,92 +225,76 @@
     </VentanaForm>
 
     <!-- Dialog AGREGAR EMPLEADO al centro -->
-    <v-dialog transition="rm-dialog" v-model="dlgAgregarEmp" max-width="420" scrollable>
-      <v-card rounded="lg" class="hs-dlg">
-        <v-card-title class="pa-4 d-flex align-center justify-space-between" style="font-size:14px;font-weight:600">
-          <span>Agregar a {{ ccostoNombreActual }}</span>
-          <v-btn icon="mdi-close" size="x-small" variant="text" @click="dlgAgregarEmp=false"/>
-        </v-card-title>
-        <v-card-text class="pa-3 pt-0">
-          <input v-model="buscarEmp" class="drw-input mb-3" placeholder="Buscar empleado..." style="width:100%" />
-          <div class="emp-list">
-            <div v-if="empleadosParaAgregarComputed.length === 0"
-                 style="text-align:center;padding:20px;color:rgba(var(--v-theme-on-surface),0.4);font-size:12px">
-              Todos los empleados ya están en este centro
-            </div>
-            <div v-for="e in empleadosParaAgregarComputed" :key="e.id"
-                 class="emp-list-item" @click="agregarEmpleadoAVista(e)">
-              <div>
-                <div style="font-size:13px;font-weight:600">{{ e.apellido }}, {{ e.nombre }}</div>
-                <div style="font-size:10px;color:rgba(var(--v-theme-on-surface),0.45)">
-                  {{ e.cargo_nombre || 'Sin cargo' }} · {{ e.ccosto_nombre || e.ccosto || '—' }}
+    <VentanaForm :open="dlgAgregarEmp" :titulo="('Agregar a ' + (ccostoNombreActual)).toUpperCase()" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="420" @update:open="v => dlgAgregarEmp = v" @cerrar="dlgAgregarEmp=false">
+    <div class="pa-3 pt-0">
+              <input v-model="buscarEmp" class="drw-input mb-3" placeholder="Buscar empleado..." style="width:100%" />
+              <div class="emp-list">
+                <div v-if="empleadosParaAgregarComputed.length === 0"
+                     style="text-align:center;padding:20px;color:rgba(var(--v-theme-on-surface),0.4);font-size:12px">
+                  Todos los empleados ya están en este centro
+                </div>
+                <div v-for="e in empleadosParaAgregarComputed" :key="e.id"
+                     class="emp-list-item" @click="agregarEmpleadoAVista(e)">
+                  <div>
+                    <div style="font-size:13px;font-weight:600">{{ e.apellido }}, {{ e.nombre }}</div>
+                    <div style="font-size:10px;color:rgba(var(--v-theme-on-surface),0.45)">
+                      {{ e.cargo_nombre || 'Sin cargo' }} · {{ e.ccosto_nombre || e.ccosto || '—' }}
+                    </div>
+                  </div>
+                  <span class="sg-emp-badge" :class="e.tipo_empleado==='W2'?'badge-w2':'badge-1099'">{{ e.tipo_empleado }}</span>
                 </div>
               </div>
-              <span class="sg-emp-badge" :class="e.tipo_empleado==='W2'?'badge-w2':'badge-1099'">{{ e.tipo_empleado }}</span>
             </div>
-          </div>
-        </v-card-text>
-      </v-card>
-    </v-dialog>
+    </VentanaForm>
 
     <!-- Dialog editar/crear turno -->
-    <v-dialog transition="rm-dialog" v-model="dlgEditar" max-width="380">
-      <v-card rounded="lg" class="hs-dlg" v-if="turnoEdit">
-        <v-card-title class="pa-4 pb-2" style="font-size:14px;font-weight:600">
-          {{ editEmp?.apellido }}, {{ editEmp?.nombre }}
-          <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.45);font-weight:400;margin-top:2px">
-            {{ fmtFechaLarga(editFecha) }} · {{ editCcostoNombre }}
-          </div>
-        </v-card-title>
-        <v-card-text class="pa-4 pt-2">
-          <label class="cfg-edit-check mb-3">
-            <input type="checkbox" v-model="turnoEdit.es_dia_libre" />
-            <span style="font-size:13px;margin-left:8px">Día libre / Ausencia</span>
-          </label>
-          <template v-if="!turnoEdit.es_dia_libre">
-            <div class="drw-grid-2 mt-3">
-              <div class="drw-field">
-                <label>Entrada</label>
-                <input v-model="turnoEdit.real_inicio" type="time" class="drw-input" @change="calcularHorasAuto" />
+    <VentanaForm v-if="turnoEdit" :open="dlgEditar" :titulo="((editEmp?.apellido) + ', ' + (editEmp?.nombre) + ' ' + (fmtFechaLarga(editFecha)) + ' · ' + (editCcostoNombre)).toUpperCase()" paso="Datos" :lateral="false" max-width="380" @update:open="v => dlgEditar = v" @cerrar="dlgEditar=false">
+    <div class="pa-4 pt-2">
+              <label class="cfg-edit-check mb-3">
+                <input type="checkbox" v-model="turnoEdit.es_dia_libre" />
+                <span style="font-size:13px;margin-left:8px">Día libre / Ausencia</span>
+              </label>
+              <template v-if="!turnoEdit.es_dia_libre">
+                <div class="drw-grid-2 mt-3">
+                  <div class="drw-field">
+                    <label>Entrada</label>
+                    <input v-model="turnoEdit.real_inicio" type="time" class="drw-input" @change="calcularHorasAuto" />
+                  </div>
+                  <div class="drw-field">
+                    <label>Salida</label>
+                    <input v-model="turnoEdit.real_fin" type="time" class="drw-input" @change="calcularHorasAuto" />
+                  </div>
+                </div>
+                <div v-if="turnoEdit.real_horas > 0" class="horas-calculadas mt-2">
+                  <v-icon size="14" color="success">mdi-clock-check</v-icon>
+                  <span>{{ fmtHoras(turnoEdit.real_horas) }} horas calculadas</span>
+                </div>
+              </template>
+              <template v-else>
+                <div class="drw-field mt-3">
+                  <label>Tipo de ausencia</label>
+                  <select v-model="turnoEdit.ausencia_tipo" class="drw-select">
+                    <option value="">Libre / Descanso</option>
+                    <option value="ENFERMEDAD">Enfermedad</option>
+                    <option value="VACACIONES">Vacaciones</option>
+                    <option value="SIN_PAGO">Sin pago</option>
+                    <option value="FERIADO">Feriado</option>
+                  </select>
+                </div>
+              </template>
+              <div class="drw-field mt-3">
+                <label>Notas</label>
+                <input v-model="turnoEdit.notas" class="drw-input" placeholder="Opcional..." />
               </div>
-              <div class="drw-field">
-                <label>Salida</label>
-                <input v-model="turnoEdit.real_fin" type="time" class="drw-input" @change="calcularHorasAuto" />
-              </div>
             </div>
-            <div v-if="turnoEdit.real_horas > 0" class="horas-calculadas mt-2">
-              <v-icon size="14" color="success">mdi-clock-check</v-icon>
-              <span>{{ fmtHoras(turnoEdit.real_horas) }} horas calculadas</span>
-            </div>
-          </template>
-          <template v-else>
-            <div class="drw-field mt-3">
-              <label>Tipo de ausencia</label>
-              <select v-model="turnoEdit.ausencia_tipo" class="drw-select">
-                <option value="">Libre / Descanso</option>
-                <option value="ENFERMEDAD">Enfermedad</option>
-                <option value="VACACIONES">Vacaciones</option>
-                <option value="SIN_PAGO">Sin pago</option>
-                <option value="FERIADO">Feriado</option>
-              </select>
-            </div>
-          </template>
-          <div class="drw-field mt-3">
-            <label>Notas</label>
-            <input v-model="turnoEdit.notas" class="drw-input" placeholder="Opcional..." />
-          </div>
-        </v-card-text>
-        <v-card-actions class="pa-4 pt-0">
-          <v-btn v-if="turnoEdit.id" color="error" variant="text" size="small"
-                 :loading="eliminandoTurno" @click="eliminarTurno">
-            <v-icon size="14" class="mr-1">mdi-delete</v-icon> Eliminar
-          </v-btn>
-          <v-spacer/>
-          <v-btn variant="text" @click="dlgEditar=false">Cancelar</v-btn>
-          <v-btn color="secondary" variant="flat" :loading="guardandoTurno" @click="guardarTurno">Guardar</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <template #acciones>
+    <v-btn v-if="turnoEdit.id" color="error" variant="text" size="small"
+                     :loading="eliminandoTurno" @click="eliminarTurno">
+                <v-icon size="14" class="mr-1">mdi-delete</v-icon> Eliminar
+              </v-btn>
+    <v-btn color="secondary" variant="flat" :loading="guardandoTurno" @click="guardarTurno">Guardar</v-btn>
+    </template>
+    </VentanaForm>
 
     <!-- Dialog editar día masivamente -->
     <VentanaForm :open="dlgEditarDiaMasivo" :titulo="'EDITAR HORARIO MASIVAMENTE'" paso="Datos" :lateral="false" max-width="380" @update:open="v => dlgEditarDiaMasivo = v" @cerrar="dlgEditarDiaMasivo=false">
@@ -339,129 +323,113 @@
     </VentanaForm>
 
     <!-- Dialog IMPRIMIR -->
-    <v-dialog transition="rm-dialog" v-model="dlgImprimir" max-width="460">
-      <v-card rounded="lg" class="hs-dlg">
-        <v-card-title class="pa-4 d-flex align-center justify-space-between" style="font-size:14px;font-weight:600">
-          <span><v-icon size="16" class="mr-1">mdi-printer-settings</v-icon> Opciones de Impresión</span>
-          <v-btn icon="mdi-close" size="x-small" variant="text" @click="dlgImprimir=false"/>
-        </v-card-title>
-        <v-card-text class="pa-4 pt-0">
-          <!-- Centros de costo -->
-          <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px">
-            CENTROS DE COSTO A IMPRIMIR
-          </div>
-          <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px">
-            <label v-for="cc in ccostos" :key="cc.codigo"
-                   style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px">
-              <input type="checkbox" :value="cc.codigo" v-model="imprimirCCSeleccionados"
-                     style="width:15px;height:15px;accent-color:var(--indigo);cursor:pointer" />
-              <span>{{ cc.nombre }}</span>
-              <span style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.4)">{{ cc.codigo }}</span>
-            </label>
-          </div>
+    <VentanaForm :open="dlgImprimir" :titulo="'OPCIONES DE IMPRESIÓN'" paso="Datos" :lateral="false" max-width="460" @update:open="v => dlgImprimir = v" @cerrar="dlgImprimir=false">
+    <div class="pa-4 pt-0">
+              <!-- Centros de costo -->
+              <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px">
+                CENTROS DE COSTO A IMPRIMIR
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px">
+                <label v-for="cc in ccostos" :key="cc.codigo"
+                       style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px">
+                  <input type="checkbox" :value="cc.codigo" v-model="imprimirCCSeleccionados"
+                         style="width:15px;height:15px;accent-color:var(--indigo);cursor:pointer" />
+                  <span>{{ cc.nombre }}</span>
+                  <span style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.4)">{{ cc.codigo }}</span>
+                </label>
+              </div>
 
-          <!-- Modo de impresión -->
-          <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px">
-            MODO DE IMPRESIÓN
-          </div>
-          <div style="display:flex;gap:10px;margin-bottom:18px">
-            <div @click="imprimirModo='detalle'"
-                 :style="imprimirModo==='detalle' ? 'border-color:var(--indigo);background:var(--indigo-wash)' : ''"
-                 style="flex:1;border:2px solid rgba(var(--v-theme-on-surface),0.15);border-radius:10px;padding:12px;cursor:pointer;transition:all 0.15s">
-              <div style="font-size:12px;font-weight:600;margin-bottom:4px">
-                <v-icon size="14" :color="imprimirModo==='detalle'?'secondary':''" class="mr-1">mdi-clock-outline</v-icon>
-                Detalle
+              <!-- Modo de impresión -->
+              <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px">
+                MODO DE IMPRESIÓN
               </div>
-              <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.5)">Muestra horario de entrada/salida y horas trabajadas</div>
-            </div>
-            <div @click="imprimirModo='verde'"
-                 :style="imprimirModo==='verde' ? 'border-color:var(--success);background:var(--success-wash)' : ''"
-                 style="flex:1;border:2px solid rgba(var(--v-theme-on-surface),0.15);border-radius:10px;padding:12px;cursor:pointer;transition:all 0.15s">
-              <div style="font-size:12px;font-weight:600;margin-bottom:4px">
-                <v-icon size="14" :color="imprimirModo==='verde'?'success':''" class="mr-1">mdi-format-color-fill</v-icon>
-                Solo color
+              <div style="display:flex;gap:10px;margin-bottom:18px">
+                <div @click="imprimirModo='detalle'"
+                     :style="imprimirModo==='detalle' ? 'border-color:var(--indigo);background:var(--indigo-wash)' : ''"
+                     style="flex:1;border:2px solid rgba(var(--v-theme-on-surface),0.15);border-radius:10px;padding:12px;cursor:pointer;transition:all 0.15s">
+                  <div style="font-size:12px;font-weight:600;margin-bottom:4px">
+                    <v-icon size="14" :color="imprimirModo==='detalle'?'secondary':''" class="mr-1">mdi-clock-outline</v-icon>
+                    Detalle
+                  </div>
+                  <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.5)">Muestra horario de entrada/salida y horas trabajadas</div>
+                </div>
+                <div @click="imprimirModo='verde'"
+                     :style="imprimirModo==='verde' ? 'border-color:var(--success);background:var(--success-wash)' : ''"
+                     style="flex:1;border:2px solid rgba(var(--v-theme-on-surface),0.15);border-radius:10px;padding:12px;cursor:pointer;transition:all 0.15s">
+                  <div style="font-size:12px;font-weight:600;margin-bottom:4px">
+                    <v-icon size="14" :color="imprimirModo==='verde'?'success':''" class="mr-1">mdi-format-color-fill</v-icon>
+                    Solo color
+                  </div>
+                  <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.5)">Pinta de verde el día que trabaja, sin mostrar horas</div>
+                </div>
               </div>
-              <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.5)">Pinta de verde el día que trabaja, sin mostrar horas</div>
-            </div>
-          </div>
 
-          <!-- Separación de páginas -->
-          <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px">
-            SEPARACIÓN DE PÁGINAS
-          </div>
-          <div style="display:flex;gap:10px;margin-bottom:18px">
-            <div @click="imprimirSeparacion='cc'"
-                 :style="imprimirSeparacion==='cc' ? 'border-color:var(--indigo);background:var(--indigo-wash)' : ''"
-                 style="flex:1;border:2px solid rgba(var(--v-theme-on-surface),0.15);border-radius:10px;padding:12px;cursor:pointer;transition:all 0.15s">
-              <div style="font-size:12px;font-weight:600;margin-bottom:4px">
-                <v-icon size="14" :color="imprimirSeparacion==='cc'?'secondary':''" class="mr-1">mdi-file-multiple</v-icon>
-                Por Centro de Costo
+              <!-- Separación de páginas -->
+              <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px">
+                SEPARACIÓN DE PÁGINAS
               </div>
-              <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.5)">Cada centro en página separada</div>
-            </div>
-            <div @click="imprimirSeparacion='todo'"
-                 :style="imprimirSeparacion==='todo' ? 'border-color:var(--indigo);background:var(--indigo-wash)' : ''"
-                 style="flex:1;border:2px solid rgba(var(--v-theme-on-surface),0.15);border-radius:10px;padding:12px;cursor:pointer;transition:all 0.15s">
-              <div style="font-size:12px;font-weight:600;margin-bottom:4px">
-                <v-icon size="14" :color="imprimirSeparacion==='todo'?'secondary':''" class="mr-1">mdi-file-document</v-icon>
-                Todo junto
+              <div style="display:flex;gap:10px;margin-bottom:18px">
+                <div @click="imprimirSeparacion='cc'"
+                     :style="imprimirSeparacion==='cc' ? 'border-color:var(--indigo);background:var(--indigo-wash)' : ''"
+                     style="flex:1;border:2px solid rgba(var(--v-theme-on-surface),0.15);border-radius:10px;padding:12px;cursor:pointer;transition:all 0.15s">
+                  <div style="font-size:12px;font-weight:600;margin-bottom:4px">
+                    <v-icon size="14" :color="imprimirSeparacion==='cc'?'secondary':''" class="mr-1">mdi-file-multiple</v-icon>
+                    Por Centro de Costo
+                  </div>
+                  <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.5)">Cada centro en página separada</div>
+                </div>
+                <div @click="imprimirSeparacion='todo'"
+                     :style="imprimirSeparacion==='todo' ? 'border-color:var(--indigo);background:var(--indigo-wash)' : ''"
+                     style="flex:1;border:2px solid rgba(var(--v-theme-on-surface),0.15);border-radius:10px;padding:12px;cursor:pointer;transition:all 0.15s">
+                  <div style="font-size:12px;font-weight:600;margin-bottom:4px">
+                    <v-icon size="14" :color="imprimirSeparacion==='todo'?'secondary':''" class="mr-1">mdi-file-document</v-icon>
+                    Todo junto
+                  </div>
+                  <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.5)">Sin separación entre centros</div>
+                </div>
               </div>
-              <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.5)">Sin separación entre centros</div>
-            </div>
-          </div>
 
-          <!-- Grid resumen -->
-          <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px">
-            OPCIONES ADICIONALES
-          </div>
-          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px">
-            <input type="checkbox" v-model="imprimirGridResumen"
-                   style="width:15px;height:15px;accent-color:var(--indigo);cursor:pointer" />
-            <div>
-              <div style="font-weight:600">Incluir grid de resumen</div>
-              <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.5)">Tabla al final: empleado × día → centro de costo</div>
+              <!-- Grid resumen -->
+              <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px">
+                OPCIONES ADICIONALES
+              </div>
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px">
+                <input type="checkbox" v-model="imprimirGridResumen"
+                       style="width:15px;height:15px;accent-color:var(--indigo);cursor:pointer" />
+                <div>
+                  <div style="font-weight:600">Incluir grid de resumen</div>
+                  <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.5)">Tabla al final: empleado × día → centro de costo</div>
+                </div>
+              </label>
             </div>
-          </label>
-        </v-card-text>
-        <v-card-actions class="pa-4">
-          <v-spacer/>
-          <v-btn variant="text" @click="dlgImprimir=false">Cancelar</v-btn>
-          <v-btn color="secondary" variant="flat" :disabled="!imprimirCCSeleccionados.length" @click="confirmarImprimir">
-            <v-icon size="14" class="mr-1">mdi-printer</v-icon> Imprimir
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <template #acciones>
+    <v-btn color="secondary" variant="flat" :disabled="!imprimirCCSeleccionados.length" @click="confirmarImprimir">
+                <v-icon size="14" class="mr-1">mdi-printer</v-icon> Imprimir
+              </v-btn>
+    </template>
+    </VentanaForm>
 
     <!-- Dialog SELECCIONAR PLANTILLA -->
-    <v-dialog transition="rm-dialog" v-model="dlgSeleccionarPlantilla" max-width="420">
-      <v-card rounded="lg" class="hs-dlg">
-        <v-card-title class="pa-4 d-flex align-center justify-space-between" style="font-size:14px;font-weight:600">
-          <span><v-icon size="16" class="mr-1">mdi-calendar-check</v-icon> Seleccionar Plantilla de Horario</span>
-          <v-btn icon="mdi-close" size="x-small" variant="text" @click="dlgSeleccionarPlantilla=false"/>
-        </v-card-title>
-        <v-card-text class="pa-4">
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <label v-for="cfg in horarioConfigs" :key="cfg.id"
-                   style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;border:2px solid rgba(var(--v-theme-on-surface),0.1);border-radius:8px;transition:all 0.15s"
-                   :style="plantillaSeleccionadaId === cfg.id ? 'border-color:var(--indigo);background:var(--indigo-wash)' : ''">
-              <input type="radio" :value="cfg.id" v-model="plantillaSeleccionadaId" style="width:16px;height:16px;cursor:pointer;accent-color:var(--indigo)" />
-              <div>
-                <div style="font-size:13px;font-weight:600">{{ cfg.nombre || 'Plantilla ' + cfg.id }}</div>
-                <div v-if="cfg.descripcion" style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.5)">{{ cfg.descripcion }}</div>
+    <VentanaForm :open="dlgSeleccionarPlantilla" :titulo="'SELECCIONAR PLANTILLA DE HORARIO'" paso="Datos" :lateral="false" max-width="420" @update:open="v => dlgSeleccionarPlantilla = v" @cerrar="dlgSeleccionarPlantilla=false">
+    <div class="pa-4">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <label v-for="cfg in horarioConfigs" :key="cfg.id"
+                       style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;border:2px solid rgba(var(--v-theme-on-surface),0.1);border-radius:8px;transition:all 0.15s"
+                       :style="plantillaSeleccionadaId === cfg.id ? 'border-color:var(--indigo);background:var(--indigo-wash)' : ''">
+                  <input type="radio" :value="cfg.id" v-model="plantillaSeleccionadaId" style="width:16px;height:16px;cursor:pointer;accent-color:var(--indigo)" />
+                  <div>
+                    <div style="font-size:13px;font-weight:600">{{ cfg.nombre || 'Plantilla ' + cfg.id }}</div>
+                    <div v-if="cfg.descripcion" style="font-size:11px;color:rgba(var(--v-theme-on-surface),0.5)">{{ cfg.descripcion }}</div>
+                  </div>
+                </label>
               </div>
-            </label>
-          </div>
-        </v-card-text>
-        <v-card-actions class="pa-4">
-          <v-spacer/>
-          <v-btn variant="text" @click="dlgSeleccionarPlantilla=false">Cancelar</v-btn>
-          <v-btn color="secondary" variant="flat" :disabled="!plantillaSeleccionadaId" @click="confirmarGenerarHorario(plantillaSeleccionadaId)">
-            <v-icon size="14" class="mr-1">mdi-check</v-icon> Generar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+            </div>
+    <template #acciones>
+    <v-btn color="secondary" variant="flat" :disabled="!plantillaSeleccionadaId" @click="confirmarGenerarHorario(plantillaSeleccionadaId)">
+                <v-icon size="14" class="mr-1">mdi-check</v-icon> Generar
+              </v-btn>
+    </template>
+    </VentanaForm>
 
     <!-- Dialog PLANTILLAS POR CC -->
     <v-dialog transition="rm-dialog" v-model="dlgPlantillaParaCC" max-width="340">

@@ -447,23 +447,20 @@
     </v-dialog>
 
     <!-- DIALOG ELIMINAR -->
-    <v-dialog transition="rm-dialog" v-model="dlgEliminar" max-width="400">
-      <v-card rounded="xl">
-        <v-card-text class="pa-6 text-center">
-          <v-icon size="48" color="error" class="mb-3">mdi-alert-circle-outline</v-icon>
-          <p class="text-subtitle-1 font-weight-bold mb-1">¿Eliminar receta?</p>
-          <p class="text-caption text-medium-emphasis">
-            <strong>{{ recetaAEliminar?.nombre }}</strong> será eliminada con todos sus ingredientes.
-          </p>
-        </v-card-text>
-        <v-card-actions class="pa-4 justify-end gap-2">
-          <v-btn variant="text" @click="dlgEliminar=false">Cancelar</v-btn>
-          <v-btn color="error" variant="flat" rounded="lg" :loading="eliminando" @click="eliminarReceta">
-            <v-icon start>mdi-trash-can-outline</v-icon>Eliminar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaForm :open="dlgEliminar" :titulo="'ELIMINAR RECETA'" paso="Confirmación" :lateral="false" max-width="400" @update:open="v => dlgEliminar = v" @cerrar="dlgEliminar=false">
+    <div class="pa-5">
+          
+          
+              <p class="text-caption text-medium-emphasis">
+                <strong>{{ recetaAEliminar?.nombre }}</strong> será eliminada con todos sus ingredientes.
+              </p>
+            </div>
+    <template #acciones>
+    <v-btn color="error" variant="flat" rounded="lg" :loading="eliminando" @click="eliminarReceta">
+                <v-icon start>mdi-trash-can-outline</v-icon>Eliminar
+              </v-btn>
+    </template>
+    </VentanaForm>
 
     <v-snackbar v-model="snack.show" :color="snack.color" timeout="3500" location="bottom right">
       {{ snack.msg }}

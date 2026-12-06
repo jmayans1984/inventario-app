@@ -53,44 +53,41 @@
     </div>
 
     <!-- DIALOG NUEVO TAG -->
-    <v-dialog transition="rm-dialog" v-model="dialogo" max-width="440">
-      <v-card class="tn-dialog">
-        <div class="tn-dialog-title">NUEVO TAG NFC</div>
-        <div class="tn-dialog-body">
-          <div class="tn-field">
-            <label>ETIQUETA (referencia interna)</label>
-            <input v-model="form.etiqueta" class="tn-input" placeholder="Ej: Entrada cocina" />
-          </div>
-          <div class="tn-field">
-            <label>UID DEL TAG *</label>
-            <input v-model="form.tag_uid" class="tn-input" placeholder="7 bytes hex del chip. Ej: 04A1B2C3D4E580" />
-            <span class="tn-hint">Viene impreso o lo lee cualquier app de NFC. En modo prueba puedes inventarlo.</span>
-          </div>
-          <div class="tn-field">
-            <label>CENTRO DE COSTO *</label>
-            <v-select v-model="form.ccosto" :items="ccostos" item-title="nombre" item-value="codigo" density="compact" variant="outlined" />
-          </div>
-          <div class="tn-field">
-            <label>CLAVE AES DEL TAG {{ modoPrueba ? '(opcional en modo prueba)' : '*' }}</label>
-            <input v-model="form.aes_key" class="tn-input" placeholder="32 caracteres hexadecimales" autocomplete="off" />
-            <span class="tn-hint">
-              Te la entrega el proveedor con los tags. Se guarda cifrada y no se puede volver a consultar.
-            </span>
-          </div>
-          <div v-if="formErr" class="tn-error">{{ formErr }}</div>
-        </div>
-        <div class="tn-dialog-footer">
-          <v-btn variant="text" @click="dialogo = false">CANCELAR</v-btn>
-          <v-btn color="secondary" variant="flat" :loading="guardando" @click="guardar">CREAR TAG</v-btn>
-        </div>
-      </v-card>
-    </v-dialog>
+    <VentanaForm :open="dialogo" :titulo="'NUEVO TAG NFC'" paso="Datos" :lateral="false" max-width="440" @update:open="v => dialogo = v" @cerrar="dialogo = false">
+    <div class="tn-dialog-body">
+              <div class="tn-field">
+                <label>ETIQUETA (referencia interna)</label>
+                <input v-model="form.etiqueta" class="tn-input" placeholder="Ej: Entrada cocina" />
+              </div>
+              <div class="tn-field">
+                <label>UID DEL TAG *</label>
+                <input v-model="form.tag_uid" class="tn-input" placeholder="7 bytes hex del chip. Ej: 04A1B2C3D4E580" />
+                <span class="tn-hint">Viene impreso o lo lee cualquier app de NFC. En modo prueba puedes inventarlo.</span>
+              </div>
+              <div class="tn-field">
+                <label>CENTRO DE COSTO *</label>
+                <v-select v-model="form.ccosto" :items="ccostos" item-title="nombre" item-value="codigo" density="compact" variant="outlined" />
+              </div>
+              <div class="tn-field">
+                <label>CLAVE AES DEL TAG {{ modoPrueba ? '(opcional en modo prueba)' : '*' }}</label>
+                <input v-model="form.aes_key" class="tn-input" placeholder="32 caracteres hexadecimales" autocomplete="off" />
+                <span class="tn-hint">
+                  Te la entrega el proveedor con los tags. Se guarda cifrada y no se puede volver a consultar.
+                </span>
+              </div>
+              <div v-if="formErr" class="tn-error">{{ formErr }}</div>
+            </div>
+    <template #acciones>
+    <v-btn color="secondary" variant="flat" :loading="guardando" @click="guardar">CREAR TAG</v-btn>
+    </template>
+    </VentanaForm>
 
     <v-snackbar v-model="snack" color="success" timeout="3000">{{ snackMsg }}</v-snackbar>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

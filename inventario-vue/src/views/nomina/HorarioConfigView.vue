@@ -42,67 +42,60 @@
     </div>
 
     <!-- Dialog editar/crear -->
-    <v-dialog transition="rm-dialog" v-model="dlg" max-width="700" scrollable>
-      <v-card rounded="lg">
-        <v-card-title class="pa-4 d-flex justify-space-between align-center">
-          <span style="font-size:15px;font-weight:600">{{ editForm.id ? 'Editar' : 'Nueva' }} Plantilla</span>
-          <v-btn icon="mdi-close" size="small" variant="text" @click="dlg=false"/>
-        </v-card-title>
-        <v-card-text>
-          <div class="drw-grid-2 mb-4">
-            <div class="drw-field"><label>Nombre *</label><input v-model="editForm.nombre" class="drw-input"/></div>
-            <div class="drw-field"><label>Descripción</label><input v-model="editForm.descripcion" class="drw-input"/></div>
-          </div>
-          <div class="cfg-section-title mb-2">HORARIOS POR DÍA</div>
-          <div v-for="dia in DIAS" :key="dia.num" class="cfg-edit-row">
-            <div class="cfg-edit-dia">{{ dia.label }}</div>
-            <label class="cfg-edit-check">
-              <input type="checkbox" v-model="editForm.dias[dia.num].activo" />
-              <span>Trabaja</span>
-            </label>
-            <template v-if="editForm.dias[dia.num].activo">
-              <div class="cfg-edit-time">
-                <label>Entrada</label>
-                <input v-model="editForm.dias[dia.num].hora_inicio" type="time" class="drw-input" style="width:110px"/>
+    <VentanaForm :open="dlg" :titulo="((editForm.id ? 'Editar' : 'Nueva') + ' Plantilla').toUpperCase()" paso="Datos" :lateral="false" max-width="700" @update:open="v => dlg = v" @cerrar="dlg=false">
+    <div>
+              <div class="drw-grid-2 mb-4">
+                <div class="drw-field"><label>Nombre *</label><input v-model="editForm.nombre" class="drw-input"/></div>
+                <div class="drw-field"><label>Descripción</label><input v-model="editForm.descripcion" class="drw-input"/></div>
               </div>
-              <div class="cfg-edit-time">
-                <label>Salida</label>
-                <input v-model="editForm.dias[dia.num].hora_fin" type="time" class="drw-input" style="width:110px"/>
+              <div class="cfg-section-title mb-2">HORARIOS POR DÍA</div>
+              <div v-for="dia in DIAS" :key="dia.num" class="cfg-edit-row">
+                <div class="cfg-edit-dia">{{ dia.label }}</div>
+                <label class="cfg-edit-check">
+                  <input type="checkbox" v-model="editForm.dias[dia.num].activo" />
+                  <span>Trabaja</span>
+                </label>
+                <template v-if="editForm.dias[dia.num].activo">
+                  <div class="cfg-edit-time">
+                    <label>Entrada</label>
+                    <input v-model="editForm.dias[dia.num].hora_inicio" type="time" class="drw-input" style="width:110px"/>
+                  </div>
+                  <div class="cfg-edit-time">
+                    <label>Salida</label>
+                    <input v-model="editForm.dias[dia.num].hora_fin" type="time" class="drw-input" style="width:110px"/>
+                  </div>
+                  <label class="cfg-edit-check">
+                    <input type="checkbox" :checked="editForm.dias[dia.num].cruza_medianoche" disabled style="opacity:0.6"/>
+                    <span style="opacity:0.6">Pasa medianoche</span>
+                  </label>
+                  <div class="cfg-edit-time">
+                    <label>Horas (automático)</label>
+                    <input :value="editForm.dias[dia.num].horas_default" type="number" class="drw-input" readonly style="width:70px;opacity:0.6;background:rgba(var(--v-theme-on-surface),0.05)"/>
+                  </div>
+                </template>
               </div>
-              <label class="cfg-edit-check">
-                <input type="checkbox" :checked="editForm.dias[dia.num].cruza_medianoche" disabled style="opacity:0.6"/>
-                <span style="opacity:0.6">Pasa medianoche</span>
-              </label>
-              <div class="cfg-edit-time">
-                <label>Horas (automático)</label>
-                <input :value="editForm.dias[dia.num].horas_default" type="number" class="drw-input" readonly style="width:70px;opacity:0.6;background:rgba(var(--v-theme-on-surface),0.05)"/>
-              </div>
-            </template>
-          </div>
 
-          <!-- RESUMEN TOTAL DE HORAS -->
-          <div style="margin-top:20px;padding:16px;background:color-mix(in srgb, var(--indigo) 8%, transparent);border-radius:8px;border:1px solid color-mix(in srgb, var(--indigo) 20%, transparent);text-align:center">
-            <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px;text-transform:uppercase">
-              TOTAL TRABAJADO
+              <!-- RESUMEN TOTAL DE HORAS -->
+              <div style="margin-top:20px;padding:16px;background:color-mix(in srgb, var(--indigo) 8%, transparent);border-radius:8px;border:1px solid color-mix(in srgb, var(--indigo) 20%, transparent);text-align:center">
+                <div style="font-size:11px;font-weight:600;letter-spacing:1px;color:rgba(var(--v-theme-on-surface),0.5);margin-bottom:8px;text-transform:uppercase">
+                  TOTAL TRABAJADO
+                </div>
+                <div style="font-size:32px;font-weight:600;color:var(--indigo);line-height:1.2">
+                  {{ totalHorasSemana.toFixed(2) }}
+                </div>
+                <div style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.5);font-weight:600;margin-top:6px;text-transform:uppercase">
+                  Horas por Semana
+                </div>
+              </div>
             </div>
-            <div style="font-size:32px;font-weight:600;color:var(--indigo);line-height:1.2">
-              {{ totalHorasSemana.toFixed(2) }}
-            </div>
-            <div style="font-size:12px;color:rgba(var(--v-theme-on-surface),0.5);font-weight:600;margin-top:6px;text-transform:uppercase">
-              Horas por Semana
-            </div>
-          </div>
-        </v-card-text>
-        <v-card-actions class="pa-4">
-          <v-spacer/>
-          <v-btn variant="text" @click="dlg=false">Cancelar</v-btn>
-          <v-btn color="secondary" variant="flat" :loading="guardando" @click="guardar">Guardar</v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <template #acciones>
+    <v-btn color="secondary" variant="flat" :loading="guardando" @click="guardar">Guardar</v-btn>
+    </template>
+    </VentanaForm>
   </MainLayout>
 </template>
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted, watch } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'

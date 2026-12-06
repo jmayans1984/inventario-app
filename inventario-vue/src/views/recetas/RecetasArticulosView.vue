@@ -220,211 +220,162 @@
     </div>
 
     <!-- ══════════ DIALOG VER RECETAS ══════════ -->
-    <v-dialog transition="rm-dialog" v-model="dlgRecetas" max-width="540">
-      <v-card rounded="xl" style="overflow:hidden">
-        <!-- Header morado -->
-        <div class="dlg-rec-header">
-          <div class="d-flex align-center gap-3">
-            <div class="dlg-rec-icon">
-              <v-icon size="22" color="white">mdi-food-apple-outline</v-icon>
-            </div>
-            <div>
-              <p class="text-caption" style="color:rgba(255,255,255,.65);margin:0">
-                Código: {{ articuloRecetas?.codigo }} · {{ articuloRecetas?.und }}
-              </p>
-              <h3 class="font-weight-bold text-white" style="font-size:17px;margin:0">
-                {{ articuloRecetas?.nombre }}
-              </h3>
-            </div>
-          </div>
-          <v-btn icon variant="text" color="white" size="small" @click="dlgRecetas=false">
-            <v-icon>mdi-close</v-icon>
-          </v-btn>
-        </div>
-
-        <!-- Resumen -->
-        <div class="dlg-rec-summary">
-          <span class="text-caption font-weight-bold" style="color:rgba(var(--v-theme-on-surface),.5);letter-spacing:.6px">
-            USADA EN
-          </span>
-          <span class="dlg-rec-total">
-            {{ recetasDelArticulo.length }}
-            <span class="text-caption font-weight-medium ml-1" style="color:#C88A00">
-              {{ recetasDelArticulo.length === 1 ? 'RECETA' : 'RECETAS' }}
-            </span>
-          </span>
-        </div>
-
-        <v-divider />
-
-        <!-- Lista de recetas -->
-        <div v-if="loadingRecetas" class="pa-8 text-center">
-          <v-progress-circular indeterminate color="purple" size="32" />
-        </div>
-
-        <v-table v-else density="compact" class="rec-list-table">
-          <thead>
-            <tr>
-              <th>RECETA</th>
-              <th style="width:80px;text-align:center">TIPO</th>
-              <th style="width:110px;text-align:right">CANT / UND</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="r in recetasPaginadas" :key="r.codigo" class="rec-list-row">
-              <td>
-                <div class="font-weight-medium" style="font-size:13px">{{ r.nombre }}</div>
-                <div class="text-caption" style="color:rgba(var(--v-theme-on-surface),.45)">{{ r.codigo }}</div>
-              </td>
-              <td style="text-align:center">
-                <v-chip
-                  :color="r.subproducto === 'SI' ? 'purple' : 'teal'"
-                  size="x-small" variant="tonal" label>
-                  {{ r.subproducto === 'SI' ? 'SUBRECETA' : 'RECETA' }}
-                </v-chip>
-              </td>
-              <td style="text-align:right">
-                <span class="font-mono font-weight-bold" style="color:#C88A00">
-                  {{ r.cantidad }}
+    <VentanaForm :open="dlgRecetas" :titulo="('Código: ' + (articuloRecetas?.codigo) + ' · ' + (articuloRecetas?.und) + ' ' + (articuloRecetas?.nombre)).toUpperCase()" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="540" @update:open="v => dlgRecetas = v" @cerrar="dlgRecetas=false">
+    <div class="dlg-rec-summary">
+              <span class="text-caption font-weight-bold" style="color:rgba(var(--v-theme-on-surface),.5);letter-spacing:.6px">
+                USADA EN
+              </span>
+              <span class="dlg-rec-total">
+                {{ recetasDelArticulo.length }}
+                <span class="text-caption font-weight-medium ml-1" style="color:#C88A00">
+                  {{ recetasDelArticulo.length === 1 ? 'RECETA' : 'RECETAS' }}
                 </span>
-                <span class="text-caption ml-1" style="color:rgba(var(--v-theme-on-surface),.5)">
-                  {{ r.und || articuloRecetas?.und }}
-                </span>
-              </td>
-            </tr>
-            <tr v-if="recetasDelArticulo.length === 0 && !loadingRecetas">
-              <td colspan="3" class="text-center py-6 text-medium-emphasis">
-                <v-icon size="32" class="mb-2 d-block">mdi-chef-hat</v-icon>
-                Sin recetas asociadas
-              </td>
-            </tr>
-          </tbody>
-        </v-table>
+              </span>
+            </div>
 
-        <!-- Paginación -->
-        <div v-if="totalPaginasRecetas > 1" class="d-flex align-center justify-center gap-2 py-2 px-4"
-          style="border-top:1px solid rgba(var(--v-theme-on-surface),.08)">
-          <v-pagination
-            v-model="recetasPagina"
-            :length="totalPaginasRecetas"
-            :total-visible="5"
-            density="compact"
-            color="purple"
-            rounded
-          />
-          <span class="text-caption text-medium-emphasis" style="white-space:nowrap">
-            {{ (recetasPagina - 1) * REC_POR_PAG + 1 }}–{{ Math.min(recetasPagina * REC_POR_PAG, recetasDelArticulo.length) }}
-            de {{ recetasDelArticulo.length }}
-          </span>
-        </div>
+            <v-divider />
 
-        <v-divider />
-        <div class="pa-3 d-flex justify-end">
-          <v-btn variant="text" @click="dlgRecetas=false">Cerrar</v-btn>
-        </div>
-      </v-card>
-    </v-dialog>
+            <!-- Lista de recetas -->
+            <div v-if="loadingRecetas" class="pa-8 text-center">
+              <v-progress-circular indeterminate color="purple" size="32" />
+            </div>
+
+            <v-table v-else density="compact" class="rec-list-table">
+              <thead>
+                <tr>
+                  <th>RECETA</th>
+                  <th style="width:80px;text-align:center">TIPO</th>
+                  <th style="width:110px;text-align:right">CANT / UND</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="r in recetasPaginadas" :key="r.codigo" class="rec-list-row">
+                  <td>
+                    <div class="font-weight-medium" style="font-size:13px">{{ r.nombre }}</div>
+                    <div class="text-caption" style="color:rgba(var(--v-theme-on-surface),.45)">{{ r.codigo }}</div>
+                  </td>
+                  <td style="text-align:center">
+                    <v-chip
+                      :color="r.subproducto === 'SI' ? 'purple' : 'teal'"
+                      size="x-small" variant="tonal" label>
+                      {{ r.subproducto === 'SI' ? 'SUBRECETA' : 'RECETA' }}
+                    </v-chip>
+                  </td>
+                  <td style="text-align:right">
+                    <span class="font-mono font-weight-bold" style="color:#C88A00">
+                      {{ r.cantidad }}
+                    </span>
+                    <span class="text-caption ml-1" style="color:rgba(var(--v-theme-on-surface),.5)">
+                      {{ r.und || articuloRecetas?.und }}
+                    </span>
+                  </td>
+                </tr>
+                <tr v-if="recetasDelArticulo.length === 0 && !loadingRecetas">
+                  <td colspan="3" class="text-center py-6 text-medium-emphasis">
+                    <v-icon size="32" class="mb-2 d-block">mdi-chef-hat</v-icon>
+                    Sin recetas asociadas
+                  </td>
+                </tr>
+              </tbody>
+            </v-table>
+
+            <!-- Paginación -->
+            <div v-if="totalPaginasRecetas > 1" class="d-flex align-center justify-center gap-2 py-2 px-4"
+              style="border-top:1px solid rgba(var(--v-theme-on-surface),.08)">
+              <v-pagination
+                v-model="recetasPagina"
+                :length="totalPaginasRecetas"
+                :total-visible="5"
+                density="compact"
+                color="purple"
+                rounded
+              />
+              <span class="text-caption text-medium-emphasis" style="white-space:nowrap">
+                {{ (recetasPagina - 1) * REC_POR_PAG + 1 }}–{{ Math.min(recetasPagina * REC_POR_PAG, recetasDelArticulo.length) }}
+                de {{ recetasDelArticulo.length }}
+              </span>
+            </div>
+    </VentanaForm>
 
     <!-- ══════════ DIALOG NUEVO / EDITAR ══════════ -->
-    <v-dialog transition="rm-dialog" v-model="dlg" max-width="480">
-      <v-card rounded="xl">
-        <v-card-title class="d-flex align-center gap-3 pa-5 pb-3">
-          <div class="dlg-icon-wrap"><v-icon size="18" color="white">mdi-food-apple-outline</v-icon></div>
-          {{ editando ? 'Editar Artículo' : 'Nuevo Artículo' }}
-        </v-card-title>
-        <v-divider />
-        <v-card-text class="pa-5">
-          <v-row dense>
-            <v-col cols="4">
-              <v-text-field v-model="form.codigo" label="Código *" variant="outlined"
-                density="compact" hide-details="auto" :disabled="editando" :error-messages="errCodigo" />
-            </v-col>
-            <v-col cols="8">
-              <v-text-field v-model="form.nombre" label="Nombre *" variant="outlined"
-                density="compact" hide-details="auto" :error-messages="errNombre" />
-            </v-col>
-            <v-col cols="4">
-              <v-text-field v-model="form.und" label="Unidad *" variant="outlined"
-                density="compact" hide-details="auto" :error-messages="errUnd" />
-            </v-col>
-            <v-col cols="4">
-              <v-text-field v-model="form.valor" label="Precio Compra" type="number"
-                min="0" variant="outlined" density="compact" hide-details prefix="$" />
-            </v-col>
-            <v-col cols="4">
-              <v-select
-                v-model="form.grupo"
-                :items="grupos"
-                item-title="nombre"
-                item-value="codigo"
-                label="Grupo"
-                variant="outlined"
-                density="compact"
-                hide-details
-                clearable
-                placeholder="Sin grupo"
-              />
-            </v-col>
-          </v-row>
-        </v-card-text>
-        <v-divider />
-        <v-card-actions class="pa-4 justify-end gap-2">
-          <v-btn variant="text" @click="dlg=false">Cancelar</v-btn>
-          <v-btn color="primary" variant="flat" rounded="lg" :loading="guardando" @click="guardar">
-            <v-icon start>mdi-content-save-outline</v-icon>
-            {{ editando ? 'Guardar' : 'Crear' }}
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaForm :open="dlg" :titulo="((editando ? 'Editar Artículo' : 'Nuevo Artículo')).toUpperCase()" paso="Datos" :lateral="false" max-width="480" @update:open="v => dlg = v" @cerrar="dlg=false">
+    <div class="pa-5">
+              <v-row dense>
+                <v-col cols="4">
+                  <v-text-field v-model="form.codigo" label="Código *" variant="outlined"
+                    density="compact" hide-details="auto" :disabled="editando" :error-messages="errCodigo" />
+                </v-col>
+                <v-col cols="8">
+                  <v-text-field v-model="form.nombre" label="Nombre *" variant="outlined"
+                    density="compact" hide-details="auto" :error-messages="errNombre" />
+                </v-col>
+                <v-col cols="4">
+                  <v-text-field v-model="form.und" label="Unidad *" variant="outlined"
+                    density="compact" hide-details="auto" :error-messages="errUnd" />
+                </v-col>
+                <v-col cols="4">
+                  <v-text-field v-model="form.valor" label="Precio Compra" type="number"
+                    min="0" variant="outlined" density="compact" hide-details prefix="$" />
+                </v-col>
+                <v-col cols="4">
+                  <v-select
+                    v-model="form.grupo"
+                    :items="grupos"
+                    item-title="nombre"
+                    item-value="codigo"
+                    label="Grupo"
+                    variant="outlined"
+                    density="compact"
+                    hide-details
+                    clearable
+                    placeholder="Sin grupo"
+                  />
+                </v-col>
+              </v-row>
+            </div>
+    <template #acciones>
+    <v-btn color="primary" variant="flat" rounded="lg" :loading="guardando" @click="guardar">
+                <v-icon start>mdi-content-save-outline</v-icon>
+                {{ editando ? 'Guardar' : 'Crear' }}
+              </v-btn>
+    </template>
+    </VentanaForm>
 
     <!-- ══════════ DIALOG PRECIO RÁPIDO ══════════ -->
-    <v-dialog transition="rm-dialog" v-model="dlgPrecio" max-width="360">
-      <v-card rounded="xl">
-        <v-card-title class="d-flex align-center gap-3 pa-5 pb-3">
-          <div class="dlg-icon-wrap"><v-icon size="18" color="white">mdi-cash-edit</v-icon></div>
-          Actualizar Precio
-        </v-card-title>
-        <v-divider />
-        <v-card-text class="pa-5">
-          <p class="text-caption text-medium-emphasis mb-3">
-            <strong>{{ articuloPrecio?.nombre }}</strong> — {{ articuloPrecio?.und }}
-          </p>
-          <v-text-field v-model="nuevoPrecio" label="Nuevo precio de compra" type="number"
-            min="0" variant="outlined" density="compact" hide-details prefix="$"
-            autofocus @keyup.enter="guardarPrecio" />
-          <p class="text-caption text-medium-emphasis mt-2">
-            Precio actual: <strong>{{ fmt(articuloPrecio?.valor) }}</strong>
-          </p>
-        </v-card-text>
-        <v-divider />
-        <v-card-actions class="pa-4 justify-end gap-2">
-          <v-btn variant="text" @click="dlgPrecio=false">Cancelar</v-btn>
-          <v-btn color="primary" variant="flat" rounded="lg" :loading="guardandoPrecio" @click="guardarPrecio">
-            <v-icon start>mdi-check</v-icon>Actualizar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaForm :open="dlgPrecio" :titulo="'ACTUALIZAR PRECIO'" paso="Datos" :lateral="false" max-width="360" @update:open="v => dlgPrecio = v" @cerrar="dlgPrecio=false">
+    <div class="pa-5">
+              <p class="text-caption text-medium-emphasis mb-3">
+                <strong>{{ articuloPrecio?.nombre }}</strong> — {{ articuloPrecio?.und }}
+              </p>
+              <v-text-field v-model="nuevoPrecio" label="Nuevo precio de compra" type="number"
+                min="0" variant="outlined" density="compact" hide-details prefix="$"
+                autofocus @keyup.enter="guardarPrecio" />
+              <p class="text-caption text-medium-emphasis mt-2">
+                Precio actual: <strong>{{ fmt(articuloPrecio?.valor) }}</strong>
+              </p>
+            </div>
+    <template #acciones>
+    <v-btn color="primary" variant="flat" rounded="lg" :loading="guardandoPrecio" @click="guardarPrecio">
+                <v-icon start>mdi-check</v-icon>Actualizar
+              </v-btn>
+    </template>
+    </VentanaForm>
 
     <!-- ══════════ DIALOG ELIMINAR ══════════ -->
-    <v-dialog transition="rm-dialog" v-model="dlgEliminar" max-width="400">
-      <v-card rounded="xl">
-        <v-card-text class="pa-6 text-center">
-          <v-icon size="48" color="error" class="mb-3">mdi-alert-circle-outline</v-icon>
-          <p class="text-subtitle-1 font-weight-bold mb-1">¿Eliminar artículo?</p>
-          <p class="text-caption text-medium-emphasis">
-            <strong>{{ artAEliminar?.nombre }}</strong> será eliminado permanentemente.
-          </p>
-        </v-card-text>
-        <v-card-actions class="pa-4 justify-end gap-2">
-          <v-btn variant="text" @click="dlgEliminar=false">Cancelar</v-btn>
-          <v-btn color="error" variant="flat" rounded="lg" :loading="eliminando" @click="eliminar">
-            <v-icon start>mdi-trash-can-outline</v-icon>Eliminar
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
+    <VentanaForm :open="dlgEliminar" :titulo="'ELIMINAR ARTÍCULO'" paso="Confirmación" :lateral="false" max-width="400" @update:open="v => dlgEliminar = v" @cerrar="dlgEliminar=false">
+    <div class="pa-5">
+          
+          
+              <p class="text-caption text-medium-emphasis">
+                <strong>{{ artAEliminar?.nombre }}</strong> será eliminado permanentemente.
+              </p>
+            </div>
+    <template #acciones>
+    <v-btn color="error" variant="flat" rounded="lg" :loading="eliminando" @click="eliminar">
+                <v-icon start>mdi-trash-can-outline</v-icon>Eliminar
+              </v-btn>
+    </template>
+    </VentanaForm>
 
     <v-snackbar v-model="snack.show" :color="snack.color" timeout="3500" location="bottom right">
       {{ snack.msg }}
@@ -433,6 +384,7 @@
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, reactive, nextTick, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useTheme } from 'vuetify'

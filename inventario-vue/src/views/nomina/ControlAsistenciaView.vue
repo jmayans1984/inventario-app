@@ -119,76 +119,69 @@
     </div>
 
     <!-- DIALOG ANULAR -->
-    <v-dialog transition="rm-dialog" v-model="dlgAnular" max-width="440">
-      <v-card class="ca-dialog">
-        <div class="ca-dialog-title">ANULAR MARCAJE</div>
-        <div class="ca-dialog-body">
-          <p class="ca-dialog-msg">
-            El marcaje no se borra: queda anulado y con registro de quién lo hizo. Si escribes una hora
-            corregida, se crea un marcaje nuevo que apunta al original.
-          </p>
-          <div class="ca-field">
-            <label>MOTIVO</label>
-            <input v-model="anularMotivo" class="ca-input" placeholder="Ej: marcó en el punto equivocado" />
-          </div>
-          <div class="ca-field">
-            <label>HORA CORREGIDA (opcional)</label>
-            <input v-model="anularMomento" type="datetime-local" class="ca-input" />
-          </div>
-          <div v-if="dlgErr" class="ca-error">{{ dlgErr }}</div>
-        </div>
-        <div class="ca-dialog-footer">
-          <v-btn variant="text" @click="dlgAnular = false">CANCELAR</v-btn>
-          <v-btn color="error" variant="flat" :loading="guardando" @click="confirmarAnular">ANULAR</v-btn>
-        </div>
-      </v-card>
-    </v-dialog>
+    <VentanaForm :open="dlgAnular" :titulo="'ANULAR MARCAJE'" paso="Datos" :lateral="false" max-width="440" @update:open="v => dlgAnular = v" @cerrar="dlgAnular = false">
+    <div class="ca-dialog-body">
+              <p class="ca-dialog-msg">
+                El marcaje no se borra: queda anulado y con registro de quién lo hizo. Si escribes una hora
+                corregida, se crea un marcaje nuevo que apunta al original.
+              </p>
+              <div class="ca-field">
+                <label>MOTIVO</label>
+                <input v-model="anularMotivo" class="ca-input" placeholder="Ej: marcó en el punto equivocado" />
+              </div>
+              <div class="ca-field">
+                <label>HORA CORREGIDA (opcional)</label>
+                <input v-model="anularMomento" type="datetime-local" class="ca-input" />
+              </div>
+              <div v-if="dlgErr" class="ca-error">{{ dlgErr }}</div>
+            </div>
+    <template #acciones>
+    <v-btn color="error" variant="flat" :loading="guardando" @click="confirmarAnular">ANULAR</v-btn>
+    </template>
+    </VentanaForm>
 
     <!-- DIALOG MARCAJE MANUAL -->
-    <v-dialog transition="rm-dialog" v-model="dlgManual" max-width="440">
-      <v-card class="ca-dialog">
-        <div class="ca-dialog-title">MARCAJE MANUAL</div>
-        <div class="ca-dialog-body">
-          <p class="ca-dialog-msg">
-            Respaldo para cuando el celular del empleado falló. Queda marcado como MANUAL en la bitácora.
-          </p>
-          <div class="ca-field">
-            <label>EMPLEADO *</label>
-            <v-select v-model="manual.empleado_id" :items="empleados" item-title="label" item-value="id"
-                      density="compact" variant="outlined" />
-          </div>
-          <div class="ca-field">
-            <label>TIPO *</label>
-            <v-select v-model="manual.tipo" :items="[{title:'ENTRADA',value:'ENTRADA'},{title:'SALIDA',value:'SALIDA'}]"
-                      density="compact" variant="outlined" />
-          </div>
-          <div class="ca-field">
-            <label>CENTRO DE COSTO *</label>
-            <v-select v-model="manual.ccosto" :items="ccostos" item-title="nombre" item-value="codigo"
-                      density="compact" variant="outlined" />
-          </div>
-          <div class="ca-field">
-            <label>FECHA Y HORA *</label>
-            <input v-model="manual.momento" type="datetime-local" class="ca-input" />
-          </div>
-          <div class="ca-field">
-            <label>MOTIVO</label>
-            <input v-model="manual.motivo" class="ca-input" placeholder="Ej: se quedó sin batería" />
-          </div>
-          <div v-if="dlgErr" class="ca-error">{{ dlgErr }}</div>
-        </div>
-        <div class="ca-dialog-footer">
-          <v-btn variant="text" @click="dlgManual = false">CANCELAR</v-btn>
-          <v-btn color="secondary" variant="flat" :loading="guardando" @click="guardarManual">REGISTRAR</v-btn>
-        </div>
-      </v-card>
-    </v-dialog>
+    <VentanaForm :open="dlgManual" :titulo="'MARCAJE MANUAL'" paso="Datos" :lateral="false" max-width="440" @update:open="v => dlgManual = v" @cerrar="dlgManual = false">
+    <div class="ca-dialog-body">
+              <p class="ca-dialog-msg">
+                Respaldo para cuando el celular del empleado falló. Queda marcado como MANUAL en la bitácora.
+              </p>
+              <div class="ca-field">
+                <label>EMPLEADO *</label>
+                <v-select v-model="manual.empleado_id" :items="empleados" item-title="label" item-value="id"
+                          density="compact" variant="outlined" />
+              </div>
+              <div class="ca-field">
+                <label>TIPO *</label>
+                <v-select v-model="manual.tipo" :items="[{title:'ENTRADA',value:'ENTRADA'},{title:'SALIDA',value:'SALIDA'}]"
+                          density="compact" variant="outlined" />
+              </div>
+              <div class="ca-field">
+                <label>CENTRO DE COSTO *</label>
+                <v-select v-model="manual.ccosto" :items="ccostos" item-title="nombre" item-value="codigo"
+                          density="compact" variant="outlined" />
+              </div>
+              <div class="ca-field">
+                <label>FECHA Y HORA *</label>
+                <input v-model="manual.momento" type="datetime-local" class="ca-input" />
+              </div>
+              <div class="ca-field">
+                <label>MOTIVO</label>
+                <input v-model="manual.motivo" class="ca-input" placeholder="Ej: se quedó sin batería" />
+              </div>
+              <div v-if="dlgErr" class="ca-error">{{ dlgErr }}</div>
+            </div>
+    <template #acciones>
+    <v-btn color="secondary" variant="flat" :loading="guardando" @click="guardarManual">REGISTRAR</v-btn>
+    </template>
+    </VentanaForm>
 
     <v-snackbar v-model="snack" :color="snackColor" timeout="3000">{{ snackMsg }}</v-snackbar>
   </MainLayout>
 </template>
 
 <script setup>
+import VentanaForm from '../../components/common/VentanaForm.vue'
 import { ref, computed, onMounted } from 'vue'
 import MainLayout from '../../components/layouts/MainLayout.vue'
 import PageHeader from '../../components/common/PageHeader.vue'
