@@ -14,9 +14,9 @@ const pool = new Pool({
     ssl: {
         rejectUnauthorized: false
     },
-    max: 8,                       // cada conexión de Postgres consume memoria en Aiven; 20 por servidor era demasiado
-    idleTimeoutMillis: 10000,
-    connectionTimeoutMillis: 10000,
+    max: 20,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 2000,
 });
 
 pool.on('connect', () => {
