@@ -193,10 +193,10 @@
     </div>
 
     <!-- MODAL DETALLE FACTURA -->
-    <VentanaForm :open="dialogOpen" titulo="DETALLE DE FACTURA" subtitulo="Información y soportes de pago" paso="Detalle" :lateral="false" cancelar-texto="Cerrar" :bloqueado="cargandoArchivo" max-width="740" @update:open="v => dialogOpen = v" @cerrar="cerrarDetalle">
+    <VentanaForm :open="dialogOpen" titulo="DETALLE DE FACTURA" subtitulo="Información y soportes de pago" paso="Detalle" cancelar-texto="Cerrar" :bloqueado="cargandoArchivo" max-width="740" @update:open="v => dialogOpen = v" @cerrar="cerrarDetalle" :pasos="[{titulo:'Información',sub:'Datos de la factura'},{titulo:'Soportes de pago',sub:'Archivos cargados'}]" v-model:paso-actual="pasoDet">
             <div class="form-body">
               <!-- Info Factura -->
-              <div v-if="facturaActual" class="detalle-section">
+              <div v-if="facturaActual" v-show="pasoDet === 0" class="detalle-section">
                 <div class="section-title">INFORMACIÓN FACTURA</div>
                 <div class="info-grid">
                   <div class="info-item">
@@ -243,7 +243,7 @@
               </div>
 
               <!-- Soportes de Pago -->
-              <div class="detalle-section mt-4">
+              <div v-show="pasoDet === 1" class="detalle-section">
                 <div class="section-title">SOPORTES DE PAGO</div>
 
                 <!-- Subir Soporte (solo si PENDIENTE) -->
@@ -353,6 +353,7 @@ const store = useFacturasCompraClienteStore()
 
 // Estado del modal
 const dialogOpen = ref(false)
+const pasoDet = ref(0)
 const facturaActual = ref(null)
 const fileInput = ref(null)
 const archivoSeleccionado = ref(null)
@@ -464,6 +465,7 @@ async function abrirDetalle(factura) {
   archivoSeleccionado.value = null
   cargandoArchivo.value = false
   await store.fetchSoportesPago(factura.codigo)
+  pasoDet.value = 0
   dialogOpen.value = true
 }
 

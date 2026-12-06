@@ -276,8 +276,9 @@
     </VentanaForm>
 
     <!-- ══════════════════════ MODAL APROBAR PAGO ══════════════════════ -->
-    <VentanaForm :open="aprobacionOpen" :titulo="'APROBAR PAGO — ' + (facturaActual?.codigo ?? '')" subtitulo="Confirma el pago recibido del cliente" paso="Pago" :lateral="false" :bloqueado="store.loading" max-width="560" @update:open="v => aprobacionOpen = v" @cerrar="cerrarAprobacion">
+    <VentanaForm :open="aprobacionOpen" :titulo="'APROBAR PAGO — ' + (facturaActual?.codigo ?? '')" subtitulo="Confirma el pago recibido del cliente" paso="Pago" :bloqueado="store.loading" max-width="560" @update:open="v => aprobacionOpen = v" @cerrar="cerrarAprobacion" :pasos="[{titulo:'Datos del pago',sub:'Saldo, cuenta y valor'},{titulo:'Resultado',sub:'Cómo queda la factura'}]" v-model:paso-actual="pasoPago">
             <div class="form-body">
+              <div v-show="pasoPago === 0">
               <!-- Saldo a favor del cliente - SIEMPRE VISIBLE -->
               <div class="saldo-favor-box">
                 <div class="saldo-favor-row">
@@ -353,6 +354,11 @@
                 </div>
               </div>
 
+              </div>
+              <div v-show="pasoPago === 1">
+              <div v-if="!(formPago.valor_pagado > 0 || (formPago.usar_saldo_favor && store.saldoFavorActual > 0))" class="preview-info-pendiente">
+                <span>Primero indica el valor del pago en el paso 1.</span>
+              </div>
               <!-- Preview resultado -->
               <div v-if="formPago.valor_pagado > 0 || (formPago.usar_saldo_favor && store.saldoFavorActual > 0)" class="preview-resultado">
                 <div class="preview-title">💡 Resultado del pago</div>
@@ -403,6 +409,7 @@
                   nuevo saldo a favor de <strong>{{ formatMoneda(((formPago.valor_pagado || 0) + (formPago.usar_saldo_favor ? Math.min(store.saldoFavorActual, Math.max(0, parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0) - (formPago.valor_pagado || 0))) : 0)) - (parseFloat(facturaActual?.total || 0) - parseFloat(facturaActual?.valor_pagado || 0))) }}</strong>
                 </div>
               </div>
+              </div>
             </div>
 
         
@@ -441,6 +448,7 @@ const cuentasStore = useCuentasBancariasStore()
 // ── Estado modales ────────────────────────────────────────────────────────
 const dialogOpen     = ref(false)
 const aprobacionOpen = ref(false)
+const pasoPago = ref(0)
 const facturaActual  = ref(null)
 
 // ── Preview modal ─────────────────────────────────────────────────────────
@@ -670,6 +678,7 @@ async function abrirAprobacion(factura) {
   facturaActual.value = factura
   formPago.value = { fecha: hoy.value, banco: '', valor_pagado: 0, usar_saldo_favor: false }
   await store.fetchSaldoFavor(factura.cliente)
+  pasoPago.value = 0
   aprobacionOpen.value = true
 }
 
