@@ -140,21 +140,18 @@
 <div class="form-sheet mb-4">
                     <div class="sheet-hdr"><v-icon size="15" color="primary">mdi-information-outline</v-icon><span class="sheet-ttl">Información de la Orden</span></div>
                     <v-row dense class="mt-2">
-                      <v-col cols="12" sm="3">
+                      <v-col cols="12" sm="4">
                         <CampoFecha v-model="form.fecha" label="Fecha *" density="compact" variant="outlined"
                           :error-messages="errFecha" />
                       </v-col>
-                      <v-col cols="12" sm="3">
+                      <v-col cols="12" sm="4">
                         <v-text-field :model-value="ccOrigenNombre" label="CC Origen (Bodega)" density="compact"
                           variant="outlined" readonly disabled />
                       </v-col>
-                      <v-col cols="12" sm="3">
+                      <v-col cols="12" sm="4">
                         <v-select v-model="form.cc_destino" :items="ccostosDestino" item-title="nombre" item-value="codigo"
                           label="CC Destino *" density="compact" variant="outlined"
                           :error-messages="errDestino" />
-                      </v-col>
-                      <v-col cols="12" sm="3">
-                        <v-text-field v-model="form.observaciones" label="Observaciones" density="compact" variant="outlined" />
                       </v-col>
                     </v-row>
                   </div>
@@ -176,6 +173,7 @@
                   <!-- Grid de productos -->
                   </div>
 <div v-show="pasoForm === 1">
+<v-text-field v-model="form.observaciones" label="Descripción / Observaciones de la orden" density="compact" variant="outlined" hide-details class="mb-3" />
 <div class="form-sheet">
                     <div class="sheet-hdr mb-3">
                       <v-icon size="15" color="primary">mdi-package-variant</v-icon>
@@ -278,9 +276,7 @@
                     <table v-else class="prod-grid">
                       <thead>
                         <tr>
-                          <th class="pg-cod">CÓDIGO</th>
                           <th class="pg-nom">PRODUCTO</th>
-                          <th class="pg-desc">DESCRIPCIÓN</th>
                           <th class="pg-stock-bodega">STOCK BODEGA</th>
                           <th class="pg-und">UND</th>
                           <th class="pg-stock">STOCK DESTINO</th>
@@ -294,12 +290,12 @@
                       </thead>
                       <tbody>
                         <template v-if="productosAgrupados.length === 0">
-                          <tr><td colspan="9" class="grid-empty">{{ busquedaProducto || filtroGrupo !== 'TODOS' || filtroRapido !== 'todos' ? 'Sin resultados con los filtros aplicados' : 'No hay productos con control de inventario' }}</td></tr>
+                          <tr><td colspan="7" class="grid-empty">{{ busquedaProducto || filtroGrupo !== 'TODOS' || filtroRapido !== 'todos' ? 'Sin resultados con los filtros aplicados' : 'No hay productos con control de inventario' }}</td></tr>
                         </template>
                         <template v-for="grupo in productosAgrupados" :key="grupo.key">
                           <!-- Cabecera de grupo (se omite en orden alfabético) -->
                           <tr v-if="!grupo.plano" class="pg-grupo-row">
-                            <td colspan="9" class="pg-grupo-cell">
+                            <td colspan="7" class="pg-grupo-cell">
                               <v-icon size="13" class="mr-1" style="color:#C88A00">mdi-folder-outline</v-icon>
                               <span class="pg-grupo-name">{{ grupo.nombre }}</span>
                               <span class="pg-grupo-count">{{ grupo.items.length }} producto{{ grupo.items.length !== 1 ? 's' : '' }}</span>
@@ -314,12 +310,10 @@
                             :style="hoveredRow === p.codigo ? { background: rowHoverBg } : {}"
                             @focusin="hoveredRow = p.codigo"
                             @focusout="hoveredRow = null">
-                            <td><span class="badge-cod">{{ p.codigo }}</span></td>
                             <td class="pg-td-nom">{{ p.nombre }}</td>
-                            <td class="pg-td-desc">{{ p.descripcion || '—' }}</td>
                             <td class="pg-td-stock-bodega">
-                              <div style="font-size:11px;color:rgba(var(--v-theme-on-surface),.5);margin-bottom:2px">Actual: <strong :class="stockPorCodigo[p.codigo] > 0 ? 'stock-pos' : 'stock-zero'">{{ parseFloat(stockPorCodigo[p.codigo] || 0).toFixed(0) }}</strong></div>
-                              <div style="font-size:10px;color:rgba(var(--v-theme-on-surface),.4)">Disponible: <strong :class="stockDisponiblePorCodigo[p.codigo] > 0 ? 'stock-pos' : 'stock-zero'">{{ parseFloat(stockDisponiblePorCodigo[p.codigo] || 0).toFixed(0) }}</strong></div>
+                              <div class="sb-fila">Actual <strong :class="stockPorCodigo[p.codigo] > 0 ? 'stock-pos' : 'stock-zero'">{{ parseFloat(stockPorCodigo[p.codigo] || 0).toFixed(0) }}</strong></div>
+                              <div class="sb-fila sb-disp">Disp. <strong :class="stockDisponiblePorCodigo[p.codigo] > 0 ? 'stock-pos' : 'stock-zero'">{{ parseFloat(stockDisponiblePorCodigo[p.codigo] || 0).toFixed(0) }}</strong></div>
                             </td>
                             <td>
                               <span class="badge-und">{{ p.und }}</span>
@@ -1894,7 +1888,10 @@ onMounted(async () => {
 .pg-cod   { width: 90px; }
 .pg-nom   { width: 200px; }
 .pg-desc  { }
-.pg-stock-bodega { width: 140px; }
+.pg-stock-bodega { width: 110px; }
+.sb-fila { font-size: 12px; line-height: 1.25; white-space: nowrap; color: rgba(var(--v-theme-on-surface),.55); }
+.sb-disp { font-size: 11px; color: rgba(var(--v-theme-on-surface),.4); }
+.pg-prod-row td { padding-top: 4px !important; padding-bottom: 4px !important; }
 .pg-und   { width: 60px; }
 .pg-stock { width: 110px; text-align: center !important; }
 .pg-promedio { width: 130px; text-align: center !important; }
