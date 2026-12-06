@@ -190,24 +190,24 @@ function renderTodo() {
     const esBorrador = semanaActual?.estado === 'BORRADOR';
 
     let html = `
-        <div style="background:linear-gradient(135deg,#2B2B2B,#171717);border-radius:16px;padding:16px;margin-bottom:14px;color:white">
-            <div style="font-size:16px;font-weight:800;margin-bottom:4px">📅 HORARIO SEMANAL</div>
-            ${semanaActual ? `<div style="font-size:12px;opacity:.7">${fmtFecha(semanaActual.semana_inicio)} — ${fmtFecha(semanaActual.semana_fin)}
-                <span style="background:rgba(255,255,255,.15);padding:2px 8px;border-radius:5px;font-size:10px;font-weight:800;margin-left:6px">${semanaActual.estado}</span></div>` : ''}
-            <select onchange="cambiarSemana(this.value)" style="width:100%;height:42px;margin-top:10px;padding:0 10px;border-radius:10px;border:none;font-size:14px;background:rgba(255,255,255,.95)">
-                <option value="">— Seleccionar semana —</option>
+        <div class="fl-card">
+            <div class="fl-sec">Semana</div>
+            ${semanaActual ? `<div class="hs-rango">${fmtFecha(semanaActual.semana_inicio)} — ${fmtFecha(semanaActual.semana_fin)}
+                <span class="hs-estado hs-${String(semanaActual.estado).toLowerCase()}">${semanaActual.estado}</span></div>` : ''}
+            <select class="filter-select" onchange="cambiarSemana(this.value)">
+                <option value="">Seleccionar semana</option>
                 ${semanas.map(s => `<option value="${s.id}" ${String(s.id) === String(semanaSelId) ? 'selected' : ''}>${fmtFecha(s.semana_inicio)} al ${fmtFecha(s.semana_fin)}</option>`).join('')}
             </select>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
-                <button onclick="abrirNuevaSemana()" style="background:rgba(82,82,91,.3);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">＋ Semana</button>
+            <div class="hs-acc">
+                <button class="hs-b" onclick="abrirNuevaSemana()">+ Semana</button>
                 ${esBorrador ? `
-                    <button onclick="generarHorario()" style="background:rgba(16,185,129,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">✨ Plantilla</button>
-                    <button onclick="copiarSemanaAnterior()" style="background:rgba(200,138,0,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">📋 Copiar Ant.</button>
-                    <button onclick="publicar()" style="background:rgba(245,158,11,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">📤 Publicar</button>
+                    <button class="hs-b" onclick="generarHorario()">Plantilla</button>
+                    <button class="hs-b" onclick="copiarSemanaAnterior()">Copiar anterior</button>
+                    <button class="hs-b hs-b-pri" onclick="publicar()">Publicar</button>
                 ` : ''}
                 ${semanaActual ? `
-                    <button onclick="window.location.href='nomina-reporte-horario.html'" style="background:rgba(200,138,0,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">🖨 Imprimir</button>
-                    <button onclick="borrarSemana()" style="background:rgba(239,68,68,.4);color:white;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">🗑 Borrar</button>
+                    <button class="hs-b" onclick="window.location.href='nomina-reporte-horario.html'">Imprimir</button>
+                    <button class="hs-b hs-b-del" onclick="borrarSemana()">Borrar</button>
                 ` : ''}
             </div>
         </div>`;
@@ -218,57 +218,50 @@ function renderTodo() {
         return;
     }
 
-    // Un grid por CC
+    // Un bloque por CC, una tarjeta por empleado
     ccostos.forEach(cc => {
         const emps = empleadosParaCcosto(cc.codigo);
         html += `
-        <div style="margin-bottom:18px">
-            <div style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--bg-secondary);border:1px solid var(--border);border-bottom:none;border-radius:14px 14px 0 0">
-                <span style="width:8px;height:8px;border-radius:50%;background:#52525B"></span>
-                <span style="font-size:13px;font-weight:800">${cc.nombre}</span>
-                <span style="font-size:10px;color:var(--text-tertiary);margin-left:auto">${emps.length} emp · ${totalHorasCcosto(cc.codigo)}h</span>
-            </div>
-            <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:0 0 14px 14px;overflow:hidden">`;
+        <div class="hs-cc">
+            <div class="hs-cc-cab">
+                <span class="fl-sec" style="margin:0">${cc.nombre}</span>
+                <span class="hs-cc-res">${emps.length} emp · ${totalHorasCcosto(cc.codigo)}h</span>
+            </div>`;
 
         if (emps.length) {
-            html += '<div style="overflow-x:auto"><table class="hs-grid-table" style="width:100%">';
-            html += `<thead><tr>
-                <th style="text-align:left;min-width:130px;padding-left:10px">EMPLEADO</th>
-                ${DIAS.map(d => `<th>${d.label}<br><span style="font-weight:400;font-size:8px">${fmtDiaMes(semanaActual.semana_inicio, d.offset)}</span></th>`).join('')}
-            </tr></thead><tbody>`;
-
             emps.forEach(emp => {
-                html += `<tr>
-                    <td style="text-align:left;padding:6px 10px;background:var(--bg-secondary)">
-                        <div style="font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px">${getNombreDisplay(emp)}</div>
-                        <span style="font-size:8px;font-weight:800;padding:1px 4px;border-radius:3px;background:${emp.tipo_empleado === 'W2' ? 'rgba(200,138,0,.15)' : 'rgba(245,158,11,.15)'};color:${emp.tipo_empleado === 'W2' ? '#8b5cf6' : '#f59e0b'}">${emp.tipo_empleado}</span>
-                    </td>`;
+                html += `
+                <div class="fl-card hs-emp">
+                    <div class="hs-emp-cab">
+                        <b>${getNombreDisplay(emp)}</b>
+                        <span class="hs-tipo ${emp.tipo_empleado === 'W2' ? 'w2' : ''}">${emp.tipo_empleado}</span>
+                    </div>`;
                 DIAS.forEach(d => {
                     const t = getTurnoCcosto(emp.id, semanaActual.semana_inicio, d.offset, cc.codigo);
                     let cell;
                     if (t && !t.es_dia_libre) {
-                        cell = `<div style="font-size:9px;font-weight:600;color:#52525B">${(t.real_inicio || t.prog_inicio || '—').slice(0,5)}–${(t.real_fin || t.prog_fin || '—').slice(0,5)}</div>
-                                <div style="font-size:11px;font-weight:700;${t.ajustado ? 'color:#f59e0b' : ''}">${fmtHoras(t.real_horas ?? t.prog_horas)}h</div>`;
+                        cell = `<span class="hs-hora">${(t.real_inicio || t.prog_inicio || '—').slice(0,5)} – ${(t.real_fin || t.prog_fin || '—').slice(0,5)}</span>
+                                <b class="hs-hrs ${t.ajustado ? 'k-ambar' : ''}">${fmtHoras(t.real_horas ?? t.prog_horas)}h</b>`;
                     } else if (t && t.es_dia_libre) {
-                        cell = `<div style="font-size:9px;color:var(--text-tertiary)">${t.ausencia_tipo || 'LIBRE'}</div>`;
+                        cell = `<span class="hs-libre">${t.ausencia_tipo || 'LIBRE'}</span>`;
                     } else {
-                        cell = '<div style="font-size:18px;color:var(--border)">+</div>';
+                        cell = '<span class="hs-mas">+</span>';
                     }
-                    html += `<td class="hs-turno-cell" onclick='abrirEditarTurno(${emp.id}, ${d.offset}, "${cc.codigo}")'>${cell}</td>`;
+                    html += `<div class="hs-dia" onclick='abrirEditarTurno(${emp.id}, ${d.offset}, "${cc.codigo}")'>
+                        <span class="hs-dnom">${d.label} <small>${fmtDiaMes(semanaActual.semana_inicio, d.offset)}</small></span>
+                        <span class="hs-dval">${cell}</span>
+                    </div>`;
                 });
-                html += '</tr>';
+                html += '</div>';
             });
-            html += '</tbody></table></div>';
         } else {
-            html += '<div style="padding:18px;text-align:center;color:var(--text-tertiary);font-size:12px">Sin empleados asignados a este centro</div>';
+            html += '<div class="rp-vacio">Sin empleados asignados a este centro</div>';
         }
 
         if (semanaActual.estado !== 'CERRADO') {
-            html += `<div style="padding:8px 12px;border-top:1px solid var(--border);text-align:right">
-                <button onclick="abrirAgregarEmp('${cc.codigo}')" style="background:rgba(82,82,91,.1);color:#52525B;border:none;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700">＋ Agregar Empleado</button>
-            </div>`;
+            html += `<button class="btn-ligero-no hs-add" onclick="abrirAgregarEmp('${cc.codigo}')">+ Agregar empleado</button>`;
         }
-        html += '</div></div>';
+        html += '</div>';
     });
 
     // Resumen
@@ -279,38 +272,26 @@ function renderTodo() {
         const totHrs   = resumen.reduce((s, e) => s + e.total, 0);
         const totPagar = resumen.reduce((s, e) => s + e.totalPagar, 0);
 
-        html += `
-        <div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:18px">
-            <div style="padding:12px 16px;font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--text-secondary);border-bottom:1px solid var(--border)">📊 RESUMEN SEMANAL — HORAS POR EMPLEADO</div>
-            <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px;min-width:520px">
-                <thead><tr style="background:var(--bg-secondary)">
-                    <th style="padding:7px 10px;text-align:left;font-size:9px;color:var(--text-tertiary)">EMPLEADO</th>
-                    <th style="padding:7px 6px;font-size:9px;color:var(--text-tertiary)">REG.</th>
-                    <th style="padding:7px 6px;font-size:9px;color:var(--text-tertiary)">OT</th>
-                    <th style="padding:7px 6px;font-size:9px;color:var(--text-tertiary)">TOTAL</th>
-                    <th style="padding:7px 6px;font-size:9px;color:var(--text-tertiary)">$/HR</th>
-                    <th style="padding:7px 10px;text-align:right;font-size:9px;color:var(--text-tertiary)">A PAGAR</th>
-                </tr></thead><tbody>`;
-
+        html += `<div class="fl-card rp-lista"><div class="fl-sec">Resumen semanal · horas por empleado</div>`;
         resumen.forEach(r => {
-            html += `<tr style="border-bottom:1px solid var(--border);${r.overtime > 0 ? 'background:rgba(239,68,68,.03)' : ''}">
-                <td style="padding:7px 10px;font-weight:600">${r.apellido}, ${r.nombre}${r.empresa_contratista ? `<span style="font-size:9px;color:var(--text-tertiary)"> · ${r.empresa_contratista}</span>` : ''}</td>
-                <td style="padding:7px 6px;text-align:center;color:#10b981;font-weight:700">${r.regular.toFixed(1)}h</td>
-                <td style="padding:7px 6px;text-align:center">${r.overtime > 0 ? `<span style="background:rgba(239,68,68,.12);color:#ef4444;font-weight:800;padding:1px 6px;border-radius:5px;font-size:10px">+${r.overtime.toFixed(1)}h</span>` : '—'}</td>
-                <td style="padding:7px 6px;text-align:center;font-weight:700">${r.total.toFixed(1)}h</td>
-                <td style="padding:7px 6px;text-align:center;font-size:10px">${r.es_por_horas ? fmtMoney(r.valor_hora) : '<span style="background:rgba(200,138,0,.1);color:#C88A00;padding:1px 5px;border-radius:4px;font-weight:700;font-size:9px">FIJO</span>'}</td>
-                <td style="padding:7px 10px;text-align:right;font-weight:800;color:#10b981">${fmtMoney(r.totalPagar)}</td>
-            </tr>`;
+            html += `
+            <div class="rp-item">
+                <div class="rp-i1"><b>${r.apellido}, ${r.nombre}</b><em class="k-verde">${fmtMoney(r.totalPagar)}</em></div>
+                <div class="rp-i3">
+                    <span>Reg. ${r.regular.toFixed(1)}h</span>
+                    ${r.overtime > 0 ? `<span style="background:rgba(239,68,68,.12);color:#d23a3a;font-weight:700">OT +${r.overtime.toFixed(1)}h</span>` : ''}
+                    <span>Total ${r.total.toFixed(1)}h</span>
+                    <span>${r.es_por_horas ? fmtMoney(r.valor_hora) + '/h' : 'Fijo'}</span>
+                    ${r.empresa_contratista ? `<span>${r.empresa_contratista}</span>` : ''}
+                </div>
+            </div>`;
         });
-
-        html += `<tr style="background:var(--bg-secondary);border-top:2px solid var(--border)">
-                <td style="padding:9px 10px;font-weight:800">TOTAL EMPRESA</td>
-                <td style="padding:9px 6px;text-align:center;font-weight:800">${totReg.toFixed(1)}h</td>
-                <td style="padding:9px 6px;text-align:center;font-weight:800;color:#ef4444">${totOT.toFixed(1)}h</td>
-                <td style="padding:9px 6px;text-align:center;font-weight:800">${totHrs.toFixed(1)}h</td>
-                <td></td>
-                <td style="padding:9px 10px;text-align:right;font-weight:800;color:#10b981;font-size:13px">${fmtMoney(totPagar)}</td>
-            </tr></tbody></table></div>
+        html += `</div>
+        <div class="rp-kpis rp-kpis4">
+            <div class="rp-kpi"><span>Regular</span><b>${totReg.toFixed(1)}h</b></div>
+            <div class="rp-kpi"><span>OT</span><b class="k-rojo">${totOT.toFixed(1)}h</b></div>
+            <div class="rp-kpi"><span>Total</span><b>${totHrs.toFixed(1)}h</b></div>
+            <div class="rp-kpi"><span>A pagar</span><b class="k-verde">${fmtMoney(totPagar)}</b></div>
         </div>`;
     }
 
