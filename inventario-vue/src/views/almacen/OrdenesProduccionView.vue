@@ -64,10 +64,11 @@
       </div>
 
       <!-- ══════════ DIALOG NUEVA ORDEN ══════════ -->
-      <VentanaForm :open="dlgNueva" :titulo="'NUEVA ORDEN DE PRODUCCIÓN'" paso="Datos" :lateral="false" persistent max-width="980" @update:open="v => dlgNueva = v" @cerrar="dlgNueva = false">
+      <VentanaForm :open="dlgNueva" :titulo="'NUEVA ORDEN DE PRODUCCIÓN'" paso="Datos" persistent max-width="980" @update:open="v => dlgNueva = v" @cerrar="dlgNueva = false" :pasos="[{titulo:'Subproducto',sub:'Qué producir y consumo'},{titulo:'Cantidad',sub:'Materia prima necesaria'}]" v-model:paso-actual="pasoOp">
       <div class="modal-body">
 
-                  <!-- Paso 1: receta + ventana -->
+                  <div v-show="pasoOp === 0">
+<!-- Paso 1: receta + ventana -->
                   <div class="form-row">
                     <div class="field-group field-grow">
                       <label class="field-label">Subproducto a producir *</label>
@@ -117,7 +118,12 @@
                       </div>
                     </div>
 
-                    <!-- Paso 3: cantidad a producir -->
+                    </template>
+                  </div>
+                  <div v-show="pasoOp === 1">
+                  <div v-if="!sugerencia" class="sug-loading"><span>Primero elige el subproducto en el paso 1.</span></div>
+                  <template v-else>
+<!-- Paso 3: cantidad a producir -->
                     <div class="form-row">
                       <div class="field-group">
                         <label class="field-label">Cantidad a producir * ({{ sugerencia.receta.und }})</label>
@@ -174,6 +180,7 @@
                       </table>
                     </div>
                   </template>
+                  </div>
 
                 </div>
       <template #acciones>
@@ -257,6 +264,7 @@ const ordenes      = ref([])
 const subproductos = ref([])
 const eliminando   = ref(null)
 
+const pasoOp = ref(0)
 const dlgNueva   = ref(false)
 const calculando = ref(false)
 const guardando  = ref(false)
@@ -324,6 +332,7 @@ async function cargarSubproductos() {
 function abrirNueva() {
   form.value = { receta: '', dias: 15, cantidad: 0, notas: '' }
   sugerencia.value = null
+  pasoOp.value = 0
   dlgNueva.value = true
 }
 
