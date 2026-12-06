@@ -99,13 +99,7 @@ async function cargarReporte() {
     }
     
     const gridBody = document.getElementById('gridBody');
-    gridBody.innerHTML = `
-        <tr>
-            <td colspan="6" style="text-align: center; padding: 3rem; color: var(--text-secondary);">
-                Cargando...
-            </td>
-        </tr>
-    `;
+    gridBody.innerHTML = '<div class="rp-vacio">Cargando...</div>';
     
     try {
         let url = `${API_BASE}/gastos/reporte?empresa=${window.sesion.empresa}&fechaInicial=${fechaInicial}&fechaFinal=${fechaFinal}`;
@@ -121,13 +115,7 @@ async function cargarReporte() {
         pintarGastos(true);
     } catch (error) {
         console.error('Error cargando reporte:', error);
-        gridBody.innerHTML = `
-            <tr>
-                <td colspan="6" style="text-align: center; padding: 3rem; color: var(--danger);">
-                    ❌ Error al cargar el reporte
-                </td>
-            </tr>
-        `;
+        gridBody.innerHTML = '<div class="rp-vacio" style="color:var(--danger)">Error al cargar el reporte</div>';
         alert('❌ Error al cargar el reporte');
     }
 }
@@ -192,54 +180,36 @@ function pintarGastos(sinBusqueda) {
                 
                 const grupoId = `grupo-${index}`;
                 
-                // Header de la cuenta (clickeable para expandir/colapsar)
                 html += `
-                    <tr style="background-color: var(--bg-tertiary); font-weight: 600; cursor: pointer;" onclick="toggleGrupo('${grupoId}')">
-                        <td colspan="6" style="padding: 0.75rem;">
-                            <span id="icono-${grupoId}" style="display: inline-block; width: 20px; transition: transform 0.2s;">${q ? '▼' : '▶'}</span>
-                            📁 ${nombreCuenta}
-                            <span style="float: right;">
-                                ${cantidadCuenta} registro${cantidadCuenta !== 1 ? 's' : ''} | Total: $${formatearNumero(totalCuenta)}
-                            </span>
-                        </td>
-                    </tr>
-                `;
-                
-                // Contenedor de gastos (oculto por defecto)
-                html += `<tbody id="${grupoId}" style="display: ${q ? 'table-row-group' : 'none'};">`;
-                
-                // Gastos de esta cuenta
+                    <div class="rp-grupo">
+                    <button type="button" class="rp-gcab" onclick="toggleGrupo('${grupoId}')">
+                        <span class="rp-flecha" id="icono-${grupoId}">${q ? '▼' : '▶'}</span>
+                        <span class="rp-gnom">${nombreCuenta}</span>
+                        <span class="rp-gtot">$${formatearNumero(totalCuenta)}<small>${cantidadCuenta} registro${cantidadCuenta !== 1 ? 's' : ''}</small></span>
+                    </button>
+                    <div class="rp-gcuerpo" id="${grupoId}" style="display: ${q ? 'block' : 'none'};">`;
+
                 gastosGrupo.forEach(gasto => {
                     html += `
-                        <tr>
-                            <td style="font-family: var(--font-mono); font-size: 0.8rem; padding-left: 2rem;">${gasto.codigo}${gasto.factura ? `<div style="font-size:0.7rem;color:var(--text-secondary);">Fact. ${gasto.factura}</div>` : ''}</td>
-                            <td style="font-size: 0.8rem;">${formatearFecha(gasto.fecha)}</td>
-                            <td style="font-size: 0.8rem;">${gasto.proveedor_nombre || gasto.proveedor}</td>
-                            <td style="font-size: 0.8rem;">${gasto.concepto || '-'}</td>
-                            <td style="font-size: 0.75rem;">${gasto.ccosto_nombre || gasto.ccosto}</td>
-                            <td style="text-align: right; font-family: var(--font-mono); font-weight: 600; font-size: 0.85rem;">$${formatearNumero(gasto.total)}</td>
-                        </tr>
-                    `;
+                        <div class="rp-item">
+                            <div class="rp-i1"><b>${gasto.proveedor_nombre || gasto.proveedor || '-'}</b><em>$${formatearNumero(gasto.total)}</em></div>
+                            <div class="rp-i2">${gasto.concepto || '-'}</div>
+                            <div class="rp-i3"><span>${gasto.codigo}</span><span>${formatearFecha(gasto.fecha)}</span><span>${gasto.ccosto_nombre || gasto.ccosto || ''}</span>${gasto.factura ? `<span>Fact. ${gasto.factura}</span>` : ''}</div>
+                        </div>`;
                 });
-                
-                html += `</tbody>`;
+
+                html += `</div></div>`;
             });
-            
+
             gridBody.innerHTML = html;
             
             // Mostrar totales
-            document.getElementById('totales').style.display = 'block';
+            document.getElementById('totales').style.display = 'grid';
             document.getElementById('totalGastos').textContent = `$${formatearNumero(totalGeneral)}`;
             document.getElementById('cantidadGastos').textContent = cantidadTotal;
             
         } else {
-            gridBody.innerHTML = `
-                <tr>
-                    <td colspan="6" style="text-align: center; padding: 3rem; color: var(--text-secondary);">
-                        ${q ? 'Ningún gasto coincide con la búsqueda' : 'No se encontraron gastos en el período seleccionado'}
-                    </td>
-                </tr>
-            `;
+            gridBody.innerHTML = `<div class="rp-vacio">${q ? 'Ningún gasto coincide con la búsqueda' : 'No se encontraron gastos en el período seleccionado'}</div>`;
             document.getElementById('totales').style.display = 'none';
         }
     }
@@ -289,7 +259,7 @@ function toggleGrupo(grupoId) {
         console.log('Está oculto:', estaOculto);
         
         if (estaOculto) {
-            grupo.style.display = 'table-row-group';
+            grupo.style.display = 'block';
             icono.textContent = '▼';
         } else {
             grupo.style.display = 'none';
