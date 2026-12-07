@@ -411,7 +411,7 @@
       </VentanaForm>
 
       <!-- ═══════════════ DIALOG DETALLE (VER / ESTADO) ═══════════════ -->
-      <VentanaForm v-if="detalleActivo" :open="dlgDetalle" :titulo="('Orden #' + (detalleActivo.id) + ' — ' + (estadoLabel(detalleActivo.estado))).toUpperCase()" :subtitulo="(fmtFecha(detalleActivo.fecha)) + ' · ' + (detalleActivo.tipo === 'VENTA' ? (detalleActivo.cliente_nombre || detalleActivo.orden_compra) : detalleActivo.cc_destino_nombre)" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="680" @update:open="v => dlgDetalle = v" @cerrar="cerrarDetalle">
+      <VentanaForm v-if="detalleActivo" :open="dlgDetalle" :titulo="('Orden #' + (detalleActivo.id) + ' — ' + (estadoLabel(detalleActivo.estado))).toUpperCase()" :subtitulo="(fmtFecha(detalleActivo.fecha)) + ' · ' + (detalleActivo.tipo === 'VENTA' ? (detalleActivo.cliente_nombre || detalleActivo.orden_compra) : detalleActivo.cc_destino_nombre)" paso="Datos" :lateral="false" cancelar-texto="Cerrar" max-width="820" @update:open="v => dlgDetalle = v" @cerrar="cerrarDetalle">
       <div class="pa-5" style="max-height:65vh;overflow-y:auto">
                   <!-- Info -->
                   <div class="det-info-row mb-4">

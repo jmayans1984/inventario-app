@@ -174,10 +174,11 @@ watch(() => props.pasoActual, (nuevo, viejo) => {
 .vf-content { flex: 1; min-width: 0; padding: 22px 24px; overflow-y: auto; }
 
 .vf-footer {
-  display: flex; align-items: center; gap: 12px; padding: 14px 24px;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; padding: 14px 24px;
   border-top: 1px solid rgba(var(--v-theme-on-surface), .08);
   background: rgb(var(--v-theme-surface));
 }
+.vf-footer :deep(.v-btn) { flex-shrink: 0; }
 
 @media (max-width: 640px) {
   .vf-side { display: none; }
