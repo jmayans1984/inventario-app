@@ -85,7 +85,25 @@
             if (AC) { if (!SND.ctx || SND.ctx.state === 'closed') SND.ctx = new AC(); if (SND.ctx.state !== 'running') SND.ctx.resume(); }
         } catch (e) {}
     }
+    // Destello de borde en toda la pantalla: verde = lectura correcta, rojo = error/aviso (mismo momento que el pitido)
+    function destello(grave) {
+        try {
+            if (!document.getElementById('rmFlashEstilo')) {
+                const st = document.createElement('style'); st.id = 'rmFlashEstilo';
+                st.textContent = '@keyframes rmFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}' +
+                    '#rmFlash{position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:0;border-radius:0}' +
+                    '#rmFlash.ok{box-shadow:inset 0 0 0 7px #22C55E,inset 0 0 70px 12px rgba(34,197,94,.55)}' +
+                    '#rmFlash.mal{box-shadow:inset 0 0 0 7px #EF4444,inset 0 0 70px 12px rgba(239,68,68,.5)}' +
+                    '#rmFlash.go{animation:rmFlash .45s ease-out}';
+                document.head.appendChild(st);
+            }
+            let f = document.getElementById('rmFlash');
+            if (!f) { f = document.createElement('div'); f.id = 'rmFlash'; document.body.appendChild(f); }
+            f.className = grave ? 'mal' : 'ok'; void f.offsetWidth; f.className += ' go';
+        } catch (e) {}
+    }
     function sonar(grave) {
+        destello(grave);
         const clave = grave ? 'mal' : 'ok';
         try {
             const a = elSonido(clave, grave ? 420 : 1250, grave ? 0.25 : 0.10);
