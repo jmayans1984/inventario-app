@@ -736,10 +736,6 @@
           </div>
         </div>
       </v-dialog>
-
-      <v-snackbar v-model="snackOk" color="success" timeout="4000">
-        Importación terminada
-      </v-snackbar>
     </div>
   </MainLayout>
 </template>
@@ -783,7 +779,6 @@ const periodo     = ref({ desde: '', hasta: '' })
 
 const importando = ref(false)
 const progreso   = ref('')
-const snackOk    = ref(false)
 
 const nombreCcosto = (cod) => ccostos.value.find(c => c.codigo === cod)?.nombre || cod
 const nombreCuenta = (cod) => cuentasBancarias.value.find(c => c.codigo === cod)?.nombre_cta || cod
@@ -1568,7 +1563,6 @@ async function importarTodas() {
       await respiro()
     }
     progreso.value = `Listo: ${ok} de ${aImportar.length} sede(s) importada(s).`
-    if (ok > 0) snackOk.value = true
   } finally {
     terminado.value = true
     importando.value = false
