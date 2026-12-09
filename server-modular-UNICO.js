@@ -33,9 +33,20 @@ const pool = new Pool({
         rejectUnauthorized: false
     },
     max: 5,
-    idleTimeoutMillis: 30000,
-    connectionTimeoutMillis: 2000,
+    // Conexión lenta (TLS a Aiven desde Railway): 2 s era muy poco y tumbaba las primeras
+    // consultas tras un rato inactivo o un despliegue ("timeout exceeded when trying to connect").
+    idleTimeoutMillis: 60000,
+    connectionTimeoutMillis: 10000,
+    keepAlive: true,
+    keepAliveInitialDelayMillis: 10000,
 });
+
+// Mantiene UNA conexión caliente: sin esto el pool cierra todo a los 30 s de calma y la
+// primera pantalla al abrir la app paga el apretón de manos TCP+TLS+login completo.
+// Una sola consulta trivial cada 20 s (no sube max ni la memoria de Aiven).
+const _calentarPool = () => pool.query('SELECT 1').catch(() => {});
+_calentarPool();
+setInterval(_calentarPool, 20000).unref();
 
 pool.on('connect', () => {
     console.log('✅ Conectado a PostgreSQL (Aiven)');
