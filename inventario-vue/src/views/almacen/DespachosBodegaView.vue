@@ -498,25 +498,25 @@
       <v-btn variant="tonal" color="primary" prepend-icon="mdi-printer-outline" @click="imprimirDespacho(detalleActivo)">
                     Imprimir Reporte
                   </v-btn>
-      <v-btn v-if="puedeEditarCantidades" variant="flat" color="primary" style="color:white"
+      <v-btn v-if="puedeEditarCantidades" variant="flat" color="primary"
                     prepend-icon="mdi-content-save-outline" :disabled="!hayCambiosCantidades"
                     :loading="guardandoCantidades" @click="guardarCantidades">
                     Guardar cantidades
                   </v-btn>
       <v-btn v-if="detalleActivo.tipo === 'VENTA' && detalleActivo.estado !== 'COMPLETADO' && detalleActivo.estado !== 'CANCELADO'"
-                    variant="flat" color="primary" style="color:white" prepend-icon="mdi-truck-check-outline"
+                    variant="flat" color="primary" prepend-icon="mdi-truck-check-outline"
                     :loading="completandoVenta" @click="completarDespachoVenta(detalleActivo)">
                     Despachar (Salida por Venta)
                   </v-btn>
       <v-btn v-if="puedeConfirmarDespacho && detalleActivo.estado !== 'COMPLETADO' && totalDespachado === 0"
-                    variant="flat" color="primary" style="color:white" prepend-icon="mdi-flash"
+                    variant="flat" color="primary" prepend-icon="mdi-flash"
                     :loading="guardandoCantidades"
                     title="Pone lo requerido como despachado en todas las líneas, lo guarda y abre la confirmación"
                     @click="despacharTodoYConfirmar">
                     Despachar todo y confirmar
                   </v-btn>
       <v-btn v-if="puedeConfirmarDespacho"
-                    variant="flat" color="primary" style="color:white" prepend-icon="mdi-truck-check-outline"
+                    variant="flat" color="primary" prepend-icon="mdi-truck-check-outline"
                     :disabled="hayCambiosCantidades || totalDespachado === 0"
                     :title="hayCambiosCantidades ? 'Guardá las cantidades antes de confirmar'
                           : totalDespachado === 0 ? 'No hay cantidades despachadas para registrar'
@@ -590,7 +590,7 @@
                   </v-alert>
                 </div>
       <template #acciones>
-      <v-btn variant="flat" color="primary" style="color:white" prepend-icon="mdi-truck-check-outline"
+      <v-btn variant="flat" color="primary" prepend-icon="mdi-truck-check-outline"
                     :loading="confirmandoDespacho" @click="confirmarDespacho">
                     Confirmar y Registrar
                   </v-btn>
