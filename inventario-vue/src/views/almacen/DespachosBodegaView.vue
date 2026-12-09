@@ -508,6 +508,13 @@
                     :loading="completandoVenta" @click="completarDespachoVenta(detalleActivo)">
                     Despachar (Salida por Venta)
                   </v-btn>
+      <v-btn v-if="puedeConfirmarDespacho && totalDespachado === 0"
+                    variant="flat" color="primary" style="color:white" prepend-icon="mdi-flash"
+                    :loading="guardandoCantidades"
+                    title="Pone lo requerido como despachado en todas las líneas, lo guarda y abre la confirmación"
+                    @click="despacharTodoYConfirmar">
+                    Despachar todo y confirmar
+                  </v-btn>
       <v-btn v-if="puedeConfirmarDespacho"
                     variant="flat" color="primary" style="color:white" prepend-icon="mdi-truck-check-outline"
                     :disabled="hayCambiosCantidades || totalDespachado === 0"
@@ -1136,6 +1143,12 @@ const resumenConfirmacion = computed(() => {
     lineasConMovimiento: (detalleActivo.value?.detalle || []).filter(i => cantPack(i) > 0).length,
   }
 })
+
+async function despacharTodoYConfirmar() {
+  autocompletarCantidades()
+  await guardarCantidades()
+  if (!hayCambiosCantidades.value && totalDespachado.value > 0) dlgConfirmar.value = true
+}
 
 async function confirmarDespacho() {
   if (!detalleActivo.value) return
