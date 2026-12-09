@@ -1562,7 +1562,21 @@ app.post('/api/almacen/despachos/:id/confirmar', async (req, res) => {
         );
         if (rOrden.rows.length === 0) { await client.query('ROLLBACK'); return res.status(404).json({ success: false, error: 'No encontrado' }); }
         const orden = rOrden.rows[0];
-        if (orden.estado === 'COMPLETADO') { await client.query('ROLLBACK'); return res.status(409).json({ success: false, error: 'Ya está completada' }); }
+        if (orden.estado === 'COMPLETADO') {
+            // Una orden Completada solo se puede volver a confirmar si NO tiene movimientos de inventario
+            // (así nunca se duplica el asiento). Las de VENTA no: también tocan la Orden de Compra.
+            const mov = await client.query(
+                `SELECT COUNT(*)::int AS n FROM detalle_inventario
+                  WHERE empresa = $1::integer
+                    AND (despacho_id = $2::integer
+                         OR (despacho_id IS NULL AND observaciones LIKE ('Despacho #' || $2::text || ' %')))`,
+                [empresa, req.params.id]
+            );
+            if (orden.tipo === 'VENTA' || mov.rows[0].n > 0) {
+                await client.query('ROLLBACK');
+                return res.status(409).json({ success: false, error: 'Ya está completada y sus movimientos de inventario ya están registrados' });
+            }
+        }
 
         const rDetalle = await client.query(
             `SELECT * FROM ordenes_despacho_detalle WHERE orden_id=$1`, [req.params.id]

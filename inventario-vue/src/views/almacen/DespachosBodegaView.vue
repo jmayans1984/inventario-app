@@ -508,7 +508,7 @@
                     :loading="completandoVenta" @click="completarDespachoVenta(detalleActivo)">
                     Despachar (Salida por Venta)
                   </v-btn>
-      <v-btn v-if="puedeConfirmarDespacho && totalDespachado === 0"
+      <v-btn v-if="puedeConfirmarDespacho && detalleActivo.estado !== 'COMPLETADO' && totalDespachado === 0"
                     variant="flat" color="primary" style="color:white" prepend-icon="mdi-flash"
                     :loading="guardandoCantidades"
                     title="Pone lo requerido como despachado en todas las líneas, lo guarda y abre la confirmación"
@@ -1110,10 +1110,11 @@ async function guardarCantidades() {
 // ── Confirmación del despacho ─────────────────────────────────
 // Los despachos por VENTA tienen su propio botón: cierran además la orden de
 // compra y generan SALIDA POR VENTA en vez de un traslado.
+// También se muestra en órdenes Completadas de traslado: el servidor solo deja confirmar de nuevo si la
+// orden NO tiene movimientos de inventario (si ya los tiene, avisa y no duplica nada).
 const puedeConfirmarDespacho = computed(() =>
   !!detalleActivo.value &&
   detalleActivo.value.tipo !== 'VENTA' &&
-  detalleActivo.value.estado !== 'COMPLETADO' &&
   detalleActivo.value.estado !== 'CANCELADO'
 )
 
