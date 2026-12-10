@@ -1,0 +1,10 @@
+const assert = require('assert'); const path = require('path');
+const { loadDomains, createBlocker } = require('../shared/blocker');
+const b = createBlocker(loadDomains(path.join(__dirname, '../shared/blocklist.txt')));
+const page = 'https://noticias.example.com/articulo';
+assert(b.shouldBlock('https://securepubads.g.doubleclick.net/x.js', page), 'subdominio de lista');
+assert(b.shouldBlock('https://cdn.otro.com/ads/banner.js', page), 'ruta /ads/ de tercero');
+assert(!b.shouldBlock('https://noticias.example.com/ads/propios.png', page), 'misma web no se bloquea por ruta');
+assert(!b.shouldBlock('https://example.org/style.css', page), 'recurso normal');
+assert(!b.shouldBlock('https://notdoubleclick.net.example.org/', page), 'no confundir dominios parecidos');
+console.log('blocker OK');

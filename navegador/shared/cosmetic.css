@@ -1,0 +1,6 @@
+/* Oculta contenedores de anuncios, banners de cookies molestos y popups de suscripcion */
+ins.adsbygoogle, [id^="google_ads_"], [id^="div-gpt-ad"], [class*="ad-slot"], [class*="adsbox"],
+[class*="ad-banner"], [class*="advert"], [id*="advert"], [aria-label="Advertisement"],
+.taboola, .outbrain, [id^="taboola-"], [id^="outbrain"], iframe[src*="doubleclick"],
+iframe[src*="googlesyndication"], [class*="newsletter-popup"], [class*="push-prompt"],
+[id*="onesignal"], [class*="cookie-wall"] { display: none !important; }
