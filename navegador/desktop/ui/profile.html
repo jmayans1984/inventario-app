@@ -1,0 +1,14 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>body{font:14px system-ui;margin:20px}label{display:block;margin:8px 0 2px;font-size:12px;color:#555}
+input{width:100%;padding:7px;border:1px solid #ccc;border-radius:6px}button{margin-top:16px;padding:9px 18px;border:0;border-radius:6px;background:#1a73e8;color:#fff;cursor:pointer}</style></head><body>
+<h3>Mis datos de autorrelleno</h3><p style="font-size:12px;color:#555">Se guardan cifrados en este equipo.</p>
+<form id="f"></form><button id="s">Guardar</button>
+<script>
+ const F=[['given-name','Nombre'],['family-name','Apellidos'],['email','Correo'],['tel','Teléfono'],['street-address','Dirección'],
+  ['address-level2','Ciudad'],['address-level1','Provincia/Estado'],['postal-code','Código postal'],['country-name','País'],['organization','Empresa'],['bday','Nacimiento (AAAA-MM-DD)']];
+ const f=document.getElementById('f');
+ F.forEach(([k,l])=>f.insertAdjacentHTML('beforeend',`<label>${l}</label><input name="${k}">`));
+ api.getProfile().then(p=>F.forEach(([k])=>f.elements[k].value=p[k]||''));
+ document.getElementById('s').onclick=()=>{const p={};F.forEach(([k])=>{if(f.elements[k].value)p[k]=f.elements[k].value});api.saveProfile(p);window.close()};
+</script></body></html>

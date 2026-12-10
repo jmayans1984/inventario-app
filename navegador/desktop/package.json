@@ -1,0 +1,8 @@
+{
+  "name": "mi-navegador",
+  "version": "0.1.0",
+  "description": "Navegador con bloqueo de anuncios/spam y autorrelleno",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "test": "node ../scripts/test-blocker.js" },
+  "devDependencies": { "electron": "^33.0.0" }
+}
