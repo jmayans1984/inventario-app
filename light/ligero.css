@@ -136,6 +136,8 @@ body.mv-lig .hs-hora { color: var(--text-secondary,#6b6b6b); }
 body.mv-lig .hs-hrs { font-weight: 800; min-width: 38px; text-align: right; }
 body.mv-lig .hs-libre { font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--bg-tertiary,#eee); color: var(--text-secondary,#666); }
 body.mv-lig .hs-mas { font-size: 20px; line-height: 1; color: #FFB800; font-weight: 600; }
+body.mv-lig .hs-total { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border-top: 2px solid #FFB800; background: var(--bg-tertiary,#f6f6f6); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary,#6b6b6b); }
+body.mv-lig .hs-total b { font-size: 15px; letter-spacing: 0; color: var(--text-primary,#141414); }
 body.mv-lig .hs-add { margin-top: 2px; }
 
 /* ---- Liquidación ---- */

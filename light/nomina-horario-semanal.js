@@ -236,8 +236,10 @@ function renderTodo() {
                         <b>${getNombreDisplay(emp)}</b>
                         <span class="hs-tipo ${emp.tipo_empleado === 'W2' ? 'w2' : ''}">${emp.tipo_empleado}</span>
                     </div>`;
+                let totalEmp = 0;
                 DIAS.forEach(d => {
                     const t = getTurnoCcosto(emp.id, semanaActual.semana_inicio, d.offset, cc.codigo);
+                    if (t && !t.es_dia_libre) totalEmp += parseFloat(t.real_horas ?? t.prog_horas ?? 0) || 0;
                     let cell;
                     if (t && !t.es_dia_libre) {
                         cell = `<span class="hs-hora">${(t.real_inicio || t.prog_inicio || '—').slice(0,5)} – ${(t.real_fin || t.prog_fin || '—').slice(0,5)}</span>
@@ -252,6 +254,7 @@ function renderTodo() {
                         <span class="hs-dval">${cell}</span>
                     </div>`;
                 });
+                html += `<div class="hs-total"><span>Total horas</span><b>${fmtHoras(totalEmp)}h</b></div>`;
                 html += '</div>';
             });
         } else {
